@@ -75,36 +75,36 @@ func _physics_process(delta: float) -> void:
     super._physics_process(delta)
 
 func _apply_variant() -> void:
-	var body_material := StandardMaterial3D.new()
-	var core_material := StandardMaterial3D.new()
-	body_material.roughness = 0.9
-	core_material.metallic = 0.28
-	core_material.roughness = 0.24
-	core_material.emission_enabled = true
-	core_material.emission_energy_multiplier = 1.4
-	match boss_variant:
-		"Watcher":
-			body_material.albedo_color = Color(0.055, 0.075, 0.11)
-			core_material.albedo_color = Color(0.55, 0.025, 0.02)
-			core_material.emission = Color(0.8, 0.015, 0.01)
-		"SilentDoctor":
-			body_material.albedo_color = Color(0.24, 0.29, 0.27)
-			core_material.albedo_color = Color(0.12, 0.42, 0.46)
-			core_material.emission = Color(0.08, 0.55, 0.62)
-		"LostVersion":
-			body_material.albedo_color = Color(0.20, 0.075, 0.055)
-			core_material.albedo_color = Color(0.65, 0.22, 0.035)
-			core_material.emission = Color(0.9, 0.2, 0.02)
-		"MemoryKeeper":
-			body_material.albedo_color = Color(0.085, 0.055, 0.13)
-			core_material.albedo_color = Color(0.42, 0.025, 0.22)
-			core_material.emission = Color(0.72, 0.015, 0.3)
-	_core_material = core_material
-	for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
-		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
-		if mesh_node != null:
-			mesh_node.material_override = body_material
-	for node_name in ["Core", "LeftEye", "RightEye"]:
-		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
-		if mesh_node != null:
-			mesh_node.material_override = core_material
+    var body_material := StandardMaterial3D.new()
+    var core_material := StandardMaterial3D.new()
+    body_material.roughness = 0.9
+    core_material.metallic = 0.28
+    core_material.roughness = 0.24
+    core_material.emission_enabled = true
+    core_material.emission_energy_multiplier = 1.4
+    match boss_variant:
+        "Watcher":
+            body_material.albedo_color = Color(0.055, 0.075, 0.11)
+            core_material.albedo_color = Color(0.55, 0.025, 0.02)
+            core_material.emission = Color(0.8, 0.015, 0.01)
+        "SilentDoctor":
+            body_material.albedo_color = Color(0.24, 0.29, 0.27)
+            core_material.albedo_color = Color(0.12, 0.42, 0.46)
+            core_material.emission = Color(0.08, 0.55, 0.62)
+        "LostVersion":
+            body_material.albedo_color = Color(0.20, 0.075, 0.055)
+            core_material.albedo_color = Color(0.65, 0.22, 0.035)
+            core_material.emission = Color(0.9, 0.2, 0.02)
+        "MemoryKeeper":
+            body_material.albedo_color = Color(0.085, 0.055, 0.13)
+            core_material.albedo_color = Color(0.42, 0.025, 0.22)
+            core_material.emission = Color(0.72, 0.015, 0.3)
+    _core_material = core_material
+    for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
+        var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+        if mesh_node != null:
+            mesh_node.material_override = body_material
+    for node_name in ["Core", "LeftEye", "RightEye"]:
+        var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+        if mesh_node != null:
+            mesh_node.material_override = core_material
