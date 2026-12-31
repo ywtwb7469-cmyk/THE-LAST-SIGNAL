@@ -21,6 +21,7 @@ func _ready() -> void:
 	PuzzleManager.register_puzzle(puzzle_id, correct_code, [required_item_id] if not required_item_id.is_empty() else [])
 	if not clue_id.is_empty() and GameState.clues.has(clue_id):
 		PuzzleManager.puzzle_states[puzzle_id]["solved"] = true
+		GameState.complete_puzzle(puzzle_id)
 	MissionManager.mission_started.connect(_on_mission_started)
 	_try_complete_objective()
 
