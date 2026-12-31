@@ -5,6 +5,7 @@ signal attack_requested
 signal reload_requested
 signal flashlight_toggled
 signal pause_requested
+signal journal_requested
 
 var move_vector := Vector2.ZERO
 var look_delta := Vector2.ZERO
@@ -16,10 +17,14 @@ var _root: Control
 var _stick_base: Panel
 var _stick_knob: Panel
 var _stick_radius := 76.0
+var _journal_overlay: Control
+var _notice_label: Label
+var _notice_timer: Timer
 
 func _ready() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("mobile_hud")
 	_root = Control.new()
 	_root.name = "TouchInterface"
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -31,6 +36,9 @@ func _ready() -> void:
 	_create_button("RELOAD", Vector2(1.0, 1.0), Vector2(-190, -112), Vector2(82, 54), reload_requested)
 	_create_button("LIGHT", Vector2(1.0, 1.0), Vector2(-100, -112), Vector2(88, 54), flashlight_toggled)
 	_create_button("PAUSE", Vector2(1.0, 0.0), Vector2(-105, 18), Vector2(88, 48), pause_requested)
+	_create_button("FILES", Vector2(0.0, 0.0), Vector2(18, 18), Vector2(88, 48), journal_requested)
+	journal_requested.connect(_toggle_journal)
+	_create_notice()
 
 func _create_joystick() -> void:
 	_stick_base = Panel.new()
@@ -78,6 +86,117 @@ func _create_button(label: String, anchor: Vector2, offset: Vector2, button_size
 	button.modulate = Color(0.78, 0.85, 0.96, 0.9)
 	_root.add_child(button)
 	button.pressed.connect(func(): target.emit())
+
+func _create_notice() -> void:
+	_notice_label = Label.new()
+	_notice_label.anchor_left = 0.5
+	_notice_label.anchor_right = 0.5
+	_notice_label.anchor_top = 0.0
+	_notice_label.anchor_bottom = 0.0
+	_notice_label.offset_left = -220
+	_notice_label.offset_right = 220
+	_notice_label.offset_top = 76
+	_notice_label.offset_bottom = 122
+	_notice_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_notice_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_notice_label.add_theme_font_size_override("font_size", 18)
+	_notice_label.add_theme_color_override("font_color", Color(0.92, 0.94, 1.0))
+	_notice_label.add_theme_color_override("font_shadow_color", Color(0.02, 0.03, 0.05, 0.9))
+	_notice_label.add_theme_constant_override("shadow_offset_x", 2)
+	_notice_label.add_theme_constant_override("shadow_offset_y", 2)
+	_notice_label.hide()
+	_root.add_child(_notice_label)
+	_notice_timer = Timer.new()
+	_notice_timer.one_shot = true
+	_notice_timer.wait_time = 3.0
+	_notice_timer.timeout.connect(_notice_label.hide)
+	add_child(_notice_timer)
+
+func show_notice(message: String) -> void:
+	if _notice_label == null:
+		return
+	_notice_label.text = message
+	_notice_label.show()
+	_notice_timer.start()
+
+func _toggle_journal() -> void:
+	if is_instance_valid(_journal_overlay):
+		_journal_overlay.queue_free()
+		_journal_overlay = null
+		return
+	_journal_overlay = Control.new()
+	_journal_overlay.name = "JournalOverlay"
+	_journal_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_journal_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	_root.add_child(_journal_overlay)
+
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.015, 0.025, 0.045, 0.88)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	_journal_overlay.add_child(backdrop)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_STOP
+	_journal_overlay.add_child(center)
+
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(300, 360)
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	center.add_child(panel)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 9)
+	panel.add_child(column)
+
+	var heading := Label.new()
+	heading.text = "FIELD JOURNAL"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	column.add_child(heading)
+
+	var mission_title := Label.new()
+	mission_title.text = "CURRENT OBJECTIVE"
+	mission_title.add_theme_color_override("font_color", Color(0.85, 0.68, 0.35))
+	column.add_child(mission_title)
+	var mission_text := Label.new()
+	mission_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var mission_id := MissionManager.active_mission_id
+	if mission_id.is_empty():
+		mission_text.text = "No active mission"
+	else:
+		var mission: Dictionary = MissionManager.missions.get(mission_id, {})
+		var lines := [str(mission.get("title", mission_id))]
+		for objective in mission.get("objectives", []):
+			var mark := "[x]" if bool(objective.get("completed", false)) else "[ ]"
+			lines.append(mark + " " + str(objective.get("title", objective.get("id", "Objective"))))
+		mission_text.text = "\n".join(lines)
+	column.add_child(mission_text)
+
+	var inventory_title := Label.new()
+	inventory_title.text = "INVENTORY"
+	inventory_title.add_theme_color_override("font_color", Color(0.85, 0.68, 0.35))
+	column.add_child(inventory_title)
+	var inventory_text := Label.new()
+	inventory_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inventory_text.text = ", ".join(GameState.inventory) if not GameState.inventory.is_empty() else "No items collected"
+	column.add_child(inventory_text)
+
+	var evidence_title := Label.new()
+	evidence_title.text = "EVIDENCE"
+	evidence_title.add_theme_color_override("font_color", Color(0.85, 0.68, 0.35))
+	column.add_child(evidence_title)
+	var evidence_text := Label.new()
+	evidence_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	evidence_text.text = "\n".join(GameState.clues) if not GameState.clues.is_empty() else "No evidence collected"
+	column.add_child(evidence_text)
+
+	var close_button := Button.new()
+	close_button.text = "CLOSE"
+	close_button.pressed.connect(_toggle_journal)
+	column.add_child(close_button)
 
 func _unhandled_input(event: InputEvent) -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
