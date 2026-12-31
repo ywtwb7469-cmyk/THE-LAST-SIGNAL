@@ -1010,5 +1010,59 @@
         ]
       }
     }
+  },
+  "sara_project_access_high": {
+    "id": "sara_project_access_high",
+    "objective_id": "Check Sara trust-dependent access",
+    "start": "access",
+    "nodes": {
+      "access": {
+        "speaker": "سارا",
+        "text": "می‌توانم مسیر دسترسی نهایی را تأیید کنم. وقتی مهم بود به من اعتماد کردی و وانمود نمی‌کنم این کار همه‌چیز را میان ما درست کرده است. اما برای آخرین قدم کنارت می‌ایستم.",
+        "choices": [
+          {
+            "id": "sara_trust_access_accept",
+            "text": "کنارم بمان. با هم با حقیقت روبه‌رو می‌شویم.",
+            "value": "cooperate",
+            "trust": 5,
+            "clue": "sara_trust_access_granted"
+          },
+          {
+            "id": "sara_trust_access_alone",
+            "text": "مسیر را باز کن. ادامه‌اش را تنهایی می‌روم.",
+            "value": "alone",
+            "trust": -3,
+            "clue": "sara_trust_access_solo"
+          }
+        ]
+      }
+    }
+  },
+  "sara_project_access_low": {
+    "id": "sara_project_access_low",
+    "objective_id": "Check Sara trust-dependent access",
+    "start": "access",
+    "nodes": {
+      "access": {
+        "speaker": "سارا",
+        "text": "نمی‌توانم این مسیر را برایت تأیید کنم. هنوز به من اعتماد نداری و نمی‌دانم کسی که اینجا ایستاده آماده شنیدن حقیقت پایین مرکز هست یا نه. سامانه همچنان قابل بازکردن است، اما قول نمی‌دهم همراهت بیایم.",
+        "choices": [
+          {
+            "id": "sara_low_trust_demand",
+            "text": "پس قبل از رفتنم بگو چه چیزی را پنهان کرده‌ای.",
+            "value": "demand",
+            "trust": 0,
+            "clue": "sara_project_access_refused"
+          },
+          {
+            "id": "sara_low_trust_proceed",
+            "text": "متوجه‌ام. بدون کمک تو ادامه می‌دهم.",
+            "value": "proceed_alone",
+            "trust": -2,
+            "clue": "sara_project_access_solo"
+          }
+        ]
+      }
+    }
   }
 }
