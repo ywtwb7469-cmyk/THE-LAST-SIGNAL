@@ -18,6 +18,10 @@ func _ready() -> void:
 	collision_mask = 1
 	input_ray_pickable = true
 	PuzzleManager.register_puzzle(puzzle_id, correct_code, [required_item_id] if not required_item_id.is_empty() else [])
+	if not clue_id.is_empty() and GameState.clues.has(clue_id):
+		PuzzleManager.puzzle_states[puzzle_id]["solved"] = true
+	MissionManager.mission_started.connect(_on_mission_started)
+	_try_complete_objective()
 
 func interact(_actor: Node3D) -> bool:
 	if PuzzleManager.is_solved(puzzle_id):
@@ -108,7 +112,7 @@ func _submit_code() -> void:
 		if not clue_id.is_empty():
 			GameState.add_clue(clue_id)
 		if not objective_id.is_empty():
-			MissionManager.complete_objective(objective_id)
+			_try_complete_objective()
 		_status_label.text = "ACCESS GRANTED"
 		AudioManager.play_sfx("terminal", global_position)
 		var timer := get_tree().create_timer(0.8)
@@ -117,6 +121,18 @@ func _submit_code() -> void:
 		_status_label.text = "ACCESS DENIED"
 		_entered_code = ""
 		_update_code_display()
+
+func _on_mission_started(_mission_id: String, _title: String) -> void:
+	_try_complete_objective()
+
+func _try_complete_objective() -> void:
+	if objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
+		return
+	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+	for objective in mission.get("objectives", []):
+		if str(objective.get("id", "")) == objective_id and not bool(objective.get("completed", false)):
+			MissionManager.complete_objective(objective_id)
+			return
 
 func _show_notice(message: String) -> void:
 	var hud := get_tree().get_first_node_in_group("mobile_hud")
