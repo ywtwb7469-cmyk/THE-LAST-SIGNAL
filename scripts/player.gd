@@ -16,7 +16,6 @@ extends CharacterBody3D
 var reserve_ammo := 48
 var is_stealthed := false
 var _normal_move_speed := 4.0
-var _animation_clock := 0.0
 var _footstep_timer := 0.0
 var _pause_layer: CanvasLayer
 var _paused_by_button := false
@@ -77,7 +76,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
-	_animate_player(delta, direction.length_squared() > 0.04)
 
 	if is_on_floor() and direction.length_squared() > 0.04:
 		_footstep_timer += delta
