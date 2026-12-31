@@ -90,18 +90,21 @@ position = Vector3(-5.0, 0.45, -9.0)
 item_id = "subject_01_identity"
 clue_id = "subject_01_identity"
 objective_id = "Confirm Subject 01 is missing"
+dialogue_id = "subject_one_identity"
 
 [node name="Subject02IdentityFile" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0.0, 0.45, -11.0)
 item_id = "subject_02_identity"
 clue_id = "subject_02_identity"
 objective_id = "Confirm Parham is reconstructed Subject 02"
+dialogue_id = "subject_two_identity"
 
 [node name="Subject03IdentityFile" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(5.0, 0.45, -13.0)
 item_id = "subject_03_identity"
 clue_id = "subject_03_identity"
 objective_id = "Reveal the masked man as Subject 03"
+dialogue_id = "subject_three_reveal"
 
 [node name="SaraOldMeetingEvidence" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-5.0, 0.45, -17.0)
