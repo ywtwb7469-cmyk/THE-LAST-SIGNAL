@@ -28,6 +28,8 @@ var achievements: Array[String] = []
 var choices: Dictionary = {}
 var ending_id := ""
 var difficulty := "normal"
+var flashlight_battery := 100.0
+var flashlight_enabled := true
 var discovered_secret_evidence: Dictionary = {}
 
 func set_chapter(chapter_id: String) -> void:
@@ -120,6 +122,8 @@ func to_dictionary() -> Dictionary:
         "choices": choices,
         "ending_id": ending_id,
         "difficulty": difficulty,
+        "flashlight_battery": flashlight_battery,
+        "flashlight_enabled": flashlight_enabled,
         "discovered_secret_evidence": discovered_secret_evidence
     }
 
@@ -138,6 +142,8 @@ func from_dictionary(data: Dictionary) -> void:
     choices = data.get("choices", {})
     ending_id = str(data.get("ending_id", ""))
     difficulty = str(data.get("difficulty", "normal"))
+    flashlight_battery = clampf(float(data.get("flashlight_battery", 100.0)), 0.0, 100.0)
+    flashlight_enabled = bool(data.get("flashlight_enabled", true))
     discovered_secret_evidence = data.get("discovered_secret_evidence", {})
     for clue_id in clues:
         if EVIDENCE_CLUE_MAP.has(str(clue_id)):
