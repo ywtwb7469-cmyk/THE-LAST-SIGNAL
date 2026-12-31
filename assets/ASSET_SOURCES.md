@@ -112,3 +112,15 @@ Original short-form WAV effects generated for this project (22.05 kHz, 16-bit mo
 - `audio/sfx/radio_static.wav` — radio interference texture, available to story interactions.
 
 AudioManager loads these files when present and retains its generated fallback tones for other event types. These are first-pass synthesized effects and still need in-game mix and device review; character voice performances are not included.
+
+
+## Newly acquired industrial candidates (31 Dec 2026)
+
+The following files are now stored under `models/industrial/` (GitHub upload commit `83928f9a326a5bfefe64c7f4a7885265dfe04b89`):
+
+- `abandoned-factory-building (2).glb` — Mint abandoned factory candidate; source page records CC0.
+- `abandoned-warehouse-building.glb` — Mint abandoned warehouse candidate; source page records CC0.
+- `industrial-metal-warehouse.glb` — Mint industrial metal warehouse candidate; source page records CC0.
+- `gobkit-free-pack.zip` — Gobkit Free Minions archive; included license is CC0 1.0.
+
+These are acquired candidates only. The three building files are static meshes; the Gobkit archive contains rigged/animated minion candidates but its motion data needs clip-range review before use. None is referenced by a gameplay scene yet. Do not treat this list as proof of Godot import success, final art approval, collision setup, or Android performance validation. Keep the Gobkit license file with any extracted models. Building source/license pages are recorded in `PRODUCTION_ART_ACQUISITION_PLAN.md`; preserve those records if the models are redistributed.
