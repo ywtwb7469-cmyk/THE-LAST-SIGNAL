@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
 
@@ -19,6 +19,12 @@ metallic = 0.0
 [sub_resource type="BoxShape3D" id="GroundCollision"]
 size = Vector3(180, 1, 180)
 
+[sub_resource type="BoxMesh" id="GroundMesh"]
+size = Vector3(180, 1, 180)
+
+[sub_resource type="BoxMesh" id="RuinedBuildingMesh"]
+size = Vector3(9, 8, 7)
+
 [node name="Chapter03_ForgottenCity" type="Node3D"]
 script = ExtResource("1_weather")
 
@@ -38,9 +44,10 @@ position = Vector3(0, -0.5, 0)
 shape = SubResource("GroundCollision")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StoneGround"]
-mesh = BoxMesh.new()
+mesh = SubResource("GroundMesh")
 surface_material_override/0 = SubResource("StoneGround")
 
 [node name="RuinedBuilding_A" type="MeshInstance3D" parent="."]
 position = Vector3(-12, 4, -22)
-mesh = BoxMesh.new()
+mesh = SubResource("RuinedBuildingMesh")
+surface_material_override/0 = SubResource("StoneGround")
