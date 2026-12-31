@@ -298,5 +298,34 @@
         ]
       }
     }
+  },
+  "masked_man_response": {
+    "id": "masked_man_response",
+    "objective_id": "Decide how to respond to the masked man",
+    "start": "response",
+    "nodes": {
+      "response": {
+        "speaker": "مرد نقاب‌دار",
+        "text": "صدای رادیو را شنیدی. می‌دانی که من بخشی از حقیقت را می‌دانم. حالا انتخاب کن: به من گوش می‌دهی یا از من فاصله می‌گیری؟",
+        "choices": [
+          {
+            "id": "masked_alliance",
+            "text": "به حرفت گوش می‌دهم. حقیقت را بگو.",
+            "value": "true",
+            "trust": 0,
+            "clue": "masked_man_alliance",
+            "next": "end"
+          },
+          {
+            "id": "masked_reject",
+            "text": "به تو اعتماد ندارم. دور شو.",
+            "value": "false",
+            "trust": 0,
+            "clue": "masked_man_rejected",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
