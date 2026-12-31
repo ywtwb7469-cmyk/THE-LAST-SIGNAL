@@ -74,7 +74,8 @@ Implemented in source:
 - The city uses a cloudy western-sunset sky, no global fog, windblown dust, road debris, damaged building facades, and broken-window details.
 - Chapter-specific concrete/tile/asphalt/painted-metal material profiles use the imported 1K PBR maps.
 - Interior chapters use a maximum of five animated local lights; the open city uses its directional sunset light rather than extra point lights.
-- Water uses animated waves, Fresnel edge tint, and direct-light specular highlights. It does not yet provide true environment or mirror reflections.
+- Water uses animated waves, Fresnel edge tint, and direct-light specular highlights. Its mesh has an expanded culling margin so vertex-displaced wave crests are not prematurely clipped.
+- True environment/mirror reflections are still unavailable: the project currently targets Godot's GL Compatibility renderer, which does not support ReflectionProbe. Moving to the Mobile renderer and reviewing it on the target Android device is a separate graphics migration; it must not be assumed safe without Godot/device review.
 - Humanoid actors currently use procedural primitive-mesh silhouettes with joint-pivot locomotion. These are implementation placeholders, not approved final character art or skeletal animation replacements.
 
 Still not production-complete:
