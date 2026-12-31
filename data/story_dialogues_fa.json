@@ -437,5 +437,83 @@
         ]
       }
     }
+  },
+  "watcher_echo": {
+    "id": "watcher_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "رادیو",
+        "text": "واچر نگهبان تونل نبود؛ منتظر تو بود. سیگنال صدای تو را شناخته است.",
+        "choices": [
+          {
+            "id": "watcher_signal_listen",
+            "text": "به پیام بعدی گوش بده.",
+            "value": "listen",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "watcher_signal_ignore",
+            "text": "سیگنال را نادیده بگیر و ادامه بده.",
+            "value": "ignore",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "silent_doctor_echo": {
+    "id": "silent_doctor_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "ضبط بایگانی",
+        "text": "دکتر خاموش پایداری بازسازی حافظه را زیر نظر داشت. مجوز نهایی در پرونده‌های پزشکی او امضای کیان راد را دارد.",
+        "choices": [
+          {
+            "id": "doctor_log_keep",
+            "text": "پرونده پزشکی را نگه دار.",
+            "value": "keep",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "doctor_log_question",
+            "text": "بپرس چرا کیان آن را تأیید کرده است.",
+            "value": "question",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "lost_version_echo": {
+    "id": "lost_version_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "نسخه گمشده",
+        "text": "من هم تلاشی دیگر برای بازسازی چیزی بودم که از دست رفته بود. پروژه فقط یک بار تو را نساخت؛ بارها تلاش کرد.",
+        "choices": [
+          {
+            "id": "lost_version_accept",
+            "text": "باید بدانم چند نسخه پیش از من وجود داشته‌اند.",
+            "value": "seek_versions",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "lost_version_reject",
+            "text": "خودم تصمیم می‌گیرم چه کسی هستم.",
+            "value": "reject_versions",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
   }
 }
