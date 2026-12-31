@@ -6,6 +6,7 @@ var _solid_material: StandardMaterial3D
 var _trim_material: StandardMaterial3D
 var _floor_material: StandardMaterial3D
 var _warning_material: StandardMaterial3D
+var _accent_material: StandardMaterial3D
 
 func _ready() -> void:
 	_setup_materials()
@@ -14,6 +15,7 @@ func _ready() -> void:
 	else:
 		_build_interior()
 	_build_style_details()
+	_build_environmental_accents()
 	_build_lighting()
 
 func _setup_materials() -> void:
@@ -39,6 +41,12 @@ func _setup_materials() -> void:
 	_warning_material.emission_enabled = true
 	_warning_material.emission = Color(0.5, 0.025, 0.012)
 	_warning_material.emission_energy_multiplier = 1.3
+	_accent_material = StandardMaterial3D.new()
+	_accent_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_accent_material.emission_enabled = true
+	_accent_material.albedo_color = _accent_color()
+	_accent_material.emission = _accent_color()
+	_accent_material.emission_energy_multiplier = 0.8
 
 func _wall_color() -> Color:
 	match chapter_style:
@@ -139,6 +147,48 @@ func _build_style_details() -> void:
 			_add_box("MemoryCorePlatform", Vector3(0.0, 0.25, -38.0), Vector3(10.0, 0.5, 10.0), _floor_material, false)
 			_add_box("MemoryArchiveConsole", Vector3(0.0, 1.2, -30.0), Vector3(3.0, 2.4, 1.2), _trim_material, true)
 
+
+func _accent_color() -> Color:
+	match chapter_style:
+		0: return Color(0.16, 0.48, 0.72)
+		1: return Color(0.34, 0.62, 0.68)
+		2: return Color(0.92, 0.48, 0.24)
+		3: return Color(0.18, 0.48, 0.82)
+		_: return Color(0.32, 0.42, 0.95)
+
+func _build_environmental_accents() -> void:
+	# Small emissive details provide readable landmarks without expensive textures.
+	match chapter_style:
+		0:
+			for i in range(5):
+				var z := -9.0 - float(i) * 13.0
+				_add_box("MetroCeilingLight_%02d" % i, Vector3(0.0, 6.42, z), Vector3(2.4, 0.06, 0.34), _accent_material, false)
+			_add_box("MetroPlatformWarning", Vector3(-6.65, 0.16, -35.0), Vector3(0.08, 0.035, 28.0), _warning_material, false)
+		1:
+			for i in range(5):
+				var z := -8.0 - float(i) * 13.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("HospitalCeilingPanel_%02d" % i, Vector3(0.0, 6.48, z), Vector3(2.0, 0.07, 1.1), _accent_material, false)
+				_add_box("HospitalRoomIndicator_%02d" % i, Vector3(side * 8.25, 2.8, z), Vector3(0.04, 0.22, 0.7), _accent_material, false)
+		2:
+			for i in range(6):
+				var z := -12.0 - float(i) * 12.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("CityFacadeWindow_%02d" % i, Vector3(side * 10.1, 4.1, z), Vector3(0.05, 0.65, 1.6), _accent_material, false)
+			_add_box("TelecomTowerBeacon", Vector3(0.0, 10.25, -77.0), Vector3(0.55, 0.22, 0.55), _warning_material, false)
+		3:
+			for i in range(5):
+				var z := -9.0 - float(i) * 13.0
+				_add_box("ResearchCeilingLight_%02d" % i, Vector3(0.0, 6.43, z), Vector3(3.0, 0.06, 0.42), _accent_material, false)
+				_add_box("ResearchFloorGuide_%02d" % i, Vector3(0.0, 0.105, z - 2.0), Vector3(0.08, 0.025, 3.2), _accent_material, false)
+		4:
+			for i in range(8):
+				var angle := TAU * float(i) / 8.0
+				var point := Vector3(cos(angle) * 6.15, 5.95, -38.0 + sin(angle) * 6.15)
+				var marker := _accent_material
+				_add_box("ArchiveRingMarker_%02d" % i, point, Vector3(0.55, 0.08, 0.18), marker, false)
+			_add_box("ArchiveConsoleGlow", Vector3(0.0, 2.43, -30.0), Vector3(2.1, 0.05, 0.08), _accent_material, false)
+
 func _add_cylinder(node_name: String, position: Vector3, radius: float, height: float, material: Material) -> void:
 	var mesh_instance := MeshInstance3D.new()
 	mesh_instance.name = node_name
@@ -152,14 +202,20 @@ func _add_cylinder(node_name: String, position: Vector3, radius: float, height: 
 	add_child(mesh_instance)
 
 func _build_lighting() -> void:
-	for i in range(7):
-		var z := -4.0 - float(i) * 10.0
+	# Keep the number and reach of dynamic lights modest for Android devices.
+	for i in range(5):
+		var z := -7.0 - float(i) * 15.0
 		var light := OmniLight3D.new()
 		light.name = "ChapterLight_%02d" % i
-		light.position = Vector3(0, 5.8, z)
-		light.omni_range = 12.0
-		light.light_energy = 0.65 if chapter_style == 1 else 0.42
-		light.light_color = Color(0.72, 0.82, 1.0) if chapter_style != 2 else Color(1.0, 0.68, 0.43)
+		light.position = Vector3(0.0, 5.7, z)
+		light.omni_range = 10.0
+		light.light_energy = 0.48 if chapter_style == 1 else 0.34
+		if chapter_style == 2:
+			light.light_color = Color(1.0, 0.62, 0.38)
+		elif chapter_style == 4:
+			light.light_color = Color(0.42, 0.52, 1.0)
+		else:
+			light.light_color = Color(0.68, 0.8, 1.0)
 		add_child(light)
 
 func _add_box(node_name: String, position: Vector3, dimensions: Vector3, material: Material, collision: bool) -> void:
