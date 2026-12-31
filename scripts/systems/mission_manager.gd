@@ -82,19 +82,19 @@ func finish_mission() -> void:
     ChapterFlow.start_next_mission()
 
 func reset_progress() -> void:
-	active_mission_id = ""
-	for mission_id in missions:
-		var mission: Dictionary = missions[mission_id]
-		mission["status"] = "locked"
-		for objective in mission.get("objectives", []):
-			objective["completed"] = false
+    active_mission_id = ""
+    for mission_id in missions:
+        var mission: Dictionary = missions[mission_id]
+        mission["status"] = "locked"
+        for objective in mission.get("objectives", []):
+            objective["completed"] = false
 
 func restore_progress() -> void:
-	active_mission_id = ""
-	for mission_id in missions:
-		var mission: Dictionary = missions[mission_id]
-		var mission_done := GameState.completed_missions.has(str(mission_id))
-		mission["status"] = "completed" if mission_done else "locked"
-		for objective in mission.get("objectives", []):
-			var objective_id := str(objective.get("id", ""))
-			objective["completed"] = mission_done or GameState.completed_objectives.has(str(mission_id) + "::" + objective_id) or GameState.completed_objectives.has(objective_id)
+    active_mission_id = ""
+    for mission_id in missions:
+        var mission: Dictionary = missions[mission_id]
+        var mission_done := GameState.completed_missions.has(str(mission_id))
+        mission["status"] = "completed" if mission_done else "locked"
+        for objective in mission.get("objectives", []):
+            var objective_id := str(objective.get("id", ""))
+            objective["completed"] = mission_done or GameState.completed_objectives.has(str(mission_id) + "::" + objective_id) or GameState.completed_objectives.has(objective_id)
