@@ -69,6 +69,8 @@ evidence_on_first_talk = "younes_met"
 objective_id = "Reach Younes's workshop before dark"
 objective_ids = Array[String](["Find Younes"])
 
+followup_dialogue_id = "younes_repair_followup"
+followup_required_clue_ids = Array[String](["radio_repaired"])
 [node name="Arman" parent="." instance=ExtResource("12_story_npc")]
 position = Vector3(-7.0, 0.9, -10.0)
 display_name = "ARMAN"
@@ -76,6 +78,8 @@ dialogue_id = "arman_shelter"
 evidence_on_first_talk = "arman_met"
 objective_id = "Help Arman search for his family"
 
+followup_dialogue_id = "arman_family_followup"
+followup_required_item_ids = Array[String](["family_recording", "family_recording_02", "family_recording_03", "family_transfer_file"])
 [node name="MobileHUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_mobile_hud")
 
