@@ -1,80 +1,227 @@
 extends Node
 
 var _active_layer: CanvasLayer
+var _root: Control
+var _location_label: Label
+var _chapter_label: Label
+var _beat_label: Label
+var _body_label: Label
+var _reveal_label: Label
+var _progress_label: Label
+var _next_button: Button
 var _generation := 0
 var _was_paused := false
+var _pages: Array = []
+var _page_index := 0
+var _active_chapter_id := ""
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func play_chapter_intro(chapter_id: String) -> void:
-    _generation += 1
-    var token := _generation
-    _was_paused = get_tree().paused
-    get_tree().paused = true
-    if is_instance_valid(_active_layer):
-        _active_layer.queue_free()
-    _active_layer = CanvasLayer.new()
-    _active_layer.layer = 90
-    var root := Control.new()
-    root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    root.process_mode = Node.PROCESS_MODE_ALWAYS
-    root.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
-    root.modulate.a = 0.0
-    _active_layer.add_child(root)
-    var backdrop := ColorRect.new()
-    backdrop.color = Color(0.008, 0.015, 0.028, 0.96)
-    backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    root.add_child(backdrop)
-    var title := Label.new()
-    title.text = LocalizationManager.tr_key(chapter_id)
-    title.anchor_left = 0.1
-    title.anchor_right = 0.9
-    title.anchor_top = 0.38
-    title.anchor_bottom = 0.5
-    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 34)
-    title.add_theme_color_override("font_color", Color(0.88, 0.82, 0.68))
-    root.add_child(title)
-    var subtitle := Label.new()
-    var chapter_data: Dictionary = ChapterFlow.get_current_chapter()
-    var narrative: Dictionary = chapter_data.get("narrative", {})
-    var location_text := str(chapter_data.get("location", ""))
-    var opening_text := str(narrative.get("opening", ""))
-    subtitle.text = location_text + "\n\n" + opening_text if not opening_text.is_empty() else LocalizationManager.tr_key(chapter_id + "_subtitle")
-    subtitle.anchor_left = 0.12
-    subtitle.anchor_right = 0.88
-    subtitle.anchor_top = 0.51
-    subtitle.anchor_bottom = 0.64
-    subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    subtitle.add_theme_font_size_override("font_size", 18)
-    subtitle.add_theme_color_override("font_color", Color(0.72, 0.78, 0.86))
-    root.add_child(subtitle)
-    var skip := Button.new()
-    skip.text = LocalizationManager.tr_key("skip")
-    skip.anchor_left = 0.5
-    skip.anchor_right = 0.5
-    skip.anchor_top = 0.78
-    skip.anchor_bottom = 0.78
-    skip.offset_left = -70
-    skip.offset_right = 70
-    skip.offset_top = 0
-    skip.offset_bottom = 44
-    skip.pressed.connect(_finish.bind(token))
-    root.add_child(skip)
-    get_tree().root.add_child(_active_layer)
-    var fade_in := create_tween()
-    fade_in.tween_property(root, "modulate:a", 1.0, 0.35)
-    await get_tree().create_timer(2.8, true).timeout
-    _finish(token)
+	_generation += 1
+	var token := _generation
+	_active_chapter_id = chapter_id
+	_page_index = 0
+	_was_paused = get_tree().paused
+	get_tree().paused = true
+	if is_instance_valid(_active_layer):
+		_active_layer.queue_free()
+	_active_layer = CanvasLayer.new()
+	_active_layer.layer = 90
+	_active_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_root = Control.new()
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.process_mode = Node.PROCESS_MODE_ALWAYS
+	_root.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
+	_root.modulate.a = 0.0
+	_active_layer.add_child(_root)
+	_build_intro_ui()
+	get_tree().root.add_child(_active_layer)
+	_load_pages(chapter_id)
+	_render_page()
+	var fade_in := create_tween()
+	fade_in.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade_in.tween_property(_root, "modulate:a", 1.0, 0.45)
+
+func _build_intro_ui() -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.008, 0.015, 0.028, 0.97)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(backdrop)
+
+	var top_line := ColorRect.new()
+	top_line.color = Color(0.72, 0.31, 0.16, 0.95)
+	top_line.anchor_left = 0.12
+	top_line.anchor_right = 0.88
+	top_line.anchor_top = 0.19
+	top_line.anchor_bottom = 0.19
+	top_line.offset_bottom = 3.0
+	_root.add_child(top_line)
+
+	_location_label = Label.new()
+	_location_label.anchor_left = 0.12
+	_location_label.anchor_right = 0.88
+	_location_label.anchor_top = 0.22
+	_location_label.anchor_bottom = 0.27
+	_location_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_location_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_location_label.add_theme_font_size_override("font_size", 15)
+	_location_label.add_theme_color_override("font_color", Color(0.82, 0.55, 0.34))
+	_root.add_child(_location_label)
+
+	_chapter_label = Label.new()
+	_chapter_label.anchor_left = 0.1
+	_chapter_label.anchor_right = 0.9
+	_chapter_label.anchor_top = 0.31
+	_chapter_label.anchor_bottom = 0.41
+	_chapter_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_chapter_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_chapter_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_chapter_label.add_theme_font_size_override("font_size", 30)
+	_chapter_label.add_theme_color_override("font_color", Color(0.91, 0.87, 0.78))
+	_root.add_child(_chapter_label)
+
+	_beat_label = Label.new()
+	_beat_label.anchor_left = 0.13
+	_beat_label.anchor_right = 0.87
+	_beat_label.anchor_top = 0.44
+	_beat_label.anchor_bottom = 0.51
+	_beat_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_beat_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_beat_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_beat_label.add_theme_font_size_override("font_size", 21)
+	_beat_label.add_theme_color_override("font_color", Color(0.83, 0.68, 0.48))
+	_root.add_child(_beat_label)
+
+	_body_label = Label.new()
+	_body_label.anchor_left = 0.15
+	_body_label.anchor_right = 0.85
+	_body_label.anchor_top = 0.53
+	_body_label.anchor_bottom = 0.68
+	_body_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_body_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_body_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_body_label.add_theme_font_size_override("font_size", 18)
+	_body_label.add_theme_color_override("font_color", Color(0.76, 0.81, 0.88))
+	_root.add_child(_body_label)
+
+	_reveal_label = Label.new()
+	_reveal_label.anchor_left = 0.15
+	_reveal_label.anchor_right = 0.85
+	_reveal_label.anchor_top = 0.69
+	_reveal_label.anchor_bottom = 0.78
+	_reveal_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_reveal_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_reveal_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_reveal_label.add_theme_font_size_override("font_size", 16)
+	_reveal_label.add_theme_color_override("font_color", Color(0.91, 0.61, 0.43))
+	_root.add_child(_reveal_label)
+
+	_progress_label = Label.new()
+	_progress_label.anchor_left = 0.12
+	_progress_label.anchor_right = 0.88
+	_progress_label.anchor_top = 0.82
+	_progress_label.anchor_bottom = 0.87
+	_progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_progress_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_progress_label.add_theme_font_size_override("font_size", 13)
+	_progress_label.add_theme_color_override("font_color", Color(0.55, 0.62, 0.72))
+	_root.add_child(_progress_label)
+
+	_next_button = Button.new()
+	_next_button.anchor_left = 0.5
+	_next_button.anchor_right = 0.5
+	_next_button.anchor_top = 0.89
+	_next_button.anchor_bottom = 0.89
+	_next_button.offset_left = -92
+	_next_button.offset_right = 92
+	_next_button.offset_top = 0
+	_next_button.offset_bottom = 48
+	_next_button.custom_minimum_size = Vector2(184, 48)
+	_next_button.pressed.connect(_advance.bind(_generation))
+	_root.add_child(_next_button)
+
+	var skip_button := Button.new()
+	skip_button.anchor_left = 0.82
+	skip_button.anchor_right = 0.9
+	skip_button.anchor_top = 0.055
+	skip_button.anchor_bottom = 0.055
+	skip_button.offset_top = 0
+	skip_button.offset_bottom = 40
+	skip_button.text = "رد شدن" if LocalizationManager.language_code == "fa" else "SKIP"
+	skip_button.pressed.connect(_finish.bind(_generation))
+	_root.add_child(skip_button)
+
+func _load_pages(chapter_id: String) -> void:
+	_pages.clear()
+	var language_file := "res://data/chapter_narratives_fa.json" if LocalizationManager.language_code == "fa" else "res://data/chapter_narratives_en.json"
+	var chapter_narratives: Variant = {}
+	if FileAccess.file_exists(language_file):
+		chapter_narratives = JSON.parse_string(FileAccess.get_file_as_string(language_file))
+	var chapter: Dictionary = chapter_narratives.get(chapter_id, {}) if typeof(chapter_narratives) == TYPE_DICTIONARY else {}
+	if chapter.is_empty():
+		var fallback: Dictionary = ChapterFlow.get_current_chapter()
+		var narrative: Dictionary = fallback.get("narrative", {})
+		chapter = {
+			"title": str(fallback.get("title", chapter_id)),
+			"location": str(fallback.get("location", "")),
+			"opening": str(narrative.get("opening", "")),
+			"beats": []
+		}
+	_location_label.text = str(chapter.get("location", ""))
+	_pages.append({
+		"title": str(chapter.get("title", chapter_id)),
+		"body": str(chapter.get("opening", "")),
+		"reveal": ""
+	})
+	for beat in chapter.get("beats", []):
+		if beat is Array and beat.size() >= 3:
+			_pages.append({"title": str(beat[0]), "body": str(beat[1]), "reveal": str(beat[2])})
+		elif beat is Dictionary:
+			_pages.append({
+				"title": str(beat.get("title", "")),
+				"body": str(beat.get("purpose", "")),
+				"reveal": str(beat.get("reveal", ""))
+			})
+
+func _render_page() -> void:
+	if _pages.is_empty():
+		_finish(_generation)
+		return
+	var page: Dictionary = _pages[_page_index]
+	_chapter_label.text = str(page.get("title", ""))
+	_beat_label.text = " " if _page_index == 0 else ("بخش %02d" % _page_index if LocalizationManager.language_code == "fa" else "SEQUENCE %02d" % _page_index)
+	_body_label.text = str(page.get("body", ""))
+	_reveal_label.text = str(page.get("reveal", ""))
+	_progress_label.text = "%d / %d" % [_page_index + 1, _pages.size()]
+	_next_button.text = ("شروع بازی" if _page_index == _pages.size() - 1 else "ادامه") if LocalizationManager.language_code == "fa" else ("BEGIN" if _page_index == _pages.size() - 1 else "CONTINUE")
+
+func _advance(token: int) -> void:
+	if token != _generation:
+		return
+	if _page_index >= _pages.size() - 1:
+		_finish(token)
+		return
+	_page_index += 1
+	var fade := create_tween()
+	fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade.tween_property(_root, "modulate:a", 0.25, 0.12)
+	fade.tween_callback(_render_page)
+	fade.tween_property(_root, "modulate:a", 1.0, 0.18)
 
 func _finish(token: int) -> void:
-    if token != _generation or not is_instance_valid(_active_layer):
-        return
-    var layer := _active_layer
-    _active_layer = null
-    var root := layer.get_child(0) as Control
-    var fade_out := create_tween()
-    fade_out.tween_property(root, "modulate:a", 0.0, 0.35)
-    fade_out.finished.connect(layer.queue_free)
-    get_tree().paused = _was_paused
+	if token != _generation or not is_instance_valid(_active_layer):
+		return
+	var layer := _active_layer
+	_active_layer = null
+	var fade_out := create_tween()
+	fade_out.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade_out.tween_property(_root, "modulate:a", 0.0, 0.3)
+	fade_out.finished.connect(_cleanup_intro.bind(layer, token))
+
+func _cleanup_intro(layer: CanvasLayer, token: int) -> void:
+	if is_instance_valid(layer):
+		layer.queue_free()
+	if token == _generation:
+		get_tree().paused = _was_paused
