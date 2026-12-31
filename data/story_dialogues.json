@@ -1333,5 +1333,33 @@
         ]
       }
     }
+  },
+  "chapter_four_protocol_preview": {
+    "id": "chapter_four_protocol_preview",
+    "start": "preview",
+    "nodes": {
+      "preview": {
+        "speaker": "CENTRAL SYSTEM",
+        "text": "The final protocol is ready, but the core remains sealed. The records warn that activating or stopping the system now would be premature. The final decision must be made after the central archive is reached.",
+        "choices": [
+          {
+            "id": "preview_review_evidence",
+            "text": "Review the remaining evidence before deciding.",
+            "value": "review_evidence",
+            "trust": 0,
+            "clue": "protocol_requires_final_decision",
+            "next": "end"
+          },
+          {
+            "id": "preview_mark_protocol",
+            "text": "Record the protocol and move on.",
+            "value": "mark_protocol",
+            "trust": 0,
+            "clue": "protocol_warning_recorded",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
