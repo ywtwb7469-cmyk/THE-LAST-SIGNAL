@@ -38,6 +38,7 @@ func interact(_actor: Node3D) -> bool:
 		return false
 	if not bool(GameState.choices.get("sara_city_talk_done", false)):
 		if DialogueManager.load_dialogue("sara_city_talk"):
+			MissionManager.complete_objective("Decide whether to question the warning about Sara")
 			GameState.record_choice("sara_city_talk_done", "yes")
 			state = BrainState.TALK
 			return true
