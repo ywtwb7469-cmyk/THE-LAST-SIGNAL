@@ -4,6 +4,9 @@ extends CharacterBody3D
 @export var gravity_strength: float = 18.0
 @export var mouse_sensitivity: float = 0.0025
 @export var touch_sensitivity: float = 0.004
+@export var interaction_distance: float = 3.2
+@export var weapon_range: float = 32.0
+@export var footstep_interval: float = 0.48
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var mobile_hud: CanvasLayer = get_node_or_null("../MobileHUD")
@@ -11,56 +14,169 @@ extends CharacterBody3D
 @onready var flashlight: PlayerFlashlight = get_node_or_null("CameraPivot/Flashlight")
 
 var reserve_ammo := 48
+var _footstep_timer := 0.0
+var _pause_layer: CanvasLayer
 var _paused_by_button := false
 
 func _ready() -> void:
-    Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-    if mobile_hud != null:
-        mobile_hud.interaction_requested.connect(_try_interact)
-        mobile_hud.attack_requested.connect(_try_attack)
-        mobile_hud.reload_requested.connect(_reload_weapon)
-        mobile_hud.flashlight_toggled.connect(_toggle_flashlight)
-        mobile_hud.pause_requested.connect(_toggle_pause)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if mobile_hud != null:
+		mobile_hud.interaction_requested.connect(_try_interact)
+		mobile_hud.attack_requested.connect(_try_attack)
+		mobile_hud.reload_requested.connect(_reload_weapon)
+		mobile_hud.flashlight_toggled.connect(_toggle_flashlight)
+		mobile_hud.pause_requested.connect(_toggle_pause)
 
 func _unhandled_input(event: InputEvent) -> void:
-    if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-        _rotate_camera(event.relative, mouse_sensitivity)
-    elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-    elif event is InputEventMouseButton and event.pressed:
-        Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_rotate_camera(event.relative, mouse_sensitivity)
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		_toggle_pause()
+	elif event is InputEventMouseButton and event.pressed and not get_tree().paused:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _rotate_camera(delta_pixels: Vector2, sensitivity: float) -> void:
-    camera_pivot.rotate_y(-delta_pixels.x * sensitivity)
-    camera_pivot.rotation.x = clampf(camera_pivot.rotation.x - delta_pixels.y * sensitivity, deg_to_rad(-55.0), deg_to_rad(35.0))
+	camera_pivot.rotate_y(-delta_pixels.x * sensitivity)
+	camera_pivot.rotation.x = clampf(camera_pivot.rotation.x - delta_pixels.y * sensitivity, deg_to_rad(-55.0), deg_to_rad(35.0))
 
 func _physics_process(delta: float) -> void:
-    var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-    if mobile_hud != null and mobile_hud.has_method("get_move_vector"):
-        var touch_vector: Vector2 = mobile_hud.get_move_vector()
-        if touch_vector.length_squared() > 0.002:
-            input_vector = touch_vector
+	if get_tree().paused:
+		return
+	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if mobile_hud != null and mobile_hud.has_method("get_move_vector"):
+		var touch_vector: Vector2 = mobile_hud.get_move_vector()
+		if touch_vector.length_squared() > 0.002:
+			input_vector = touch_vector
+	if mobile_hud != null and mobile_hud.has_method("consume_look_delta"):
+		var look: Vector2 = mobile_hud.consume_look_delta()
+		if look.length_squared() > 0.0:
+			_rotate_camera(look, touch_sensitivity)
 
-    if mobile_hud != null and mobile_hud.has_method("consume_look_delta"):
-        var look: Vector2 = mobile_hud.consume_look_delta()
-        if look.length_squared() > 0.0:
-            _rotate_camera(look, touch_sensitivity)
+	var forward := -camera_pivot.global_basis.z
+	var right := camera_pivot.global_basis.x
+	forward.y = 0.0
+	right.y = 0.0
+	var direction := (right.normalized() * input_vector.x + forward.normalized() * -input_vector.y).normalized()
+	if direction.length_squared() > 0.001:
+		velocity.x = direction.x * move_speed
+		velocity.z = direction.z * move_speed
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
 
-    var forward := -camera_pivot.global_basis.z
-    var right := camera_pivot.global_basis.x
-    forward.y = 0.0
-    right.y = 0.0
-    var direction := (right.normalized() * input_vector.x + forward.normalized() * -input_vector.y).normalized()
+	if not is_on_floor():
+		velocity.y -= gravity_strength * delta
+	else:
+		velocity.y = 0.0
+	move_and_slide()
 
-    if direction.length_squared() > 0.001:
-        velocity.x = direction.x * move_speed
-        velocity.z = direction.z * move_speed
-    else:
-        velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
-        velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
+	if is_on_floor() and direction.length_squared() > 0.04:
+		_footstep_timer += delta
+		if _footstep_timer >= footstep_interval:
+			_footstep_timer = 0.0
+			AudioManager.play_sfx("footstep", global_position)
+	else:
+		_footstep_timer = 0.0
 
-    if not is_on_floor():
-        velocity.y -= gravity_strength * delta
-    else:
-        velocity.y = 0.0
-    move_and_slide()
+func _raycast_from_camera(distance: float) -> Dictionary:
+	var origin := camera_pivot.get_node("Camera3D").global_position
+	var direction := -camera_pivot.global_basis.z
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * distance)
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(query)
+
+func _try_interact() -> void:
+	var hit := _raycast_from_camera(interaction_distance)
+	if hit.is_empty():
+		return
+	var target: Object = hit.get("collider")
+	if target != null and target.has_method("interact"):
+		if bool(target.call("interact", self)):
+			AudioManager.play_sfx("interact", global_position)
+		return
+	if target is Node and target.get_parent() != null and target.get_parent().has_method("interact"):
+		target.get_parent().call("interact", self)
+
+func _try_attack() -> void:
+	if combat == null or not combat.fire():
+		return
+	AudioManager.play_sfx("shot", global_position)
+	var hit := _raycast_from_camera(weapon_range)
+	if hit.is_empty():
+		return
+	var target: Object = hit.get("collider")
+	if target != null and target.has_method("receive_hit"):
+		target.call("receive_hit", combat.ranged_damage)
+	elif target is Node and target.get_parent() != null and target.get_parent().has_method("receive_hit"):
+		target.get_parent().call("receive_hit", combat.ranged_damage)
+
+func _reload_weapon() -> void:
+	if combat == null or reserve_ammo <= 0 or combat.ammo >= combat.max_ammo:
+		return
+	var loaded := combat.reload(reserve_ammo)
+	reserve_ammo -= loaded
+	if loaded > 0:
+		AudioManager.play_sfx("reload", global_position)
+		_refresh_ammo_display()
+
+func _refresh_ammo_display() -> void:
+	var hud := get_node_or_null("../GameHUD")
+	if hud != null and hud.has_method("set_ammo") and combat != null:
+		hud.set_ammo(combat.ammo, reserve_ammo)
+
+func _toggle_flashlight() -> void:
+	if flashlight == null:
+		return
+	flashlight.toggle()
+	AudioManager.play_sfx("flashlight", global_position)
+
+func _toggle_pause() -> void:
+	if get_tree().paused:
+		_resume_game()
+		return
+	get_tree().paused = true
+	_paused_by_button = true
+	_pause_layer = CanvasLayer.new()
+	_pause_layer.name = "PauseOverlay"
+	_pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_pause_layer)
+
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.015, 0.025, 0.045, 0.88)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_pause_layer.add_child(backdrop)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_pause_layer.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(300, 220)
+	center.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 14)
+	panel.add_child(column)
+	var heading := Label.new()
+	heading.text = "PAUSED"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(heading)
+	var resume_button := Button.new()
+	resume_button.text = "RESUME"
+	resume_button.pressed.connect(_resume_game)
+	column.add_child(resume_button)
+	var menu_button := Button.new()
+	menu_button.text = "MAIN MENU"
+	menu_button.pressed.connect(_return_to_menu)
+	column.add_child(menu_button)
+
+func _resume_game() -> void:
+	get_tree().paused = false
+	if is_instance_valid(_pause_layer):
+		_pause_layer.queue_free()
+	_pause_layer = null
+	_paused_by_button = false
+
+func _return_to_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
