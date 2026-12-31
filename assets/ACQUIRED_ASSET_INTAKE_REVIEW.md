@@ -1,13 +1,50 @@
 # Acquired Asset Intake Review
 
 Date: 31 December 2026
-Status: source-file inspection completed for the two uploads currently available in the working session. No asset in this report is marked integrated into a Godot scene.
+Status: all four source uploads were directly inspected in this session. The three standalone GLB files pass basic container/JSON validation, and the Gobkit ZIP passes its integrity test. No asset is marked integrated into a Godot scene.
 
-## 1. Industrial Metal Warehouse
+## 1. Abandoned Factory Building
+
+Source file: `abandoned-factory-building (2).glb`
+
+- File size: 3,980,196 bytes (about 3.80 MiB)
+- SHA-256: `6ce70a067c40c13d2ded26fe7b29f65af70b20b94953a6d0f262f1283d80a49d`
+- Container: glTF 2.0 binary (GLB)
+- Declared GLB length matches actual file length
+- JSON chunk parses successfully
+- Meshes: 1
+- Nodes: 1
+- Materials: 1
+- Textures: 3
+- Skins: 0
+- Animations: 0
+
+Decision: static environment candidate. Visual suitability, scale, material response, collision and chapter placement still require review.
+
+## 2. Abandoned Warehouse Building
+
+Source file: `abandoned-warehouse-building.glb`
+
+- File size: 2,930,660 bytes (about 2.79 MiB)
+- SHA-256: `af69cd413b10e1a79c7de7e634545bf8bd560215366004a09c6ba824b370ad87`
+- Container: glTF 2.0 binary (GLB)
+- Declared GLB length matches actual file length
+- JSON chunk parses successfully
+- Meshes: 1
+- Nodes: 1
+- Materials: 1
+- Textures: 3
+- Skins: 0
+- Animations: 0
+
+Decision: static environment candidate. Visual suitability, scale, material response, collision and chapter placement still require review.
+
+## 3. Industrial Metal Warehouse
 
 Source file: `industrial-metal-warehouse.glb`
 
 - File size: 2,486,944 bytes (about 2.37 MiB)
+- SHA-256: `0a0570a5310c02b26bf926d7d904e1241e2fa9dee645770ddacdca178e6960f4`
 - Container: glTF 2.0 binary (GLB)
 - Declared GLB length matches actual file length
 - JSON chunk parses successfully
@@ -20,10 +57,12 @@ Source file: `industrial-metal-warehouse.glb`
 
 Decision: static environment/set-dressing candidate only. Before use, inspect its appearance, scale, material response, collision requirements and fit for Chapter 4. It is not a modular research-lab interior and does not complete the Chapter 4 environment.
 
-## 2. Gobkit Free Monster Pack
+## 4. Gobkit Free Monster Pack
 
 Source file: `gobkit-free-pack.zip`
 
+- File size: 1,153,803 bytes (about 1.10 MiB)
+- SHA-256: `d17fdb251e562265c5416ea5fab317b688d993fa00b0bdd5b354706ff66cc30c`
 - ZIP integrity test passed.
 - Contains eight GLB files: `minion-a01/a02`, `minion-b01/b02`, `minion-c01/c02`, `minion-d01/d02`.
 - Includes `README.txt` and `LICENSE.txt`.
@@ -34,18 +73,17 @@ Source file: `gobkit-free-pack.zip`
 
 Decision: useful as a lightweight non-human enemy animation/import pipeline candidate. The low-poly minion appearance is not an approved replacement for named human characters or the game's final enemy art. The animation timeline must be split or sampled into usable clips in Godot (or an offline asset-prep step) before gameplay wiring.
 
-## 3. Other previously submitted environment files
+## 5. Integration gates still open
 
-The earlier conversation records receipt of `abandoned-factory-building.glb` and `abandoned-warehouse-building.glb`. Their binary contents are not present in the current working directory, so this intake pass cannot independently re-open, hash, or re-validate them. Their earlier review notes are not a substitute for the actual files during import.
-
-## 4. Integration gates still open
-
+- All four uploaded files passed the basic checks described above.
 - No source binary has been committed to the repository.
 - No Godot import test has been run for these newly received binaries.
 - No scene has been changed to reference these models.
 - No collision, scale, material, animation retargeting or Android performance validation has been completed.
+- The three building GLBs are static meshes; the Gobkit pack is the only one of these four uploads containing rig/animation data.
+- The standalone building GLB files do not themselves establish their license terms. Verify the source/license records before redistributing them in the game repository.
 - The existing project scenes and gameplay roots must remain unchanged until an isolated import test succeeds.
 
-## 5. Transfer limitation
+## 6. Transfer limitation
 
 The available GitHub write route can commit UTF-8 text files, but no verified binary transfer route is currently available through the connected repository tools. Therefore this report is documentation only; it does not claim that the GLB or ZIP assets were uploaded to GitHub or integrated into the game.
