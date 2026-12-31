@@ -93,3 +93,8 @@ Source pages:
 ## Received-file intake update (31 Dec 2026)
 
 See [ACQUIRED_ASSET_INTAKE_REVIEW.md](ACQUIRED_ASSET_INTAKE_REVIEW.md) for the structural inspection of the currently accessible Industrial Metal Warehouse GLB and Gobkit ZIP. Important correction: the Gobkit README describes Idle, Attack and Dead as consecutive ranges inside one `movement` animation object per GLB; the files do not contain three separately named animation objects. The two earlier environment uploads are recorded in conversation history but were not present in the current working directory for this intake pass. No binary asset has been committed or integrated, and no Godot import test has been run for these uploads.
+
+
+## Repository upload confirmation (31 Dec 2026)
+
+The three Mint building GLBs and the Gobkit Free Minions ZIP have now been committed to `assets/models/industrial/` on `main` in commit `83928f9a326a5bfefe64c7f4a7885265dfe04b89`. They are acquired repository files, not yet integrated game assets. The three buildings are static candidates; the Gobkit archive must first be extracted and its selected GLBs reviewed individually. No live chapter scene has been changed. The next safe integration step is an isolated Godot 4.4 import review, followed by scale/material/collision checks and a decision about which chapter backgrounds can use the buildings. Do not replace character, enemy, boss, player, or chapter roots with these assets. No APK build or new CI run is part of this update.
