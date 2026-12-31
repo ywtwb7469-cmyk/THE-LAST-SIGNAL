@@ -390,8 +390,9 @@ func _add_cylinder(node_name: String, position: Vector3, radius: float, height: 
 	add_child(mesh_instance)
 
 func _build_lighting() -> void:
-	# Keep the number and reach of dynamic lights modest for Android devices.
-	for i in range(5):
+	# The open city uses its directional sunset light; interior chapters use five local lights.
+	var light_count := 0 if chapter_style == 2 else 5
+	for i in range(light_count):
 		var z := -7.0 - float(i) * 15.0
 		var light := OmniLight3D.new()
 		light.name = "ChapterLight_%02d" % i
