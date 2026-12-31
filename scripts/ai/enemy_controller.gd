@@ -90,6 +90,27 @@ func _apply_variant() -> void:
             body_material.albedo_color = Color(0.18, 0.055, 0.035)
             eye_material.albedo_color = Color(0.7, 0.18, 0.015)
             eye_material.emission = Color(0.9, 0.16, 0.01)
+    match enemy_variant:
+        "Infected":
+            detection_range = 9.0
+            hearing_range = 10.0
+            run_speed = 2.1
+            attack_damage = 9.0
+        "ShadeStalker":
+            detection_range = 10.0
+            hearing_range = 22.0
+            run_speed = 3.0
+            attack_damage = 11.0
+        "SecuritySentinel":
+            detection_range = 18.0
+            hearing_range = 14.0
+            run_speed = 2.35
+            attack_damage = 13.0
+        "Hunter":
+            detection_range = 15.0
+            hearing_range = 18.0
+            run_speed = 3.6
+            attack_damage = 16.0
     for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
         var mesh_node := get_node_or_null(node_name) as MeshInstance3D
         if mesh_node != null:
