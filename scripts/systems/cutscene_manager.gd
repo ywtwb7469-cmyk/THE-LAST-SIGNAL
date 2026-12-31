@@ -468,10 +468,26 @@ func _read_chapter_narrative(path: String, chapter_id: String) -> Dictionary:
 	if typeof(beats) != TYPE_ARRAY:
 		return {}
 	for beat in beats:
-		if typeof(beat) == TYPE_ARRAY and beat.size() < 3:
+		if typeof(beat) == TYPE_ARRAY:
+			if beat.size() < 3:
+				return {}
+			for field in beat.slice(0, 3):
+				if str(field).strip_edges().is_empty():
+					return {}
+		elif typeof(beat) == TYPE_DICTIONARY:
+				if str(beat.get("title", "")).strip_edges().is_empty():
+					return {}
+				if str(beat.get("purpose", "")).strip_edges().is_empty():
+					return {}
+				if str(beat.get("reveal", "")).strip_edges().is_empty():
+					return {}
+		else:
 			return {}
-		if typeof(beat) != TYPE_ARRAY and typeof(beat) != TYPE_DICTIONARY:
-			return {}
+	var outro: Variant = chapter.get("outro", {})
+	if typeof(outro) == TYPE_DICTIONARY and not outro.is_empty():
+		for field_name in ["title", "body", "reveal"]:
+			if str(outro.get(field_name, "")).strip_edges().is_empty():
+				return {}
 	return chapter
 
 func _render_page() -> void:
