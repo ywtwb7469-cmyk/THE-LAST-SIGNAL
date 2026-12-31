@@ -28,12 +28,28 @@ func present_final_choices() -> void:
 func is_hidden_ending_unlocked() -> bool:
 	return GameState.has_all_chapter_evidence() and GameState.clues.has("hidden_archive")
 
-func select_ending(ending_id: String) -> bool:
+func is_ending_available(ending_id: String) -> bool:
 	if not TITLES.has(ending_id):
 		return false
-	if ending_id == "last_signal" and not is_hidden_ending_unlocked():
-		return false
-	if ending_id == "two_survivors" and GameState.sara_trust < 75:
+	match ending_id:
+		"freedom":
+			return true
+		"reset":
+			return GameState._choice_enabled("activate_reset")
+		"last_copy":
+			return GameState._choice_enabled("accept_identity")
+		"two_survivors":
+			return GameState.sara_trust >= 75 and GameState._choice_enabled("sara_cooperation")
+		"subject_three":
+			return GameState._choice_enabled("masked_alliance") and GameState.clues.has("subject_03_identity")
+		"silence":
+			return GameState._choice_enabled("cut_signal")
+		"last_signal":
+			return is_hidden_ending_unlocked()
+	return false
+
+func select_ending(ending_id: String) -> bool:
+	if not is_ending_available(ending_id):
 		return false
 	GameState.ending_id = ending_id
 	if MissionManager.active_mission_id == "final_choice":
