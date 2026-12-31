@@ -29,5 +29,21 @@
   "empty_save_slot": "This save slot is empty or unavailable.",
   "sneaking": "SNEAKING",
   "moving_normally": "MOVING NORMALLY",
-  "mission_complete": "MISSION COMPLETE"
+  "mission_complete": "MISSION COMPLETE",
+  "close": "Close",
+  "chapter_unavailable": "This chapter is unavailable.",
+  "collected_evidence": "Collected Evidence",
+  "no_evidence": "No evidence collected yet.",
+  "completed_endings": "Last ending",
+  "none": "None",
+  "MASTER": "Master",
+  "MUSIC": "Music",
+  "SFX": "Sound Effects",
+  "DIALOGUE": "Dialogue",
+  "AMBIENCE": "Ambience",
+  "AWAKENING": "Awakening",
+  "THE_SILENT_HOSPITAL": "The Silent Hospital",
+  "THE_FORGOTTEN_CITY": "The Forgotten City",
+  "THE_LAST_SIGNAL_PROJECT": "The Last Signal Project",
+  "THE_TRUTH": "The Truth"
 }
