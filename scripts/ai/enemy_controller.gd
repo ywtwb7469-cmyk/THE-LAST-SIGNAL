@@ -42,7 +42,8 @@ func _physics_process(delta: float) -> void:
         return
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if is_instance_valid(player):
-        if global_position.distance_to(player.global_position) <= detection_range:
+        var effective_detection := detection_range * (0.55 if bool(player.get("is_stealthed")) else 1.0)
+        if global_position.distance_to(player.global_position) <= effective_detection:
             see_target(player)
         if global_position.distance_to(player.global_position) <= attack_range:
             attack_timer += delta
