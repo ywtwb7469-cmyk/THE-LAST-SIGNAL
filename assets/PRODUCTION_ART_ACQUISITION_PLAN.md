@@ -61,3 +61,30 @@ The project currently targets Godot 4.4 with GL Compatibility. Do not silently c
 ## Current limitation
 
 The repository connector can update text source files, but it does not provide a verified binary asset upload/download path for importing and committing large GLB packs in this step. Therefore this plan records vetted acquisition criteria and integration targets; it does not claim that final character models, final room kits, rigged animation clips, or true water reflections have been completed. Those items remain open until the actual source assets and compatible project files are integrated and validated.
+
+
+## Individually checked free candidates (31 Dec 2026)
+
+The following pages were checked for an explicit free download and a stated license. These are acquisition candidates, not imported or approved final art.
+
+| Candidate | Verified page details | Potential use | Restrictions / next gate |
+|---|---|---|---|
+| Vinish.Dev — Base Bodies | 12 rigged GLB humans; 65-bone humanoid skeleton; Idle/Walk/Run/Wave clips; 3.0–3.4 MB each; CC BY 4.0; no login | Temporary rig/retarget validation for Parham and human NPC pipeline | About 94k triangles per character is heavy for Android; generic base-layer appearance is not final character art. Optimize and add suitable clothing/identity before any production use. Add the required credit: "Base Bodies" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0. |
+| Mint — Abandoned Factory Building | GLB 4 MB; 19,264 triangles; page states CC0 and no attribution | Chapter 3 ruined-city silhouette / distant set dressing candidate | Static building asset; inspect geometry, materials, scale, collision and visual match before scene integration. |
+| Mint — Industrial Metal Warehouse | GLB 2.5 MB; page states CC0 and no attribution | Chapter 4 exterior shell / industrial set dressing candidate | Static asset; not a complete modular research-lab interior. |
+| Mint — Abandoned Warehouse Building | GLB 2.9 MB; page states CC0 and no attribution | Chapter 3 or 4 background structure candidate | Static asset; inspect before use. |
+| Mint — Free CC0 human models | Static GLB models, around 1.3–1.5 MB on the listed examples | Reference meshes only if a rigging test is needed | Not pre-rigged; do not replace animated actors with these without a rigging/animation pipeline. |
+
+Source pages:
+- https://vinish.dev/free-3d-models/base-bodies
+- https://mint.gg/free-3d-models/abandoned-factory-building
+- https://mint.gg/free-3d-warehouse-models
+- https://mint.gg/free-3d-human-models
+
+## Integration decision
+
+1. Do not replace Parham, Sara, Younes, Arman, Masked Man, infected, Sentinel or bosses with a generic model solely because it is free.
+2. First use a compatible free rig only to validate skeleton import and animation retargeting in an isolated test scene. Keep existing gameplay roots, collision shapes, AI and camera nodes unchanged.
+3. For Android, run polygon/material/texture optimization before committing any model. The Vinish base bodies' published triangle count is too high to accept unchanged as a default mobile character.
+4. Use static factory/warehouse models only as optional background/set-dressing candidates until they pass a visual and collision review.
+5. The current connected GitHub file writer supports UTF-8 text, not binary GLB uploads. No model is marked integrated until the actual binary and its license are present in the repository and a Godot import audit succeeds.
