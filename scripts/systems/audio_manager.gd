@@ -22,7 +22,7 @@ func _ready() -> void:
 func set_channel_volume(channel: AudioChannel, value: float) -> void:
     channel_volume[channel] = clampf(value, 0.0, 1.0)
     if _music_player != null:
-        _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.MASTER)))
+        _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.AMBIENCE) * get_channel_volume(AudioChannel.MASTER)))
 
 func get_channel_volume(channel: AudioChannel) -> float:
     return float(channel_volume.get(channel, 1.0))
