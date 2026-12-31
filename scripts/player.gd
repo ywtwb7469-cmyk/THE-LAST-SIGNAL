@@ -14,17 +14,21 @@ extends CharacterBody3D
 @onready var flashlight: PlayerFlashlight = get_node_or_null("CameraPivot/Flashlight")
 
 var reserve_ammo := 48
+var is_stealthed := false
+var _normal_move_speed := 4.0
 var _footstep_timer := 0.0
 var _pause_layer: CanvasLayer
 var _paused_by_button := false
 
 func _ready() -> void:
+	_normal_move_speed = move_speed
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if mobile_hud != null:
 		mobile_hud.interaction_requested.connect(_try_interact)
 		mobile_hud.attack_requested.connect(_try_attack)
 		mobile_hud.reload_requested.connect(_reload_weapon)
 		mobile_hud.flashlight_toggled.connect(_toggle_flashlight)
+		mobile_hud.stealth_toggled.connect(_toggle_stealth)
 		mobile_hud.pause_requested.connect(_toggle_pause)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -74,7 +78,7 @@ func _physics_process(delta: float) -> void:
 		_footstep_timer += delta
 		if _footstep_timer >= footstep_interval:
 			_footstep_timer = 0.0
-			AudioManager.play_sfx("footstep", global_position)
+			AudioManager.play_sfx("footstep", global_position, 0.28 if is_stealthed else 1.0)
 	else:
 		_footstep_timer = 0.0
 
@@ -125,6 +129,13 @@ func _refresh_ammo_display() -> void:
 	var hud := get_node_or_null("../GameHUD")
 	if hud != null and hud.has_method("set_ammo") and combat != null:
 		hud.set_ammo(combat.ammo, reserve_ammo)
+
+func _toggle_stealth() -> void:
+	is_stealthed = not is_stealthed
+	move_speed = _normal_move_speed * (0.52 if is_stealthed else 1.0)
+	camera_pivot.position.y = 0.92 if is_stealthed else 1.25
+	if mobile_hud != null and mobile_hud.has_method("show_notice"):
+		mobile_hud.show_notice("SNEAKING" if is_stealthed else "MOVING NORMALLY")
 
 func _toggle_flashlight() -> void:
 	if flashlight == null:
