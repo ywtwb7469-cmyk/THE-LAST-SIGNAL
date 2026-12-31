@@ -2,6 +2,7 @@ extends Control
 
 @onready var health_label: Label = get_node_or_null("TopLeft/HealthLabel")
 @onready var ammo_label: Label = get_node_or_null("TopLeft/AmmoLabel")
+@onready var battery_label: Label = get_node_or_null("TopLeft/BatteryLabel")
 @onready var objective_label: Label = get_node_or_null("TopCenter/ObjectiveLabel")
 @onready var trust_label: Label = get_node_or_null("TopRight/TrustLabel")
 
@@ -23,6 +24,10 @@ func _ready() -> void:
             combat.ammo_changed.connect(_on_ammo_changed)
             set_health(combat.health, combat.max_health)
             _on_ammo_changed(combat.ammo, combat.max_ammo)
+        var flashlight := player.get_node_or_null("CameraPivot/Flashlight")
+        if flashlight != null:
+            flashlight.battery_changed.connect(set_battery)
+            set_battery(flashlight.battery, flashlight.max_battery)
 
 func _on_mission_started(_mission_id: String, title: String) -> void:
     set_objective(title)
@@ -46,6 +51,10 @@ func set_ammo(current: int, reserve: int) -> void:
     if ammo_label:
         ammo_label.text = LocalizationManager.tr_key("ammo") + "  %d / %d" % [current, reserve]
 
+func set_battery(current: float, maximum: float) -> void:
+    if battery_label:
+        battery_label.text = LocalizationManager.tr_key("battery") + "  %d%%" % roundi(current / maxf(1.0, maximum) * 100.0)
+
 func set_objective(value: String) -> void:
     if objective_label:
         objective_label.text = LocalizationManager.tr_key(value)
@@ -57,5 +66,10 @@ func _refresh_trust(value: int) -> void:
 func _refresh_labels(_code: String) -> void:
     if trust_label:
         trust_label.text = LocalizationManager.tr_key("trust") + "  " + str(GameState.sara_trust)
+    if battery_label:
+        var player := get_tree().get_first_node_in_group("player")
+        var flashlight := player.get_node_or_null("CameraPivot/Flashlight") if player != null else null
+        if flashlight != null:
+            set_battery(flashlight.battery, flashlight.max_battery)
     if objective_label and objective_label.text == "OBJECTIVE":
         objective_label.text = LocalizationManager.tr_key("objective")
