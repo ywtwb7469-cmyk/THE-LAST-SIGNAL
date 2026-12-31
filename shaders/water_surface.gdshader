@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform vec4 deep_water_color : source_color = vec4(0.018, 0.075, 0.115, 1.0);
 uniform vec4 edge_water_color : source_color = vec4(0.10, 0.24, 0.30, 1.0);
@@ -8,7 +8,9 @@ uniform float wave_speed = 0.65;
 uniform float wave_scale = 0.7;
 uniform float metallic_amount = 0.32;
 uniform float surface_roughness = 0.18;
-uniform float reflection_strength = 0.28;
+uniform float reflection_strength = 0.42;
+uniform float highlight_sharpness = 72.0;
+uniform float ripple_detail = 0.035;
 
 varying vec3 world_position;
 
@@ -27,10 +29,18 @@ void fragment() {
 	float ripple_a = sin(world_position.x * 1.8 + TIME * wave_speed);
 	float ripple_b = cos(world_position.z * 1.45 - TIME * wave_speed * 0.8);
 	float fresnel_edge = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.2);
-	float ripple = (ripple_a + ripple_b) * 0.025;
+	float ripple = (ripple_a + ripple_b) * ripple_detail;
 	ALBEDO = mix(deep_water_color.rgb, edge_water_color.rgb, clamp(fresnel_edge + ripple + 0.08, 0.0, 0.7));
 	METALLIC = metallic_amount;
 	ROUGHNESS = surface_roughness;
-	SPECULAR = 0.85;
-	EMISSION = edge_water_color.rgb * fresnel_edge * reflection_strength * 0.16;
+	SPECULAR = 0.95;
+	EMISSION = edge_water_color.rgb * fresnel_edge * reflection_strength * 0.22;
+}
+
+void light() {
+	float n_dot_l = max(dot(NORMAL, LIGHT), 0.0);
+	DIFFUSE_LIGHT += ALBEDO * LIGHT_COLOR * n_dot_l * ATTENUATION;
+	vec3 half_vector = normalize(LIGHT + VIEW);
+	float specular_term = pow(max(dot(NORMAL, half_vector), 0.0), highlight_sharpness);
+	SPECULAR_LIGHT += LIGHT_COLOR * specular_term * reflection_strength * ATTENUATION;
 }
