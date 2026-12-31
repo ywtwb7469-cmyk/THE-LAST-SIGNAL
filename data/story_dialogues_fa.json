@@ -7,16 +7,41 @@
         "speaker": "رادیو / صدای پرهام",
         "text": "پرهام... اگر صدای من را می‌شنوی، به مرکز شهر برنگرد. آن‌ها هنوز می‌دانند تو چه کسی هستی.",
         "choices": [
-          {"id":"radio_question","text":"چه کسی دارد صحبت می‌کند؟","value":"question","trust":0,"next":"answer"},
-          {"id":"radio_ignore","text":"رادیو را خاموش کن و برو.","value":"ignore","trust":0,"next":"end"}
+          {
+            "id": "radio_question",
+            "text": "چه کسی دارد صحبت می‌کند؟",
+            "value": "question",
+            "trust": 0,
+            "next": "answer"
+          },
+          {
+            "id": "radio_ignore",
+            "text": "رادیو را خاموش کن و برو.",
+            "value": "ignore",
+            "trust": 0,
+            "next": "end"
+          }
         ]
       },
       "answer": {
         "speaker": "رادیو",
         "text": "این صدا بدون شک صدای خودت است. پیش از جمله بعدی، سیگنال قطع می‌شود.",
         "choices": [
-          {"id":"radio_keep","text":"صدای ضبط‌شده را نگه دار.","value":"keep","trust":0,"clue":"parham_radio_recording","next":"end"},
-          {"id":"radio_leave","text":"رادیو را همین‌جا رها کن.","value":"leave","trust":0,"next":"end"}
+          {
+            "id": "radio_keep",
+            "text": "صدای ضبط‌شده را نگه دار.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "parham_radio_recording",
+            "next": "end"
+          },
+          {
+            "id": "radio_leave",
+            "text": "رادیو را همین‌جا رها کن.",
+            "value": "leave",
+            "trust": 0,
+            "next": "end"
+          }
         ]
       }
     }
@@ -29,16 +54,41 @@
         "speaker": "سارا",
         "text": "پرهام؟ خودتی؟ فکر می‌کردم دیگر هیچ‌وقت نبینمت.",
         "choices": [
-          {"id":"sara_ask","text":"از کجا اسم من را می‌دانی؟","value":"ask","trust":1,"next":"urgent"},
-          {"id":"sara_follow","text":"بعداً حرف می‌زنیم. باید از اینجا برویم.","value":"follow","trust":2,"next":"urgent"}
+          {
+            "id": "sara_ask",
+            "text": "از کجا اسم من را می‌دانی؟",
+            "value": "ask",
+            "trust": 1,
+            "next": "urgent"
+          },
+          {
+            "id": "sara_follow",
+            "text": "بعداً حرف می‌زنیم. باید از اینجا برویم.",
+            "value": "follow",
+            "trust": 2,
+            "next": "urgent"
+          }
         ]
       },
       "urgent": {
         "speaker": "سارا",
         "text": "الان وقتش نیست. بیمارستان امن نیست و باید پرونده‌ای را ببینی که با نام تو بایگانی کرده‌اند.",
         "choices": [
-          {"id":"sara_file","text":"پرونده را نشانم بده.","value":"file","trust":1,"clue":"parham_hospital_file","next":"end"},
-          {"id":"sara_explain","text":"اول بگو چه چیزی را پنهان می‌کنی.","value":"explain","trust":-1,"next":"end"}
+          {
+            "id": "sara_file",
+            "text": "پرونده را نشانم بده.",
+            "value": "file",
+            "trust": 1,
+            "clue": "parham_hospital_file",
+            "next": "end"
+          },
+          {
+            "id": "sara_explain",
+            "text": "اول بگو چه چیزی را پنهان می‌کنی.",
+            "value": "explain",
+            "trust": -1,
+            "next": "end"
+          }
         ]
       }
     }
@@ -51,8 +101,120 @@
         "speaker": "دکتر کیان / ضبط‌شده",
         "text": "اگر این پیام را می‌شنوی، یعنی دیگر زنده نیستم. مسئول این اتفاق هنوز داخل همین پروژه است. به هیچ‌کس اعتماد نکن؛ حتی به کسی که فکر می‌کنی می‌شناسی.",
         "choices": [
-          {"id":"ask_sara_recording","text":"سارا، منظورت چیست؟ این صدا را از کجا می‌شناسی؟","value":"ask","trust":1,"next":"end"},
-          {"id":"focus_evidence","text":"فعلاً چیزی نگو. باید بفهمیم چه کسی او را کشته.","value":"focus","trust":0,"next":"end"}
+          {
+            "id": "ask_sara_recording",
+            "text": "سارا، منظورت چیست؟ این صدا را از کجا می‌شناسی؟",
+            "value": "ask",
+            "trust": 1,
+            "next": "end"
+          },
+          {
+            "id": "focus_evidence",
+            "text": "فعلاً چیزی نگو. باید بفهمیم چه کسی او را کشته.",
+            "value": "focus",
+            "trust": 0,
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "younes_workshop": {
+    "id": "younes_workshop",
+    "start": "meet_younes",
+    "nodes": {
+      "meet_younes": {
+        "speaker": "یونس",
+        "text": "بالاخره رسیدی. برج از کار افتاده و رله کنترل ژنراتور پشتیبان گم شده. اگر رله و قطعات رادیو را پیدا کنی، می‌توانم فرستنده را تعمیر کنم.",
+        "choices": [
+          {
+            "id": "younes_help",
+            "text": "قطعات را پیدا می‌کنم. اینجا چه اتفاقی افتاده؟",
+            "value": "help",
+            "trust": 0,
+            "clue": "younes_relay_request",
+            "next": "younes_warning"
+          },
+          {
+            "id": "younes_doubt",
+            "text": "چرا باید به تو اعتماد کنم؟",
+            "value": "doubt",
+            "trust": 0,
+            "clue": "younes_identity_question",
+            "next": "younes_warning"
+          }
+        ]
+      },
+      "younes_warning": {
+        "speaker": "یونس",
+        "text": "سیگنال، تکه‌هایی از انتقال حافظه را حمل می‌کند. تا وقتی گزارش سه سوژه را بررسی نکرده‌ای، فرستنده را فعال نکن.",
+        "choices": [
+          {
+            "id": "younes_report",
+            "text": "اول گزارش را پیدا می‌کنم.",
+            "value": "report",
+            "trust": 0,
+            "clue": "three_subject_report_hint",
+            "next": "end"
+          },
+          {
+            "id": "younes_transmitter",
+            "text": "اول فرستنده را فعال می‌کنم.",
+            "value": "transmitter",
+            "trust": 0,
+            "clue": "telecom_transmitter_plan",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "arman_shelter": {
+    "id": "arman_shelter",
+    "start": "meet_arman",
+    "nodes": {
+      "meet_arman": {
+        "speaker": "آرمان",
+        "text": "تمام محله‌ها را برای پیدا کردن خانواده‌ام گشته‌ام. یک فایل ضبط‌شده در بایگانی آپارتمان پیدا کردم، اما ساختمان پر از آلوده‌هاست.",
+        "choices": [
+          {
+            "id": "arman_help",
+            "text": "برای پیدا کردن فایل کمکت می‌کنم.",
+            "value": "help",
+            "trust": 0,
+            "clue": "arman_family_search",
+            "next": "arman_recording"
+          },
+          {
+            "id": "arman_refuse",
+            "text": "نمی‌توانم مأموریتم را عقب بیندازم.",
+            "value": "refuse",
+            "trust": 0,
+            "clue": "arman_family_search_refused",
+            "next": "end"
+          }
+        ]
+      },
+      "arman_recording": {
+        "speaker": "آرمان",
+        "text": "آخرین فایل به مسیری برای انتقال افراد در زیر ساختمان مخابرات اشاره می‌کند. اگر پیدایش کردی، بررسی کن خانواده‌ام را به آنجا منتقل کرده‌اند یا نه.",
+        "choices": [
+          {
+            "id": "arman_promise",
+            "text": "مسیر را بررسی می‌کنم و نتیجه را می‌آورم.",
+            "value": "promise",
+            "trust": 0,
+            "clue": "arman_transfer_route",
+            "next": "end"
+          },
+          {
+            "id": "arman_no_promise",
+            "text": "نمی‌توانم قول بدهم.",
+            "value": "honest",
+            "trust": 0,
+            "clue": "arman_transfer_route",
+            "next": "end"
+          }
         ]
       }
     }
