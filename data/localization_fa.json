@@ -243,5 +243,12 @@
   "save_failed": "ذخیره‌سازی ناموفق بود",
   "achievement_unlocked": "دستاورد باز شد",
   "unlocked_achievements": "دستاوردهای بازشده",
-  "no_achievements": "هنوز دستاوردی باز نشده است."
+  "no_achievements": "هنوز دستاوردی باز نشده است.",
+  "MAP": "نقشه",
+  "player_location": "موقعیت پرهام",
+  "awakening": "بیداری",
+  "silent_hospital": "بیمارستان خاموش",
+  "forgotten_city": "شهر فراموش‌شده",
+  "last_signal_project": "پروژه آخرین سیگنال",
+  "truth": "حقیقت"
 }
