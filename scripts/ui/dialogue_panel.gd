@@ -1,0 +1,30 @@
+extends Control
+
+signal choice_selected(index: int)
+
+@onready var speaker_label: Label = get_node_or_null("Panel/Speaker")
+@onready var line_label: Label = get_node_or_null("Panel/Line")
+@onready var first_button: Button = get_node_or_null("Panel/ChoiceOne")
+@onready var second_button: Button = get_node_or_null("Panel/ChoiceTwo")
+
+func _ready() -> void:
+    hide()
+    DialogueManager.dialogue_started.connect(_on_dialogue_started)
+    DialogueManager.choices_presented.connect(_on_choices_presented)
+    if first_button:
+        first_button.pressed.connect(func(): choice_selected.emit(0))
+    if second_button:
+        second_button.pressed.connect(func(): choice_selected.emit(1))
+
+func _on_dialogue_started(speaker: String, line: String) -> void:
+    show()
+    if speaker_label:
+        speaker_label.text = speaker
+    if line_label:
+        line_label.text = line
+
+func _on_choices_presented(first_text: String, second_text: String) -> void:
+    if first_button:
+        first_button.text = first_text
+    if second_button:
+        second_button.text = second_text
