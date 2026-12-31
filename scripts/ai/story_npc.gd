@@ -12,6 +12,7 @@ var _has_spoken := false
 func _ready() -> void:
 	is_hostile = false
 	state = BrainState.IDLE
+	_apply_appearance()
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 	MissionManager.mission_started.connect(_on_mission_started)
 	_try_complete_objectives()
@@ -42,3 +43,28 @@ func _try_complete_objectives() -> void:
 		MissionManager.complete_objective(objective_id)
 	for target_id in objective_ids:
 		MissionManager.complete_objective(target_id)
+
+func _apply_appearance() -> void:
+	var jacket := StandardMaterial3D.new()
+	var pants := StandardMaterial3D.new()
+	var skin := StandardMaterial3D.new()
+	jacket.roughness = 0.88
+	pants.albedo_color = Color(0.055, 0.065, 0.08)
+	pants.roughness = 0.92
+	skin.albedo_color = Color(0.48, 0.34, 0.27)
+	skin.roughness = 0.9
+	if display_name.to_upper() == "YOUNES":
+		jacket.albedo_color = Color(0.20, 0.24, 0.19)
+	else:
+		jacket.albedo_color = Color(0.18, 0.12, 0.11)
+	for node_name in ["Torso", "LeftArm", "RightArm"]:
+		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+		if mesh_node != null:
+			mesh_node.material_override = jacket
+	for node_name in ["LeftLeg", "RightLeg"]:
+		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+		if mesh_node != null:
+			mesh_node.material_override = pants
+	var head := get_node_or_null("Head") as MeshInstance3D
+	if head != null:
+		head.material_override = skin
