@@ -29,7 +29,9 @@ var _signal_tween: Tween
 var _scene_drift_tween: Tween
 var _accent_tween: Tween
 var _subject_tween: Tween
+var _signal_motion_tween: Tween
 var _cinematic_subject: Node3D
+var _cinematic_signal_core: MeshInstance3D
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -329,19 +331,19 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 		shoulder.rotation_degrees.z = side * -9.0
 		shoulder.material_override = subject_material
 		_cinematic_subject.add_child(shoulder)
-	var signal_core := MeshInstance3D.new()
+	_cinematic_signal_core = MeshInstance3D.new()
 	var orb := SphereMesh.new()
 	orb.radius = 0.22
 	orb.height = 0.44
-	signal_core.mesh = orb
-	signal_core.position = Vector3(0.0, 1.45, -3.8)
-	signal_core.material_override = _cinematic_material(_chapter_light_color(chapter_id), _chapter_light_color(chapter_id))
-	stage.add_child(signal_core)
+	_cinematic_signal_core.mesh = orb
+	_cinematic_signal_core.position = Vector3(0.0, 1.45, -3.8)
+	_cinematic_signal_core.material_override = _cinematic_material(_chapter_light_color(chapter_id), _chapter_light_color(chapter_id))
+	stage.add_child(_cinematic_signal_core)
 	_signal_tween = create_tween()
 	_signal_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_signal_tween.set_loops()
-	_signal_tween.tween_property(signal_core, "scale", Vector3.ONE * 1.28, 1.2)
-	_signal_tween.tween_property(signal_core, "scale", Vector3.ONE * 0.82, 1.2)
+	_signal_tween.tween_property(_cinematic_signal_core, "scale", Vector3.ONE * 1.28, 1.2)
+	_signal_tween.tween_property(_cinematic_signal_core, "scale", Vector3.ONE * 0.82, 1.2)
 	_camera_tween = create_tween()
 	_camera_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_camera_tween.tween_property(camera, "position", Vector3(0.8, 2.5, 8.6), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -572,6 +574,13 @@ func _animate_page_camera() -> void:
 		_subject_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		var turn_angle := deg_to_rad(-12.0 + progress * 24.0)
 		_subject_tween.tween_property(_cinematic_subject, "rotation:y", turn_angle, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if is_instance_valid(_cinematic_signal_core):
+		if _signal_motion_tween != null and _signal_motion_tween.is_running():
+			_signal_motion_tween.kill()
+		_signal_motion_tween = create_tween()
+		_signal_motion_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		var signal_target := Vector3(-1.45 + progress * 2.9, 1.35 + sin(progress * PI) * 0.55, -3.8)
+		_signal_motion_tween.tween_property(_cinematic_signal_core, "position", signal_target, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _set_cinematic_camera_position(position: Vector3) -> void:
 	if not is_instance_valid(_cinematic_camera):
@@ -580,7 +589,7 @@ func _set_cinematic_camera_position(position: Vector3) -> void:
 	_cinematic_camera.look_at(Vector3(0.0, 0.0, -1.5), Vector3.UP)
 
 func _stop_cinematic_tweens() -> void:
-	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween]:
+	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween]:
 		if tween != null and tween.is_running():
 			tween.kill()
 	_camera_tween = null
@@ -588,6 +597,7 @@ func _stop_cinematic_tweens() -> void:
 	_scene_drift_tween = null
 	_accent_tween = null
 	_subject_tween = null
+	_signal_motion_tween = null
 
 func _advance(token: int) -> void:
 	if token != _generation:
