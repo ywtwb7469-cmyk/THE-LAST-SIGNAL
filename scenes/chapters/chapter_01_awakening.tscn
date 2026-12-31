@@ -79,6 +79,8 @@ enemy_variant = "ShadeStalker"
 position = Vector3(-2.2, 0.45, -2)
 item_id = "flashlight_kit"
 clue_id = "parham_radio_recording"
+objective_id = "Listen to the radio message in Parham's voice"
+dialogue_id = "opening_radio_message"
 
 [node name="BrokenPhonePickup" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-3.2, 0.45, -3.8)
