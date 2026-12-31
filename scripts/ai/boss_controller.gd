@@ -165,7 +165,15 @@ func _on_boss_defeated() -> void:
 	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collision != null:
 		collision.set_deferred("disabled", true)
+	if not dialogue_id.is_empty():
+		DialogueManager.dialogue_finished.connect(_on_boss_dialogue_finished.bind(dialogue_id, objective_id), CONNECT_ONE_SHOT)
+		if DialogueManager.load_dialogue(dialogue_id):
+			return
 	if not objective_id.is_empty():
 		MissionManager.complete_objective(objective_id)
-	if not dialogue_id.is_empty():
-		DialogueManager.load_dialogue(dialogue_id)
+
+func _on_boss_dialogue_finished(finished_dialogue_id: String, expected_dialogue_id: String, completed_objective_id: String) -> void:
+	if finished_dialogue_id != expected_dialogue_id:
+		return
+	if not completed_objective_id.is_empty():
+		MissionManager.complete_objective(completed_objective_id)
