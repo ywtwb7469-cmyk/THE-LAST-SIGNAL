@@ -18,17 +18,17 @@ func _ready() -> void:
 
 func interact(_actor: Node3D) -> bool:
 	if powered:
-		_show_notice("POWER ALREADY RESTORED")
+		_show_notice("برق از قبل وصل شده است" if LocalizationManager.language_code == "fa" else "POWER ALREADY RESTORED")
 		return true
 	if not required_item_id.is_empty() and not GameState.has_item(required_item_id):
-		_show_notice("REQUIRED COMPONENT MISSING")
+		_show_notice("قطعه موردنیاز را پیدا نکرده‌ای" if LocalizationManager.language_code == "fa" else "REQUIRED COMPONENT MISSING")
 		return true
 	powered = true
 	if not clue_id.is_empty():
 		GameState.add_clue(clue_id)
 	_try_complete_objective()
 	AudioManager.play_sfx("terminal", global_position)
-	_show_notice("POWER RESTORED")
+	_show_notice("برق وصل شد" if LocalizationManager.language_code == "fa" else "POWER RESTORED")
 	return true
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
