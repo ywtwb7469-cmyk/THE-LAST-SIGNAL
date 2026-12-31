@@ -534,7 +534,7 @@
             "value": "keep",
             "trust": 0,
             "clue": "subject_p2041",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "question_p2041_context",
@@ -542,6 +542,28 @@
             "value": "search",
             "trust": 0,
             "clue": "p2041_source_question",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "ضبط‌صوت پرهام",
+        "text": "لایه دومی زیر صدای ضبط‌شده پیدا می‌شود: زمان جلسه‌ای که پیش از خاموشی شهر ثبت شده است. این پرونده برای کسی آماده شده بود که قرار بود بدون خاطره ساختنش بیدار شود.",
+        "choices": [
+          {
+            "id": "p2041_keep_timestamp",
+            "text": "زمان ثبت را همراه ضبط نگه دار.",
+            "value": "keep_timestamp",
+            "trust": 0,
+            "clue": "p2041_pre_blackout_timestamp",
+            "next": "end"
+          },
+          {
+            "id": "p2041_mark_session",
+            "text": "جلسه را برای مقایسه بعدی علامت‌گذاری کن.",
+            "value": "compare_later",
+            "trust": 0,
+            "clue": "p2041_session_comparison",
             "next": "end"
           }
         ]
@@ -591,7 +613,7 @@
             "value": "copy",
             "trust": 0,
             "clue": "parham_hospital_file",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "inspect_timestamps",
@@ -599,6 +621,28 @@
             "value": "timestamps",
             "trust": 0,
             "clue": "hospital_record_tampering",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "پایانه بایگانی",
+        "text": "مجوز انتقال پیش از خاموشی شهر صادر شده است. یادداشتی می‌گوید پرونده بیمار باید جدا از پرونده نسخه بازسازی‌شده فعال نگه داشته شود. کسی انتظار داشته این دو هویت با هم اشتباه گرفته شوند.",
+        "choices": [
+          {
+            "id": "hospital_separate_records",
+            "text": "هر دو پرونده را جداگانه حفظ کن.",
+            "value": "separate",
+            "trust": 0,
+            "clue": "hospital_identity_separation",
+            "next": "end"
+          },
+          {
+            "id": "hospital_compare_records",
+            "text": "امضاها و تاریخ‌ها را مقایسه کن.",
+            "value": "compare",
+            "trust": 0,
+            "clue": "hospital_identity_comparison",
             "next": "end"
           }
         ]
@@ -676,7 +720,7 @@
             "value": "save",
             "trust": 0,
             "clue": "memory_transfer_log",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "compare_transfer_ids",
@@ -684,6 +728,28 @@
             "value": "compare",
             "trust": 0,
             "clue": "transfer_subject_comparison",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "گزارش انتقال",
+        "text": "یکی از ورودی‌ها SOURCE، دیگری ACTIVE و سومی SEALED علامت خورده است. گزارش ثابت نمی‌کند فرد اصلی زنده مانده؛ فقط نشان می‌دهد داده‌ها میان پرونده‌ها کپی شده‌اند.",
+        "choices": [
+          {
+            "id": "transfer_keep_caveat",
+            "text": "تفاوت میان داده و یک انسان را ثبت کن.",
+            "value": "distinction",
+            "trust": 0,
+            "clue": "transfer_copy_not_survival",
+            "next": "end"
+          },
+          {
+            "id": "transfer_trace_source",
+            "text": "رد ورودی منبع گمشده را دنبال کن.",
+            "value": "trace_source",
+            "trust": 0,
+            "clue": "transfer_source_trace",
             "next": "end"
           }
         ]
@@ -850,7 +916,7 @@
             "value": "save",
             "trust": 0,
             "clue": "kian_death_confirmed",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "inspect_kian_signature",
@@ -858,6 +924,28 @@
             "value": "inspect",
             "trust": 0,
             "clue": "kian_protocol_signature",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "دکتر کیان / ویدئوی آرشیوی",
+        "text": "من جداسازی پرونده منبع از نسخه فعال را تأیید کردم. به خودم می‌گفتم این کار از نسخه اصلی محافظت می‌کند، اما نمی‌توانم ثابت کنم چنین شده است. آرشیو نباید یک کپی موفق را با نجات‌یافتن یک انسان اشتباه بگیرد.",
+        "choices": [
+          {
+            "id": "kian_record_admission",
+            "text": "اعتراف کیان را به‌عنوان مدرک نگه دار.",
+            "value": "preserve_admission",
+            "trust": 0,
+            "clue": "kian_source_separation_admission",
+            "next": "end"
+          },
+          {
+            "id": "kian_flag_unverified",
+            "text": "سرنوشت نسخه اصلی را تأییدنشده علامت بزن.",
+            "value": "unverified",
+            "trust": 0,
+            "clue": "subject_01_fate_unverified",
             "next": "end"
           }
         ]
@@ -879,7 +967,7 @@
             "value": "believe",
             "trust": 10,
             "clue": "sara_destruction_reason",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "sara_demand_proof",
@@ -887,6 +975,28 @@
             "value": "proof",
             "trust": -3,
             "clue": "sara_destruction_reason",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "سارا",
+        "text": "گفتی ممکن است از پرونده برای شناسایی و فعال‌کردن نسخه دیگری استفاده کنند. از من نخواستی اتفاقی را که افتاده پاک کنم؛ خواستی نگذارم پروژه دوباره از پرونده‌ات استفاده کند. یک صفحه را نگه داشتم، چون تنها مدرکی بود که نشان می‌داد این درخواست از خودت بوده است.",
+        "choices": [
+          {
+            "id": "sara_acknowledge_reason",
+            "text": "حالا می‌فهمم چرا آن صفحه را نگه داشتی.",
+            "value": "understand",
+            "trust": 8,
+            "clue": "sara_kept_proof_reason",
+            "next": "end"
+          },
+          {
+            "id": "sara_need_time",
+            "text": "برای پذیرفتن این موضوع به زمان نیاز دارم.",
+            "value": "time",
+            "trust": -2,
+            "clue": "sara_kept_proof_reason",
             "next": "end"
           }
         ]
@@ -1002,13 +1112,37 @@
             "id": "keeper_preserve_truth",
             "text": "مدارک را حفظ کن و چرخه بازسازی را پایان بده.",
             "value": "preserve_truth",
-            "clue": "memory_keeper_truth"
+            "clue": "memory_keeper_truth",
+            "next": "followup"
           },
           {
             "id": "keeper_question_archive",
             "text": "برای یافتن نسخه اصلی، آرشیو را جست‌وجو کن.",
             "value": "seek_original",
-            "clue": "subject_01_search_final"
+            "clue": "subject_01_search_final",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "نگهبان حافظه / آرشیو",
+        "text": "نسخه اصلی هنوز در پرونده‌ها مفقود ثبت شده است. هیچ مدرکی مکان یا زنده‌ماندن او را تأیید نمی‌کند. آرشیو می‌تواند شواهد را نگه دارد، اما نمی‌تواند نتیجه‌ای نامعلوم را به قطعیت تبدیل کند.",
+        "choices": [
+          {
+            "id": "keeper_accept_unknown",
+            "text": "حقیقت را، حتی بخش‌های نامعلومش را، حفظ کن.",
+            "value": "accept_unknown",
+            "trust": 0,
+            "clue": "subject_01_status_unresolved",
+            "next": "end"
+          },
+          {
+            "id": "keeper_search_source",
+            "text": "جست‌وجو برای نسخه اصلی را ادامه بده.",
+            "value": "search_source",
+            "trust": 0,
+            "clue": "subject_01_search_final",
+            "next": "end"
           }
         ]
       }
