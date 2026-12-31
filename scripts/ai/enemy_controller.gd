@@ -11,6 +11,16 @@ var attack_timer := 0.0
 var defeated := false
 
 func _ready() -> void:
+    match GameState.difficulty:
+        "story":
+            max_health = 45.0
+            attack_damage = 5.0
+        "hard":
+            max_health = 85.0
+            attack_damage = 13.0
+        _:
+            max_health = 60.0
+            attack_damage = 8.0
     health = max_health
     is_hostile = true
 
