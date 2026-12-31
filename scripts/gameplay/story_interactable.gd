@@ -49,6 +49,8 @@ func interact(_actor: Node3D) -> bool:
 	if not clue_id.is_empty():
 		GameState.add_clue(clue_id)
 	_try_complete_objective()
+	if item_id in ["street_call_device", "second_parham_recording", "subject_p2041_recording", "project_terminal_log", "family_recording", "family_recording_02", "family_recording_03", "kian_recording", "final_protocol_recording"]:
+		AudioManager.play_sfx("radio_static", global_position, 0.55, false)
 	AudioManager.play_sfx("pickup", global_position)
 	return true
 
