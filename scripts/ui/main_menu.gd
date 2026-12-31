@@ -111,9 +111,13 @@ func _open_chapter_select() -> void:
     for chapter in chapters:
         var chapter_id := str(chapter.get("id", ""))
         var button := Button.new()
-        button.text = LocalizationManager.tr_key(str(chapter.get("title", chapter_id)))
+        var unlocked := GameDirector.is_chapter_unlocked(chapter_id)
+        var chapter_title := LocalizationManager.tr_key(str(chapter.get("title", chapter_id)))
+        button.text = chapter_title if unlocked else "🔒 " + chapter_title
         button.custom_minimum_size = Vector2(290, 48)
-        button.pressed.connect(_select_chapter.bind(chapter_id, window))
+        button.disabled = not unlocked
+        if unlocked:
+            button.pressed.connect(_select_chapter.bind(chapter_id, window))
         column.add_child(button)
     window.close_requested.connect(window.queue_free)
     add_child(window)
