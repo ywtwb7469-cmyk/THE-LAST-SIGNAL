@@ -198,11 +198,18 @@ func _on_boss_defeated() -> void:
 		DialogueManager.dialogue_finished.connect(_on_boss_dialogue_finished.bind(dialogue_id, objective_id), CONNECT_ONE_SHOT)
 		if DialogueManager.load_dialogue(dialogue_id):
 			return
-	if not objective_id.is_empty():
-		MissionManager.complete_objective(objective_id)
+	_complete_boss_objective(objective_id)
 
 func _on_boss_dialogue_finished(finished_dialogue_id: String, expected_dialogue_id: String, completed_objective_id: String) -> void:
 	if finished_dialogue_id != expected_dialogue_id:
 		return
-	if not completed_objective_id.is_empty():
-		MissionManager.complete_objective(completed_objective_id)
+	_complete_boss_objective(completed_objective_id)
+
+func _complete_boss_objective(completed_objective_id: String) -> void:
+	if completed_objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
+		return
+	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+	for objective in mission.get("objectives", []):
+		if str(objective.get("id", "")) == completed_objective_id and not bool(objective.get("completed", false)):
+			MissionManager.complete_objective(completed_objective_id)
+			return
