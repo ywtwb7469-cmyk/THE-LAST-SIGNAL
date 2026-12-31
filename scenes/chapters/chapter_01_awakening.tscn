@@ -131,11 +131,13 @@ terminal_title = "METRO EMERGENCY ACCESS"
 correct_code = "2041"
 required_item_id = "metro_access_card"
 clue_id = "metro_emergency_route_unlocked"
-objective_id = "Unlock the emergency route"
+required_clue_id = "metro_emergency_power_restored"
+objective_id = "Solve fuse, access-card and keypad puzzles"
 
 [node name="MetroSecurityGate" parent="." instance=ExtResource("14_gate")]
 position = Vector3(0, 2.0, -18.0)
 required_puzzle_id = "metro_emergency_keypad"
+objective_id = "Unlock the emergency route"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
