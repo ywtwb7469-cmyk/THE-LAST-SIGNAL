@@ -234,66 +234,66 @@ func _add_boss_spike(node_name: String, local_position: Vector3, lean: float) ->
     add_child(mesh)
 
 func receive_hit(amount: float) -> void:
-	if defeated or not is_finite(amount) or amount <= 0.0:
-		return
-	health = maxf(0.0, health - amount)
-	health_changed.emit(health, max_health)
-	var next_phase := phase
-	for i in range(phase_health_thresholds.size()):
-		if health <= max_health * phase_health_thresholds[i]:
-			next_phase = i + 1
-	if next_phase != phase:
-		phase = next_phase
-		var phase_name := phase_names[mini(phase, phase_names.size() - 1)] if not phase_names.is_empty() else "Phase " + str(phase + 1)
-		# Each phase increases pressure without changing the boss's authored base stats.
-		run_speed = _base_run_speed * (1.0 + float(phase) * 0.12)
-		attack_interval = maxf(0.9, _base_attack_interval * (1.0 - float(phase) * 0.15))
-		phase_changed.emit(phase, phase_name)
-		AudioManager.play_sfx("terminal", global_position, 0.65)
-		if _core_material != null:
-			_core_material.emission_energy_multiplier = 1.4 + float(phase) * 0.45
-	if health <= 0.0:
-		defeated = true
-		boss_defeated.emit()
+    if defeated or not is_finite(amount) or amount <= 0.0:
+        return
+    health = maxf(0.0, health - amount)
+    health_changed.emit(health, max_health)
+    var next_phase := phase
+    for i in range(phase_health_thresholds.size()):
+        if health <= max_health * phase_health_thresholds[i]:
+            next_phase = i + 1
+    if next_phase != phase:
+        phase = next_phase
+        var phase_name := phase_names[mini(phase, phase_names.size() - 1)] if not phase_names.is_empty() else "Phase " + str(phase + 1)
+        # Each phase increases pressure without changing the boss's authored base stats.
+        run_speed = _base_run_speed * (1.0 + float(phase) * 0.12)
+        attack_interval = maxf(0.9, _base_attack_interval * (1.0 - float(phase) * 0.15))
+        phase_changed.emit(phase, phase_name)
+        AudioManager.play_sfx("terminal", global_position, 0.65)
+        if _core_material != null:
+            _core_material.emission_energy_multiplier = 1.4 + float(phase) * 0.45
+    if health <= 0.0:
+        defeated = true
+        boss_defeated.emit()
 
 func _on_boss_defeated() -> void:
-	disable_brain()
-	if not clue_id.is_empty():
-		GameState.add_clue(clue_id)
-	set_deferred("collision_layer", 0)
-	set_deferred("collision_mask", 0)
-	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
-	if collision != null:
-		collision.set_deferred("disabled", true)
-	if not dialogue_id.is_empty():
-		DialogueManager.dialogue_finished.connect(_on_boss_dialogue_finished.bind(dialogue_id, objective_id), CONNECT_ONE_SHOT)
-		if DialogueManager.load_dialogue(dialogue_id):
-			return
-	_complete_boss_objective(objective_id)
+    disable_brain()
+    if not clue_id.is_empty():
+        GameState.add_clue(clue_id)
+    set_deferred("collision_layer", 0)
+    set_deferred("collision_mask", 0)
+    var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+    if collision != null:
+        collision.set_deferred("disabled", true)
+    if not dialogue_id.is_empty():
+        DialogueManager.dialogue_finished.connect(_on_boss_dialogue_finished.bind(dialogue_id, objective_id), CONNECT_ONE_SHOT)
+        if DialogueManager.load_dialogue(dialogue_id):
+            return
+    _complete_boss_objective(objective_id)
 
 func _on_boss_dialogue_finished(finished_dialogue_id: String, expected_dialogue_id: String, completed_objective_id: String) -> void:
-	if finished_dialogue_id != expected_dialogue_id:
-		return
-	_complete_boss_objective(completed_objective_id)
+    if finished_dialogue_id != expected_dialogue_id:
+        return
+    _complete_boss_objective(completed_objective_id)
 
 func _complete_boss_objective(completed_objective_id: String) -> void:
-	if completed_objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
-		return
-	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
-	for objective in mission.get("objectives", []):
-		if str(objective.get("id", "")) == completed_objective_id and not bool(objective.get("completed", false)):
-			MissionManager.complete_objective(completed_objective_id)
-			return
+    if completed_objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
+        return
+    var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+    for objective in mission.get("objectives", []):
+        if str(objective.get("id", "")) == completed_objective_id and not bool(objective.get("completed", false)):
+            MissionManager.complete_objective(completed_objective_id)
+            return
 
 
 func _get_actor_mesh(node_name: String) -> MeshInstance3D:
-	var node := get_node_or_null(node_name)
-	if node == null:
-		var head := get_node_or_null("Head") as Node3D
-		if head != null:
-			node = head.get_node_or_null(node_name)
-	if node is MeshInstance3D:
-		return node as MeshInstance3D
-	if node is Node3D:
-		return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
-	return null
+    var node := get_node_or_null(node_name)
+    if node == null:
+        var head := get_node_or_null("Head") as Node3D
+        if head != null:
+            node = head.get_node_or_null(node_name)
+    if node is MeshInstance3D:
+        return node as MeshInstance3D
+    if node is Node3D:
+        return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
+    return null
