@@ -58,14 +58,12 @@ func _unhandled_input(event: InputEvent) -> void:
             if event.index == _move_touch:
                 _move_touch = -1
                 move_vector = Vector2.ZERO
-                queue_redraw()
             if event.index == _look_touch:
                 _look_touch = -1
     elif event is InputEventScreenDrag:
         if event.index == _move_touch:
             _move_current = event.position
             move_vector = ((_move_current - _move_origin) / 78.0).limit_length(1.0)
-            queue_redraw()
         elif event.index == _look_touch:
             look_delta += event.relative
 
@@ -76,8 +74,3 @@ func consume_look_delta() -> Vector2:
     var result := look_delta
     look_delta = Vector2.ZERO
     return result
-
-func _draw() -> void:
-    if _move_touch != -1:
-        draw_circle(_move_origin, 78.0, Color(0.45, 0.55, 0.68, 0.18))
-        draw_circle(_move_origin + move_vector * 65.0, 28.0, Color(0.72, 0.82, 0.95, 0.42))
