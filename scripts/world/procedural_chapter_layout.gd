@@ -14,7 +14,7 @@ func _ready() -> void:
 		_build_city_blocks()
 	else:
 		_build_interior()
-	_build_side_rooms()
+		_build_side_rooms()
 	_build_style_details()
 	_build_surface_details()
 	_build_architecture_accents()
@@ -136,8 +136,8 @@ func _build_city_blocks() -> void:
 func _build_corridor_wall_segments(side: float, width: float, length: float) -> void:
 	var spans := [
 		Vector2(2.0, -15.8),
-		Vector2(-20.2, -39.8),
-		Vector2(-44.2, -61.8),
+		Vector2(-20.2, -38.8),
+		Vector2(-43.2, -61.8),
 		Vector2(-66.2, -length)
 	]
 	for i in range(spans.size()):
