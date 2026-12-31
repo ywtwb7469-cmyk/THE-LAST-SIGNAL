@@ -31,9 +31,9 @@ func _setup_chapter_particles() -> void:
 	var profile := "dust"
 	if scene_name.contains("awakening"):
 		profile = "metro_mist"
-	elif scene_name.contains("silent_hospital"):
+	elif scene_name.contains("silenthospital") or scene_name.contains("silent_hospital"):
 		profile = "hospital_dust"
-	elif scene_name.contains("last_signal_project"):
+	elif scene_name.contains("lastsignalproject") or scene_name.contains("last_signal_project"):
 		profile = "research_steam"
 	elif scene_name.contains("truth"):
 		profile = "archive_dust"
