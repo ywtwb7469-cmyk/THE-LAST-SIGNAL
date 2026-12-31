@@ -34,6 +34,13 @@ height = 1.0
 [node name="Boss" type="CharacterBody3D" groups=["enemies"]]
 
 script = ExtResource("1_boss")
+boss_variant = "Watcher"
+max_health = 300.0
+detection_range = 16.0
+attack_range = 2.2
+run_speed = 2.6
+attack_interval = 2.2
+attack_damage = 12.0
 [node name="ProceduralAnimator" type="Node" parent="."]
 script = ExtResource("anim")
 
