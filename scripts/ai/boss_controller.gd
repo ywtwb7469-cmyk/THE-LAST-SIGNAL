@@ -9,6 +9,7 @@ signal boss_defeated
 @export var attack_interval := 2.5
 @export var attack_range := 2.2
 @export var attack_damage := 12.0
+@export var objective_id := ""
 
 var health := 300.0
 var max_health := 300.0
@@ -27,7 +28,8 @@ func _ready() -> void:
     boss_defeated.connect(_on_boss_defeated)
 
 func _on_boss_defeated() -> void:
-    MissionManager.complete_next_objective()
+    if not objective_id.is_empty():
+        MissionManager.complete_objective(objective_id)
     AudioManager.play_sfx("enemy_down", global_position)
 
 func receive_hit(damage: float) -> void:
