@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/boss_controller.gd" id="1_boss"]
 [ext_resource type="Script" path="res://scripts/world/procedural_character_animation.gd" id="anim"]
@@ -64,10 +64,15 @@ emission_enabled = true
 emission = Color(0.52, 0.018, 0.006, 1)
 emission_energy_multiplier = 0.85
 
+[ext_resource type="Script" path="res://scripts/world/boss_visual_feedback.gd" id="visual_pulse"]
+
 [node name="Boss" type="CharacterBody3D" groups=["enemies"]]
 
 script = ExtResource("1_boss")
 boss_variant = "Watcher"
+[node name="VisualFeedback" type="Node" parent="."]
+script = ExtResource("visual_pulse")
+
 [node name="ProceduralAnimator" type="Node" parent="."]
 script = ExtResource("anim")
 
