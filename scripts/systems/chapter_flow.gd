@@ -40,10 +40,15 @@ func _validate_chapter_data(data: Dictionary) -> bool:
             push_error("Chapter entry must be an object.")
             return false
         var chapter_id := str(chapter.get("id", "")).strip_edges()
-        if chapter_id.is_empty() or chapter_ids.has(chapter_id):
+        if chapter_id.is_empty() or chapter_ids.has(chapter_id) or not GameState.VALID_CHAPTER_IDS.has(chapter_id):
             push_error("Chapter ID is empty or duplicated: " + chapter_id)
             return false
         chapter_ids[chapter_id] = true
+
+        var narrative: Variant = chapter.get("narrative", {})
+        if typeof(narrative) != TYPE_DICTIONARY:
+            push_error("Chapter narrative must be an object: " + chapter_id)
+            return false
 
         var scene_path := str(chapter.get("scene", "")).strip_edges()
         if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
@@ -73,8 +78,11 @@ func _validate_chapter_data(data: Dictionary) -> bool:
                 var objective_id := ""
                 if typeof(objective) == TYPE_DICTIONARY:
                     objective_id = str(objective.get("id", "")).strip_edges()
-                else:
+                elif typeof(objective) == TYPE_STRING:
                     objective_id = str(objective).strip_edges()
+                else:
+                    push_error("Objective must be a string or object: " + mission_id)
+                    return false
                 if objective_id.is_empty() or objective_ids.has(objective_id):
                     push_error("Objective ID is empty or duplicated in mission: " + mission_id)
                     return false
