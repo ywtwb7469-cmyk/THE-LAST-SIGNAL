@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_basic.tscn" id="9_boss"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_basic.tscn" id="5_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sara_companion.tscn" id="11_sara"]
+[ext_resource type="PackedScene" path="res://scenes/characters/story_npc.tscn" id="12_story_npc"]
 
 [sub_resource type="Environment" id="Environment_city"]
 background_mode = 2
@@ -45,6 +46,18 @@ chapter_style = 2
 
 [node name="Sara" parent="." instance=ExtResource("11_sara")]
 position = Vector3(-2.0, 1.0, 2.0)
+
+[node name="Younes" parent="." instance=ExtResource("12_story_npc")]
+position = Vector3(7.0, 0.0, -6.0)
+display_name = "YOUNES"
+dialogue_id = "younes_workshop"
+evidence_on_first_talk = "younes_met"
+
+[node name="Arman" parent="." instance=ExtResource("12_story_npc")]
+position = Vector3(-7.0, 0.0, -10.0)
+display_name = "ARMAN"
+dialogue_id = "arman_shelter"
+evidence_on_first_talk = "arman_met"
 
 [node name="MobileHUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_mobile_hud")
