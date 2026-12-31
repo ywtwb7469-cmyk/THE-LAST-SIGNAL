@@ -13,32 +13,19 @@ var attack_timer := 0.0
 var defeated := false
 
 func _ready() -> void:
-    match GameState.difficulty:
-        "story":
-            max_health = 45.0
-            attack_damage = 5.0
-        "hard":
-            max_health = 85.0
-            attack_damage = 13.0
-        _:
-            max_health = 60.0
-            attack_damage = 8.0
+    _apply_variant()
+    var difficulty := GameState.difficulty
+    if difficulty == "story":
+        max_health *= 0.8
+        attack_damage *= 0.8
+        run_speed *= 0.9
+    elif difficulty == "hard":
+        max_health *= 1.3
+        attack_damage *= 1.2
+        run_speed *= 1.1
     health = max_health
     is_hostile = true
-    _apply_variant()
     AudioManager.noise_emitted.connect(_on_noise_emitted)
-
-func receive_hit(amount: float) -> void:
-    if defeated:
-        return
-    health = maxf(0.0, health - maxf(0.0, amount))
-    if health <= 0.0:
-        defeated = true
-        disable_brain()
-        AudioManager.play_sfx("enemy_down", global_position)
-        if not objective_id.is_empty():
-            MissionManager.complete_objective(objective_id)
-        queue_free()
 
 func _physics_process(delta: float) -> void:
     if defeated:
