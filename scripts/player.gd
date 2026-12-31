@@ -20,10 +20,13 @@ var _animation_clock := 0.0
 var _footstep_timer := 0.0
 var _pause_layer: CanvasLayer
 var _paused_by_button := false
+var _death_layer: CanvasLayer
 
 func _ready() -> void:
 	_normal_move_speed = move_speed
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if combat != null:
+		combat.defeated.connect(_on_player_defeated)
 	if mobile_hud != null:
 		mobile_hud.interaction_requested.connect(_try_interact)
 		mobile_hud.attack_requested.connect(_try_attack)
@@ -181,6 +184,52 @@ func _toggle_flashlight() -> void:
 		return
 	flashlight.toggle()
 	AudioManager.play_sfx("flashlight", global_position)
+
+func _on_player_defeated() -> void:
+	if is_instance_valid(_death_layer):
+		return
+	get_tree().paused = true
+	_death_layer = CanvasLayer.new()
+	_death_layer.name = "PlayerDefeatedOverlay"
+	_death_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_death_layer.layer = 80
+	add_child(_death_layer)
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.005, 0.008, 0.014, 0.94)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_death_layer.add_child(backdrop)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_death_layer.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(300, 210)
+	center.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 14)
+	panel.add_child(column)
+	var heading := Label.new()
+	heading.text = "پایان بازی" if LocalizationManager.language_code == "fa" else "GAME OVER"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 26)
+	column.add_child(heading)
+	var retry_button := Button.new()
+	retry_button.text = "بارگذاری آخرین ذخیره" if LocalizationManager.language_code == "fa" else "LOAD LAST SAVE"
+	retry_button.disabled = not SaveManager.slot_exists(1)
+	retry_button.pressed.connect(_retry_last_save)
+	column.add_child(retry_button)
+	var menu_button := Button.new()
+	menu_button.text = LocalizationManager.tr_key("main_menu")
+	menu_button.pressed.connect(_return_to_menu)
+	column.add_child(menu_button)
+
+func _retry_last_save() -> void:
+	if not SaveManager.slot_exists(1):
+		return
+	get_tree().paused = false
+	if GameDirector.continue_game(1):
+		if is_instance_valid(_death_layer):
+			_death_layer.queue_free()
+		_death_layer = null
 
 func _toggle_pause() -> void:
 	if get_tree().paused:
