@@ -546,7 +546,7 @@ func _build_chapter_props() -> void:
 			_add_environment_prop(3, "ResearchServerRack_C", Vector3(-5.6, 0.0, -54.0), 0.0)
 			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "ResearchArchiveTape", Vector3(4.2, 0.16, -30.0), 24.0, 0.72)
 			_add_imported_prop("res://assets/models/props/wood_crate.glb", "ResearchStorageCrate", Vector3(-14.0, 0.0, -34.0), 10.0, 0.82)
-			_add_imported_prop("res://assets/models/props/candle.glb", "ResearchEmergencyCandle", Vector3(14.2, 0.0, -64.0), 0.0, 0.68)
+			_add_imported_prop("res://assets/models/props/candle.glb", "ResearchEmergencyCandle", Vector3(-14.2, 0.0, -64.0), 0.0, 0.68)
 		4:
 			for i in range(4):
 				var angle := TAU * float(i) / 4.0
