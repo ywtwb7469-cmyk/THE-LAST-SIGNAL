@@ -21,6 +21,7 @@ func receive_hit(amount: float) -> void:
     if health <= 0.0:
         defeated = true
         disable_brain()
+        AudioManager.play_sfx("enemy_down", global_position)
         queue_free()
 
 func _physics_process(delta: float) -> void:
@@ -37,6 +38,7 @@ func _physics_process(delta: float) -> void:
                 var combat := player.get_node_or_null("CombatComponent")
                 if combat != null and combat.has_method("apply_damage"):
                     combat.apply_damage(attack_damage)
+                    AudioManager.play_sfx("damage", player.global_position)
         else:
             attack_timer = 0.0
     super._physics_process(delta)
