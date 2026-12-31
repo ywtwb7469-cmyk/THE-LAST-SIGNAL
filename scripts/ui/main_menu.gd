@@ -1,10 +1,14 @@
 extends CanvasLayer
 
-var _panel: PanelContainer
+var _buttons: Dictionary = {}
+var _title_label: Label
+var _language_button: Button
 
 func _ready() -> void:
     layer = 30
+    LocalizationManager.language_changed.connect(_refresh_language)
     _build_menu()
+    _refresh_language(LocalizationManager.language_code)
 
 func _build_menu() -> void:
     var backdrop := ColorRect.new()
@@ -16,40 +20,49 @@ func _build_menu() -> void:
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(center)
 
-    _panel = PanelContainer.new()
-    _panel.custom_minimum_size = Vector2(320, 340)
-    center.add_child(_panel)
+    var panel := PanelContainer.new()
+    panel.custom_minimum_size = Vector2(320, 390)
+    center.add_child(panel)
 
     var layout := VBoxContainer.new()
-    layout.add_theme_constant_override("separation", 14)
-    _panel.add_child(layout)
+    layout.add_theme_constant_override("separation", 12)
+    panel.add_child(layout)
 
-    var title := Label.new()
-    title.text = "THE LAST SIGNAL"
-    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    title.add_theme_font_size_override("font_size", 30)
-    layout.add_child(title)
+    _title_label = Label.new()
+    _title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _title_label.add_theme_font_size_override("font_size", 30)
+    layout.add_child(_title_label)
 
-    var subtitle := Label.new()
-    subtitle.text = "A survival story"
-    subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    layout.add_child(subtitle)
+    _buttons["new_game"] = _add_button(layout, "NEW GAME", func(): GameDirector.start_new_game())
+    _buttons["continue"] = _add_button(layout, "CONTINUE", _continue_game)
+    _buttons["slot1"] = _add_button(layout, "LOAD SLOT 1", func(): _load_slot(1))
+    _buttons["slot2"] = _add_button(layout, "LOAD SLOT 2", func(): _load_slot(2))
+    _buttons["slot3"] = _add_button(layout, "LOAD SLOT 3", func(): _load_slot(3))
+    _language_button = _add_button(layout, "LANGUAGE", _toggle_language)
 
-    _add_button(layout, "NEW GAME", _start_new_game)
-    _add_button(layout, "CONTINUE", _continue_game)
-    _add_button(layout, "LOAD SLOT 1", func(): _load_slot(1))
-    _add_button(layout, "LOAD SLOT 2", func(): _load_slot(2))
-    _add_button(layout, "LOAD SLOT 3", func(): _load_slot(3))
-
-func _add_button(parent: VBoxContainer, label: String, action: Callable) -> void:
+func _add_button(parent: VBoxContainer, label: String, action: Callable) -> Button:
     var button := Button.new()
     button.text = label
     button.custom_minimum_size = Vector2(260, 46)
     button.pressed.connect(action)
     parent.add_child(button)
+    return button
 
-func _start_new_game() -> void:
-    GameDirector.start_new_game()
+func _refresh_language(_code: String) -> void:
+    if _title_label:
+        _title_label.text = LocalizationManager.tr_key("game_title")
+    if _buttons.has("new_game"):
+        _buttons["new_game"].text = LocalizationManager.tr_key("new_game")
+        _buttons["continue"].text = LocalizationManager.tr_key("continue")
+        _buttons["slot1"].text = "ذخیره ۱" if LocalizationManager.language_code == "fa" else "LOAD SLOT 1"
+        _buttons["slot2"].text = "ذخیره ۲" if LocalizationManager.language_code == "fa" else "LOAD SLOT 2"
+        _buttons["slot3"].text = "ذخیره ۳" if LocalizationManager.language_code == "fa" else "LOAD SLOT 3"
+    if _language_button:
+        _language_button.text = "English" if LocalizationManager.language_code == "fa" else "فارسی"
+
+func _toggle_language() -> void:
+    var next_code := "en" if LocalizationManager.language_code == "fa" else "fa"
+    LocalizationManager.set_language(next_code)
 
 func _continue_game() -> void:
     if not GameDirector.continue_game(1):
