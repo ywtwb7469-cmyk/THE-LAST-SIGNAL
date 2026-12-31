@@ -57,6 +57,10 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO) -> void:
         "enemy_down":
             frequency = 180.0
             duration = 0.28
+        "terminal":
+            frequency = 1040.0
+            duration = 0.14
+            volume = 0.13
         "footstep":
             frequency = 95.0
             duration = 0.055
