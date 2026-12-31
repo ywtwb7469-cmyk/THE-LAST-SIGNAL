@@ -44,11 +44,7 @@ void vertex() {
 
 void fragment() {
 	vec3 n = abs(normalize(world_normal));
-	vec3 p = world_position * pattern_scale;
-	float nx = value_noise(p.yzx * 1.13);
-	float ny = value_noise(p.xzy * 1.13 + vec3(7.1, 2.4, 4.8));
-	float nz = value_noise(p.xyz * 1.13 + vec3(3.2, 8.3, 1.7));
-	float grain = (nx * n.x + ny * n.y + nz * n.z) / max(n.x + n.y + n.z, 0.001);
+	float grain = value_noise(world_position * pattern_scale);
 	float surface_mask = 0.0;
 
 	if (surface_kind == 1) {
@@ -57,7 +53,7 @@ void fragment() {
 		float grout = 1.0 - smoothstep(0.465, 0.49, max(tile_edge.x, tile_edge.y));
 		surface_mask = grout * 0.26;
 	} else if (surface_kind == 2) {
-		float aggregate = value_noise(world_position * 3.8);
+		float aggregate = value_noise(world_position * 2.6);
 		float crack_line = smoothstep(0.965, 0.995, value_noise(world_position.xzy * vec3(0.22, 3.4, 0.22)));
 		surface_mask = aggregate * 0.18 + crack_line * 0.22;
 	} else if (surface_kind == 3) {
