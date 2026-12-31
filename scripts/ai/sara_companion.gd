@@ -101,6 +101,11 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 	else:
 		velocity.y = 0.0
+	var face_direction := player.global_position - global_position
+	face_direction.y = 0.0
+	if face_direction.length_squared() > 0.04:
+		var target_yaw := atan2(-face_direction.x, -face_direction.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, delta * 4.0)
 	move_and_slide()
 	_animate_character(delta)
 	if is_on_floor() and Vector2(velocity.x, velocity.z).length() > 0.5:
