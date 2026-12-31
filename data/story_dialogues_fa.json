@@ -986,5 +986,29 @@
         ]
       }
     }
+  },
+  "memory_keeper_echo": {
+    "id": "memory_keeper_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "نگهبان حافظه / آرشیو",
+        "text": "هسته هر نسخه‌ای را که توانسته بازیابی کند حفظ کرده است. نام این کار را نگهداری گذاشته‌اند. اما پرونده‌ها چیز دیگری نشان می‌دهند: هر بازسازی قطعاتی را به ارث برده، ولی هیچ‌کدام شخص اصلی را بازنگردانده‌اند. حالا باید تصمیم بگیری چه چیزی ارزش باقی‌ماندن دارد.",
+        "choices": [
+          {
+            "id": "keeper_preserve_truth",
+            "text": "مدارک را حفظ کن و چرخه بازسازی را پایان بده.",
+            "value": "preserve_truth",
+            "clue": "memory_keeper_truth"
+          },
+          {
+            "id": "keeper_question_archive",
+            "text": "برای یافتن نسخه اصلی، آرشیو را جست‌وجو کن.",
+            "value": "seek_original",
+            "clue": "subject_01_search_final"
+          }
+        ]
+      }
+    }
   }
 }
