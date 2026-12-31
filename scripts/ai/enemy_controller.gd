@@ -32,6 +32,7 @@ func receive_hit(amount: float) -> void:
         defeated = true
         disable_brain()
         AudioManager.play_sfx("enemy_down", global_position)
+        MissionManager.complete_next_objective()
         queue_free()
 
 func _physics_process(delta: float) -> void:
