@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/story_npc.gd" id="1_npc"]
 
@@ -6,9 +6,21 @@
 radius = 0.34
 height = 1.7
 
-[sub_resource type="CapsuleMesh" id="NpcMesh"]
-radius = 0.34
-height = 1.7
+[sub_resource type="CapsuleMesh" id="NpcTorso"]
+radius = 0.27
+height = 0.8
+
+[sub_resource type="SphereMesh" id="NpcHead"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CapsuleMesh" id="NpcArm"]
+radius = 0.11
+height = 0.66
+
+[sub_resource type="CapsuleMesh" id="NpcLeg"]
+radius = 0.13
+height = 0.78
 
 [node name="StoryNPC" type="CharacterBody3D" groups=["story_npcs"]]
 script = ExtResource("1_npc")
@@ -16,5 +28,25 @@ script = ExtResource("1_npc")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("NpcShape")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("NpcMesh")
+[node name="Torso" type="MeshInstance3D" parent="."]
+mesh = SubResource("NpcTorso")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.6, 0)
+mesh = SubResource("NpcHead")
+
+[node name="LeftArm" type="MeshInstance3D" parent="."]
+position = Vector3(-0.33, 0.0, 0)
+mesh = SubResource("NpcArm")
+
+[node name="RightArm" type="MeshInstance3D" parent="."]
+position = Vector3(0.33, 0.0, 0)
+mesh = SubResource("NpcArm")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.13, -0.55, 0)
+mesh = SubResource("NpcLeg")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.13, -0.55, 0)
+mesh = SubResource("NpcLeg")
