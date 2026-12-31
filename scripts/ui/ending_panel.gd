@@ -6,22 +6,22 @@ extends Control
 var _choices_box: VBoxContainer
 
 const DESCRIPTIONS_EN := {
-	"freedom": "Parham stops the core and chooses an independent life. Sara takes her own path.",
-	"reset": "The reconstruction protocol is activated. The cycle begins again.",
-	"last_copy": "Parham accepts his reconstructed identity and chooses to build a new self.",
-	"two_survivors": "Parham and Sara escape together. Sara later chooses an independent life.",
-	"subject_three": "Parham chooses an alliance with the masked man: Subject 03.",
-	"silence": "The center communications are cut. The original subject remains unknown.",
-	"last_signal": "The hidden archive is unlocked. After the credits, a radio signal reveals that the project is not over."
+	"freedom": "Parham refuses to let the project define another life. He shuts down the core and leaves the archive behind. Sara survives, but chooses her own road rather than becoming part of his decision.",
+	"reset": "Parham activates the reconstruction protocol. The facility begins another cycle, and the final recording suggests the system has learned from every previous attempt. The screen cuts before the next subject wakes.",
+	"last_copy": "Parham accepts that he is a reconstruction, but refuses to live as a replacement. He takes the surviving records and begins building an identity from choices made in the present.",
+	"two_survivors": "Parham and Sara escape the core together after the trust they built carries them through the final access route. Once outside, Sara makes her own decision about where to go; their survival does not erase her independence.",
+	"subject_three": "Parham accepts the masked man's offer and leaves with Subject 03. Their shared memories may help expose the project, but neither knows whether the alliance is built on truth or another carefully prepared memory.",
+	"silence": "Parham cuts the center's communications and stops the archive from broadcasting. The immediate signal ends, but Subject 01's location remains unknown and the fate of the wider project is left unresolved.",
+	"last_signal": "Parham opens the hidden archive using evidence gathered across all five chapters. The truth is preserved beyond the core's shutdown. After the credits, a new radio transmission confirms that the project has not fully ended."
 }
 const DESCRIPTIONS_FA := {
-	"freedom": "پرهام هسته مرکزی را متوقف می‌کند و زندگی مستقلی را انتخاب می‌کند. سارا مسیر خودش را ادامه می‌دهد.",
-	"reset": "پروتکل بازسازی فعال می‌شود و چرخه دوباره آغاز می‌شود.",
-	"last_copy": "پرهام هویت بازسازی‌شده خود را می‌پذیرد و تصمیم می‌گیرد هویت تازه‌ای بسازد.",
-	"two_survivors": "پرهام و سارا با هم فرار می‌کنند؛ سارا بعداً مسیر مستقل خودش را انتخاب می‌کند.",
-	"subject_three": "پرهام اتحاد با مرد نقاب‌دار، یعنی سوژه ۰۳، را انتخاب می‌کند.",
-	"silence": "ارتباطات مرکز قطع می‌شود و هویت سوژه اصلی همچنان ناشناخته می‌ماند.",
-	"last_signal": "بایگانی مخفی باز می‌شود. پس از تیتراژ، سیگنال رادیویی نشان می‌دهد پروژه هنوز تمام نشده است."
+	"freedom": "پرهام اجازه نمی‌دهد پروژه برای زندگی دیگری تصمیم بگیرد. هسته را خاموش می‌کند و آرشیو را پشت سر می‌گذارد. سارا زنده می‌ماند، اما مسیر خودش را انتخاب می‌کند و تصمیم پرهام را به جای او نمی‌گیرد.",
+	"reset": "پرهام پروتکل بازسازی را فعال می‌کند. مرکز چرخه دیگری را آغاز می‌کند و ضبط نهایی نشان می‌دهد سامانه از تلاش‌های قبلی چیزهایی آموخته است. تصویر پیش از بیدارشدن سوژه بعدی قطع می‌شود.",
+	"last_copy": "پرهام می‌پذیرد که نسخه‌ای بازسازی‌شده است، اما حاضر نیست جایگزین کسی زندگی کند. اسناد باقی‌مانده را برمی‌دارد و هویت خود را بر پایه انتخاب‌های اکنون می‌سازد.",
+	"two_survivors": "پرهام و سارا با کمک اعتمادی که ساخته‌اند از مسیر دسترسی نهایی خارج می‌شوند. پس از فرار، سارا خودش تصمیم می‌گیرد کجا برود؛ زنده‌ماندن مشترک استقلال او را از بین نمی‌برد.",
+	"subject_three": "پرهام پیشنهاد مرد نقاب‌دار را می‌پذیرد و همراه سوژه ۰۳ می‌رود. خاطرات مشترکشان شاید به افشای پروژه کمک کند، اما هیچ‌کدام مطمئن نیستند این اتحاد بر حقیقت بنا شده یا خاطره‌ای از پیش طراحی‌شده.",
+	"silence": "پرهام ارتباطات مرکز را قطع می‌کند و پخش آرشیو را متوقف می‌سازد. سیگنال فوری خاموش می‌شود، اما مکان سوژه ۰۱ همچنان نامعلوم است و سرنوشت بخش‌های دیگر پروژه باز می‌ماند.",
+	"last_signal": "پرهام با شواهدی که در هر پنج فصل جمع کرده، آرشیو مخفی را باز می‌کند. حقیقت بیرون از هسته حفظ می‌شود. پس از تیتراژ، پیام رادیویی تازه‌ای تأیید می‌کند که پروژه هنوز کاملاً پایان نیافته است."
 }
 const CHOICE_LABELS := {
 	"freedom": ["Choose freedom", "آزادی را انتخاب کن"],
