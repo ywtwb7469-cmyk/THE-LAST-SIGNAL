@@ -103,8 +103,15 @@ func has_all_chapter_evidence() -> bool:
             return false
     return true
 
+func has_complete_subject_evidence() -> bool:
+    # The hidden ending requires the records for all three linked subjects.
+    for clue_id in ["subject_01_identity", "subject_02_identity", "subject_03_identity"]:
+        if not clues.has(clue_id):
+            return false
+    return true
+
 func choose_ending() -> String:
-    if has_all_chapter_evidence() and clues.has("hidden_archive"):
+    if has_all_chapter_evidence() and has_complete_subject_evidence() and clues.has("hidden_archive"):
         return "last_signal"
     if _choice_enabled("masked_alliance") and clues.has("subject_03_identity"):
         return "subject_three"
