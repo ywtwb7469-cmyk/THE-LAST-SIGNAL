@@ -357,7 +357,7 @@
             "value": "true",
             "trust": 0,
             "clue": "masked_man_alliance",
-            "next": "end"
+            "next": "alliance_answer"
           },
           {
             "id": "masked_reject",
@@ -365,6 +365,72 @@
             "value": "false",
             "trust": 0,
             "clue": "masked_man_rejected",
+            "next": "rejection_answer"
+          }
+        ]
+      },
+      "alliance_answer": {
+        "speaker": "MASKED MAN",
+        "text": "The archive is right about one thing: I am Subject 03. My memories overlap with yours, but they are not proof that the original survived. I remember fragments, not a complete life. I cannot tell you whether Subject 01 is alive.",
+        "choices": [
+          {
+            "id": "masked_record_uncertainty",
+            "text": "Record that Subject 01's fate is still unknown.",
+            "value": "record_uncertainty",
+            "trust": 0,
+            "clue": "subject_01_fate_unverified",
+            "next": "end"
+          },
+          {
+            "id": "masked_ask_divergence",
+            "text": "Ask what changed when his reconstruction diverged.",
+            "value": "ask_divergence",
+            "trust": 0,
+            "clue": "subject_03_divergence_question",
+            "next": "divergence_answer"
+          }
+        ]
+      },
+      "divergence_answer": {
+        "speaker": "MASKED MAN",
+        "text": "I woke with memories that did not fit together. The project called that a successful activation. I call it a fracture. I do not know which memories belonged to the source and which were copied later.",
+        "choices": [
+          {
+            "id": "masked_preserve_fragmented_memory",
+            "text": "Keep his account as an unverified testimony.",
+            "value": "preserve_testimony",
+            "trust": 0,
+            "clue": "subject_03_fragmented_testimony",
+            "next": "end"
+          },
+          {
+            "id": "masked_refuse_claim",
+            "text": "Do not treat his memories as proof.",
+            "value": "refuse_proof",
+            "trust": 0,
+            "clue": "subject_03_memory_uncertain",
+            "next": "end"
+          }
+        ]
+      },
+      "rejection_answer": {
+        "speaker": "MASKED MAN",
+        "text": "Then keep your distance. But understand this: rejecting me does not erase the archive. I am still listed as an active reconstruction, and the original's fate remains unverified.",
+        "choices": [
+          {
+            "id": "masked_rejection_record",
+            "text": "Record his statement without trusting him.",
+            "value": "record",
+            "trust": 0,
+            "clue": "subject_03_rejection_statement",
+            "next": "end"
+          },
+          {
+            "id": "masked_rejection_leave",
+            "text": "Leave without accepting his account.",
+            "value": "leave",
+            "trust": 0,
+            "clue": "subject_03_account_unaccepted",
             "next": "end"
           }
         ]
