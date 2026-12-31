@@ -133,6 +133,13 @@ func delete_slot(slot: int) -> bool:
     if slot < 1 or slot > SLOT_COUNT:
         return false
     var path := SAVE_DIR + "slot_%d.json" % slot
-    if not FileAccess.file_exists(path):
-        return true
-    return DirAccess.remove_absolute(ProjectSettings.globalize_path(path)) == OK
+    var paths := [path, path + ".bak", path + ".tmp"]
+    var all_removed := true
+    for candidate in paths:
+        if not FileAccess.file_exists(candidate):
+            continue
+        var remove_error := DirAccess.remove_absolute(ProjectSettings.globalize_path(candidate))
+        if remove_error != OK:
+            all_removed = false
+            push_warning("Could not remove save file %s. Error: %s" % [candidate, remove_error])
+    return all_removed
