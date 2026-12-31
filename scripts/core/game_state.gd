@@ -8,6 +8,13 @@ signal mission_completed(mission_id: String)
 
 const MAX_TRUST := 100
 const ENDING_IDS := ["freedom", "reset", "last_copy", "two_survivors", "subject_three", "silence", "last_signal"]
+const EVIDENCE_CLUE_MAP := {
+	"subject_p2041": "awakening",
+	"parham_hospital_file": "silent_hospital",
+	"three_subject_report": "forgotten_city",
+	"subject_01_02_03_archive": "last_signal_project",
+	"hidden_archive": "truth"
+}
 
 var current_chapter := "awakening"
 var sara_trust := 50
@@ -45,6 +52,8 @@ func add_clue(clue_id: String) -> void:
     if not clues.has(clue_id):
         clues.append(clue_id)
         clue_added.emit(clue_id)
+        if EVIDENCE_CLUE_MAP.has(clue_id):
+            mark_secret_evidence(str(EVIDENCE_CLUE_MAP[clue_id]))
 
 func complete_mission(mission_id: String) -> void:
     if not completed_missions.has(mission_id):
