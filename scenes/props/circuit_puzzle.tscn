@@ -1,12 +1,28 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/circuit_puzzle.gd" id="1_circuit"]
 
 [sub_resource type="BoxShape3D" id="CircuitShape"]
 size = Vector3(1.6, 1.8, 0.4)
 
+[sub_resource type="BoxMesh" id="CircuitPanelMesh"]
+size = Vector3(1.6, 1.8, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="CircuitPanelMaterial"]
+albedo_color = Color(0.025, 0.055, 0.075, 1)
+metallic = 0.58
+roughness = 0.38
+emission_enabled = true
+emission = Color(0.015, 0.08, 0.12, 1)
+emission_energy_multiplier = 0.45
+
 [node name="CircuitPuzzle" type="Area3D"]
 script = ExtResource("1_circuit")
+
+[node name="PanelMesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.22)
+mesh = SubResource("CircuitPanelMesh")
+material_override = SubResource("CircuitPanelMaterial")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CircuitShape")
