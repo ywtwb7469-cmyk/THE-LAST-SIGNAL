@@ -49,6 +49,9 @@ func is_ending_available(ending_id: String) -> bool:
 	return false
 
 func select_ending(ending_id: String) -> bool:
+	# Endings can only be committed once, from the final chapter.
+	if GameState.current_chapter != "truth" or not GameState.ending_id.is_empty():
+		return false
 	if not is_ending_available(ending_id):
 		return false
 	GameState.ending_id = ending_id
