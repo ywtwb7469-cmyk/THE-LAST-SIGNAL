@@ -75,16 +75,19 @@ position = Vector3(2.5, 1, -12)
 position = Vector3(-2.2, 0.45, -2)
 item_id = "flashlight_kit"
 clue_id = "parham_radio_recording"
+objective_id = "Find flashlight, broken phone, ID card and warning note"
 
 [node name="StoryItem2" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0, 0.45, -4.5)
 item_id = "metro_access_card"
 clue_id = "metro_security_note"
+objective_id = "Find access card and security code"
 
 [node name="StoryItem3" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(2.2, 0.45, -7)
 item_id = "subject_p2041_recording"
 clue_id = "subject_p2041"
+objective_id = "Recover recording SUBJECT: P-2041"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
