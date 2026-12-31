@@ -80,10 +80,24 @@ func _physics_process(delta: float) -> void:
 		_footstep_timer += delta
 		if _footstep_timer >= footstep_interval:
 			_footstep_timer = 0.0
-			AudioManager.play_sfx("footstep", global_position, 0.28 if is_stealthed else 1.0)
+			AudioManager.play_sfx(_footstep_sound(), global_position, 0.28 if is_stealthed else 1.0)
 	else:
 		_footstep_timer = 0.0
 
+
+func _footstep_sound() -> String:
+	match GameState.current_chapter:
+		"awakening":
+			return "footstep_wet"
+		"silent_hospital":
+			return "footstep_tile"
+		"forgotten_city":
+			return "footstep_gravel"
+		"last_signal_project":
+			return "footstep_metal"
+		"truth":
+			return "footstep_stone"
+	return "footstep"
 
 func _animate_player(delta: float, moving: bool) -> void:
 	var swing := 0.0
