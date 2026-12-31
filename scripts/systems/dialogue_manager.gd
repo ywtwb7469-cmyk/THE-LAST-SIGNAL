@@ -7,6 +7,18 @@ signal dialogue_finished(dialogue_id: String)
 var active_dialogue: Dictionary = {}
 var active_node_id := ""
 
+func load_dialogue(dialogue_id: String) -> bool:
+    var path := "res://data/story_dialogues.json"
+    if not FileAccess.file_exists(path):
+        push_error("Dialogue data file missing.")
+        return false
+    var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+    if typeof(parsed) != TYPE_DICTIONARY or not parsed.has(dialogue_id):
+        push_error("Dialogue not found: " + dialogue_id)
+        return false
+    start_dialogue(parsed[dialogue_id])
+    return true
+
 func start_dialogue(dialogue_data: Dictionary) -> void:
     active_dialogue = dialogue_data
     active_node_id = str(dialogue_data.get("start", ""))
