@@ -64,5 +64,6 @@
   "reload": "RELOAD",
   "light": "LIGHT",
   "files": "FILES",
-  "map": "MAP"
+  "map": "MAP",
+  "objective_marker": "NEXT OBJECTIVE"
 }
