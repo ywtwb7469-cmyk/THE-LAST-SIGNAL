@@ -14,6 +14,7 @@ var _entered_code := ""
 var _overlay: CanvasLayer
 var _status_label: Label
 var _code_label: Label
+var _was_paused := false
 
 func _ready() -> void:
 	collision_layer = 1
@@ -37,6 +38,8 @@ func _open_keypad() -> void:
 	if is_instance_valid(_overlay):
 		return
 	_entered_code = ""
+	_was_paused = get_tree().paused
+	get_tree().paused = true
 	_overlay = CanvasLayer.new()
 	_overlay.layer = 30
 	_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -156,3 +159,4 @@ func _close_keypad() -> void:
 	if is_instance_valid(_overlay):
 		_overlay.queue_free()
 	_overlay = null
+	get_tree().paused = _was_paused
