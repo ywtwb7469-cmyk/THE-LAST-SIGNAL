@@ -356,5 +356,86 @@
         ]
       }
     }
+  },
+  "subject_one_identity": {
+    "id": "subject_one_identity",
+    "objective_id": "Confirm Subject 01 is missing",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "بایگانی سامانه",
+        "text": "سوژه ۰۱ منبع زیستی اصلی بود. وضعیت: مفقود. هیچ پیکر تأییدشده یا سیگنال فعالی ثبت نشده است.",
+        "choices": [
+          {
+            "id": "keep_subject_01_record",
+            "text": "پرونده را نگه دار و ادامه بده.",
+            "value": "keep",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "search_subject_01_signal",
+            "text": "ردی از نسخه اصلی پیدا کن.",
+            "value": "search",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "subject_two_identity": {
+    "id": "subject_two_identity",
+    "objective_id": "Confirm Parham is reconstructed Subject 02",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "بایگانی سامانه",
+        "text": "سوژه ۰۲: پرهام. وضعیت بازسازی: فعال. پیوستگی حافظه مصنوعی است. فردی که اینجا ایستاده نسخه بازسازی‌شده است، نه منبع اصلی.",
+        "choices": [
+          {
+            "id": "accept_identity",
+            "text": "من نسخه بازسازی‌شده‌ام.",
+            "value": "accept_identity",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "reject_subject_02",
+            "text": "حتماً توضیح دیگری وجود دارد.",
+            "value": "reject",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "subject_three_reveal": {
+    "id": "subject_three_reveal",
+    "objective_id": "Reveal the masked man as Subject 03",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "بایگانی سامانه",
+        "text": "سوژه ۰۳: بازسازی فعال. هویت پنهان شده است. مرد نقاب‌دار ناظر بیرونی نیست؛ او نسخه بازسازی‌شده دیگری است که به همین پروژه ارتباط دارد.",
+        "choices": [
+          {
+            "id": "masked_alliance",
+            "text": "حقیقت را پنهان نگه دار تا خودم با او روبه‌رو شوم.",
+            "value": "true",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "share_subject_three",
+            "text": "این پرونده را با سارا در میان بگذار.",
+            "value": "share",
+            "trust": 8,
+            "next": ""
+          }
+        ]
+      }
+    }
   }
 }
