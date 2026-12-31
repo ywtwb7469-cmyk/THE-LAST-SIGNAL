@@ -7,6 +7,8 @@ extends Control
 @onready var trust_label: Label = get_node_or_null("TopRight/TrustLabel")
 
 func _ready() -> void:
+    _refresh_layout_direction(LocalizationManager.language_code)
+    LocalizationManager.language_changed.connect(_refresh_layout_direction)
     GameState.trust_changed.connect(_refresh_trust)
     LocalizationManager.language_changed.connect(_refresh_labels)
     MissionManager.mission_started.connect(_on_mission_started)
@@ -44,11 +46,11 @@ func _on_ammo_changed(current: int, _maximum: int) -> void:
 
 func set_health(current: float, maximum: float) -> void:
     if health_label:
-        health_label.text = LocalizationManager.tr_key("health") + "  %d / %d" % [roundi(current), roundi(maximum)]
+        health_label.text = LocalizationManager.tr_key("health") + "  " + str(roundi(current)) + " / " + str(roundi(maximum))
 
 func set_ammo(current: int, reserve: int) -> void:
     if ammo_label:
-        ammo_label.text = LocalizationManager.tr_key("ammo") + "  %d / %d" % [current, reserve]
+        ammo_label.text = LocalizationManager.tr_key("ammo") + "  " + str(current) + " / " + str(reserve)
 
 func set_battery(current: float, maximum: float) -> void:
     if battery_label:
@@ -61,7 +63,7 @@ func set_objective(value: String) -> void:
 
 func _refresh_trust(value: int) -> void:
     if trust_label:
-        trust_label.text = LocalizationManager.tr_key("trust") + "  %d" % value
+        trust_label.text = LocalizationManager.tr_key("trust") + "  " + str(value)
 
 func _refresh_current_objective() -> void:
     if MissionManager.active_mission_id.is_empty():
