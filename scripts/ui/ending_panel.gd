@@ -43,6 +43,8 @@ func _ready() -> void:
 		layout.add_child(_choices_box)
 	EndingManager.final_choices_requested.connect(_on_final_choices_requested)
 	EndingManager.ending_selected.connect(_on_ending_selected)
+	if not GameState.ending_id.is_empty():
+		_on_ending_selected(GameState.ending_id, EndingManager.get_ending_title(GameState.ending_id))
 
 func _on_final_choices_requested(hidden_ending_unlocked: bool) -> void:
 	show()
