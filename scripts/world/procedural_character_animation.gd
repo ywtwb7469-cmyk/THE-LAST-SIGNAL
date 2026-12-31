@@ -1,5 +1,6 @@
 extends Node
-## Lightweight procedural body animation shared by humanoid actors.
+## Lightweight procedural joint animation shared by humanoid actors.
+## Visual meshes are wrapped in pivots at runtime so limbs rotate from their joints.
 @export var walk_cycle_speed: float = 7.2
 @export var run_cycle_speed: float = 10.5
 @export var idle_breath_amount: float = 0.012
@@ -8,9 +9,11 @@ extends Node
 
 var _clock: float = 0.0
 var _torso_base_y: float = 0.0
+var _torso_base_rotation := Vector3.ZERO
 var _initialized: bool = false
 var _has_stealth_property: bool = false
 var _stealth_blend: float = 0.0
+var _base_rotations: Dictionary = {}
 
 func _ready() -> void:
 	var actor := get_parent() as CharacterBody3D
@@ -20,6 +23,36 @@ func _ready() -> void:
 		if property_info.name == "is_stealthed":
 			_has_stealth_property = true
 			break
+	for part_name in ["LeftArm", "RightArm", "LeftLeg", "RightLeg", "Head"]:
+		var joint := _ensure_joint_pivot(actor, part_name)
+		if joint != null:
+			_base_rotations[part_name] = joint.rotation
+	var torso := actor.get_node_or_null("Torso") as Node3D
+	if torso != null:
+		_torso_base_y = torso.position.y
+		_torso_base_rotation = torso.rotation
+		_initialized = true
+
+func _ensure_joint_pivot(actor: CharacterBody3D, part_name: String) -> Node3D:
+	var existing := actor.get_node_or_null(part_name)
+	if existing == null:
+		return null
+	if existing is Node3D and not (existing is MeshInstance3D):
+		return existing as Node3D
+	if not (existing is MeshInstance3D):
+		return null
+	var visual := existing as MeshInstance3D
+	var original_transform := visual.transform
+	var pivot := Node3D.new()
+	pivot.name = part_name + "Pivot"
+	actor.add_child(pivot)
+	actor.remove_child(visual)
+	visual.name = "Visual"
+	pivot.transform = original_transform
+	visual.transform = Transform3D.IDENTITY
+	pivot.add_child(visual)
+	pivot.name = part_name
+	return pivot
 
 func _process(delta: float) -> void:
 	var actor := get_parent() as CharacterBody3D
@@ -31,9 +64,6 @@ func _process(delta: float) -> void:
 	var left_leg := actor.get_node_or_null("LeftLeg") as Node3D
 	var right_leg := actor.get_node_or_null("RightLeg") as Node3D
 	var head := actor.get_node_or_null("Head") as Node3D
-	if not _initialized and torso != null:
-		_torso_base_y = torso.position.y
-		_initialized = true
 	var horizontal_speed := Vector2(actor.velocity.x, actor.velocity.z).length()
 	var target_stealth := 1.0 if _has_stealth_property and bool(actor.get("is_stealthed")) else 0.0
 	_stealth_blend = move_toward(_stealth_blend, target_stealth, delta * 4.0)
@@ -45,14 +75,19 @@ func _process(delta: float) -> void:
 	var breath := sin(_clock * 0.48) * idle_breath_amount
 	if torso != null:
 		torso.position.y = _torso_base_y + breath + absf(stride) * bob_amount - 0.16 * _stealth_blend
-		torso.rotation.z = lerpf(torso.rotation.z, sin(_clock) * 0.025 * movement, delta * 8.0)
+		torso.rotation.z = lerpf(torso.rotation.z, _torso_base_rotation.z + sin(_clock) * 0.025 * movement, delta * 8.0)
 	if left_arm != null:
-		left_arm.rotation.x = lerpf(left_arm.rotation.x, stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
+		var base: Vector3 = _base_rotations.get("LeftArm", Vector3.ZERO)
+		left_arm.rotation.x = lerpf(left_arm.rotation.x, base.x + stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
 	if right_arm != null:
-		right_arm.rotation.x = lerpf(right_arm.rotation.x, -stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
+		var base: Vector3 = _base_rotations.get("RightArm", Vector3.ZERO)
+		right_arm.rotation.x = lerpf(right_arm.rotation.x, base.x - stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
 	if left_leg != null:
-		left_leg.rotation.x = lerpf(left_leg.rotation.x, -stride * walk_swing_amount * 0.72, delta * 10.0)
+		var base: Vector3 = _base_rotations.get("LeftLeg", Vector3.ZERO)
+		left_leg.rotation.x = lerpf(left_leg.rotation.x, base.x - stride * walk_swing_amount * 0.72, delta * 10.0)
 	if right_leg != null:
-		right_leg.rotation.x = lerpf(right_leg.rotation.x, stride * walk_swing_amount * 0.72, delta * 10.0)
+		var base: Vector3 = _base_rotations.get("RightLeg", Vector3.ZERO)
+		right_leg.rotation.x = lerpf(right_leg.rotation.x, base.x + stride * walk_swing_amount * 0.72, delta * 10.0)
 	if head != null:
-		head.rotation.z = lerpf(head.rotation.z, -sin(_clock * 0.5) * 0.012, delta * 3.0)
+		var base: Vector3 = _base_rotations.get("Head", Vector3.ZERO)
+		head.rotation.z = lerpf(head.rotation.z, base.z - sin(_clock * 0.5) * 0.012, delta * 3.0)
