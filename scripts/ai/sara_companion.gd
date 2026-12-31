@@ -18,6 +18,10 @@ var _mobile_hud: Node
 
 func _ready() -> void:
 	is_hostile = false
+	follow_distance = maxf(1.0, follow_distance)
+	catchup_distance = maxf(follow_distance + 1.0, catchup_distance)
+	warning_radius = maxf(1.0, warning_radius)
+	warning_cooldown = maxf(1.0, warning_cooldown)
 	state = BrainState.IDLE
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 	MissionManager.mission_started.connect(_on_mission_started)
@@ -27,6 +31,8 @@ func _find_player() -> void:
 	var found := get_tree().get_first_node_in_group("player")
 	if found is Node3D:
 		set_player(found)
+	else:
+		push_warning("SaraCompanion: player node was not found in the 'player' group.")
 	var hud := get_tree().get_first_node_in_group("mobile_hud")
 	if hud != null and hud.has_method("show_notice"):
 		_mobile_hud = hud
@@ -77,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	for candidate in get_tree().get_nodes_in_group("enemies"):
 		if candidate is Node3D:
 			var distance := global_position.distance_to(candidate.global_position)
-			if distance < nearest_distance:
+			if distance < nearest_distance and candidate != self:
 				nearest_distance = distance
 				nearest_enemy = candidate
 	if nearest_enemy != null and _warning_timer <= 0.0:
