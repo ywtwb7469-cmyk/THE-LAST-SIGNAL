@@ -30,7 +30,11 @@ var _scene_drift_tween: Tween
 var _accent_tween: Tween
 var _subject_tween: Tween
 var _signal_motion_tween: Tween
+var _subject_breath_tween: Tween
+var _key_light_tween: Tween
 var _cinematic_subject: Node3D
+var _cinematic_torso: MeshInstance3D
+var _cinematic_key_light: DirectionalLight3D
 var _cinematic_signal_core: MeshInstance3D
 
 func _ready() -> void:
@@ -260,11 +264,11 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 	var floor_color := Color(0.035, 0.045, 0.06)
 	_add_cinematic_box(stage, Vector3(18.0, 0.22, 18.0), Vector3(0.0, -1.15, -3.0), floor_color)
 	_add_cinematic_box(stage, Vector3(18.0, 0.18, 18.0), Vector3(0.0, 4.2, -3.0), Color(0.025, 0.035, 0.05, 0.55))
-	var key_light := DirectionalLight3D.new()
-	key_light.rotation_degrees = Vector3(-38.0, -24.0, 0.0)
-	key_light.light_color = Color(0.46, 0.58, 0.78)
-	key_light.light_energy = 0.85
-	stage.add_child(key_light)
+	_cinematic_key_light = DirectionalLight3D.new()
+	_cinematic_key_light.rotation_degrees = Vector3(-38.0, -24.0, 0.0)
+	_cinematic_key_light.light_color = Color(0.46, 0.58, 0.78)
+	_cinematic_key_light.light_energy = 0.85
+	stage.add_child(_cinematic_key_light)
 	var rim_light := OmniLight3D.new()
 	rim_light.position = Vector3(0.0, 2.8, -3.0)
 	rim_light.light_color = _chapter_light_color(chapter_id)
@@ -305,14 +309,14 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 	_cinematic_subject.position = Vector3(0.0, -0.15, 0.2)
 	stage.add_child(_cinematic_subject)
 	var subject_material := _cinematic_material(Color(0.012, 0.018, 0.028))
-	var torso := MeshInstance3D.new()
+	_cinematic_torso = MeshInstance3D.new()
 	var body := CapsuleMesh.new()
 	body.radius = 0.34
 	body.height = 1.48
-	torso.mesh = body
-	torso.position = Vector3(0.0, 0.05, 0.0)
-	torso.material_override = subject_material
-	_cinematic_subject.add_child(torso)
+	_cinematic_torso.mesh = body
+	_cinematic_torso.position = Vector3(0.0, 0.05, 0.0)
+	_cinematic_torso.material_override = subject_material
+	_cinematic_subject.add_child(_cinematic_torso)
 	var head := MeshInstance3D.new()
 	var head_mesh := SphereMesh.new()
 	head_mesh.radius = 0.23
@@ -344,6 +348,16 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 	_signal_tween.set_loops()
 	_signal_tween.tween_property(_cinematic_signal_core, "scale", Vector3.ONE * 1.28, 1.2)
 	_signal_tween.tween_property(_cinematic_signal_core, "scale", Vector3.ONE * 0.82, 1.2)
+	_subject_breath_tween = create_tween()
+	_subject_breath_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_subject_breath_tween.set_loops()
+	_subject_breath_tween.tween_property(_cinematic_torso, "scale:y", 1.018, 1.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_subject_breath_tween.tween_property(_cinematic_torso, "scale:y", 0.992, 1.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_key_light_tween = create_tween()
+	_key_light_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_key_light_tween.set_loops()
+	_key_light_tween.tween_property(_cinematic_key_light, "light_energy", 0.72, 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_key_light_tween.tween_property(_cinematic_key_light, "light_energy", 0.88, 2.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_camera_tween = create_tween()
 	_camera_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_camera_tween.tween_property(camera, "position", Vector3(0.8, 2.5, 8.6), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -589,7 +603,7 @@ func _set_cinematic_camera_position(position: Vector3) -> void:
 	_cinematic_camera.look_at(Vector3(0.0, 0.0, -1.5), Vector3.UP)
 
 func _stop_cinematic_tweens() -> void:
-	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween]:
+	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween, _subject_breath_tween, _key_light_tween]:
 		if tween != null and tween.is_running():
 			tween.kill()
 	_camera_tween = null
@@ -598,6 +612,8 @@ func _stop_cinematic_tweens() -> void:
 	_accent_tween = null
 	_subject_tween = null
 	_signal_motion_tween = null
+	_subject_breath_tween = null
+	_key_light_tween = null
 
 func _advance(token: int) -> void:
 	if token != _generation:
