@@ -131,7 +131,10 @@ func from_dictionary(data: Dictionary) -> void:
     completed_missions.assign(data.get("completed_missions", []))
     completed_objectives.assign(data.get("completed_objectives", []))
     completed_puzzles.assign(data.get("completed_puzzles", []))
-    achievements.assign(data.get("achievements", []))
+    for achievement_id in data.get("achievements", []):
+        var key := str(achievement_id)
+        if not achievements.has(key):
+            achievements.append(key)
     choices = data.get("choices", {})
     ending_id = str(data.get("ending_id", ""))
     difficulty = str(data.get("difficulty", "normal"))
