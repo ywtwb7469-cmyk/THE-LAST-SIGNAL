@@ -115,6 +115,9 @@ func _setup_imported_pickup_visual() -> void:
 	if item_id == "broken_phone":
 		_create_broken_phone_visual()
 		return
+	if item_id in ["street_call_device", "sara_project_access_terminal", "central_protocol_terminal", "final_signal_device", "final_protocol_terminal_accessed"]:
+		_create_story_terminal_visual()
+		return
 	var model_path := ""
 	var visual_scale := 0.62
 	match item_id:
@@ -207,4 +210,70 @@ func _create_broken_phone_visual() -> void:
 	crack_branch.rotation.y = -0.72
 	crack_branch.material_override = glass_material
 	phone.add_child(crack_branch)
+
+
+
+func _create_story_terminal_visual() -> void:
+	var placeholder := get_node_or_null("MeshInstance3D") as MeshInstance3D
+	if placeholder != null:
+		placeholder.visible = false
+	var terminal := Node3D.new()
+	terminal.name = "StoryTerminalVisual"
+	terminal.rotation_degrees.y = -8.0
+	add_child(terminal)
+	var housing := StandardMaterial3D.new()
+	housing.albedo_color = Color(0.055, 0.075, 0.095)
+	housing.metallic = 0.62
+	housing.roughness = 0.52
+	var trim := StandardMaterial3D.new()
+	trim.albedo_color = Color(0.19, 0.23, 0.27)
+	trim.metallic = 0.72
+	trim.roughness = 0.38
+	var screen_material := StandardMaterial3D.new()
+	screen_material.albedo_color = Color(0.025, 0.12, 0.16)
+	screen_material.emission_enabled = true
+	screen_material.emission = Color(0.04, 0.28, 0.38)
+	screen_material.emission_energy_multiplier = 1.15
+	var warning := StandardMaterial3D.new()
+	warning.albedo_color = Color(0.38, 0.045, 0.025)
+	warning.emission_enabled = true
+	warning.emission = Color(0.48, 0.025, 0.01)
+	warning.emission_energy_multiplier = 0.75
+	var base := MeshInstance3D.new()
+	var base_mesh := BoxMesh.new()
+	base_mesh.size = Vector3(0.72, 1.05, 0.48)
+	base.mesh = base_mesh
+	base.material_override = housing
+	base.position.y = 0.52
+	terminal.add_child(base)
+	var face := MeshInstance3D.new()
+	var face_mesh := BoxMesh.new()
+	face_mesh.size = Vector3(0.61, 0.57, 0.035)
+	face.mesh = face_mesh
+	face.material_override = trim
+	face.position = Vector3(0.0, 0.73, -0.25)
+	terminal.add_child(face)
+	var screen := MeshInstance3D.new()
+	var screen_mesh := BoxMesh.new()
+	screen_mesh.size = Vector3(0.49, 0.34, 0.012)
+	screen.mesh = screen_mesh
+	screen.material_override = screen_material
+	screen.position = Vector3(0.0, 0.82, -0.274)
+	terminal.add_child(screen)
+	for index in range(3):
+		var button := MeshInstance3D.new()
+		var button_mesh := BoxMesh.new()
+		button_mesh.size = Vector3(0.07, 0.045, 0.018)
+		button.mesh = button_mesh
+		button.material_override = warning if index == 2 else trim
+		button.position = Vector3(-0.15 + float(index) * 0.15, 0.47, -0.275)
+		terminal.add_child(button)
+	for index in range(4):
+		var vent := MeshInstance3D.new()
+		var vent_mesh := BoxMesh.new()
+		vent_mesh.size = Vector3(0.32, 0.018, 0.012)
+		vent.mesh = vent_mesh
+		vent.material_override = trim
+		vent.position = Vector3(0.0, 0.22 + float(index) * 0.045, -0.247)
+		terminal.add_child(vent)
 
