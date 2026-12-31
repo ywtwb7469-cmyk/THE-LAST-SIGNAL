@@ -1,20 +1,121 @@
 {
   "characters": [
-    {"id":"parham","role":"player","identity":"SUBJECT 02 - RECONSTRUCTED COPY","description":"The playable protagonist. His memories are incomplete and reconstructed."},
-    {"id":"sara","role":"companion","age":24,"description":"Former hospital archive employee. Independent, guarded and trust-aware."},
-    {"id":"younes","role":"npc","description":"Former telecom specialist who provides tower access and repair knowledge."},
-    {"id":"arman","role":"npc","description":"A survivor searching for his missing family."},
-    {"id":"kian_rad","role":"recorded_character","status":"dead","description":"Former project director. Appears only through recordings, files and archived video."},
-    {"id":"masked_man","role":"mystery_character","identity":"SUBJECT 03","reveal_chapter":"truth","description":"A reconstructed subject who retained fragments of the original's memories."}
+    {
+      "id": "parham",
+      "role": "player",
+      "identity": "SUBJECT 02 - RECONSTRUCTED COPY",
+      "description": "The playable protagonist. His memories are incomplete and reconstructed.",
+      "age": null,
+      "identity_detail": "SUBJECT 02 is an active reconstructed copy, not the original subject.",
+      "story_role": "Playable protagonist; wakes in Metro 7 in 2041 with missing recent memories and receives a radio message in his own voice.",
+      "gameplay_role": [
+        "exploration",
+        "combat",
+        "stealth",
+        "interaction",
+        "puzzle_solving"
+      ]
+    },
+    {
+      "id": "sara",
+      "role": "companion",
+      "age": 24,
+      "description": "Former hospital archive employee. Independent, guarded and trust-aware.",
+      "story_role": "Former hospital medical archive employee who recognizes Parham and conceals parts of their shared past.",
+      "behavior": "Independent companion with her own reactions; trust changes through player choices and affects story access and endings."
+    },
+    {
+      "id": "younes",
+      "role": "npc",
+      "description": "Former telecom specialist who provides tower access and repair knowledge.",
+      "story_role": "Former telecommunications specialist encountered in the abandoned city.",
+      "gameplay_role": [
+        "radio_repair",
+        "generator_and_parts",
+        "communications_tower_access_code"
+      ]
+    },
+    {
+      "id": "arman",
+      "role": "npc",
+      "description": "A survivor searching for his missing family.",
+      "story_role": "Survivor searching for his missing family.",
+      "gameplay_role": [
+        "chapter_03_side_mission",
+        "recordings_and_transfer_file",
+        "hidden_telecom_route"
+      ]
+    },
+    {
+      "id": "kian_rad",
+      "role": "recorded_character",
+      "status": "dead",
+      "description": "Former project director. Appears only through recordings, files and archived video.",
+      "story_role": "Former project director; confirmed dead. Present-day appearances are prohibited; story presence is limited to archived recordings, documents and video."
+    },
+    {
+      "id": "masked_man",
+      "role": "mystery_character",
+      "identity": "SUBJECT 03",
+      "reveal_chapter": "truth",
+      "description": "A reconstructed subject who retained fragments of the original's memories.",
+      "story_role": "SUBJECT 03, active reconstructed subject; identity remains hidden until Chapter 5.",
+      "identity_detail": "Retains fragments of the original subject's memories."
+    }
   ],
   "enemies": [
-    {"id":"shade_stalker","chapter":1,"behavior":"Sound-sensitive pursuer"},
-    {"id":"infected","chapter":3,"behavior":"Aggressive wandering hostile"},
-    {"id":"security_sentinel","chapter":3,"behavior":"Patrolling security machine"},
-    {"id":"hunter","chapter":3,"behavior":"Tracks and pressures the player"},
-    {"id":"watcher","chapter":1,"boss":true},
-    {"id":"silent_doctor","chapter":2,"boss":true},
-    {"id":"lost_version","chapter":3,"boss":true},
-    {"id":"memory_keeper","chapter":5,"boss":true}
-  ]
+    {
+      "id": "shade_stalker",
+      "chapter": 1,
+      "behavior": "Sound-sensitive pursuer; stealth and noise awareness are central to encounter design.",
+      "boss": false
+    },
+    {
+      "id": "watcher",
+      "chapter": 1,
+      "boss": true,
+      "behavior": "Chapter boss; encounter focuses on reading environmental cues, evading attack patterns and escaping the tunnel."
+    },
+    {
+      "id": "silent_doctor",
+      "chapter": 2,
+      "boss": true,
+      "behavior": "Chapter boss in the underground hospital laboratory; environmental equipment is part of the survival encounter."
+    },
+    {
+      "id": "infected",
+      "chapter": 3,
+      "boss": false,
+      "behavior": "Aggressive wandering hostile."
+    },
+    {
+      "id": "security_sentinel",
+      "chapter": 3,
+      "boss": false,
+      "behavior": "Patrolling security machine."
+    },
+    {
+      "id": "hunter",
+      "chapter": 3,
+      "boss": false,
+      "behavior": "Tracks and pressures the player."
+    },
+    {
+      "id": "lost_version",
+      "chapter": 3,
+      "boss": true,
+      "behavior": "Chapter boss; pursuit, laboratory sequence and three-subject archive reveal."
+    },
+    {
+      "id": "memory_keeper",
+      "chapter": 5,
+      "boss": true,
+      "behavior": "Final boss guarding the central memory core."
+    }
+  ],
+  "identity": {
+    "subject_01": "Original subject; missing.",
+    "subject_02": "Parham; active reconstructed copy, not the original.",
+    "subject_03": "Masked man; active reconstructed subject; identity revealed in Chapter 5."
+  }
 }
