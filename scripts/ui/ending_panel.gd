@@ -48,7 +48,7 @@ func _ready() -> void:
 	if not GameState.ending_id.is_empty():
 		_on_ending_selected(GameState.ending_id, EndingManager.get_ending_title(GameState.ending_id))
 
-func _on_final_choices_requested(hidden_ending_unlocked: bool) -> void:
+func _on_final_choices_requested(_hidden_ending_unlocked: bool) -> void:
 	show()
 	if title_label:
 		title_label.text = "THE LAST CHOICE" if LocalizationManager.language_code != "fa" else "آخرین انتخاب"
