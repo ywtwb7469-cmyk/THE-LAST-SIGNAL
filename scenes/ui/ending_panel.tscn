@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ending_panel.gd" id="1_ending"]
+
+[node name="EndingPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ending")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 15
+anchor_left = 0.1
+anchor_top = 0.22
+anchor_right = 0.9
+anchor_bottom = 0.78
+
+[node name="Layout" type="VBoxContainer" parent="Panel"]
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Panel/Layout"]
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+text = "ENDING"
+
+[node name="Description" type="Label" parent="Panel/Layout"]
+autowrap_mode = 2
+horizontal_alignment = 1
+text = "The story has ended."
