@@ -39,4 +39,4 @@ func _on_dialogue_finished(_dialogue_id: String) -> void:
     hide()
 
 func _refresh_direction(code: String) -> void:
-	layout_direction = Control.LAYOUT_DIRECTION_RTL if code == "fa" else Control.LAYOUT_DIRECTION_LTR
+    layout_direction = Control.LAYOUT_DIRECTION_RTL if code == "fa" else Control.LAYOUT_DIRECTION_LTR
