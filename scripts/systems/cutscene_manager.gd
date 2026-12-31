@@ -38,6 +38,8 @@ var _cinematic_key_light: DirectionalLight3D
 var _cinematic_signal_core: MeshInstance3D
 var _cinematic_subject_three: Node3D
 var _subject_three_tween: Tween
+var _cinematic_subject_markers: Array[MeshInstance3D] = []
+var _subject_markers_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -345,6 +347,21 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 	_cinematic_signal_core.position = Vector3(0.0, 1.45, -3.8)
 	_cinematic_signal_core.material_override = _cinematic_material(_chapter_light_color(chapter_id), _chapter_light_color(chapter_id))
 	stage.add_child(_cinematic_signal_core)
+	_cinematic_subject_markers.clear()
+	if chapter_id == "last_signal_project" or chapter_id == "truth":
+		var marker_colors := [Color(0.55, 0.34, 0.16), Color(0.18, 0.48, 0.88), Color(0.72, 0.12, 0.12)]
+		for marker_index in range(3):
+			var marker := MeshInstance3D.new()
+			marker.name = "SubjectArchiveMarker_%02d" % (marker_index + 1)
+			var marker_mesh := SphereMesh.new()
+			marker_mesh.radius = 0.24
+			marker_mesh.height = 0.48
+			marker.mesh = marker_mesh
+			marker.position = Vector3(float(marker_index - 1) * 1.25, 0.82, -4.5)
+			marker.scale = Vector3.ZERO
+			marker.material_override = _cinematic_material(marker_colors[marker_index], marker_colors[marker_index])
+			stage.add_child(marker)
+			_cinematic_subject_markers.append(marker)
 	if chapter_id == "truth":
 		_cinematic_subject_three = Node3D.new()
 		_cinematic_subject_three.name = "SealedSubjectThreeSilhouette"
@@ -622,6 +639,15 @@ func _animate_page_camera() -> void:
 		_signal_motion_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		var signal_target := Vector3(-1.45 + progress * 2.9, 1.35 + sin(progress * PI) * 0.55, -3.8)
 		_signal_motion_tween.tween_property(_cinematic_signal_core, "position", signal_target, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if not _cinematic_subject_markers.is_empty():
+		if _subject_markers_tween != null and _subject_markers_tween.is_running():
+			_subject_markers_tween.kill()
+		_subject_markers_tween = create_tween()
+		_subject_markers_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		var show_subject_markers := (_active_chapter_id == "last_signal_project" and _page_index >= 3) or (_active_chapter_id == "truth" and _page_index >= 2)
+		var marker_scale := Vector3.ONE if show_subject_markers else Vector3.ZERO
+		for marker in _cinematic_subject_markers:
+			_subject_markers_tween.tween_property(marker, "scale", marker_scale, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	if is_instance_valid(_cinematic_subject_three):
 		if _subject_three_tween != null and _subject_three_tween.is_running():
 			_subject_three_tween.kill()
@@ -640,7 +666,7 @@ func _set_cinematic_camera_position(position: Vector3) -> void:
 	_cinematic_camera.look_at(Vector3(0.0, 0.0, -1.5), Vector3.UP)
 
 func _stop_cinematic_tweens() -> void:
-	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween, _subject_breath_tween, _key_light_tween, _subject_three_tween]:
+	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween, _subject_breath_tween, _key_light_tween, _subject_three_tween, _subject_markers_tween]:
 		if tween != null and tween.is_running():
 			tween.kill()
 	_camera_tween = null
@@ -652,6 +678,8 @@ func _stop_cinematic_tweens() -> void:
 	_subject_breath_tween = null
 	_key_light_tween = null
 	_subject_three_tween = null
+	_subject_markers_tween = null
+	_cinematic_subject_markers.clear()
 	_cinematic_subject_three = null
 
 func _advance(token: int) -> void:
