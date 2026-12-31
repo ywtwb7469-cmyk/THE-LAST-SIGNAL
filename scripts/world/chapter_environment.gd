@@ -26,7 +26,7 @@ func _apply_environment() -> void:
 		key_light.light_energy = sun_energy
 
 func _setup_chapter_particles() -> void:
-	var scene_name := name.to_lower()
+	var scene_name := str(GameState.current_chapter).to_lower()
 	var profile := "dust"
 	if scene_name.contains("chapter01"):
 		profile = "metro_mist"
