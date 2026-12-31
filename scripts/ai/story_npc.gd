@@ -4,6 +4,7 @@ class_name StoryNPC
 @export var display_name := "SURVIVOR"
 @export var dialogue_id := ""
 @export var evidence_on_first_talk := ""
+@export var objective_id := ""
 
 var _has_spoken := false
 
@@ -21,6 +22,8 @@ func interact(_actor: Node3D) -> bool:
 		_has_spoken = true
 		if not evidence_on_first_talk.is_empty():
 			GameState.add_clue(evidence_on_first_talk)
+		if not objective_id.is_empty():
+			MissionManager.complete_objective(objective_id)
 	return started
 
 func _on_dialogue_finished(finished_id: String) -> void:
