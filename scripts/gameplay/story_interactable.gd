@@ -115,16 +115,16 @@ func _setup_imported_pickup_visual() -> void:
 	var model_path := ""
 	var visual_scale := 0.62
 	match item_id:
-		"flashlight_kit", "flashlight_battery", "metro_fuse", "hospital_backup_cell":
+		"flashlight_kit", "flashlight_battery", "metro_fuse", "hospital_backup_cell", "radio_parts", "generator_control_relay":
 			model_path = "res://assets/models/pickups/battery.glb"
 			visual_scale = 0.58
-		"metro_access_card", "project_access_card", "archive_key", "parham_identity_card", "project_exit_card":
+		"metro_access_card", "project_access_card", "archive_key", "parham_identity_card", "project_exit_card", "research_access_card", "memory_key":
 			model_path = "res://assets/models/pickups/keycard.glb"
 			visual_scale = 0.58
-		"metro_warning_note", "watcher_pattern_note", "hospital_coordinates", "parham_hospital_file", "sara_personal_archive", "lab_route_map", "hospital_wall_message":
+		"metro_warning_note", "watcher_pattern_note", "hospital_coordinates", "parham_hospital_file", "sara_personal_archive", "lab_route_map", "hospital_wall_message", "patient_record_link", "sara_meeting_evidence", "family_transfer_file", "memory_transfer_records", "parham_sara_photo", "three_hidden_documents", "telecom_hidden_route", "three_subject_report_file", "three_subject_archive", "under_tower_hidden_route", "subject_archive", "parham_past_recordings", "subject_01_file", "subject_02_file", "subject_01_identity", "subject_02_identity", "subject_03_identity", "hidden_archive", "sara_old_meeting_evidence", "sara_file_destruction_request":
 			model_path = "res://assets/models/pickups/note.glb"
 			visual_scale = 0.64
-		"subject_p2041_recording", "second_parham_recording", "project_terminal_log":
+		"subject_p2041_recording", "second_parham_recording", "project_terminal_log", "family_recording", "family_recording_02", "family_recording_03", "kian_recording", "final_protocol_recording":
 			model_path = "res://assets/models/props/vhs_tape.glb"
 			visual_scale = 0.62
 	if model_path.is_empty():
