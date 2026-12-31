@@ -579,7 +579,15 @@ func _add_imported_prop(resource_path: String, node_name: String, prop_position:
 	instance.position = prop_position
 	instance.rotation_degrees.y = yaw_degrees
 	instance.scale = Vector3.ONE * uniform_scale
+	_configure_mobile_prop(instance)
 	add_child(instance)
+
+func _configure_mobile_prop(node: Node) -> void:
+	# Decorative imported clutter does not cast dynamic shadows on mobile.
+	if node is GeometryInstance3D:
+		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for child in node.get_children():
+		_configure_mobile_prop(child)
 
 func _add_environment_prop(kind: int, prop_name: String, prop_position: Vector3, yaw_degrees: float) -> void:
 	var prop := Node3D.new()
