@@ -161,11 +161,19 @@ jobs:
           print(f"PASS: ZIP integrity, 8 Gobkit GLBs and license, {checked} GLB containers")
           PY
 
-      - name: Install virtual display for software OpenGL
+      - name: Install software graphics drivers for CI
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb
+          sudo apt-get install -y xvfb mesa-vulkan-drivers vulkan-tools
+          ICD="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name 'lvp_icd*.json' -print -quit)"
+          if [ -z "$ICD" ]; then
+            echo "FAIL: Mesa lavapipe Vulkan ICD was not installed"
+            exit 1
+          fi
           echo "LIBGL_ALWAYS_SOFTWARE=1" >> "$GITHUB_ENV"
+          echo "VK_ICD_FILENAMES=$ICD" >> "$GITHUB_ENV"
+          echo "Using software Vulkan ICD: $ICD"
+          vulkaninfo --summary
 
       - name: Import project and parse resources
         run: |
