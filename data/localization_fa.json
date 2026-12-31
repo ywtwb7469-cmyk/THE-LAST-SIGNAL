@@ -237,5 +237,8 @@
   "THE SILENT HOSPITAL": "بیمارستان خاموش",
   "THE FORGOTTEN CITY": "شهر فراموش‌شده",
   "THE LAST SIGNAL PROJECT": "پروژه آخرین سیگنال",
-  "THE TRUTH": "حقیقت"
+  "THE TRUTH": "حقیقت",
+  "save_slot": "ذخیره در خانه",
+  "saved": "بازی ذخیره شد",
+  "save_failed": "ذخیره‌سازی ناموفق بود"
 }
