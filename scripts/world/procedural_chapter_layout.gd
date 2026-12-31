@@ -554,7 +554,7 @@ func _build_chapter_props() -> void:
 			_add_environment_prop(3, "ResearchServerRack_C", Vector3(-5.6, 0.0, -54.0), 0.0)
 			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "ResearchArchiveTape", Vector3(4.2, 0.16, -30.0), 24.0, 0.72)
 			_add_imported_prop("res://assets/models/props/wood_crate.glb", "ResearchStorageCrate", Vector3(-14.0, 0.0, -34.0), 10.0, 0.82)
-			_add_imported_prop("res://assets/models/props/candle.glb", "ResearchEmergencyCandle", Vector3(-14.2, 0.0, -64.0), 0.0, 0.68)
+			_add_imported_prop("res://assets/models/props/candle.glb", "ResearchEmergencyCandle", Vector3(14.2, 0.0, -64.0), 0.0, 0.68)
 			_add_imported_prop("res://assets/models/props/archive_shelf.glb", "ResearchArchiveShelf", Vector3(18.5, 0.0, -18.0), -90.0, 0.86)
 			_add_imported_prop("res://assets/models/props/ceramic_mug.glb", "ResearchDeskMug", Vector3(4.0, 1.52, -30.0), 18.0, 0.72)
 		4:
@@ -564,7 +564,7 @@ func _build_chapter_props() -> void:
 				_add_environment_prop(4, "MemoryPylon_%02d" % i, p, -rad_to_deg(angle))
 			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "MemoryArchiveEvidenceTape", Vector3(3.5, 0.16, -30.0), -12.0, 0.72)
 			_add_imported_prop("res://assets/models/props/candle.glb", "MemoryArchiveCandle_A", Vector3(-14.2, 0.0, -18.0), 0.0, 0.68)
-			_add_imported_prop("res://assets/models/props/candle.glb", "MemoryArchiveCandle_B", Vector3(14.2, 0.0, -64.0), 0.0, 0.68)
+			_add_imported_prop("res://assets/models/props/candle.glb", "MemoryArchiveCandle_B", Vector3(-14.2, 0.0, -64.0), 0.0, 0.68)
 
 func _add_imported_prop(resource_path: String, node_name: String, prop_position: Vector3, yaw_degrees: float, uniform_scale: float) -> void:
 	var packed_scene := load(resource_path) as PackedScene
