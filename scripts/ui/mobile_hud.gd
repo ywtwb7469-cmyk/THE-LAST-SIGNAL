@@ -186,7 +186,10 @@ func _toggle_journal() -> void:
 	column.add_child(inventory_title)
 	var inventory_text := Label.new()
 	inventory_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inventory_text.text = "، ".join(PackedStringArray(GameState.inventory)) if not GameState.inventory.is_empty() else _localized("هنوز وسیله‌ای پیدا نشده", "No items collected")
+	var inventory_labels: Array[String] = []
+	for item_id in GameState.inventory:
+		inventory_labels.append(LocalizationManager.tr_key(item_id))
+	inventory_text.text = "، ".join(PackedStringArray(inventory_labels)) if not inventory_labels.is_empty() else _localized("هنوز وسیله‌ای پیدا نشده", "No items collected")
 	column.add_child(inventory_text)
 
 	var evidence_title := Label.new()
@@ -195,7 +198,10 @@ func _toggle_journal() -> void:
 	column.add_child(evidence_title)
 	var evidence_text := Label.new()
 	evidence_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	evidence_text.text = "\n".join(PackedStringArray(GameState.clues)) if not GameState.clues.is_empty() else _localized("هنوز مدرکی پیدا نشده", "No evidence collected")
+	var evidence_labels: Array[String] = []
+	for clue_id in GameState.clues:
+		evidence_labels.append(LocalizationManager.tr_key(clue_id))
+	evidence_text.text = "\n".join(PackedStringArray(evidence_labels)) if not evidence_labels.is_empty() else _localized("هنوز مدرکی پیدا نشده", "No evidence collected")
 	column.add_child(evidence_text)
 
 	var close_button := Button.new()
