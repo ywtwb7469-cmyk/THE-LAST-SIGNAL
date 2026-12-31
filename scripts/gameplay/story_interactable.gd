@@ -139,9 +139,6 @@ func _setup_imported_pickup_visual() -> void:
 		"empty_street_marker":
 			model_path = "res://assets/models/props/traffic_cone.glb"
 			visual_scale = 0.72
-		"street_call_device", "sara_project_access_terminal", "central_protocol_terminal", "final_signal_device", "final_protocol_terminal_accessed":
-			model_path = "res://assets/models/props/industrial_box.glb"
-			visual_scale = 0.68
 	if model_path.is_empty():
 		return
 	var packed_scene := load(model_path) as PackedScene
