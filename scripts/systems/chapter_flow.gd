@@ -5,6 +5,7 @@ signal mission_data_ready(missions: Array)
 signal chapter_narrative_ready(chapter_id: String, narrative: Dictionary)
 
 var chapter_data: Dictionary = {}
+var _transition_pending := false
 
 func _ready() -> void:
     load_chapters()
@@ -26,6 +27,7 @@ func load_chapters() -> bool:
     return true
 
 func open_chapter(chapter_id: String) -> bool:
+    _transition_pending = false
     for chapter in chapter_data.get("chapters", []):
         if str(chapter.get("id", "")) == chapter_id:
             GameState.set_chapter(chapter_id)
@@ -63,21 +65,32 @@ func start_next_mission() -> bool:
             break
     if current_index < 0:
         return false
-    for i in range(current_index, chapters.size()):
-        var chapter: Dictionary = chapters[i]
-        for mission in chapter.get("missions", []):
-            var mission_id := str(mission.get("id", ""))
-            if not GameState.completed_missions.has(mission_id):
-                if i != current_index:
-                    return open_chapter(str(chapter.get("id", "")))
-                var started := MissionManager.start_mission(mission_id)
-                if started and str(chapter.get("id", "")) == "truth" and mission_id == "final_choice":
-                    GameDirector.finish_final_chapter()
-                return started
-    if GameState.current_chapter == "truth":
-        GameDirector.finish_final_chapter()
+    var current_chapter: Dictionary = chapters[current_index]
+    for mission in current_chapter.get("missions", []):
+        var mission_id := str(mission.get("id", ""))
+        if not GameState.completed_missions.has(mission_id):
+            var started := MissionManager.start_mission(mission_id)
+            if started and GameState.current_chapter == "truth" and mission_id == "final_choice":
+                GameDirector.finish_final_chapter()
+            return started
+    if current_index >= chapters.size() - 1:
+        if GameState.current_chapter == "truth":
+            GameDirector.finish_final_chapter()
+            return true
+        return false
+    if _transition_pending:
         return true
-    return false
+    var next_chapter_id := str(chapters[current_index + 1].get("id", ""))
+    if next_chapter_id.is_empty():
+        return false
+    _transition_pending = true
+    CutsceneManager.outro_finished.connect(_on_chapter_outro_finished.bind(next_chapter_id), CONNECT_ONE_SHOT)
+    CutsceneManager.play_chapter_outro(GameState.current_chapter)
+    return true
+
+func _on_chapter_outro_finished(_finished_chapter_id: String, next_chapter_id: String) -> void:
+    _transition_pending = false
+    open_chapter(next_chapter_id)
 
 func get_current_narrative() -> Dictionary:
     return get_current_chapter().get("narrative", {})
