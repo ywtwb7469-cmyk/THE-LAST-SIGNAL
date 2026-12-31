@@ -465,7 +465,7 @@ func _read_chapter_narrative(path: String, chapter_id: String) -> Dictionary:
 	if str(chapter.get("opening", "")).strip_edges().is_empty():
 		return {}
 	var beats: Variant = chapter.get("beats", [])
-	if typeof(beats) != TYPE_ARRAY:
+	if typeof(beats) != TYPE_ARRAY or beats.is_empty():
 		return {}
 	for beat in beats:
 		if typeof(beat) == TYPE_ARRAY:
@@ -484,10 +484,11 @@ func _read_chapter_narrative(path: String, chapter_id: String) -> Dictionary:
 		else:
 			return {}
 	var outro: Variant = chapter.get("outro", {})
-	if typeof(outro) == TYPE_DICTIONARY and not outro.is_empty():
-		for field_name in ["title", "body", "reveal"]:
-			if str(outro.get(field_name, "")).strip_edges().is_empty():
-				return {}
+	if typeof(outro) != TYPE_DICTIONARY or outro.is_empty():
+		return {}
+	for field_name in ["title", "body", "reveal"]:
+		if str(outro.get(field_name, "")).strip_edges().is_empty():
+			return {}
 	return chapter
 
 func _render_page() -> void:
