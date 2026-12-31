@@ -61,7 +61,7 @@ scale = Vector3(0.8, 1.0, 0.55)
 position = Vector3(-2.0, 1.0, 2.0)
 
 [node name="Younes" parent="." instance=ExtResource("12_story_npc")]
-position = Vector3(7.0, 0.0, -6.0)
+position = Vector3(7.0, 0.9, -6.0)
 display_name = "YOUNES"
 dialogue_id = "younes_workshop"
 evidence_on_first_talk = "younes_met"
@@ -69,7 +69,7 @@ objective_id = "Reach Younes's workshop before dark"
 objective_ids = Array[String](["Find Younes"])
 
 [node name="Arman" parent="." instance=ExtResource("12_story_npc")]
-position = Vector3(-7.0, 0.0, -10.0)
+position = Vector3(-7.0, 0.9, -10.0)
 display_name = "ARMAN"
 dialogue_id = "arman_shelter"
 evidence_on_first_talk = "arman_met"
