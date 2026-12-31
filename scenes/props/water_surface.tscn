@@ -1,6 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Shader" path="res://shaders/water_surface.gdshader" id="1_water_shader"]
+
+[sub_resource type="PlaneMesh" id="WaterPlane"]
+size = Vector2(10, 10)
+subdivide_width = 24
+subdivide_depth = 24
 
 [sub_resource type="ShaderMaterial" id="WaterMaterial"]
 shader = ExtResource("1_water_shader")
@@ -14,5 +19,5 @@ shader_parameter/surface_roughness = 0.18
 shader_parameter/reflection_strength = 0.28
 
 [node name="WaterSurface" type="MeshInstance3D"]
-mesh = PlaneMesh.new()
+mesh = SubResource("WaterPlane")
 material_override = SubResource("WaterMaterial")
