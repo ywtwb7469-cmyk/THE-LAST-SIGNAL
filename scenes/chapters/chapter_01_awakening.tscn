@@ -143,6 +143,12 @@ position = Vector3(0, 2.0, -18.0)
 required_puzzle_id = "metro_emergency_keypad"
 objective_id = "Unlock the emergency route"
 
+[node name="FlashlightBattery_A" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(5.0, 0.45, -15.0)
+item_id = "flashlight_battery"
+clue_id = "flashlight_battery_found"
+battery_charge = 35.0
+
 [node name="SecondRadioRecording" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(3.0, 0.45, -24.0)
 item_id = "second_parham_recording"
