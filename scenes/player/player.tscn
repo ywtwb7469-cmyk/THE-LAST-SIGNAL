@@ -46,10 +46,10 @@ roughness = 0.9
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 
+script = ExtResource("1_player")
+position = Vector3(0, 1, 4)
 [node name="ProceduralAnimator" type="Node" parent="."]
 script = ExtResource("anim")
-position = Vector3(0, 1, 4)
-script = ExtResource("1_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("PlayerShape")
