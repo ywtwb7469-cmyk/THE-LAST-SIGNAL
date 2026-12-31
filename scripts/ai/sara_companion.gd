@@ -4,45 +4,71 @@ class_name SaraCompanion
 signal warning_given(message: String)
 signal secret_revealed(secret_id: String)
 
-@export var follow_distance := 2.2
+@export var follow_distance := 2.4
+@export var catchup_distance := 7.0
+@export var warning_radius := 9.0
+@export var warning_cooldown := 8.0
+
 var player: Node3D
 var follow_enabled := true
 var has_revealed_previous_meeting := false
+var _warning_timer := 0.0
 
 func _ready() -> void:
-    is_hostile = false
-    state = BrainState.IDLE
+	is_hostile = false
+	state = BrainState.IDLE
+	call_deferred("_find_player")
+
+func _find_player() -> void:
+	var found := get_tree().get_first_node_in_group("player")
+	if found is Node3D:
+		set_player(found)
 
 func set_player(target_player: Node3D) -> void:
-    player = target_player
+	player = target_player
 
 func warn_player(message: String) -> void:
-    warning_given.emit(message)
+	warning_given.emit(message)
 
 func reveal_previous_meeting() -> bool:
-    if GameState.trust_level() != "high":
-        return false
-    has_revealed_previous_meeting = true
-    secret_revealed.emit("previous_hospital_meeting")
-    GameState.add_clue("sara_previous_meeting")
-    return true
+	if GameState.trust_level() != "high":
+		return false
+	has_revealed_previous_meeting = true
+	secret_revealed.emit("previous_hospital_meeting")
+	GameState.add_clue("sara_previous_meeting")
+	return true
 
 func _physics_process(delta: float) -> void:
-    if not follow_enabled or not is_instance_valid(player):
-        super._physics_process(delta)
-        return
-    var distance := global_position.distance_to(player.global_position)
-    if distance > follow_distance:
-        var direction := player.global_position - global_position
-        direction.y = 0.0
-        direction = direction.normalized()
-        velocity.x = direction.x * walk_speed
-        velocity.z = direction.z * walk_speed
-    else:
-        velocity.x = move_toward(velocity.x, 0.0, walk_speed * 5.0 * delta)
-        velocity.z = move_toward(velocity.z, 0.0, walk_speed * 5.0 * delta)
-    if not is_on_floor():
-        velocity.y -= gravity * delta
-    else:
-        velocity.y = 0.0
-    move_and_slide()
+	_warning_timer = maxf(0.0, _warning_timer - delta)
+	if not follow_enabled or not is_instance_valid(player):
+		super._physics_process(delta)
+		return
+
+	var nearest_enemy: Node3D
+	var nearest_distance := warning_radius
+	for candidate in get_tree().get_nodes_in_group("enemies"):
+		if candidate is Node3D:
+			var distance := global_position.distance_to(candidate.global_position)
+			if distance < nearest_distance:
+				nearest_distance = distance
+				nearest_enemy = candidate
+	if nearest_enemy != null and _warning_timer <= 0.0:
+		_warning_timer = warning_cooldown
+		warn_player("Hostile movement nearby.")
+
+	var offset := player.global_position - global_position
+	offset.y = 0.0
+	var distance_to_player := offset.length()
+	if distance_to_player > follow_distance:
+		var direction := offset.normalized()
+		var speed := run_speed if distance_to_player > catchup_distance else walk_speed
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, walk_speed * 5.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, walk_speed * 5.0 * delta)
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	else:
+		velocity.y = 0.0
+	move_and_slide()
