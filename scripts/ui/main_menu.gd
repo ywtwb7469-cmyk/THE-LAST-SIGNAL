@@ -131,13 +131,25 @@ func _select_chapter(chapter_id: String, window: Window) -> void:
 func _open_settings() -> void:
     var window := Window.new()
     window.title = LocalizationManager.tr_key("settings")
-    window.size = Vector2i(360, 430)
+    window.size = Vector2i(380, 560)
     window.transient = true
     var column := VBoxContainer.new()
     column.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     column.add_theme_constant_override("separation", 8)
     column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     window.add_child(column)
+    _add_option_row(column, "graphics_quality", [["low", "low"], ["medium", "medium"], ["high", "high"]], str(SettingsManager.get_setting("graphics", "medium")), "graphics")
+    _add_option_row(column, "frame_rate", [["30", "30_fps"], ["60", "60_fps"]], str(SettingsManager.get_setting("fps_limit", 30)), "fps_limit")
+    var sensitivity_label := Label.new()
+    sensitivity_label.text = LocalizationManager.tr_key("camera_sensitivity")
+    column.add_child(sensitivity_label)
+    var sensitivity_slider := HSlider.new()
+    sensitivity_slider.min_value = 0.5
+    sensitivity_slider.max_value = 2.0
+    sensitivity_slider.step = 0.05
+    sensitivity_slider.value = float(SettingsManager.get_setting("camera_sensitivity", 1.0))
+    sensitivity_slider.value_changed.connect(_set_camera_sensitivity)
+    column.add_child(sensitivity_slider)
     var channels := [
         [AudioManager.AudioChannel.MASTER, "MASTER"],
         [AudioManager.AudioChannel.MUSIC, "MUSIC"],
@@ -164,6 +176,24 @@ func _open_settings() -> void:
     window.close_requested.connect(window.queue_free)
     add_child(window)
     window.popup_centered()
+
+func _add_option_row(parent: VBoxContainer, title_key: String, choices: Array, selected_value: String, setting_key: String) -> void:
+    var row := HBoxContainer.new()
+    var label := Label.new()
+    label.text = LocalizationManager.tr_key(title_key)
+    row.add_child(label)
+    var option := OptionButton.new()
+    var selected_index := 0
+    for index in range(choices.size()):
+        var choice: Array = choices[index]
+        option.add_item(LocalizationManager.tr_key(str(choice[1])))
+        option.set_item_metadata(index, str(choice[0]))
+        if str(choice[0]) == selected_value:
+            selected_index = index
+    option.select(selected_index)
+    option.item_selected.connect(_on_setting_option_selected.bind(option, setting_key))
+    row.add_child(option)
+    parent.add_child(row)
 
 func _on_setting_option_selected(index: int, option: OptionButton, setting_key: String) -> void:
     SettingsManager.set_setting(setting_key, str(option.get_item_metadata(index)))
