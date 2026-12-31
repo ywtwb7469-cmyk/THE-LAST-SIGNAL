@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_basic.tscn" id="9_boss"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ending_panel.tscn" id="8_ending"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sara_companion.tscn" id="11_sara"]
+[ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="12_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="13_gate"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -70,16 +72,61 @@ script = ExtResource("3_mobile_hud")
 position = Vector3(-2.2, 0.45, -2)
 item_id = "memory_key"
 clue_id = "memory_keeper_record"
+objective_id = "Find Kian's final files"
 
 [node name="StoryItem2" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0, 0.45, -4.5)
 item_id = "hidden_archive"
 clue_id = "hidden_archive"
+objective_id = "Connect Kian to Subject 03"
 
 [node name="StoryItem3" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(2.2, 0.45, -7)
 item_id = "final_signal_device"
 clue_id = "final_signal_protocol"
+
+[node name="Subject01IdentityFile" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-5.0, 0.45, -9.0)
+item_id = "subject_01_identity"
+clue_id = "subject_01_identity"
+objective_id = "Confirm Subject 01 is missing"
+
+[node name="Subject02IdentityFile" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(0.0, 0.45, -11.0)
+item_id = "subject_02_identity"
+clue_id = "subject_02_identity"
+objective_id = "Confirm Parham is reconstructed Subject 02"
+
+[node name="Subject03IdentityFile" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(5.0, 0.45, -13.0)
+item_id = "subject_03_identity"
+clue_id = "subject_03_identity"
+objective_id = "Reveal the masked man as Subject 03"
+
+[node name="SaraOldMeetingEvidence" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-5.0, 0.45, -17.0)
+item_id = "sara_old_meeting_evidence"
+clue_id = "sara_old_meeting_evidence"
+objective_id = "Recover evidence of the old meeting"
+
+[node name="SaraDestructionRequest" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(5.0, 0.45, -19.0)
+item_id = "sara_file_destruction_request"
+clue_id = "sara_file_destruction_request"
+objective_id = "Learn why Parham asked Sara to destroy his file"
+
+[node name="CentralCoreKeypad" parent="." instance=ExtResource("12_terminal")]
+position = Vector3(0.0, 0.8, -24.0)
+puzzle_id = "central_core_access"
+terminal_title = "CENTRAL CORE ACCESS"
+correct_code = "2041"
+required_item_id = "memory_key"
+clue_id = "central_core_access_granted"
+
+[node name="CentralCoreGate" parent="." instance=ExtResource("13_gate")]
+position = Vector3(0.0, 2.0, -29.0)
+required_puzzle_id = "central_core_access"
+objective_id = "Access the central core"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
