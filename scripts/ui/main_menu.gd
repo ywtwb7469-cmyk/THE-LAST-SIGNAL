@@ -78,11 +78,11 @@ func _cycle_difficulty() -> void:
 
 func _continue_game() -> void:
     if not GameDirector.continue_game(1):
-        _show_message("No saved game in slot 1.")
+        _show_message(LocalizationManager.tr_key("no_saved_game"))
 
 func _load_slot(slot: int) -> void:
     if not GameDirector.continue_game(slot):
-        _show_message("This save slot is empty or unavailable.")
+        _show_message(LocalizationManager.tr_key("empty_save_slot"))
 
 func _show_message(message: String) -> void:
     var dialog := AcceptDialog.new()
