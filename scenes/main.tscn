@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="2_mobile_hud"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="3_combat"]
 [ext_resource type="Script" path="res://scripts/gameplay/flashlight.gd" id="4_flashlight"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="5_main_menu"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -27,6 +28,9 @@ radius = 0.35
 height = 1.8
 
 [node name="Main" type="Node3D"]
+
+[node name="MainMenu" type="CanvasLayer" parent="."]
+script = ExtResource("5_main_menu")
 
 [node name="MobileHUD" type="CanvasLayer" parent="."]
 script = ExtResource("2_mobile_hud")
