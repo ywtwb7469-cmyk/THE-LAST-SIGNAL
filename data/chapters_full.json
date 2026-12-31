@@ -200,7 +200,8 @@
           "soft_amber"
         ],
         "ground": "cracked_asphalt_and_stone_debris"
-      }
+      },
+      "scene": "res://scenes/chapters/chapter_03_forgotten_city.tscn"
     },
     {
       "id": "last_signal_project",
