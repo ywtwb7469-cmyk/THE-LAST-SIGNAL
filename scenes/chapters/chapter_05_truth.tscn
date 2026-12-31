@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_basic.tscn" id="9_boss"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ending_panel.tscn" id="8_ending"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sara_companion.tscn" id="11_sara"]
+[ext_resource type="PackedScene" path="res://scenes/characters/story_npc.tscn" id="14_npc"]
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="12_terminal"]
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="13_gate"]
 
@@ -120,6 +121,14 @@ clue_id = "sara_file_destruction_request"
 objective_id = "Learn why Parham asked Sara to destroy his file"
 
 dialogue_id = "sara_destruction_detail"
+[node name="MaskedMan" parent="." instance=ExtResource("14_npc")]
+position = Vector3(4.0, 1.0, -22.0)
+display_name = "MASKED MAN"
+dialogue_id = "masked_man_response"
+evidence_on_first_talk = "subject_03_encountered"
+objective_id = "Decide how to respond to the masked man"
+masked_appearance = true
+
 [node name="CentralCoreKeypad" parent="." instance=ExtResource("12_terminal")]
 position = Vector3(0.0, 0.8, -24.0)
 puzzle_id = "central_core_access"
@@ -136,9 +145,20 @@ objective_id = "Access the central core"
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
 objective_id = "Defeat the Memory Keeper"
+clue_id = "memory_keeper_defeated"
 boss_variant = "MemoryKeeper"
 
 dialogue_id = "memory_keeper_echo"
+
+[node name="FinalProtocolTerminal" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(0.0, 0.45, -43.0)
+item_id = "final_protocol_terminal_accessed"
+clue_id = "final_protocol_terminal_opened"
+objective_id = "Resolve the project's fate"
+dialogue_id = "final_protocol_choice"
+required_clue_ids = Array[String](["memory_keeper_defeated"])
+show_final_choices_after_dialogue = true
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
 
