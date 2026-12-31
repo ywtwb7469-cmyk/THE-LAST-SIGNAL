@@ -135,6 +135,7 @@ item_id = "final_protocol_recording"
 clue_id = "final_protocol_recording"
 objective_id = "Recover the final protocol recording"
 
+dialogue_id = "kian_final_record"
 [node name="CentralProtocolDecision" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0.0, 0.45, -33.0)
 item_id = "central_protocol_terminal"
