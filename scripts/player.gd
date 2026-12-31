@@ -214,7 +214,7 @@ func _on_player_defeated() -> void:
 	column.add_child(heading)
 	var retry_button := Button.new()
 	retry_button.text = "بارگذاری آخرین ذخیره" if LocalizationManager.language_code == "fa" else "LOAD LAST SAVE"
-	retry_button.disabled = not SaveManager.slot_exists(1)
+	retry_button.disabled = SaveManager.get_latest_slot() == 0
 	retry_button.pressed.connect(_retry_last_save)
 	column.add_child(retry_button)
 	var menu_button := Button.new()
@@ -223,10 +223,11 @@ func _on_player_defeated() -> void:
 	column.add_child(menu_button)
 
 func _retry_last_save() -> void:
-	if not SaveManager.slot_exists(1):
+	var latest_slot := SaveManager.get_latest_slot()
+	if latest_slot == 0:
 		return
 	get_tree().paused = false
-	if GameDirector.continue_game(1):
+	if GameDirector.continue_game(latest_slot):
 		if is_instance_valid(_death_layer):
 			_death_layer.queue_free()
 		_death_layer = null
