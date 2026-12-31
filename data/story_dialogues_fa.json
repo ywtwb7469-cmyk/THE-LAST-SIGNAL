@@ -58,14 +58,14 @@
             "id": "sara_ask",
             "text": "از کجا اسم من را می‌دانی؟",
             "value": "ask",
-            "trust": 1,
+            "trust": 10,
             "next": "urgent"
           },
           {
             "id": "sara_follow",
             "text": "بعداً حرف می‌زنیم. باید از اینجا برویم.",
             "value": "follow",
-            "trust": 2,
+            "trust": 12,
             "next": "urgent"
           }
         ]
@@ -78,7 +78,7 @@
             "id": "sara_file",
             "text": "پرونده را نشانم بده.",
             "value": "file",
-            "trust": 1,
+            "trust": 10,
             "clue": "parham_hospital_file",
             "next": "end"
           },
@@ -86,7 +86,7 @@
             "id": "sara_explain",
             "text": "اول بگو چه چیزی را پنهان می‌کنی.",
             "value": "explain",
-            "trust": -1,
+            "trust": -8,
             "next": "end"
           }
         ]
@@ -105,7 +105,7 @@
             "id": "ask_sara_recording",
             "text": "سارا، منظورت چیست؟ این صدا را از کجا می‌شناسی؟",
             "value": "ask",
-            "trust": 1,
+            "trust": 8,
             "next": "end"
           },
           {
@@ -213,6 +213,55 @@
             "value": "honest",
             "trust": 0,
             "clue": "arman_transfer_route",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_city_talk": {
+    "id": "sara_city_talk",
+    "start": "city_question",
+    "nodes": {
+      "city_question": {
+        "speaker": "سارا",
+        "text": "باید زودتر به تو می‌گفتم. قبل از بیمارستان از من خواستی یک پرونده را پنهان نگه دارم. می‌ترسیدم اگر حقیقت را بگویم دیگر به من اعتماد نکنی.",
+        "choices": [
+          {
+            "id": "sara_city_trust",
+            "text": "حرفت را باور می‌کنم. هرچه یادت هست بگو.",
+            "value": "believe",
+            "trust": 12,
+            "clue": "sara_hidden_file_confession",
+            "next": "city_answer"
+          },
+          {
+            "id": "sara_city_doubt",
+            "text": "مدام چیزی را پنهان می‌کنی. مدرک می‌خواهم.",
+            "value": "proof",
+            "trust": 0,
+            "clue": "sara_hidden_file_confession",
+            "next": "city_answer"
+          }
+        ]
+      },
+      "city_answer": {
+        "speaker": "سارا",
+        "text": "گفتی آن پرونده می‌تواند روند بازسازی را افشا کند. همچنین گفتی کسی که برای پیدا کردنش می‌آید، شاید پرهام اصلی نباشد.",
+        "choices": [
+          {
+            "id": "sara_city_promise",
+            "text": "قبل از قضاوت به حرفت گوش می‌دهم.",
+            "value": "listen",
+            "trust": 10,
+            "clue": "sara_previous_meeting",
+            "next": "end"
+          },
+          {
+            "id": "sara_city_distance",
+            "text": "برای اعتماد کردن به زمان نیاز دارم.",
+            "value": "distance",
+            "trust": -8,
             "next": "end"
           }
         ]
