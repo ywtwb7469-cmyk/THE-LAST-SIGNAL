@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -13,6 +13,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="11_terminal"]
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="12_water"]
+[ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -92,6 +93,20 @@ objective_id = "Recover recording SUBJECT: P-2041"
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
 objective_id = "Evade the Watcher's attack patterns"
+
+
+[node name="MetroFusePickup" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-3.0, 0.45, -3.0)
+item_id = "metro_fuse"
+clue_id = "metro_fuse_found"
+
+[node name="MetroPowerSwitch" parent="." instance=ExtResource("13_power")]
+position = Vector3(-4.0, 0.8, -11.0)
+switch_id = "metro_emergency_power"
+required_item_id = "metro_fuse"
+objective_id = "Restore emergency power"
+clue_id = "metro_emergency_power_restored"
+switch_title = "METRO EMERGENCY POWER"
 
 [node name="EmergencyKeypad" parent="." instance=ExtResource("11_terminal")]
 position = Vector3(4.0, 0.8, -9.0)
