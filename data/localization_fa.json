@@ -208,5 +208,11 @@
   "research_security_access": "دسترسی امنیتی تحقیقات",
   "memory_keeper_record": "پرونده نگهبان حافظه",
   "final_signal_protocol": "پروتکل سیگنال نهایی",
-  "central_core_access_granted": "دسترسی هسته مرکزی تأیید شد"
+  "central_core_access_granted": "دسترسی هسته مرکزی تأیید شد",
+  "main_menu": "منوی اصلی",
+  "no_saved_game": "در خانه ذخیره ۱ بازی‌ای وجود ندارد.",
+  "empty_save_slot": "این خانه ذخیره خالی یا در دسترس نیست.",
+  "sneaking": "در حالت مخفی‌کاری",
+  "moving_normally": "حرکت عادی",
+  "mission_complete": "مأموریت کامل شد"
 }
