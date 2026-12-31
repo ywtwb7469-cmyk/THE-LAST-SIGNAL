@@ -15,7 +15,6 @@
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="12_water"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="14_gate"]
-[ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
