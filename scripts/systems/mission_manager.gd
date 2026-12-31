@@ -13,6 +13,7 @@ func register_mission(mission: Dictionary) -> void:
         return
     var normalized := mission.duplicate(true)
     var normalized_objectives: Array = []
+    var mission_already_completed := GameState.completed_missions.has(mission_id)
     for item in mission.get("objectives", []):
         if typeof(item) == TYPE_DICTIONARY:
             normalized_objectives.append(item.duplicate(true))
@@ -20,7 +21,7 @@ func register_mission(mission: Dictionary) -> void:
             normalized_objectives.append({"id": str(item), "title": str(item), "completed": false})
     for objective in normalized_objectives:
         var objective_id := str(objective.get("id", ""))
-        if GameState.completed_objectives.has(objective_id):
+        if mission_already_completed or GameState.completed_objectives.has(objective_id):
             objective["completed"] = true
     normalized["objectives"] = normalized_objectives
     normalized["status"] = str(normalized.get("status", "locked"))
