@@ -13,6 +13,7 @@ var player: Node3D
 var follow_enabled := true
 var has_revealed_previous_meeting := false
 var _warning_timer := 0.0
+var _mobile_hud: Node
 
 func _ready() -> void:
 	is_hostile = false
@@ -23,6 +24,10 @@ func _find_player() -> void:
 	var found := get_tree().get_first_node_in_group("player")
 	if found is Node3D:
 		set_player(found)
+	var hud := get_tree().get_first_node_in_group("mobile_hud")
+	if hud != null and hud.has_method("show_notice"):
+		_mobile_hud = hud
+		warning_given.connect(_mobile_hud.show_notice)
 
 func set_player(target_player: Node3D) -> void:
 	player = target_player
@@ -64,6 +69,8 @@ func _physics_process(delta: float) -> void:
 		var speed := run_speed if distance_to_player > catchup_distance else walk_speed
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
+		if direction.length_squared() > 0.001:
+			look_at(global_position + direction, Vector3.UP)
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, walk_speed * 5.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, walk_speed * 5.0 * delta)
