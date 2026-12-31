@@ -6,6 +6,7 @@ var definitions: Dictionary = {}
 
 func _ready() -> void:
 	_load_definitions()
+	_load_unlocked()
 	GameState.mission_completed.connect(_on_mission_completed)
 	GameState.clue_added.connect(_on_clue_added)
 	GameState.trust_changed.connect(_on_trust_changed)
@@ -27,6 +28,7 @@ func unlock(achievement_id: String) -> void:
 	if GameState.achievements.has(achievement_id) or not definitions.has(achievement_id):
 		return
 	GameState.achievements.append(achievement_id)
+	_save_unlocked()
 	achievement_unlocked.emit(achievement_id)
 	var item: Dictionary = definitions[achievement_id]
 	var title := str(item.get("title_fa", achievement_id)) if LocalizationManager.language_code == "fa" else str(item.get("title_en", achievement_id))
@@ -75,3 +77,21 @@ func refresh_from_state() -> void:
 		unlock("sara_trust")
 	if not GameState.ending_id.is_empty():
 		unlock("ending_reached")
+
+func _load_unlocked() -> void:
+	var path := "user://achievements.json"
+	if not FileAccess.file_exists(path):
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_ARRAY:
+		return
+	for achievement_id in parsed:
+		var key := str(achievement_id)
+		if not GameState.achievements.has(key):
+			GameState.achievements.append(key)
+
+func _save_unlocked() -> void:
+	var file := FileAccess.open("user://achievements.json", FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify(GameState.achievements))
