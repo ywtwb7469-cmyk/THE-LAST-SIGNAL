@@ -6,6 +6,11 @@ signal puzzle_failed(puzzle_id: String)
 var puzzle_states: Dictionary = {}
 
 func register_puzzle(puzzle_id: String, expected_code: String, required_items: Array = []) -> void:
+    puzzle_id = puzzle_id.strip_edges()
+    expected_code = expected_code.strip_edges()
+    if puzzle_id.is_empty() or expected_code.is_empty():
+        push_warning("Ignored puzzle with an empty ID or code.")
+        return
     var was_solved := GameState.completed_puzzles.has(puzzle_id)
     if puzzle_states.has(puzzle_id):
         was_solved = was_solved or bool(puzzle_states[puzzle_id].get("solved", false))
@@ -17,14 +22,16 @@ func register_puzzle(puzzle_id: String, expected_code: String, required_items: A
     }
 
 func submit_code(puzzle_id: String, entered_code: String) -> bool:
-    if not puzzle_states.has(puzzle_id):
+    puzzle_id = puzzle_id.strip_edges()
+    entered_code = entered_code.strip_edges()
+    if puzzle_id.is_empty() or entered_code.is_empty() or not puzzle_states.has(puzzle_id):
         return false
     var puzzle: Dictionary = puzzle_states[puzzle_id]
     if puzzle.solved:
         return true
     puzzle.attempts += 1
     for item_id in puzzle.required_items:
-        if not GameState.has_item(str(item_id)):
+        if not GameState.has_item(str(item_id).strip_edges()):
             puzzle_failed.emit(puzzle_id)
             return false
     if entered_code == str(puzzle.code):
