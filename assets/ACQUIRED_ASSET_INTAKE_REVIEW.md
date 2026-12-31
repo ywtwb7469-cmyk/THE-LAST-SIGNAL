@@ -87,3 +87,15 @@ Decision: useful as a lightweight non-human enemy animation/import pipeline cand
 ## 6. Transfer limitation
 
 The available GitHub write route can commit UTF-8 text files, but no verified binary transfer route is currently available through the connected repository tools. Therefore this report is documentation only; it does not claim that the GLB or ZIP assets were uploaded to GitHub or integrated into the game.
+
+
+## 7. Source and license verification
+
+The source pages were checked on 31 December 2026:
+
+- Abandoned Factory Building: https://mint.gg/free-3d-models/abandoned-factory-building — the page identifies this model as CC0 1.0 Universal and states that commercial use, modification and redistribution are permitted without attribution.
+- Abandoned Warehouse Building: https://mint.gg/free-3d-models/abandoned-warehouse-building — the page identifies this model as CC0 1.0 Universal and states that commercial use, modification and redistribution are permitted without attribution.
+- Industrial Metal Warehouse: https://mint.gg/free-3d-models/industrial-metal-warehouse — the page identifies this model as CC0 1.0 Universal and states that commercial use, modification and redistribution are permitted without attribution.
+- Gobkit Free Minions: https://gobkit.itch.io/gobkit-free-minions — the source page identifies the pack as CC0 1.0; the included ZIP also contains a LICENSE.txt with CC0 terms.
+
+This verifies the published source-page license statements for these exact asset names. Keep the source URLs and the original included Gobkit license file with the project records. This license check does not change the integration status: the binaries are still not committed or imported into Godot, and their visual/technical suitability remains unapproved.
