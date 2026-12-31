@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="3_mobile_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="4_dialogue_panel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="6_game_hud"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_basic.tscn" id="5_enemy"]
 
 [sub_resource type="Environment" id="Environment_city"]
@@ -37,6 +38,8 @@ script = ExtResource("1_weather")
 
 [node name="MobileHUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_mobile_hud")
+
+[node name="GameHUD" parent="." instance=ExtResource("6_game_hud")]
 
 [node name="DialoguePanel" parent="." instance=ExtResource("4_dialogue_panel")]
 
