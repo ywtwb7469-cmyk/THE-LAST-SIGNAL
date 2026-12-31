@@ -3,10 +3,12 @@ extends CanvasLayer
 var _buttons: Dictionary = {}
 var _title_label: Label
 var _language_button: Button
+var _difficulty_button: Button
 
 func _ready() -> void:
     layer = 30
     LocalizationManager.language_changed.connect(_refresh_language)
+    GameState.difficulty = str(SettingsManager.get_setting("difficulty", GameState.difficulty))
     _build_menu()
     _refresh_language(LocalizationManager.language_code)
 
@@ -39,6 +41,7 @@ func _build_menu() -> void:
     _buttons["slot2"] = _add_button(layout, "LOAD SLOT 2", func(): _load_slot(2))
     _buttons["slot3"] = _add_button(layout, "LOAD SLOT 3", func(): _load_slot(3))
     _language_button = _add_button(layout, "LANGUAGE", _toggle_language)
+    _difficulty_button = _add_button(layout, "DIFFICULTY", _cycle_difficulty)
 
 func _add_button(parent: VBoxContainer, label: String, action: Callable) -> Button:
     var button := Button.new()
@@ -59,10 +62,19 @@ func _refresh_language(_code: String) -> void:
         _buttons["slot3"].text = "ذخیره ۳" if LocalizationManager.language_code == "fa" else "LOAD SLOT 3"
     if _language_button:
         _language_button.text = "English" if LocalizationManager.language_code == "fa" else "فارسی"
+    if _difficulty_button:
+        _difficulty_button.text = LocalizationManager.tr_key("difficulty") + ": " + LocalizationManager.tr_key(GameState.difficulty)
 
 func _toggle_language() -> void:
     var next_code := "en" if LocalizationManager.language_code == "fa" else "fa"
     LocalizationManager.set_language(next_code)
+
+func _cycle_difficulty() -> void:
+    var levels := ["story", "normal", "hard"]
+    var index := levels.find(GameState.difficulty)
+    GameState.difficulty = levels[(index + 1) % levels.size()]
+    SettingsManager.set_setting("difficulty", GameState.difficulty)
+    _refresh_language(LocalizationManager.language_code)
 
 func _continue_game() -> void:
     if not GameDirector.continue_game(1):
