@@ -13,6 +13,7 @@ var state: BrainState = BrainState.IDLE
 var target: Node3D
 var last_known_position := Vector3.ZERO
 var gravity := 18.0
+var _animation_clock := 0.0
 
 func hear_noise(world_position: Vector3, strength: float = 1.0) -> void:
     if global_position.distance_to(world_position) <= hearing_range * strength:
@@ -54,6 +55,28 @@ func _physics_process(delta: float) -> void:
                 velocity.x = away.x * run_speed
                 velocity.z = away.z * run_speed
     move_and_slide()
+    _animate_character(delta)
+
+func _animate_character(delta: float) -> void:
+    var speed := Vector2(velocity.x, velocity.z).length()
+    var swing := 0.0
+    if speed > 0.15:
+        _animation_clock += delta * speed * 2.4
+        swing = sin(_animation_clock) * 0.42
+    else:
+        _animation_clock = lerpf(_animation_clock, 0.0, delta * 3.5)
+    var left_leg := get_node_or_null("LeftLeg") as Node3D
+    var right_leg := get_node_or_null("RightLeg") as Node3D
+    var left_arm := get_node_or_null("LeftArm") as Node3D
+    var right_arm := get_node_or_null("RightArm") as Node3D
+    if left_leg != null:
+        left_leg.rotation.x = swing
+    if right_leg != null:
+        right_leg.rotation.x = -swing
+    if left_arm != null:
+        left_arm.rotation.x = -swing * 0.72
+    if right_arm != null:
+        right_arm.rotation.x = swing * 0.72
 
 func _move_toward_point(point: Vector3, speed: float, delta: float) -> void:
     var direction := point - global_position
