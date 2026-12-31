@@ -1,0 +1,16 @@
+{
+  "endings": [
+    {"id":"freedom","title":"Freedom","secret":false,"condition":"Default resolution; Parham stops the core and chooses an independent life. Sara takes her own path."},
+    {"id":"reset","title":"The Reset","secret":false,"condition":"Activate the reconstruction protocol. The cycle begins again."},
+    {"id":"last_copy","title":"The Last Copy","secret":false,"condition":"Accept the reconstructed identity and choose to build a new self."},
+    {"id":"two_survivors","title":"Two Survivors","secret":false,"condition":"High Sara trust and cooperation choices. They escape together; Sara later chooses an independent life."},
+    {"id":"subject_three","title":"Subject Three","secret":false,"condition":"Choose an alliance with the masked man, Subject 03."},
+    {"id":"silence","title":"The Silence","secret":false,"condition":"Cut the center communications. The original subject remains unknown."},
+    {"id":"last_signal","title":"The Last Signal","secret":true,"condition":"Collect hidden evidence in all five chapters and unlock the hidden archive. Post-credits radio: The project is not over."}
+  ],
+  "identity": {
+    "subject_01":"ORIGINAL SUBJECT, MISSING",
+    "subject_02":"PARHAM, ACTIVE, RECONSTRUCTED COPY",
+    "subject_03":"MASKED MAN, UNKNOWN/ACTIVE"
+  }
+}
