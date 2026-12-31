@@ -88,6 +88,7 @@ clue_id = "subject_p2041"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
+objective_id = "Evade the Watcher attack patterns"
 
 [node name="EmergencyKeypad" parent="." instance=ExtResource("11_terminal")]
 position = Vector3(4.0, 0.8, -9.0)
