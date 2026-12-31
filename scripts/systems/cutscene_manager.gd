@@ -15,6 +15,7 @@ var _next_button: Button
 var _signal_accent: ColorRect
 var _cinematic_top_bar: ColorRect
 var _cinematic_bottom_bar: ColorRect
+var _scene_art: Control
 var _generation := 0
 var _was_paused := false
 var _pages: Array = []
@@ -65,6 +66,12 @@ func _build_intro_ui() -> void:
 	backdrop.color = Color(0.008, 0.015, 0.028, 0.97)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(backdrop)
+
+	_scene_art = Control.new()
+	_scene_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_scene_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_scene_art)
+	_build_chapter_silhouette(_active_chapter_id)
 
 	_cinematic_top_bar = ColorRect.new()
 	_cinematic_top_bar.color = Color(0.002, 0.004, 0.008, 1.0)
@@ -193,6 +200,54 @@ func _build_intro_ui() -> void:
 	skip_button.text = "رد شدن" if LocalizationManager.language_code == "fa" else "SKIP"
 	skip_button.pressed.connect(_finish.bind(_generation))
 	_root.add_child(skip_button)
+
+func _add_scene_shape(anchor_left: float, anchor_top: float, anchor_right: float, anchor_bottom: float, color: Color) -> ColorRect:
+	var shape := ColorRect.new()
+	shape.anchor_left = anchor_left
+	shape.anchor_top = anchor_top
+	shape.anchor_right = anchor_right
+	shape.anchor_bottom = anchor_bottom
+	shape.color = color
+	shape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_scene_art.add_child(shape)
+	return shape
+
+func _build_chapter_silhouette(chapter_id: String) -> void:
+	if not is_instance_valid(_scene_art):
+		return
+	var shadow := Color(0.015, 0.025, 0.04, 0.62)
+	var mid := Color(0.045, 0.07, 0.095, 0.48)
+	var glow := Color(0.28, 0.38, 0.5, 0.12)
+	match chapter_id:
+		"awakening":
+			_add_scene_shape(0.0, 0.34, 0.16, 0.9, shadow)
+			_add_scene_shape(0.84, 0.28, 1.0, 0.9, shadow)
+			_add_scene_shape(0.16, 0.78, 0.84, 0.81, mid)
+			_add_scene_shape(0.2, 0.29, 0.8, 0.295, glow)
+		"silent_hospital":
+			_add_scene_shape(0.08, 0.28, 0.92, 0.32, mid)
+			_add_scene_shape(0.18, 0.32, 0.22, 0.78, shadow)
+			_add_scene_shape(0.78, 0.32, 0.82, 0.78, shadow)
+			_add_scene_shape(0.47, 0.28, 0.53, 0.48, glow)
+		"forgotten_city":
+			_add_scene_shape(0.08, 0.53, 0.2, 0.82, shadow)
+			_add_scene_shape(0.24, 0.42, 0.36, 0.82, mid)
+			_add_scene_shape(0.66, 0.48, 0.78, 0.82, shadow)
+			_add_scene_shape(0.44, 0.24, 0.56, 0.82, glow)
+		"last_signal_project":
+			for x in [0.12, 0.28, 0.72, 0.88]:
+				_add_scene_shape(x, 0.24, x + 0.025, 0.86, shadow)
+			_add_scene_shape(0.2, 0.38, 0.8, 0.4, glow)
+		"truth":
+			_add_scene_shape(0.1, 0.28, 0.14, 0.86, shadow)
+			_add_scene_shape(0.86, 0.28, 0.9, 0.86, shadow)
+			_add_scene_shape(0.3, 0.26, 0.7, 0.28, glow)
+			_add_scene_shape(0.39, 0.72, 0.61, 0.74, mid)
+	var drift := create_tween()
+	drift.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	drift.set_loops()
+	drift.tween_property(_scene_art, "position:x", 7.0, 4.0)
+	drift.tween_property(_scene_art, "position:x", -7.0, 4.0)
 
 func _apply_chapter_palette(chapter_id: String) -> void:
 	if not is_instance_valid(_signal_accent):
