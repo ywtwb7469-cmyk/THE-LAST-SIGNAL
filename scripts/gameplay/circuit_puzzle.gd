@@ -53,6 +53,7 @@ func _open_panel() -> void:
     panel.custom_minimum_size = Vector2(320, 340)
     center.add_child(panel)
     var column := VBoxContainer.new()
+	column.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     column.add_theme_constant_override("separation", 12)
     panel.add_child(column)
     var title := Label.new()
