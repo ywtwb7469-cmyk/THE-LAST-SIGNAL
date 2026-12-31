@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/sara_companion.gd" id="1_sara"]
 
@@ -6,9 +6,41 @@
 radius = 0.36
 height = 1.72
 
-[sub_resource type="CapsuleMesh" id="SaraMesh"]
-radius = 0.36
-height = 1.72
+[sub_resource type="CapsuleMesh" id="SaraTorso"]
+radius = 0.28
+height = 0.82
+
+[sub_resource type="SphereMesh" id="SaraHead"]
+radius = 0.21
+height = 0.42
+
+[sub_resource type="SphereMesh" id="SaraHair"]
+radius = 0.225
+height = 0.25
+
+[sub_resource type="CapsuleMesh" id="SaraArm"]
+radius = 0.115
+height = 0.68
+
+[sub_resource type="CapsuleMesh" id="SaraLeg"]
+radius = 0.13
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="SaraJacket"]
+albedo_color = Color(0.10, 0.18, 0.22, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="SaraPants"]
+albedo_color = Color(0.055, 0.07, 0.09, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="SaraSkin"]
+albedo_color = Color(0.58, 0.40, 0.31, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="SaraHairMaterial"]
+albedo_color = Color(0.035, 0.025, 0.025, 1)
+roughness = 0.92
 
 [node name="SaraCompanion" type="CharacterBody3D" groups=["companions"]]
 script = ExtResource("1_sara")
@@ -21,5 +53,39 @@ is_hostile = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SaraShape")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("SaraMesh")
+[node name="Torso" type="MeshInstance3D" parent="."]
+mesh = SubResource("SaraTorso")
+material_override = SubResource("SaraJacket")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.62, 0)
+mesh = SubResource("SaraHead")
+material_override = SubResource("SaraSkin")
+
+[node name="Hair" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.79, 0.015)
+scale = Vector3(1.05, 0.65, 1.05)
+mesh = SubResource("SaraHair")
+material_override = SubResource("SaraHairMaterial")
+
+[node name="LeftArm" type="MeshInstance3D" parent="."]
+position = Vector3(-0.34, 0.02, 0)
+rotation_degrees = Vector3(0, 0, -7)
+mesh = SubResource("SaraArm")
+material_override = SubResource("SaraJacket")
+
+[node name="RightArm" type="MeshInstance3D" parent="."]
+position = Vector3(0.34, 0.02, 0)
+rotation_degrees = Vector3(0, 0, 7)
+mesh = SubResource("SaraArm")
+material_override = SubResource("SaraJacket")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.13, -0.55, 0)
+mesh = SubResource("SaraLeg")
+material_override = SubResource("SaraPants")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.13, -0.55, 0)
+mesh = SubResource("SaraLeg")
+material_override = SubResource("SaraPants")
