@@ -85,17 +85,23 @@ func has_all_chapter_evidence() -> bool:
 func choose_ending() -> String:
     if has_all_chapter_evidence() and clues.has("hidden_archive"):
         return "last_signal"
-    if choices.get("masked_alliance", false):
+    if _choice_enabled("masked_alliance"):
         return "subject_three"
-    if sara_trust >= 75 and choices.get("sara_cooperation", false):
+    if sara_trust >= 75 and _choice_enabled("sara_cooperation"):
         return "two_survivors"
-    if choices.get("activate_reset", false):
+    if _choice_enabled("activate_reset"):
         return "reset"
-    if choices.get("accept_identity", false):
+    if _choice_enabled("accept_identity"):
         return "last_copy"
-    if choices.get("cut_signal", false):
+    if _choice_enabled("cut_signal"):
         return "silence"
     return "freedom"
+
+func _choice_enabled(choice_id: String) -> bool:
+    var value = choices.get(choice_id, false)
+    if typeof(value) == TYPE_BOOL:
+        return value
+    return str(value).to_lower() in ["true", "yes", "1", "join", "cooperate", "accept"]
 
 func to_dictionary() -> Dictionary:
     return {
