@@ -2,9 +2,9 @@ extends Node3D
 ## Runtime-built, low-poly chapter architecture. All geometry is local and offline.
 @export_enum("Metro", "Hospital", "City", "Research", "MemoryCore") var chapter_style: int = 0
 
-var _solid_material: StandardMaterial3D
-var _trim_material: StandardMaterial3D
-var _floor_material: StandardMaterial3D
+var _solid_material: Material
+var _trim_material: Material
+var _floor_material: Material
 var _warning_material: StandardMaterial3D
 var _accent_material: StandardMaterial3D
 
@@ -23,23 +23,20 @@ func _ready() -> void:
 	_build_lighting()
 
 func _setup_materials() -> void:
-	_solid_material = StandardMaterial3D.new()
-	_solid_material.albedo_color = _wall_color()
-	_solid_material.roughness = 0.94
-	_trim_material = StandardMaterial3D.new()
-	_trim_material.albedo_color = Color(0.055, 0.075, 0.105)
-	_trim_material.metallic = 0.55
-	_trim_material.roughness = 0.48
-	_floor_material = StandardMaterial3D.new()
-	_floor_material.albedo_color = _floor_color()
-	_floor_material.roughness = 0.88
-	if chapter_style == 0:
-		_floor_material.roughness = 0.28
-		_floor_material.metallic = 0.08
-	elif chapter_style == 1:
-		_floor_material.roughness = 0.48
-	elif chapter_style >= 3:
-		_floor_material.roughness = 0.62
+	var wall := _wall_color()
+	var floor := _floor_color()
+	var trim := Color(0.055, 0.075, 0.105)
+	_solid_material = _make_surface_material(wall, wall.darkened(0.32), 0.94, 0.04, 0)
+	var floor_kind := 0
+	if chapter_style == 1:
+		floor_kind = 1
+	elif chapter_style == 2:
+		floor_kind = 2
+	elif chapter_style == 3:
+		floor_kind = 3
+	_floor_material = _make_surface_material(floor, floor.darkened(0.28), 0.86 if chapter_style != 0 else 0.34, 0.08, floor_kind)
+	_trim_material = _make_surface_material(trim, trim.lightened(0.28), 0.48, 0.55, 3)
+
 	_warning_material = StandardMaterial3D.new()
 	_warning_material.albedo_color = Color(0.42, 0.055, 0.035)
 	_warning_material.emission_enabled = true
@@ -51,6 +48,18 @@ func _setup_materials() -> void:
 	_accent_material.albedo_color = _accent_color()
 	_accent_material.emission = _accent_color()
 	_accent_material.emission_energy_multiplier = 0.8
+
+func _make_surface_material(base: Color, detail: Color, roughness: float, metallic: float, kind: int) -> ShaderMaterial:
+	var shader_material := ShaderMaterial.new()
+	shader_material.shader = load("res://shaders/chapter_surface.gdshader") as Shader
+	shader_material.set_shader_parameter("base_color", base)
+	shader_material.set_shader_parameter("detail_color", detail)
+	shader_material.set_shader_parameter("pattern_scale", 0.32 if kind != 2 else 0.72)
+	shader_material.set_shader_parameter("noise_strength", 0.18 if kind == 0 else 0.12)
+	shader_material.set_shader_parameter("surface_roughness", roughness)
+	shader_material.set_shader_parameter("surface_metallic", metallic)
+	shader_material.set_shader_parameter("surface_kind", kind)
+	return shader_material
 
 func _wall_color() -> Color:
 	match chapter_style:
