@@ -158,6 +158,9 @@ func _setup_imported_pickup_visual() -> void:
 
 
 func _create_broken_phone_visual() -> void:
+	var placeholder := get_node_or_null("MeshInstance3D") as MeshInstance3D
+	if placeholder != null:
+		placeholder.visible = false
 	var phone := Node3D.new()
 	phone.name = "BrokenPhoneVisual"
 	phone.rotation_degrees = Vector3(-8.0, 0.0, -12.0)
