@@ -84,6 +84,15 @@ script = ExtResource("3_mobile_hud")
 
 [node name="EnemyEncounter" parent="." instance=ExtResource("5_enemy")]
 position = Vector3(2.5, 1, -12)
+enemy_variant = "Infected"
+
+[node name="SecuritySentinel" parent="." instance=ExtResource("5_enemy")]
+position = Vector3(-3.0, 1.0, -45.0)
+enemy_variant = "SecuritySentinel"
+
+[node name="Hunter" parent="." instance=ExtResource("5_enemy")]
+position = Vector3(5.0, 1.0, -58.0)
+enemy_variant = "Hunter"
 
 [node name="StoryItem1" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-2.2, 0.45, -2)
