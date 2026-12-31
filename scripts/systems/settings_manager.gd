@@ -1,6 +1,11 @@
 extends Node
 
 const SETTINGS_PATH := "user://settings.cfg"
+const VALID_LANGUAGES := ["en", "fa"]
+const VALID_DIFFICULTIES := ["story", "normal", "hard"]
+const VALID_GRAPHICS := ["low", "medium", "high"]
+const VALID_FPS_LIMITS := [30, 60]
+
 var settings := {
     "language": "en",
     "difficulty": "normal",
@@ -19,11 +24,37 @@ func _ready() -> void:
     load_settings()
 
 func set_setting(key: String, value: Variant) -> void:
-    settings[key] = value
+    if not settings.has(key):
+        push_warning("Ignored unknown setting: " + key)
+        return
+    settings[key] = _normalize_setting(key, value)
     save_settings()
 
 func get_setting(key: String, fallback: Variant = null) -> Variant:
     return settings.get(key, fallback)
+
+func _normalize_setting(key: String, value: Variant) -> Variant:
+    match key:
+        "language":
+            var language := str(value).to_lower()
+            return language if VALID_LANGUAGES.has(language) else "en"
+        "difficulty":
+            var difficulty := str(value).to_lower()
+            return difficulty if VALID_DIFFICULTIES.has(difficulty) else "normal"
+        "graphics":
+            var graphics := str(value).to_lower()
+            return graphics if VALID_GRAPHICS.has(graphics) else "medium"
+        "fps_limit":
+            var fps := int(value)
+            return fps if VALID_FPS_LIMITS.has(fps) else 30
+        "subtitles":
+            return bool(value)
+        "camera_sensitivity":
+            return clampf(float(value), 0.25, 2.5)
+        "master_volume", "music_volume", "sfx_volume", "dialogue_volume", "ambience_volume":
+            return clampf(float(value), 0.0, 1.0)
+        _:
+            return settings[key]
 
 func save_settings() -> void:
     var config := ConfigFile.new()
@@ -31,11 +62,12 @@ func save_settings() -> void:
         config.set_value("game", key, settings[key])
     var err := config.save(SETTINGS_PATH)
     if err != OK:
-        push_warning("Could not save settings.")
+        push_warning("Could not save settings. Error: %s" % err)
 
 func load_settings() -> void:
     var config := ConfigFile.new()
     if config.load(SETTINGS_PATH) != OK:
         return
     for key in settings:
-        settings[key] = config.get_value("game", key, settings[key])
+        var loaded_value: Variant = config.get_value("game", key, settings[key])
+        settings[key] = _normalize_setting(key, loaded_value)
