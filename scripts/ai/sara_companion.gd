@@ -5,14 +5,13 @@ signal warning_given(message: String)
 signal secret_revealed(secret_id: String)
 
 @export var follow_distance := 2.2
-@export var help_radius := 8.0
 var player: Node3D
 var follow_enabled := true
 var has_revealed_previous_meeting := false
 
 func _ready() -> void:
     is_hostile = false
-    state = BrainState.FOLLOW if BrainState.has("FOLLOW") else BrainState.IDLE
+    state = BrainState.IDLE
 
 func set_player(target_player: Node3D) -> void:
     player = target_player
