@@ -28,7 +28,7 @@ func play_at_player(stream: AudioStream, world_position: Vector3, channel: Audio
     player.play()
     return player
 
-func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO) -> void:
+func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale: float = 1.0) -> void:
     var frequency := 440.0
     var duration := 0.12
     var volume := 0.18
@@ -71,7 +71,7 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO) -> void:
             volume = 0.2
         _:
             frequency = 440.0
-    var stream := _make_tone(frequency, duration, volume, kind == "shot" or kind == "damage")
+    var stream := _make_tone(frequency, duration, volume * clampf(volume_scale, 0.0, 1.0), kind == "shot" or kind == "damage")
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
     player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.SFX) * get_channel_volume(AudioChannel.MASTER)))
