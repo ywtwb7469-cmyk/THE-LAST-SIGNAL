@@ -133,7 +133,9 @@ func _toggle_journal() -> void:
 	if is_instance_valid(_journal_overlay):
 		_journal_overlay.queue_free()
 		_journal_overlay = null
+		get_tree().paused = false
 		return
+	get_tree().paused = true
 	_journal_overlay = Control.new()
 	_journal_overlay.name = "JournalOverlay"
 	_journal_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -220,7 +222,9 @@ func _toggle_map() -> void:
 	if is_instance_valid(_map_overlay):
 		_map_overlay.queue_free()
 		_map_overlay = null
+		get_tree().paused = false
 		return
+	get_tree().paused = true
 	_map_overlay = Control.new()
 	_map_overlay.name = "ChapterMapOverlay"
 	_map_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -249,6 +253,8 @@ func _toggle_map() -> void:
 	column.add_child(close_button)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_instance_valid(_journal_overlay) or is_instance_valid(_map_overlay):
+		return
 	var viewport_size := get_viewport().get_visible_rect().size
 	if event is InputEventScreenTouch:
 		if event.pressed:
