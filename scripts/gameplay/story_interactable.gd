@@ -112,6 +112,9 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 	_try_complete_objective()
 
 func _setup_imported_pickup_visual() -> void:
+	if item_id == "broken_phone":
+		_create_broken_phone_visual()
+		return
 	var model_path := ""
 	var visual_scale := 0.62
 	match item_id:
@@ -152,3 +155,53 @@ func _setup_imported_pickup_visual() -> void:
 	visual.name = "ImportedPickupVisual"
 	visual.scale = Vector3.ONE * visual_scale
 	add_child(visual)
+
+
+func _create_broken_phone_visual() -> void:
+	var phone := Node3D.new()
+	phone.name = "BrokenPhoneVisual"
+	phone.rotation_degrees = Vector3(-8.0, 0.0, -12.0)
+	add_child(phone)
+	var body_material := StandardMaterial3D.new()
+	body_material.albedo_color = Color(0.055, 0.065, 0.08)
+	body_material.metallic = 0.42
+	body_material.roughness = 0.58
+	var screen_material := StandardMaterial3D.new()
+	screen_material.albedo_color = Color(0.012, 0.025, 0.035)
+	screen_material.metallic = 0.18
+	screen_material.roughness = 0.32
+	var glass_material := StandardMaterial3D.new()
+	glass_material.albedo_color = Color(0.20, 0.055, 0.045)
+	glass_material.emission_enabled = true
+	glass_material.emission = Color(0.12, 0.018, 0.012)
+	glass_material.emission_energy_multiplier = 0.35
+	var body := MeshInstance3D.new()
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(0.15, 0.022, 0.28)
+	body.mesh = body_mesh
+	body.material_override = body_material
+	phone.add_child(body)
+	var screen := MeshInstance3D.new()
+	var screen_mesh := BoxMesh.new()
+	screen_mesh.size = Vector3(0.125, 0.003, 0.235)
+	screen.mesh = screen_mesh
+	screen.position.y = 0.0125
+	screen.material_override = screen_material
+	phone.add_child(screen)
+	var crack := MeshInstance3D.new()
+	var crack_mesh := BoxMesh.new()
+	crack_mesh.size = Vector3(0.003, 0.002, 0.085)
+	crack.mesh = crack_mesh
+	crack.position = Vector3(0.025, 0.0145, -0.035)
+	crack.rotation.y = 0.52
+	crack.material_override = glass_material
+	phone.add_child(crack)
+	var crack_branch := MeshInstance3D.new()
+	var branch_mesh := BoxMesh.new()
+	branch_mesh.size = Vector3(0.003, 0.002, 0.052)
+	crack_branch.mesh = branch_mesh
+	crack_branch.position = Vector3(0.002, 0.0145, -0.002)
+	crack_branch.rotation.y = -0.72
+	crack_branch.material_override = glass_material
+	phone.add_child(crack_branch)
+
