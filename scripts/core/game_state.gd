@@ -24,6 +24,7 @@ var clues: Array[String] = []
 var completed_missions: Array[String] = []
 var completed_objectives: Array[String] = []
 var completed_puzzles: Array[String] = []
+var achievements: Array[String] = []
 var choices: Dictionary = {}
 var ending_id := ""
 var difficulty := "normal"
@@ -115,6 +116,7 @@ func to_dictionary() -> Dictionary:
         "completed_missions": completed_missions,
         "completed_objectives": completed_objectives,
         "completed_puzzles": completed_puzzles,
+        "achievements": achievements,
         "choices": choices,
         "ending_id": ending_id,
         "difficulty": difficulty,
@@ -129,6 +131,7 @@ func from_dictionary(data: Dictionary) -> void:
     completed_missions.assign(data.get("completed_missions", []))
     completed_objectives.assign(data.get("completed_objectives", []))
     completed_puzzles.assign(data.get("completed_puzzles", []))
+    achievements.assign(data.get("achievements", []))
     choices = data.get("choices", {})
     ending_id = str(data.get("ending_id", ""))
     difficulty = str(data.get("difficulty", "normal"))
