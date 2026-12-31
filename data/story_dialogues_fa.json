@@ -273,7 +273,7 @@
   },
   "final_protocol_choice": {
     "id": "final_protocol_choice",
-    "objective_id": "Choose whether to activate or stop the central system",
+    "objective_id": "Resolve the project's fate",
     "start": "decision",
     "nodes": {
       "decision": {
@@ -422,9 +422,9 @@
         "text": "سوژه ۰۳: بازسازی فعال. هویت پنهان شده است. مرد نقاب‌دار ناظر بیرونی نیست؛ او نسخه بازسازی‌شده دیگری است که به همین پروژه ارتباط دارد.",
         "choices": [
           {
-            "id": "masked_alliance",
-            "text": "حقیقت را پنهان نگه دار تا خودم با او روبه‌رو شوم.",
-            "value": "true",
+            "id": "keep_subject_three_sealed",
+            "text": "تا زمان روبه‌رو شدن با او، هویتش را محرمانه نگه دار.",
+            "value": "sealed",
             "trust": 0,
             "next": ""
           },
