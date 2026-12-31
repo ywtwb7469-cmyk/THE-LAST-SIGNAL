@@ -70,8 +70,6 @@ func start_next_mission() -> bool:
         var mission_id := str(mission.get("id", ""))
         if not GameState.completed_missions.has(mission_id):
             var started := MissionManager.start_mission(mission_id)
-            if started and GameState.current_chapter == "truth" and mission_id == "final_choice":
-                GameDirector.finish_final_chapter()
             return started
     if current_index >= chapters.size() - 1:
         if GameState.current_chapter == "truth":
