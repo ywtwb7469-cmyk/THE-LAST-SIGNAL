@@ -10,6 +10,7 @@ signal boss_defeated
 @export var attack_range := 2.2
 @export var attack_damage := 12.0
 @export var objective_id := ""
+@export var dialogue_id := ""
 @export_enum("Watcher", "SilentDoctor", "LostVersion", "MemoryKeeper") var boss_variant := "Watcher"
 
 var health := 300.0
