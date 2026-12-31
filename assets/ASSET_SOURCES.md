@@ -59,7 +59,7 @@ All imported maps are 1K resolution to keep memory and download size appropriate
 ## Integration notes
 
 - GLB models are instantiated in the chapter layout and selected story pickups.
-- Story pickup visuals cover all 57 unique item IDs referenced by the five chapter scenes; the broken phone uses a lightweight procedural mesh with cracked-screen detail, while terminal/device props use the closest available industrial prop as a temporary visual.
+- Story pickup visuals cover all 57 unique item IDs referenced by the five chapter scenes; the broken phone and story terminals use lightweight procedural meshes, with a cracked-screen detail on the phone and emissive screen/buttons/vents on terminals.
 - PBR textures are sampled by `shaders/chapter_surface.gdshader`.
 - Imported GLB assets and texture maps still require visual review in Godot on the target Android device before being considered final production art.
 - Humanoid prototype scene meshes are wrapped in runtime joint pivots for shoulder/hip-based procedural locomotion, idle breathing, and stealth posture. Enemy, boss, and story-NPC material assignment resolves through those pivots to their visual meshes.
