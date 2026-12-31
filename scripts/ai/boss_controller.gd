@@ -131,11 +131,11 @@ func _apply_variant() -> void:
             core_material.emission = Color(0.72, 0.015, 0.3)
     _core_material = core_material
     for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
-        var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+        var mesh_node := _get_actor_mesh(node_name)
         if mesh_node != null:
             mesh_node.material_override = body_material
     for node_name in ["Core", "LeftEye", "RightEye"]:
-        var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+        var mesh_node := _get_actor_mesh(node_name)
         if mesh_node != null:
             mesh_node.material_override = core_material
     var torso := get_node_or_null("Torso") as Node3D
@@ -284,3 +284,12 @@ func _complete_boss_objective(completed_objective_id: String) -> void:
 		if str(objective.get("id", "")) == completed_objective_id and not bool(objective.get("completed", false)):
 			MissionManager.complete_objective(completed_objective_id)
 			return
+
+
+func _get_actor_mesh(node_name: String) -> MeshInstance3D:
+	var node := get_node_or_null(node_name)
+	if node is MeshInstance3D:
+		return node as MeshInstance3D
+	if node is Node3D:
+		return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
+	return null
