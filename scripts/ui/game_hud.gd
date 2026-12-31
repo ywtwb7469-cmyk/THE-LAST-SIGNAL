@@ -7,6 +7,7 @@ extends Control
 
 func _ready() -> void:
     GameState.trust_changed.connect(_refresh_trust)
+    LocalizationManager.language_changed.connect(_refresh_labels)
     MissionManager.mission_started.connect(_on_mission_started)
     MissionManager.objective_updated.connect(_on_objective_updated)
     MissionManager.mission_finished.connect(_on_mission_finished)
@@ -47,3 +48,9 @@ func set_objective(value: String) -> void:
 func _refresh_trust(value: int) -> void:
     if trust_label:
         trust_label.text = "SARA TRUST  %d" % value
+
+func _refresh_labels(_code: String) -> void:
+    if trust_label:
+        trust_label.text = LocalizationManager.tr_key("trust") + "  " + str(GameState.sara_trust)
+    if objective_label and objective_label.text == "OBJECTIVE":
+        objective_label.text = LocalizationManager.tr_key("objective")
