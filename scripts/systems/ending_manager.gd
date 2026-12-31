@@ -36,6 +36,9 @@ func select_ending(ending_id: String) -> bool:
 	if ending_id == "two_survivors" and GameState.sara_trust < 75:
 		return false
 	GameState.ending_id = ending_id
+	if MissionManager.active_mission_id == "final_choice":
+		MissionManager.complete_objective("Resolve the project's fate")
+		MissionManager.complete_objective("Unlock one of seven endings")
 	GameState.record_choice("final_ending", ending_id)
 	var title := TITLES_FA[ending_id] if LocalizationManager.language_code == "fa" else TITLES[ending_id]
 	ending_selected.emit(ending_id, str(title))
