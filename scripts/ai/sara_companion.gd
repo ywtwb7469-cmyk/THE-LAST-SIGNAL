@@ -123,7 +123,6 @@ func _physics_process(delta: float) -> void:
 		var target_yaw := atan2(-face_direction.x, -face_direction.z)
 		rotation.y = lerp_angle(rotation.y, target_yaw, delta * 4.0)
 	move_and_slide()
-	_animate_character(delta)
 	if is_on_floor() and Vector2(velocity.x, velocity.z).length() > 0.5:
 		_footstep_timer += delta
 		if _footstep_timer >= 0.62:
