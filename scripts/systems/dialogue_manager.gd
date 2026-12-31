@@ -8,7 +8,7 @@ var active_dialogue: Dictionary = {}
 var active_node_id := ""
 
 func load_dialogue(dialogue_id: String) -> bool:
-    var path := "res://data/story_dialogues.json"
+    var path := "res://data/story_dialogues_fa.json" if LocalizationManager.language_code == "fa" else "res://data/story_dialogues.json"
     if not FileAccess.file_exists(path):
         push_error("Dialogue data file missing.")
         return false
