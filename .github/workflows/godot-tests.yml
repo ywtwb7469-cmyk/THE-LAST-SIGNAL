@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - '**.gd'
-      - '**.tscn'
-      - '**.tres'
-      - '**.gdshader'
+      - '**/*.gd'
+      - '**/*.tscn'
+      - '**/*.tres'
+      - '**/*.gdshader'
       - 'project.godot'
       - 'assets/**'
       - '.github/workflows/godot-tests.yml'
