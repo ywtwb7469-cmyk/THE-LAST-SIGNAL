@@ -127,7 +127,7 @@ func _submit_code() -> void:
 			_try_complete_objective()
 		_status_label.text = _localized("دسترسی تأیید شد", "ACCESS GRANTED")
 		AudioManager.play_sfx("terminal", global_position)
-		var timer := get_tree().create_timer(0.8)
+		var timer := get_tree().create_timer(0.8, true)
 		timer.timeout.connect(_close_keypad)
 	else:
 		_status_label.text = _localized("رمز اشتباه است", "ACCESS DENIED")
