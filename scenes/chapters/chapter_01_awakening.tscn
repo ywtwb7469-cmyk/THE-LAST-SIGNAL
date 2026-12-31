@@ -109,19 +109,6 @@ objective_id = "Restore emergency power"
 clue_id = "metro_emergency_power_restored"
 switch_title = "METRO EMERGENCY POWER"
 
-[node name="MetroFusePickup" parent="." instance=ExtResource("7_story_item")]
-position = Vector3(-3.0, 0.45, -3.0)
-item_id = "metro_fuse"
-clue_id = "metro_fuse_found"
-
-[node name="MetroPowerSwitch" parent="." instance=ExtResource("13_power")]
-position = Vector3(-4.0, 0.8, -11.0)
-switch_id = "metro_emergency_power"
-required_item_id = "metro_fuse"
-objective_id = "Restore emergency power"
-clue_id = "metro_emergency_power_restored"
-switch_title = "METRO EMERGENCY POWER"
-
 [node name="EmergencyKeypad" parent="." instance=ExtResource("11_terminal")]
 position = Vector3(4.0, 0.8, -9.0)
 puzzle_id = "metro_emergency_keypad"
