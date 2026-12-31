@@ -181,7 +181,7 @@ func _toggle_journal() -> void:
 	column.add_child(inventory_title)
 	var inventory_text := Label.new()
 	inventory_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inventory_text.text = ", ".join(GameState.inventory) if not GameState.inventory.is_empty() else "No items collected"
+	inventory_text.text = ", ".join(PackedStringArray(GameState.inventory)) if not GameState.inventory.is_empty() else "No items collected"
 	column.add_child(inventory_text)
 
 	var evidence_title := Label.new()
@@ -190,7 +190,7 @@ func _toggle_journal() -> void:
 	column.add_child(evidence_title)
 	var evidence_text := Label.new()
 	evidence_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	evidence_text.text = "\n".join(GameState.clues) if not GameState.clues.is_empty() else "No evidence collected"
+	evidence_text.text = "\n".join(PackedStringArray(GameState.clues)) if not GameState.clues.is_empty() else "No evidence collected"
 	column.add_child(evidence_text)
 
 	var close_button := Button.new()
