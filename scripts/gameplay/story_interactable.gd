@@ -15,6 +15,7 @@ var _dialogue_started := false
 
 func _ready() -> void:
 	MissionManager.mission_started.connect(_on_mission_started)
+	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 	GameState.item_added.connect(_on_item_added)
 	_try_complete_objective()
 
@@ -56,3 +57,6 @@ func _try_complete_objective() -> void:
 				break
 	if used and objective_is_active and not dialogue_id.is_empty() and not _dialogue_started and DialogueManager.active_node_id.is_empty():
 		_dialogue_started = DialogueManager.load_dialogue(dialogue_id)
+
+func _on_dialogue_finished(_dialogue_id: String) -> void:
+	_try_complete_objective()
