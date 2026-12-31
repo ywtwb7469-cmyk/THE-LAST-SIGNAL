@@ -134,6 +134,7 @@ objective_id = "Activate the transmitter"
 [node name="TelecomSecurityGate" parent="." instance=ExtResource("16_gate")]
 position = Vector3(0, 2.0, -24.0)
 required_puzzle_id = "telecom_transmitter_keypad"
+objective_id = "Enter the research center"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_city")
