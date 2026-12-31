@@ -10,7 +10,7 @@
   "interact": "Interact",
   "objective": "Objective",
   "inventory": "Inventory",
-  "pause": "Paused",
+  "pause": "PAUSE",
   "resume": "Resume",
   "save": "Save",
   "language": "Language",
@@ -58,5 +58,11 @@
   "silent_hospital": "THE SILENT HOSPITAL",
   "forgotten_city": "THE FORGOTTEN CITY",
   "last_signal_project": "THE LAST SIGNAL PROJECT",
-  "truth": "THE TRUTH"
+  "truth": "THE TRUTH",
+  "use": "USE",
+  "attack": "ATTACK",
+  "reload": "RELOAD",
+  "light": "LIGHT",
+  "files": "FILES",
+  "map": "MAP"
 }
