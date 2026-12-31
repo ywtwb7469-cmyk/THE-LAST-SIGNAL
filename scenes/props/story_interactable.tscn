@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/story_interactable.gd" id="1_story"]
+
+[sub_resource type="BoxShape3D" id="ObjectShape"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[sub_resource type="BoxMesh" id="ObjectMesh"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[node name="StoryInteractable" type="Area3D"]
+script = ExtResource("1_story")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ObjectShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("ObjectMesh")
