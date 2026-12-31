@@ -27,8 +27,6 @@ func interact(_actor: Node3D) -> bool:
 	if objective_id.is_empty() and objective_ids.is_empty() and dialogue_id.is_empty():
 		MissionManager.complete_next_objective()
 	_try_complete_objective()
-	if not dialogue_id.is_empty() and objective_id.is_empty() and objective_ids.is_empty():
-		_dialogue_started = DialogueManager.load_dialogue(dialogue_id)
 	AudioManager.play_sfx("pickup", global_position)
 	return true
 
