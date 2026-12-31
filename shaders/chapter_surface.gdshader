@@ -10,7 +10,6 @@ uniform float surface_metallic = 0.0;
 uniform int surface_kind = 0; // 0 concrete, 1 tile, 2 asphalt, 3 metal
 
 varying vec3 world_position;
-varying vec3 world_normal;
 
 float hash31(vec3 p) {
 	p = fract(p * 0.1031);
@@ -39,7 +38,6 @@ float value_noise(vec3 p) {
 
 void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
 void fragment() {
