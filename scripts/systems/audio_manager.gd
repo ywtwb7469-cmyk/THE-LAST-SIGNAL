@@ -76,13 +76,33 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
             frequency = 95.0
             duration = 0.055
             volume = 0.08
+        "footstep_wet":
+            frequency = 82.0
+            duration = 0.07
+            volume = 0.09
+        "footstep_tile":
+            frequency = 175.0
+            duration = 0.065
+            volume = 0.08
+        "footstep_gravel":
+            frequency = 125.0
+            duration = 0.09
+            volume = 0.1
+        "footstep_metal":
+            frequency = 235.0
+            duration = 0.075
+            volume = 0.11
+        "footstep_stone":
+            frequency = 145.0
+            duration = 0.07
+            volume = 0.09
         "door":
             frequency = 150.0
             duration = 0.24
             volume = 0.2
         _:
             frequency = 440.0
-    var stream := _make_tone(frequency, duration, volume * clampf(volume_scale, 0.0, 1.0), kind == "shot" or kind == "damage")
+    var stream := _make_tone(frequency, duration, volume * clampf(volume_scale, 0.0, 1.0), kind == "shot" or kind == "damage" or kind in ["footstep_wet", "footstep_gravel", "footstep_metal"])
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
     player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.SFX) * get_channel_volume(AudioChannel.MASTER)))
@@ -90,7 +110,7 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     player.finished.connect(player.queue_free)
     get_tree().current_scene.add_child(player)
     player.play()
-    if emit_noise and kind in ["footstep", "shot", "reload", "interact", "door"]:
+    if emit_noise and kind in ["footstep", "footstep_wet", "footstep_tile", "footstep_gravel", "footstep_metal", "footstep_stone", "shot", "reload", "interact", "door"]:
         noise_emitted.emit(world_position, clampf(volume_scale, 0.0, 1.0), kind)
 
 func _make_tone(frequency: float, duration: float, volume: float, rough: bool) -> AudioStreamWAV:
