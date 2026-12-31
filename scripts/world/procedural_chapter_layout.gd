@@ -146,23 +146,32 @@ func _build_city_blocks() -> void:
 
 
 func _build_corridor_wall_segments(side: float, width: float, length: float) -> void:
-	var spans := [
-		Vector2(2.0, -15.8),
-		Vector2(-20.2, -31.8),
-		Vector2(-36.2, -61.8),
-		Vector2(-66.2, -length)
-	]
-	for i in range(spans.size()):
-		var span: Vector2 = spans[i]
-		var segment_length := absf(span.y - span.x)
-		if segment_length > 0.1:
-			_add_box("CorridorWall_%s_%02d" % [str(side), i], Vector3(side * width * 0.5, 3.5, (span.x + span.y) * 0.5), Vector3(0.8, 7.0, segment_length), _solid_material, true)
 	var door_positions := [-18.0, -34.0, -64.0]
+	var opening_positions: Array[float] = []
 	for i in range(door_positions.size()):
-		var door_z: float = door_positions[i]
+		var room_side := -1.0 if (i + chapter_style) % 2 == 0 else 1.0
+		if is_equal_approx(side, room_side):
+			opening_positions.append(door_positions[i])
+	var cursor := 2.0
+	var segment_index := 0
+	for door_z in opening_positions:
+		var opening_high := door_z + 2.2
+		_add_corridor_wall_span(side, width, segment_index, cursor, opening_high)
+		segment_index += 1
+		cursor = door_z - 2.2
+	_add_corridor_wall_span(side, width, segment_index, cursor, -length)
+	for i in range(opening_positions.size()):
+		var door_z: float = opening_positions[i]
 		_add_box("SideRoomDoorPost_%s_%02d_A" % [str(side), i], Vector3(side * width * 0.5, 3.0, door_z - 2.2), Vector3(0.8, 6.0, 0.35), _trim_material, true)
 		_add_box("SideRoomDoorPost_%s_%02d_B" % [str(side), i], Vector3(side * width * 0.5, 3.0, door_z + 2.2), Vector3(0.8, 6.0, 0.35), _trim_material, true)
 		_add_box("SideRoomDoorHeader_%s_%02d" % [str(side), i], Vector3(side * width * 0.5, 6.25, door_z), Vector3(0.8, 0.5, 4.4), _trim_material, true)
+
+func _add_corridor_wall_span(side: float, width: float, index: int, start_z: float, end_z: float) -> void:
+	var segment_length := absf(start_z - end_z)
+	if segment_length <= 0.1:
+		return
+	var center_z := (start_z + end_z) * 0.5
+	_add_box("CorridorWall_%s_%02d" % [str(side), index], Vector3(side * width * 0.5, 3.5, center_z), Vector3(0.8, 7.0, segment_length), _solid_material, true)
 
 func _build_side_rooms() -> void:
 	# Three accessible side spaces branch off each indoor chapter corridor.
