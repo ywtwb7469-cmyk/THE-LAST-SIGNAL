@@ -25,3 +25,4 @@ shader_parameter/ripple_detail = 0.035
 script = ExtResource("2_profile")
 mesh = SubResource("WaterPlane")
 material_override = SubResource("WaterMaterial")
+extra_cull_margin = 0.08
