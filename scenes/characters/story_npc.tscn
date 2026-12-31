@@ -25,9 +25,9 @@ height = 0.78
 
 [node name="StoryNPC" type="CharacterBody3D" groups=["story_npcs"]]
 
+script = ExtResource("1_npc")
 [node name="ProceduralAnimator" type="Node" parent="."]
 script = ExtResource("anim")
-script = ExtResource("1_npc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("NpcShape")
