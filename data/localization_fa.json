@@ -274,5 +274,6 @@
   "circuit_solved": "مدار با موفقیت برقرار شد.",
   "switch": "کلید",
   "reset": "بازنشانی",
-  "TELECOM CIRCUIT SEQUENCE": "توالی مدار مخابرات"
+  "TELECOM CIRCUIT SEQUENCE": "توالی مدار مخابرات",
+  "flashlight_battery_found": "باتری اضافه چراغ‌قوه پیدا شد"
 }
