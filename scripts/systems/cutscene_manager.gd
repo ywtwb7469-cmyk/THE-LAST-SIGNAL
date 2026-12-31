@@ -16,6 +16,8 @@ var _signal_accent: ColorRect
 var _cinematic_top_bar: ColorRect
 var _cinematic_bottom_bar: ColorRect
 var _scene_art: Control
+var _cinematic_viewport: SubViewport
+var _cinematic_camera: Camera3D
 var _generation := 0
 var _was_paused := false
 var _pages: Array = []
@@ -72,6 +74,7 @@ func _build_intro_ui() -> void:
 	_scene_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_scene_art)
 	_build_chapter_silhouette(_active_chapter_id)
+	_build_3d_cinematic_stage(_active_chapter_id)
 
 	_cinematic_top_bar = ColorRect.new()
 	_cinematic_top_bar.color = Color(0.002, 0.004, 0.008, 1.0)
@@ -200,6 +203,133 @@ func _build_intro_ui() -> void:
 	skip_button.text = "رد شدن" if LocalizationManager.language_code == "fa" else "SKIP"
 	skip_button.pressed.connect(_finish.bind(_generation))
 	_root.add_child(skip_button)
+
+func _cinematic_material(color: Color, emission_color: Color = Color.BLACK) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.78
+	if emission_color != Color.BLACK:
+		material.emission_enabled = true
+		material.emission = emission_color
+		material.emission_energy_multiplier = 1.4
+	return material
+
+func _add_cinematic_box(parent: Node3D, box_size: Vector3, at: Vector3, color: Color, emission_color: Color = Color.BLACK) -> MeshInstance3D:
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = box_size
+	mesh_instance.mesh = mesh
+	mesh_instance.position = at
+	mesh_instance.material_override = _cinematic_material(color, emission_color)
+	parent.add_child(mesh_instance)
+	return mesh_instance
+
+func _build_3d_cinematic_stage(chapter_id: String) -> void:
+	var viewport_container := SubViewportContainer.new()
+	viewport_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	viewport_container.stretch = true
+	viewport_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_scene_art.add_child(viewport_container)
+
+	_cinematic_viewport = SubViewport.new()
+	_cinematic_viewport.size = Vector2i(960, 540)
+	_cinematic_viewport.transparent_bg = true
+	_cinematic_viewport.own_world_3d = true
+	_cinematic_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport_container.add_child(_cinematic_viewport)
+
+	var stage := Node3D.new()
+	_cinematic_viewport.add_child(stage)
+	var camera := Camera3D.new()
+	camera.position = Vector3(0.0, 2.8, 10.5)
+	camera.fov = 48.0
+	stage.add_child(camera)
+	camera.look_at(Vector3(0.0, 0.0, -1.5), Vector3.UP)
+	camera.current = true
+	_cinematic_camera = camera
+
+	var floor_color := Color(0.035, 0.045, 0.06)
+	_add_cinematic_box(stage, Vector3(18.0, 0.22, 18.0), Vector3(0.0, -1.15, -3.0), floor_color)
+	_add_cinematic_box(stage, Vector3(18.0, 0.18, 18.0), Vector3(0.0, 4.2, -3.0), Color(0.025, 0.035, 0.05, 0.55))
+	var key_light := DirectionalLight3D.new()
+	key_light.rotation_degrees = Vector3(-38.0, -24.0, 0.0)
+	key_light.light_color = Color(0.46, 0.58, 0.78)
+	key_light.light_energy = 0.85
+	stage.add_child(key_light)
+	var rim_light := OmniLight3D.new()
+	rim_light.position = Vector3(0.0, 2.8, -3.0)
+	rim_light.light_color = _chapter_light_color(chapter_id)
+	rim_light.light_energy = 1.6
+	rim_light.omni_range = 11.0
+	stage.add_child(rim_light)
+
+	var architecture := Node3D.new()
+	stage.add_child(architecture)
+	match chapter_id:
+		"awakening":
+			for x in [-4.5, 4.5]:
+				_add_cinematic_box(architecture, Vector3(0.55, 5.0, 0.7), Vector3(x, 1.2, -3.0), Color(0.055, 0.075, 0.1))
+			_add_cinematic_box(architecture, Vector3(9.0, 0.18, 0.6), Vector3(0.0, 3.2, -3.0), Color(0.09, 0.12, 0.16))
+		"silent_hospital":
+			_add_cinematic_box(architecture, Vector3(5.5, 0.35, 2.2), Vector3(0.0, -0.55, -3.0), Color(0.12, 0.15, 0.17))
+			for x in [-3.6, 3.6]:
+				_add_cinematic_box(architecture, Vector3(0.22, 4.8, 0.3), Vector3(x, 1.2, -3.0), Color(0.07, 0.1, 0.12))
+		"forgotten_city":
+			for x in [-5.0, -2.6, 2.8, 5.2]:
+				_add_cinematic_box(architecture, Vector3(1.0, 2.2, 1.0), Vector3(x, -0.05, -5.0), Color(0.12, 0.13, 0.14))
+			_add_cinematic_box(architecture, Vector3(0.16, 5.8, 0.16), Vector3(0.0, 1.7, -5.5), Color(0.16, 0.17, 0.18), Color(0.48, 0.32, 0.18))
+		"last_signal_project":
+			for x in [-3.8, -1.3, 1.3, 3.8]:
+				_add_cinematic_box(architecture, Vector3(0.35, 5.0, 0.5), Vector3(x, 1.25, -3.0), Color(0.07, 0.09, 0.12))
+			_add_cinematic_box(architecture, Vector3(8.0, 0.18, 0.5), Vector3(0.0, 3.0, -3.0), Color(0.16, 0.035, 0.035), Color(0.45, 0.04, 0.03))
+		"truth":
+			var ring := MeshInstance3D.new()
+			var ring_mesh := TorusMesh.new()
+			ring_mesh.inner_radius = 1.7
+			ring_mesh.outer_radius = 1.95
+			ring.mesh = ring_mesh
+			ring.position = Vector3(0.0, 0.4, -4.5)
+			ring.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+			ring.material_override = _cinematic_material(Color(0.12, 0.2, 0.34), Color(0.12, 0.3, 0.75))
+			architecture.add_child(ring)
+	var subject := MeshInstance3D.new()
+	var body := CapsuleMesh.new()
+	body.radius = 0.38
+	body.height = 1.75
+	subject.mesh = body
+	subject.position = Vector3(0.0, -0.15, 0.2)
+	subject.material_override = _cinematic_material(Color(0.012, 0.018, 0.028))
+	stage.add_child(subject)
+	var signal_core := MeshInstance3D.new()
+	var orb := SphereMesh.new()
+	orb.radius = 0.22
+	orb.height = 0.44
+	signal_core.mesh = orb
+	signal_core.position = Vector3(0.0, 1.45, -3.8)
+	signal_core.material_override = _cinematic_material(_chapter_light_color(chapter_id), _chapter_light_color(chapter_id))
+	stage.add_child(signal_core)
+	var pulse := create_tween()
+	pulse.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	pulse.set_loops()
+	pulse.tween_property(signal_core, "scale", Vector3.ONE * 1.28, 1.2)
+	pulse.tween_property(signal_core, "scale", Vector3.ONE * 0.82, 1.2)
+	var camera_move := create_tween()
+	camera_move.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	camera_move.tween_property(camera, "position", Vector3(0.8, 2.5, 8.6), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _chapter_light_color(chapter_id: String) -> Color:
+	match chapter_id:
+		"awakening":
+			return Color(0.24, 0.48, 0.9)
+		"silent_hospital":
+			return Color(0.28, 0.72, 0.62)
+		"forgotten_city":
+			return Color(0.95, 0.48, 0.2)
+		"last_signal_project":
+			return Color(0.85, 0.12, 0.08)
+		"truth":
+			return Color(0.3, 0.46, 0.95)
+	return Color(0.7, 0.3, 0.16)
 
 func _add_scene_shape(anchor_left: float, anchor_top: float, anchor_right: float, anchor_bottom: float, color: Color) -> ColorRect:
 	var shape := ColorRect.new()
