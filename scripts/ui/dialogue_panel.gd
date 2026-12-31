@@ -9,8 +9,8 @@ signal choice_selected(index: int)
 
 func _ready() -> void:
     hide()
-    if LocalizationManager.language_code == "fa":
-        layout_direction = Control.LAYOUT_DIRECTION_RTL
+    _refresh_direction(LocalizationManager.language_code)
+    LocalizationManager.language_changed.connect(_refresh_direction)
     DialogueManager.dialogue_started.connect(_on_dialogue_started)
     DialogueManager.choices_presented.connect(_on_choices_presented)
     DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
@@ -37,3 +37,6 @@ func _on_choices_presented(first_text: String, second_text: String) -> void:
 
 func _on_dialogue_finished(_dialogue_id: String) -> void:
     hide()
+
+func _refresh_direction(code: String) -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_RTL if code == "fa" else Control.LAYOUT_DIRECTION_LTR
