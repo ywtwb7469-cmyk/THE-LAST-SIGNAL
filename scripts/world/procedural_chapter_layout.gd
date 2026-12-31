@@ -13,6 +13,7 @@ func _ready() -> void:
 		_build_city_blocks()
 	else:
 		_build_interior()
+	_build_style_details()
 	_build_lighting()
 
 func _setup_materials() -> void:
@@ -26,6 +27,13 @@ func _setup_materials() -> void:
 	_floor_material = StandardMaterial3D.new()
 	_floor_material.albedo_color = _floor_color()
 	_floor_material.roughness = 0.88
+	if chapter_style == 0:
+		_floor_material.roughness = 0.28
+		_floor_material.metallic = 0.08
+	elif chapter_style == 1:
+		_floor_material.roughness = 0.48
+	elif chapter_style >= 3:
+		_floor_material.roughness = 0.62
 	_warning_material = StandardMaterial3D.new()
 	_warning_material.albedo_color = Color(0.42, 0.055, 0.035)
 	_warning_material.emission_enabled = true
@@ -87,6 +95,51 @@ func _build_city_blocks() -> void:
 		var z := -5.0 - float(i) * 6.5
 		_add_box("RoadDebris_%02d" % i, Vector3(side * (5.0 + float(i % 3)), 0.28, z), Vector3(1.0 + float(i % 2), 0.55, 1.4), _trim_material, true)
 	_add_box("SignalTowerBase", Vector3(0, 5, -77), Vector3(5, 10, 5), _trim_material, true)
+
+func _build_style_details() -> void:
+	match chapter_style:
+		0:
+			_add_box("MetroRailLeft", Vector3(-2.2, 0.12, -38.0), Vector3(0.18, 0.24, 70.0), _trim_material, false)
+			_add_box("MetroRailRight", Vector3(2.2, 0.12, -38.0), Vector3(0.18, 0.24, 70.0), _trim_material, false)
+			for i in range(7):
+				var z := -6.0 - float(i) * 9.0
+				_add_box("MetroWallPipe_%02d" % i, Vector3(-8.35, 5.2, z), Vector3(0.22, 0.22, 7.0), _trim_material, false)
+				_add_box("MetroPlatformStripe_%02d" % i, Vector3(-6.8, 0.11, z), Vector3(0.28, 0.08, 7.0), _warning_material, false)
+			_add_box("MetroSignalCabinet", Vector3(6.7, 1.4, -18.0), Vector3(1.0, 2.8, 0.8), _trim_material, true)
+		1:
+			for i in range(5):
+				var z := -8.0 - float(i) * 12.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("HospitalBedFrame_%02d" % i, Vector3(side * 5.0, 0.55, z), Vector3(2.6, 0.35, 1.2), _trim_material, false)
+				_add_box("HospitalMattress_%02d" % i, Vector3(side * 5.0, 0.82, z), Vector3(2.45, 0.22, 1.1), _floor_material, false)
+				_add_box("HospitalCabinet_%02d" % i, Vector3(-side * 6.7, 1.0, z - 2.0), Vector3(1.0, 2.0, 0.8), _trim_material, true)
+			_add_box("HospitalNurseDesk", Vector3(0.0, 0.7, -18.0), Vector3(3.8, 1.4, 1.1), _trim_material, true)
+		3:
+			for i in range(6):
+				var z := -7.0 - float(i) * 10.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("ResearchServerRack_%02d" % i, Vector3(side * 5.6, 1.6, z), Vector3(1.3, 3.2, 1.1), _trim_material, true)
+				_add_box("ResearchStatusLight_%02d" % i, Vector3(side * 5.6, 3.25, z - 0.57), Vector3(0.65, 0.08, 0.04), _warning_material, false)
+			_add_box("ResearchLabTable", Vector3(0.0, 0.75, -28.0), Vector3(4.5, 1.5, 2.0), _trim_material, true)
+		4:
+			for i in range(8):
+				var angle := TAU * float(i) / 8.0
+				var point := Vector3(cos(angle) * 6.0, 3.0, -38.0 + sin(angle) * 6.0)
+				_add_cylinder("MemoryPillar_%02d" % i, point, 0.48, 6.0, _trim_material)
+			_add_box("MemoryCorePlatform", Vector3(0.0, 0.25, -38.0), Vector3(10.0, 0.5, 10.0), _floor_material, false)
+			_add_box("MemoryArchiveConsole", Vector3(0.0, 1.2, -30.0), Vector3(3.0, 2.4, 1.2), _trim_material, true)
+
+func _add_cylinder(node_name: String, position: Vector3, radius: float, height: float, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	mesh_instance.position = position
+	var cylinder := CylinderMesh.new()
+	cylinder.top_radius = radius
+	cylinder.bottom_radius = radius
+	cylinder.height = height
+	mesh_instance.mesh = cylinder
+	mesh_instance.material_override = material
+	add_child(mesh_instance)
 
 func _build_lighting() -> void:
 	for i in range(7):
