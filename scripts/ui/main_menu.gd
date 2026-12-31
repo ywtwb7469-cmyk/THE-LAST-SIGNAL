@@ -130,7 +130,6 @@ func _select_chapter(chapter_id: String, window: Window) -> void:
 func _open_settings() -> void:
     var window := Window.new()
     window.title = LocalizationManager.tr_key("settings")
-    window.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     window.size = Vector2i(360, 430)
     window.transient = true
     var column := VBoxContainer.new()
