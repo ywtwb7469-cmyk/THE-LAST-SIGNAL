@@ -58,14 +58,14 @@
             "id": "sara_ask",
             "text": "How do you know my name?",
             "value": "ask",
-            "trust": 1,
+            "trust": 10,
             "next": "urgent"
           },
           {
             "id": "sara_follow",
             "text": "We can talk later. We need to leave.",
             "value": "follow",
-            "trust": 2,
+            "trust": 12,
             "next": "urgent"
           }
         ]
@@ -78,7 +78,7 @@
             "id": "sara_file",
             "text": "Show me the file.",
             "value": "file",
-            "trust": 1,
+            "trust": 10,
             "clue": "parham_hospital_file",
             "next": "end"
           },
@@ -86,7 +86,7 @@
             "id": "sara_explain",
             "text": "Tell me what you are hiding first.",
             "value": "explain",
-            "trust": -1,
+            "trust": -8,
             "next": "end"
           }
         ]
@@ -105,7 +105,7 @@
             "id": "ask_sara_recording",
             "text": "Sara, what do you mean? How do you know this voice?",
             "value": "ask",
-            "trust": 1,
+            "trust": 8,
             "next": "end"
           },
           {
@@ -213,6 +213,55 @@
             "value": "honest",
             "trust": 0,
             "clue": "arman_transfer_route",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_city_talk": {
+    "id": "sara_city_talk",
+    "start": "city_question",
+    "nodes": {
+      "city_question": {
+        "speaker": "SARA",
+        "text": "I should have told you sooner. Before the hospital, you asked me to keep one file hidden. I was afraid that telling you would make you stop trusting me.",
+        "choices": [
+          {
+            "id": "sara_city_trust",
+            "text": "I believe you. Tell me what you remember.",
+            "value": "believe",
+            "trust": 12,
+            "clue": "sara_hidden_file_confession",
+            "next": "city_answer"
+          },
+          {
+            "id": "sara_city_doubt",
+            "text": "You keep hiding things. I need proof.",
+            "value": "proof",
+            "trust": 0,
+            "clue": "sara_hidden_file_confession",
+            "next": "city_answer"
+          }
+        ]
+      },
+      "city_answer": {
+        "speaker": "SARA",
+        "text": "You said the file could expose the reconstruction process. You also told me that the person who came looking for it might not be the original Parham.",
+        "choices": [
+          {
+            "id": "sara_city_promise",
+            "text": "I will listen before judging you.",
+            "value": "listen",
+            "trust": 10,
+            "clue": "sara_previous_meeting",
+            "next": "end"
+          },
+          {
+            "id": "sara_city_distance",
+            "text": "I need time before I can trust you.",
+            "value": "distance",
+            "trust": -8,
             "next": "end"
           }
         ]
