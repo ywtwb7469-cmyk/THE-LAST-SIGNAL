@@ -124,5 +124,6 @@ jobs:
           path: |
             godot-import.log
             godot-runtime.log
+            chapter-logs/*.log
           if-no-files-found: ignore
           retention-days: 7
