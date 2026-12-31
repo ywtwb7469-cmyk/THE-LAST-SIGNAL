@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/story_npc.gd" id="1_npc"]
 [ext_resource type="Script" path="res://scripts/world/procedural_character_animation.gd" id="anim"]
@@ -23,6 +23,18 @@ height = 0.66
 radius = 0.13
 height = 0.78
 
+[sub_resource type="StandardMaterial3D" id="NpcClothing"]
+albedo_color = Color(0.075, 0.095, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="NpcSkin"]
+albedo_color = Color(0.48, 0.35, 0.29, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="NpcHair"]
+albedo_color = Color(0.025, 0.028, 0.035, 1)
+roughness = 0.94
+
 [node name="StoryNPC" type="CharacterBody3D" groups=["story_npcs"]]
 
 script = ExtResource("1_npc")
@@ -34,22 +46,34 @@ shape = SubResource("NpcShape")
 
 [node name="Torso" type="MeshInstance3D" parent="."]
 mesh = SubResource("NpcTorso")
+material_override = SubResource("NpcClothing")
 
 [node name="Head" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.6, 0)
 mesh = SubResource("NpcHead")
+material_override = SubResource("NpcSkin")
+
+[node name="Hair" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.77, 0.015)
+scale = Vector3(1.04, 0.55, 1.04)
+mesh = SubResource("NpcHead")
+material_override = SubResource("NpcHair")
 
 [node name="LeftArm" type="MeshInstance3D" parent="."]
 position = Vector3(-0.33, 0.0, 0)
 mesh = SubResource("NpcArm")
+material_override = SubResource("NpcClothing")
 
 [node name="RightArm" type="MeshInstance3D" parent="."]
 position = Vector3(0.33, 0.0, 0)
 mesh = SubResource("NpcArm")
+material_override = SubResource("NpcClothing")
 
 [node name="LeftLeg" type="MeshInstance3D" parent="."]
 position = Vector3(-0.13, -0.55, 0)
 mesh = SubResource("NpcLeg")
+material_override = SubResource("NpcClothing")
+material_override = SubResource("NpcClothing")
 
 [node name="RightLeg" type="MeshInstance3D" parent="."]
 position = Vector3(0.13, -0.55, 0)
