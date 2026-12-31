@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="12_water"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="14_gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/stealth_escape_trigger.tscn" id="15_trigger"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -138,6 +139,40 @@ objective_id = "Solve fuse, access-card and keypad puzzles"
 position = Vector3(0, 2.0, -18.0)
 required_puzzle_id = "metro_emergency_keypad"
 objective_id = "Unlock the emergency route"
+
+[node name="SecondRadioRecording" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(3.0, 0.45, -24.0)
+item_id = "second_parham_recording"
+clue_id = "second_parham_recording"
+objective_id = "Find the second recording in Parham's voice"
+
+[node name="ShadeStalkerEscapeZone" parent="." instance=ExtResource("15_trigger")]
+position = Vector3(0.0, 1.0, -27.0)
+objective_id = "Avoid the sound-sensitive Shade Stalker"
+requires_stealth = true
+notice_text = "Stay quiet to pass the Shade Stalker."
+
+[node name="WatcherPatternNote" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(3.0, 0.45, -30.0)
+item_id = "watcher_pattern_note"
+clue_id = "watcher_pattern_note"
+objective_id = "Read the environment"
+
+[node name="TunnelEscapeZone" parent="." instance=ExtResource("15_trigger")]
+position = Vector3(0.0, 1.0, -40.0)
+objective_id = "Escape the tunnel"
+
+[node name="EmptyStreetMarker" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-3.0, 0.45, -46.0)
+item_id = "empty_street_marker"
+clue_id = "empty_street_reached"
+objective_id = "Reach the empty street"
+
+[node name="StreetCallDevice" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(3.0, 0.45, -49.0)
+item_id = "street_call_device"
+clue_id = "someone_used_to_be_you"
+objective_id = "Answer the call: 'Someone who used to be you.'"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
