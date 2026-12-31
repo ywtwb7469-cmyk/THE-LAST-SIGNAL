@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/boss_controller.gd" id="1_boss"]
 
@@ -25,6 +25,10 @@ height = 0.6
 [sub_resource type="SphereMesh" id="BossEye"]
 radius = 0.07
 height = 0.14
+
+[sub_resource type="CapsuleMesh" id="BossLeg"]
+radius = 0.24
+height = 1.0
 
 [node name="Boss" type="CharacterBody3D" groups=["enemies"]]
 script = ExtResource("1_boss")
@@ -55,6 +59,14 @@ mesh = SubResource("BossArm")
 position = Vector3(0.72, 0.12, 0)
 rotation_degrees = Vector3(0, 0, 10)
 mesh = SubResource("BossArm")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.3, -0.95, 0)
+mesh = SubResource("BossLeg")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.3, -0.95, 0)
+mesh = SubResource("BossLeg")
 
 [node name="Core" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.15, -0.55)
