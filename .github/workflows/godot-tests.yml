@@ -101,6 +101,21 @@ jobs:
           set -o pipefail
           "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee godot-runtime.log
 
+      - name: Launch all five chapter scenes
+        run: |
+          set -o pipefail
+          mkdir -p chapter-logs
+          for scene in \
+            scenes/chapters/chapter_01_awakening.tscn \
+            scenes/chapters/chapter_02_silent_hospital.tscn \
+            scenes/chapters/chapter_03_forgotten_city.tscn \
+            scenes/chapters/chapter_04_last_signal_project.tscn \
+            scenes/chapters/chapter_05_truth.tscn
+          do
+            echo "=== Testing $scene ==="
+            "$GODOT_BIN" --headless --path . "$scene" --quit-after 90 2>&1 | tee "chapter-logs/$(basename "$scene" .tscn).log"
+          done
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
