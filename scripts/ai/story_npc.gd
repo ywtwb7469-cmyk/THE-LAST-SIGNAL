@@ -6,8 +6,12 @@ class_name StoryNPC
 @export var evidence_on_first_talk := ""
 @export var objective_id := ""
 @export var objective_ids: Array[String] = []
+@export var followup_dialogue_id := ""
+@export var followup_required_item_ids: Array[String] = []
+@export var followup_required_clue_ids: Array[String] = []
 
 var _has_spoken := false
+var _followup_spoken := false
 
 func _ready() -> void:
 	is_hostile = false
@@ -18,16 +22,33 @@ func _ready() -> void:
 	_try_complete_objectives()
 
 func interact(_actor: Node3D) -> bool:
-	if dialogue_id.is_empty() or DialogueManager.active_node_id != "":
+	if DialogueManager.active_node_id != "":
 		return false
+	var selected_dialogue := dialogue_id
+	var is_followup := _has_spoken
+	if is_followup:
+		if _followup_spoken or followup_dialogue_id.is_empty() or not _followup_requirements_met():
+			return false
+		selected_dialogue = followup_dialogue_id
 	state = BrainState.TALK
-	var started := DialogueManager.load_dialogue(dialogue_id)
-	if started and not _has_spoken:
+	var started := DialogueManager.load_dialogue(selected_dialogue)
+	if started and not is_followup:
 		_has_spoken = true
 		if not evidence_on_first_talk.is_empty():
 			GameState.add_clue(evidence_on_first_talk)
 		_try_complete_objectives()
+	elif started and is_followup:
+		_followup_spoken = true
 	return started
+
+func _followup_requirements_met() -> bool:
+	for item_id in followup_required_item_ids:
+		if not GameState.has_item(item_id):
+			return false
+	for clue_id in followup_required_clue_ids:
+		if not GameState.clues.has(clue_id):
+			return false
+	return true
 
 func _on_dialogue_finished(finished_id: String) -> void:
 	if finished_id == dialogue_id:
