@@ -26,15 +26,16 @@ func _apply_environment() -> void:
 		key_light.light_energy = sun_energy
 
 func _setup_chapter_particles() -> void:
-	var scene_name := str(GameState.current_chapter).to_lower()
+	# Use the actual scene root name: current_chapter may be a numeric save ID.
+	var scene_name := name.to_lower()
 	var profile := "dust"
-	if scene_name == "awakening":
+	if scene_name.contains("awakening"):
 		profile = "metro_mist"
-	elif scene_name == "silent_hospital":
+	elif scene_name.contains("silent_hospital"):
 		profile = "hospital_dust"
-	elif scene_name == "last_signal_project":
+	elif scene_name.contains("last_signal_project"):
 		profile = "research_steam"
-	elif scene_name == "truth":
+	elif scene_name.contains("truth"):
 		profile = "archive_dust"
 
 	if profile == "research_steam":
