@@ -39,8 +39,12 @@ func _physics_process(delta: float) -> void:
     if defeated:
         return
     var player := get_tree().get_first_node_in_group("player") as Node3D
-    if is_instance_valid(player) and global_position.distance_to(player.global_position) <= detection_range and _has_line_of_sight(player):
+    var can_see_player := is_instance_valid(player) and global_position.distance_to(player.global_position) <= detection_range and _has_line_of_sight(player)
+    if can_see_player:
         see_target(player)
+    elif is_instance_valid(target) and target == player and state == BrainState.CHASE:
+        target = null
+        state = BrainState.INVESTIGATE
     attack_timer += delta
     if is_instance_valid(target) and attack_timer >= attack_interval:
         attack_timer = 0.0
