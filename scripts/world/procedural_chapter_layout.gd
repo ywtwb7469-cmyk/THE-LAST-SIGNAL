@@ -17,6 +17,7 @@ func _ready() -> void:
 	_build_style_details()
 	_build_surface_details()
 	_build_architecture_accents()
+	_build_chapter_props()
 	_build_ground_wear()
 	_build_landmarks()
 	_build_environmental_accents()
@@ -367,6 +368,38 @@ func _build_architecture_accents() -> void:
 				_add_box("ArchiveMemoryMonolith_%02d" % i, p, Vector3(0.42, 4.8, 1.15), _trim_material, false)
 				_add_box("ArchiveMonolithSignal_%02d" % i, p + Vector3(0.0, 0.0, -0.59), Vector3(0.16, 3.4, 0.035), _accent_material, false)
 			_add_cylinder("ArchiveCoreColumn", Vector3(0.0, 4.0, -42.0), 0.42, 8.0, _accent_material)
+
+
+func _build_chapter_props() -> void:
+	match chapter_style:
+		0:
+			_add_environment_prop(0, "MetroSignalCabinet_A", Vector3(6.6, 0.0, -18.0), 0.0)
+			_add_environment_prop(0, "MetroSignalCabinet_B", Vector3(-6.6, 0.0, -49.0), 180.0)
+		1:
+			_add_environment_prop(1, "HospitalMedicalCart_A", Vector3(-5.0, 0.0, -23.0), 0.0)
+			_add_environment_prop(1, "HospitalMedicalCart_B", Vector3(5.0, 0.0, -54.0), 180.0)
+			_add_environment_prop(1, "HospitalMedicalCart_C", Vector3(-5.0, 0.0, -70.0), 0.0)
+		2:
+			_add_environment_prop(2, "CityGenerator_A", Vector3(-7.0, 0.0, -37.0), 90.0)
+			_add_environment_prop(2, "CityGenerator_B", Vector3(7.0, 0.0, -66.0), -90.0)
+		3:
+			_add_environment_prop(3, "ResearchServerRack_A", Vector3(-5.6, 0.0, -20.0), 0.0)
+			_add_environment_prop(3, "ResearchServerRack_B", Vector3(5.6, 0.0, -35.0), 180.0)
+			_add_environment_prop(3, "ResearchServerRack_C", Vector3(-5.6, 0.0, -54.0), 0.0)
+		4:
+			for i in range(4):
+				var angle := TAU * float(i) / 4.0
+				var p := Vector3(cos(angle) * 7.5, 0.0, -42.0 + sin(angle) * 7.5)
+				_add_environment_prop(4, "MemoryPylon_%02d" % i, p, -rad_to_deg(angle))
+
+func _add_environment_prop(kind: int, prop_name: String, prop_position: Vector3, yaw_degrees: float) -> void:
+	var prop := Node3D.new()
+	prop.name = prop_name
+	prop.set_script(load("res://scripts/world/procedural_environment_prop.gd"))
+	prop.set("prop_type", kind)
+	prop.position = prop_position
+	prop.rotation_degrees.y = yaw_degrees
+	add_child(prop)
 
 func _build_ground_wear() -> void:
 	# Surface markings and damage are non-colliding decals made from simple meshes.
