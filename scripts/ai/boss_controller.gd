@@ -2,6 +2,7 @@ extends CharacterBrain
 class_name BossController
 
 signal phase_changed(phase: int, phase_name: String)
+signal health_changed(current: float, maximum: float)
 signal boss_defeated
 
 @export var phase_names: Array[String] = ["Search", "Pressure", "Desperation"]
@@ -24,6 +25,7 @@ var _base_run_speed := 2.5
 var _base_attack_interval := 2.0
 
 func _ready() -> void:
+    add_to_group("bosses")
     can_melee_attack = false
     _apply_variant()
     phase_health_thresholds.sort()
@@ -38,6 +40,7 @@ func _ready() -> void:
         attack_damage *= 1.25
         run_speed *= 1.08
     health = max_health
+    health_changed.emit(health, max_health)
     _base_run_speed = run_speed
     _base_attack_interval = attack_interval
     boss_defeated.connect(_on_boss_defeated)
@@ -170,6 +173,7 @@ func receive_hit(amount: float) -> void:
 	if defeated or not is_finite(amount) or amount <= 0.0:
 		return
 	health = maxf(0.0, health - amount)
+	health_changed.emit(health, max_health)
 	var next_phase := phase
 	for i in range(phase_health_thresholds.size()):
 		if health <= max_health * phase_health_thresholds[i]:
