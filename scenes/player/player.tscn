@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="2_combat"]
@@ -28,6 +28,10 @@ height = 0.82
 [sub_resource type="BoxMesh" id="BackpackMesh"]
 size = Vector3(0.42, 0.55, 0.2)
 
+[sub_resource type="SphereMesh" id="EyeMesh"]
+radius = 0.028
+height = 0.056
+
 [sub_resource type="StandardMaterial3D" id="JacketMaterial"]
 albedo_color = Color(0.055, 0.09, 0.14, 1)
 roughness = 0.82
@@ -43,6 +47,10 @@ roughness = 0.88
 [sub_resource type="StandardMaterial3D" id="HairMaterial"]
 albedo_color = Color(0.025, 0.03, 0.04, 1)
 roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="EyeMaterial"]
+albedo_color = Color(0.12, 0.045, 0.035, 1)
+roughness = 0.72
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 
@@ -69,6 +77,16 @@ position = Vector3(0, 0.83, 0)
 mesh = SubResource("HeadMesh")
 scale = Vector3(1.02, 0.48, 1.02)
 material_override = SubResource("HairMaterial")
+
+[node name="LeftEye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.075, 0.68, -0.194)
+mesh = SubResource("EyeMesh")
+material_override = SubResource("EyeMaterial")
+
+[node name="RightEye" type="MeshInstance3D" parent="."]
+position = Vector3(0.075, 0.68, -0.194)
+mesh = SubResource("EyeMesh")
+material_override = SubResource("EyeMaterial")
 
 [node name="LeftArm" type="MeshInstance3D" parent="."]
 position = Vector3(-0.36, 0.02, 0)
