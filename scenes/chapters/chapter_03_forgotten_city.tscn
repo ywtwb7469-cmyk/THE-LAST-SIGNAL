@@ -163,6 +163,7 @@ objective_id = "Find the hidden route"
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
 objective_id = "Survive the pursuit"
+boss_variant = "LostVersion"
 
 
 [node name="TelecomPowerSwitch" parent="." instance=ExtResource("15_power")]
