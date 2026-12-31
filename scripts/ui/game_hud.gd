@@ -88,3 +88,6 @@ func _refresh_labels(_code: String) -> void:
         if flashlight != null:
             set_battery(flashlight.battery, flashlight.max_battery)
     _refresh_current_objective()
+
+func _refresh_layout_direction(code: String) -> void:
+    layout_direction = Control.LAYOUT_DIRECTION_RTL if code == "fa" else Control.LAYOUT_DIRECTION_LTR
