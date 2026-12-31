@@ -109,6 +109,7 @@ item_id = "subject_p2041_recording"
 clue_id = "subject_p2041"
 objective_id = "Recover recording SUBJECT: P-2041"
 
+dialogue_id = "metro_record"
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
 objective_id = "Evade the Watcher's attack patterns"
@@ -156,6 +157,7 @@ item_id = "second_parham_recording"
 clue_id = "second_parham_recording"
 objective_id = "Find the second recording in Parham's voice"
 
+dialogue_id = "second_voice_detail"
 [node name="ShadeStalkerEscapeZone" parent="." instance=ExtResource("15_trigger")]
 position = Vector3(0.0, 1.0, -27.0)
 objective_id = "Avoid the sound-sensitive Shade Stalker"
