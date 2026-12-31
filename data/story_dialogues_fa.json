@@ -327,5 +327,34 @@
         ]
       }
     }
+  },
+  "street_call": {
+    "id": "street_call",
+    "objective_id": "Answer the call: 'Someone who used to be you.'",
+    "start": "caller",
+    "nodes": {
+      "caller": {
+        "speaker": "صدای رادیو",
+        "text": "پرهام... کسی که پشت این صداست زمانی خود تو بوده. پیش از آن‌که ارتباط قطع شود، چه می‌خواهی بدانی؟",
+        "choices": [
+          {
+            "id": "street_call_identity",
+            "text": "تو واقعاً چه کسی هستی؟",
+            "value": "identity",
+            "trust": 0,
+            "clue": "street_call_identity",
+            "next": "end"
+          },
+          {
+            "id": "street_call_city",
+            "text": "با این شهر چه اتفاقی افتاد؟",
+            "value": "city",
+            "trust": 0,
+            "clue": "street_call_city",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
