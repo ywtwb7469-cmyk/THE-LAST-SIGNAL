@@ -23,6 +23,10 @@ var _sight_timer := 0.0
 var _attack_cooldown := 0.0
 @export var sight_check_interval := 0.25
 
+func _ready() -> void:
+    if is_hostile:
+        add_to_group("enemies")
+
 func hear_noise(world_position: Vector3, strength: float = 1.0) -> void:
     if global_position.distance_to(world_position) <= hearing_range * strength:
         last_known_position = world_position
