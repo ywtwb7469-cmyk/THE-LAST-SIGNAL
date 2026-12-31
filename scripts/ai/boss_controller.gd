@@ -24,6 +24,11 @@ func _ready() -> void:
         max_health = 420.0
         attack_damage = 18.0
     health = max_health
+    boss_defeated.connect(_on_boss_defeated)
+
+func _on_boss_defeated() -> void:
+    MissionManager.complete_next_objective()
+    AudioManager.play_sfx("enemy_down", global_position)
 
 func receive_hit(damage: float) -> void:
     if defeated:
@@ -59,4 +64,5 @@ func _physics_process(delta: float) -> void:
             var combat := target.get_node_or_null("CombatComponent")
             if combat and combat.has_method("apply_damage"):
                 combat.apply_damage(attack_damage * (1.0 + phase * 0.25))
+                AudioManager.play_sfx("damage", target.global_position)
     super._physics_process(delta)
