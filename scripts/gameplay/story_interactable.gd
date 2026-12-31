@@ -10,6 +10,8 @@ class_name StoryInteractable
 @export var high_trust_dialogue_id := ""
 @export var low_trust_dialogue_id := ""
 @export var required_item_ids: Array[String] = []
+@export var required_clue_ids: Array[String] = []
+@export var show_final_choices_after_dialogue := false
 @export var battery_charge := 0.0
 @export var one_shot := true
 @export_multiline var message := "You found something."
@@ -26,6 +28,12 @@ func _ready() -> void:
 	_try_complete_objective()
 
 func interact(_actor: Node3D) -> bool:
+	for required_id in required_item_ids:
+		if not GameState.has_item(required_id):
+			return false
+	for required_id in required_clue_ids:
+		if not GameState.clues.has(required_id):
+			return false
 	if used and one_shot:
 		return false
 	used = true
@@ -57,6 +65,9 @@ func _try_complete_objective() -> void:
 		targets.append(objective_id)
 	for required_id in required_item_ids:
 		if not GameState.has_item(required_id):
+			return
+	for required_id in required_clue_ids:
+		if not GameState.clues.has(required_id):
 			return
 	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
 	var objective_is_active := targets.is_empty()
@@ -95,4 +106,6 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 		_pending_dialogue_id = ""
 		for target_id in pending:
 			MissionManager.complete_objective(target_id)
+		if show_final_choices_after_dialogue:
+			EndingManager.present_final_choices()
 	_try_complete_objective()
