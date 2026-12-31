@@ -103,10 +103,10 @@ func _load_slot(slot: int) -> void:
 func _open_chapter_select() -> void:
     var window := Window.new()
     window.title = LocalizationManager.tr_key("chapter_select")
-    window.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     window.size = Vector2i(340, 430)
     window.transient = true
     var column := VBoxContainer.new()
+    column.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     column.add_theme_constant_override("separation", 10)
     column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     window.add_child(column)
@@ -134,6 +134,7 @@ func _open_settings() -> void:
     window.size = Vector2i(360, 430)
     window.transient = true
     var column := VBoxContainer.new()
+    column.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     column.add_theme_constant_override("separation", 8)
     column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     window.add_child(column)
@@ -171,7 +172,6 @@ func _set_audio_volume(value: float, channel: int) -> void:
 func _open_extras() -> void:
     var dialog := AcceptDialog.new()
     dialog.title = LocalizationManager.tr_key("extras")
-    dialog.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     var lines: Array[String] = [LocalizationManager.tr_key("collected_evidence")]
     for clue_id in GameState.clues:
         lines.append("- " + LocalizationManager.tr_key(clue_id))
