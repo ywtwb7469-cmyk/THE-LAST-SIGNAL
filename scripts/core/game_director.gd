@@ -74,7 +74,7 @@ func transition_to_chapter(chapter_id: String) -> bool:
     return true
 
 func checkpoint(slot: int = 1) -> bool:
-    var result := SaveManager.save_slot(slot)
+    var result: bool = SaveManager.save_slot(slot)
     if result:
         checkpoint_saved.emit()
     return result
