@@ -15,6 +15,31 @@ func _ready() -> void:
 		2: _build_city_generator()
 		3: _build_server_rack()
 		4: _build_memory_pylon()
+	_animate_prop()
+
+
+func _animate_prop() -> void:
+	var pulse_target: StandardMaterial3D = _screen
+	var low := 0.35
+	var high := 0.95
+	var duration := 1.4
+	if prop_type == 0:
+		duration = 0.9
+	elif prop_type == 2:
+		duration = 1.8
+	elif prop_type == 3:
+		duration = 1.15
+	elif prop_type == 4:
+		pulse_target = _screen
+		duration = 2.8
+	var tween := create_tween().set_loops()
+	tween.tween_property(pulse_target, "emission_energy_multiplier", low, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(pulse_target, "emission_energy_multiplier", high, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if prop_type == 4:
+		var core := get_node_or_null("PylonCore") as Node3D
+		if core != null:
+			var rotation_tween := create_tween().set_loops()
+			rotation_tween.tween_property(core, "rotation:y", TAU, 18.0).as_relative()
 
 func _setup_materials() -> void:
 	_body = StandardMaterial3D.new()
