@@ -128,6 +128,7 @@ func _toggle_journal() -> void:
 	_journal_overlay.name = "JournalOverlay"
 	_journal_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_journal_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	_journal_overlay.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
 	_root.add_child(_journal_overlay)
 
 	var backdrop := ColorRect.new()
@@ -152,20 +153,20 @@ func _toggle_journal() -> void:
 	panel.add_child(column)
 
 	var heading := Label.new()
-	heading.text = "FIELD JOURNAL"
+	heading.text = _localized("دفترچه مأموریت", "FIELD JOURNAL")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 22)
 	column.add_child(heading)
 
 	var mission_title := Label.new()
-	mission_title.text = "CURRENT OBJECTIVE"
+	mission_title.text = _localized("مأموریت فعلی", "CURRENT OBJECTIVE")
 	mission_title.add_theme_color_override("font_color", Color(0.85, 0.68, 0.35))
 	column.add_child(mission_title)
 	var mission_text := Label.new()
 	mission_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var mission_id := MissionManager.active_mission_id
 	if mission_id.is_empty():
-		mission_text.text = "No active mission"
+		mission_text.text = _localized("مأموریت فعالی وجود ندارد", "No active mission")
 	else:
 		var mission: Dictionary = MissionManager.missions.get(mission_id, {})
 		var lines := [str(mission.get("title", mission_id))]
@@ -176,25 +177,25 @@ func _toggle_journal() -> void:
 	column.add_child(mission_text)
 
 	var inventory_title := Label.new()
-	inventory_title.text = "INVENTORY"
+	inventory_title.text = _localized("وسایل همراه", "INVENTORY")
 	inventory_title.add_theme_color_override("font_color", Color(0.85, 0.68, 0.35))
 	column.add_child(inventory_title)
 	var inventory_text := Label.new()
 	inventory_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inventory_text.text = ", ".join(PackedStringArray(GameState.inventory)) if not GameState.inventory.is_empty() else "No items collected"
+	inventory_text.text = "، ".join(PackedStringArray(GameState.inventory)) if not GameState.inventory.is_empty() else _localized("هنوز وسیله‌ای پیدا نشده", "No items collected")
 	column.add_child(inventory_text)
 
 	var evidence_title := Label.new()
-	evidence_title.text = "EVIDENCE"
+	evidence_title.text = _localized("مدارک و سرنخ‌ها", "EVIDENCE")
 	evidence_title.add_theme_color_override("font_color", Color(0.85, 0.68, 0.35))
 	column.add_child(evidence_title)
 	var evidence_text := Label.new()
 	evidence_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	evidence_text.text = "\n".join(PackedStringArray(GameState.clues)) if not GameState.clues.is_empty() else "No evidence collected"
+	evidence_text.text = "\n".join(PackedStringArray(GameState.clues)) if not GameState.clues.is_empty() else _localized("هنوز مدرکی پیدا نشده", "No evidence collected")
 	column.add_child(evidence_text)
 
 	var close_button := Button.new()
-	close_button.text = "CLOSE"
+	close_button.text = _localized("بستن", "CLOSE")
 	close_button.pressed.connect(_toggle_journal)
 	column.add_child(close_button)
 
@@ -240,3 +241,6 @@ func consume_look_delta() -> Vector2:
 	var result := look_delta
 	look_delta = Vector2.ZERO
 	return result
+
+func _localized(persian: String, english: String) -> String:
+	return persian if LocalizationManager.language_code == "fa" else english
