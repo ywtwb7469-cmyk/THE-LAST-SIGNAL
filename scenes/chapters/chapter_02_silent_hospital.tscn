@@ -73,16 +73,73 @@ position = Vector3(2.5, 1, -12)
 position = Vector3(-2.2, 0.45, -2)
 item_id = "parham_hospital_file"
 clue_id = "parham_hospital_file"
+objective_id = "Locate Parham's medical file"
 
 [node name="StoryItem2" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0, 0.45, -4.5)
 item_id = "archive_key"
 clue_id = "sara_archive_record"
+objective_id = "Find Sara's missing archive file"
 
 [node name="StoryItem3" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(2.2, 0.45, -7)
 item_id = "project_access_card"
 clue_id = "hospital_project_report"
+objective_id = "Access the medical archive"
+
+[node name="CoordinateNote" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-4.0, 0.45, -1.0)
+item_id = "hospital_coordinates"
+clue_id = "hospital_coordinates"
+objective_id = "Follow the coordinates"
+
+[node name="WallMessage" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(4.0, 0.45, -2.5)
+item_id = "hospital_wall_message"
+clue_id = "hospital_wall_message"
+objective_id = "Find the message on the wall"
+
+[node name="HospitalRecordLink" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-4.0, 0.45, -14.0)
+item_id = "patient_record_link"
+clue_id = "hospital_patient_record_link"
+objective_id = "Connect Parham to the hospital records"
+
+[node name="SaraMeetingEvidence" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(4.0, 0.45, -18.0)
+item_id = "sara_meeting_evidence"
+clue_id = "sara_previous_meeting_evidence"
+objective_id = "Find evidence of the earlier meeting"
+
+[node name="SaraPersonalArchive" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-4.0, 0.45, -21.0)
+item_id = "sara_personal_archive"
+clue_id = "sara_personal_archive"
+objective_id = "Unlock Sara's personal scene"
+
+[node name="LabRouteMap" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(4.0, 0.45, -27.0)
+item_id = "lab_route_map"
+clue_id = "hospital_lab_route"
+objective_id = "Navigate the underground lab"
+
+[node name="ProjectExitCard" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-4.0, 0.45, -31.0)
+item_id = "project_exit_card"
+clue_id = "project_exit_card"
+objective_id = "Escape with the project access card"
+
+[node name="ProjectTerminalLog" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(4.0, 0.45, -38.0)
+item_id = "project_terminal_log"
+clue_id = "project_last_signal_terminal"
+objective_id = "Read PROJECT: LAST SIGNAL terminal"
+
+[node name="MaskedManResponse" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-4.0, 0.45, -42.0)
+item_id = "masked_man_response"
+clue_id = "masked_man_response_record"
+objective_id = "Decide how to respond to the masked man"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
