@@ -43,6 +43,15 @@ func complete_objective(objective_id: String) -> bool:
             return true
     return false
 
+func complete_next_objective() -> bool:
+    if active_mission_id.is_empty() or not missions.has(active_mission_id):
+        return false
+    var objectives: Array = missions[active_mission_id].get("objectives", [])
+    for objective in objectives:
+        if not bool(objective.get("completed", false)):
+            return complete_objective(str(objective.get("id", "")))
+    return false
+
 func _all_objectives_complete(objectives: Array) -> bool:
     if objectives.is_empty():
         return false
@@ -59,3 +68,4 @@ func finish_mission() -> void:
     GameState.complete_mission(finished_id)
     mission_finished.emit(finished_id)
     active_mission_id = ""
+    ChapterFlow.start_next_mission()
