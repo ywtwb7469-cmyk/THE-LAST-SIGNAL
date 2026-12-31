@@ -37,7 +37,18 @@ func _setup_materials() -> void:
 		floor_kind = 2
 	elif chapter_style == 3:
 		floor_kind = 3
-	_floor_material = _make_surface_material(floor, floor.darkened(0.28), 0.86 if chapter_style != 0 else 0.34, 0.08, floor_kind)
+	var floor_roughness := 0.86
+	if chapter_style == 0:
+		floor_roughness = 0.34
+	elif chapter_style == 1:
+		floor_roughness = 0.52
+	elif chapter_style == 2:
+		floor_roughness = 0.68
+	elif chapter_style == 3:
+		floor_roughness = 0.62
+	else:
+		floor_roughness = 0.55
+	_floor_material = _make_surface_material(floor, floor.darkened(0.28), floor_roughness, 0.08, floor_kind)
 	_trim_material = _make_surface_material(trim, trim.lightened(0.28), 0.48, 0.55, 3)
 
 	_warning_material = StandardMaterial3D.new()
