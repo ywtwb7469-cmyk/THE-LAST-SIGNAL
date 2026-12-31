@@ -135,7 +135,7 @@ func _toggle_stealth() -> void:
 	move_speed = _normal_move_speed * (0.52 if is_stealthed else 1.0)
 	camera_pivot.position.y = 0.92 if is_stealthed else 1.25
 	if mobile_hud != null and mobile_hud.has_method("show_notice"):
-		mobile_hud.show_notice("SNEAKING" if is_stealthed else "MOVING NORMALLY")
+		mobile_hud.show_notice(LocalizationManager.tr_key("sneaking") if is_stealthed else LocalizationManager.tr_key("moving_normally"))
 
 func _toggle_flashlight() -> void:
 	if flashlight == null:
@@ -169,15 +169,15 @@ func _toggle_pause() -> void:
 	column.add_theme_constant_override("separation", 14)
 	panel.add_child(column)
 	var heading := Label.new()
-	heading.text = "PAUSED"
+	heading.text = LocalizationManager.tr_key("pause")
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(heading)
 	var resume_button := Button.new()
-	resume_button.text = "RESUME"
+	resume_button.text = LocalizationManager.tr_key("resume")
 	resume_button.pressed.connect(_resume_game)
 	column.add_child(resume_button)
 	var menu_button := Button.new()
-	menu_button.text = "MAIN MENU"
+	menu_button.text = LocalizationManager.tr_key("main_menu")
 	menu_button.pressed.connect(_return_to_menu)
 	column.add_child(menu_button)
 
