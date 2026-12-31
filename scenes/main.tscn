@@ -1,6 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="2_mobile_hud"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -24,6 +25,9 @@ radius = 0.35
 height = 1.8
 
 [node name="Main" type="Node3D"]
+
+[node name="MobileHUD" type="CanvasLayer" parent="."]
+script = ExtResource("2_mobile_hud")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
