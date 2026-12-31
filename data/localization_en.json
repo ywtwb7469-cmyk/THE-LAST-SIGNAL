@@ -45,5 +45,8 @@
   "THE_SILENT_HOSPITAL": "The Silent Hospital",
   "THE_FORGOTTEN_CITY": "The Forgotten City",
   "THE_LAST_SIGNAL_PROJECT": "The Last Signal Project",
-  "THE_TRUTH": "The Truth"
+  "THE_TRUTH": "The Truth",
+  "save_slot": "Save Slot",
+  "saved": "Game saved",
+  "save_failed": "Save failed"
 }
