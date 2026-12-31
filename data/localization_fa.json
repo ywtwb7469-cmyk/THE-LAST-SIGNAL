@@ -10,7 +10,7 @@
   "interact": "تعامل",
   "objective": "هدف",
   "inventory": "وسایل",
-  "pause": "بازی متوقف شد",
+  "pause": "توقف",
   "resume": "ادامه بازی",
   "save": "ذخیره",
   "language": "زبان",
@@ -250,5 +250,11 @@
   "silent_hospital": "بیمارستان خاموش",
   "forgotten_city": "شهر فراموش‌شده",
   "last_signal_project": "پروژه آخرین سیگنال",
-  "truth": "حقیقت"
+  "truth": "حقیقت",
+  "use": "تعامل",
+  "attack": "حمله",
+  "reload": "بارگذاری",
+  "light": "چراغ‌قوه",
+  "files": "مدارک",
+  "map": "نقشه"
 }
