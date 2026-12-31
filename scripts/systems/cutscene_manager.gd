@@ -28,6 +28,8 @@ var _camera_tween: Tween
 var _signal_tween: Tween
 var _scene_drift_tween: Tween
 var _accent_tween: Tween
+var _subject_tween: Tween
+var _cinematic_subject: Node3D
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -297,14 +299,36 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 			ring.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 			ring.material_override = _cinematic_material(Color(0.12, 0.2, 0.34), Color(0.12, 0.3, 0.75))
 			architecture.add_child(ring)
-	var subject := MeshInstance3D.new()
+	_cinematic_subject = Node3D.new()
+	_cinematic_subject.position = Vector3(0.0, -0.15, 0.2)
+	stage.add_child(_cinematic_subject)
+	var subject_material := _cinematic_material(Color(0.012, 0.018, 0.028))
+	var torso := MeshInstance3D.new()
 	var body := CapsuleMesh.new()
-	body.radius = 0.38
-	body.height = 1.75
-	subject.mesh = body
-	subject.position = Vector3(0.0, -0.15, 0.2)
-	subject.material_override = _cinematic_material(Color(0.012, 0.018, 0.028))
-	stage.add_child(subject)
+	body.radius = 0.34
+	body.height = 1.48
+	torso.mesh = body
+	torso.position = Vector3(0.0, 0.05, 0.0)
+	torso.material_override = subject_material
+	_cinematic_subject.add_child(torso)
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.23
+	head_mesh.height = 0.46
+	head.mesh = head_mesh
+	head.position = Vector3(0.0, 0.98, 0.0)
+	head.material_override = subject_material
+	_cinematic_subject.add_child(head)
+	for side in [-1.0, 1.0]:
+		var shoulder := MeshInstance3D.new()
+		var arm_mesh := CapsuleMesh.new()
+		arm_mesh.radius = 0.12
+		arm_mesh.height = 0.92
+		shoulder.mesh = arm_mesh
+		shoulder.position = Vector3(side * 0.39, 0.1, 0.0)
+		shoulder.rotation_degrees.z = side * -9.0
+		shoulder.material_override = subject_material
+		_cinematic_subject.add_child(shoulder)
 	var signal_core := MeshInstance3D.new()
 	var orb := SphereMesh.new()
 	orb.radius = 0.22
@@ -539,17 +563,31 @@ func _animate_page_camera() -> void:
 	var target := start_position.lerp(end_position, progress)
 	_camera_tween = create_tween()
 	_camera_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	_camera_tween.tween_property(_cinematic_camera, "position", target, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_camera_tween.tween_method(_set_cinematic_camera_position, _cinematic_camera.position, target, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	_camera_tween.parallel().tween_property(_cinematic_camera, "fov", 48.0 - progress * 3.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if is_instance_valid(_cinematic_subject):
+		if _subject_tween != null and _subject_tween.is_running():
+			_subject_tween.kill()
+		_subject_tween = create_tween()
+		_subject_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		var turn_angle := deg_to_rad(-12.0 + progress * 24.0)
+		_subject_tween.tween_property(_cinematic_subject, "rotation:y", turn_angle, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _set_cinematic_camera_position(position: Vector3) -> void:
+	if not is_instance_valid(_cinematic_camera):
+		return
+	_cinematic_camera.position = position
+	_cinematic_camera.look_at(Vector3(0.0, 0.0, -1.5), Vector3.UP)
 
 func _stop_cinematic_tweens() -> void:
-	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween]:
+	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween]:
 		if tween != null and tween.is_running():
 			tween.kill()
 	_camera_tween = null
 	_signal_tween = null
 	_scene_drift_tween = null
 	_accent_tween = null
+	_subject_tween = null
 
 func _advance(token: int) -> void:
 	if token != _generation:
