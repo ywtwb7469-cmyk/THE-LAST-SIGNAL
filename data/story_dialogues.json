@@ -107,13 +107,57 @@
             "text": "Sara, what do you mean? How do you know this voice?",
             "value": "ask",
             "trust": 8,
-            "next": "end"
+            "next": "sara_answer"
           },
           {
             "id": "focus_evidence",
             "text": "Say nothing for now. We need to find who killed him.",
             "value": "focus",
             "trust": 0,
+            "next": "evidence_answer"
+          }
+        ]
+      },
+      "sara_answer": {
+        "speaker": "SARA",
+        "text": "I know Kian’s voice from the archive files. Before his death, he came to me more than once to correct transfer records. He never told me who caused the blackout; he only asked me to preserve the hidden copies.",
+        "choices": [
+          {
+            "id": "sara_preserve_hidden_copies",
+            "text": "Preserve the hidden copies.",
+            "value": "preserve",
+            "trust": 3,
+            "clue": "kian_hidden_copies",
+            "next": "end"
+          },
+          {
+            "id": "sara_ask_transfer_records",
+            "text": "Ask more about the transfer records.",
+            "value": "ask",
+            "trust": 1,
+            "clue": "kian_transfer_records",
+            "next": "end"
+          }
+        ]
+      },
+      "evidence_answer": {
+        "speaker": "ARCHIVE SYSTEM",
+        "text": "The supplementary log shows Kian’s file was closed after his final access, but the approving signature does not match his own identifier. The discrepancy suggests another person intervened; their identity remains unknown.",
+        "choices": [
+          {
+            "id": "kian_signature_discrepancy",
+            "text": "Record the signature discrepancy as evidence.",
+            "value": "record",
+            "trust": 0,
+            "clue": "kian_signature_discrepancy",
+            "next": "end"
+          },
+          {
+            "id": "kian_keep_identity_unknown",
+            "text": "Leave the identity of the other person unresolved.",
+            "value": "unknown",
+            "trust": 0,
+            "clue": "kian_interference_unknown",
             "next": "end"
           }
         ]
@@ -426,7 +470,7 @@
             "text": "Keep the identity sealed until I confront him.",
             "value": "sealed",
             "trust": 0,
-            "next": "",
+            "next": "subject_three_context",
             "clue": "subject_03_identity"
           },
           {
@@ -434,8 +478,30 @@
             "text": "Share this record with Sara.",
             "value": "share",
             "trust": 8,
-            "next": "",
+            "next": "subject_three_context",
             "clue": "subject_03_identity"
+          }
+        ]
+      },
+      "subject_three_context": {
+        "speaker": "SYSTEM ARCHIVE",
+        "text": "The archive unlocks one final note: Subject 03 shares fragments of the same source memories, but its reconstruction diverged after activation. The masked man may know more about the original subject, yet the record cannot prove that his memories are reliable.",
+        "choices": [
+          {
+            "id": "subject03_preserve_uncertainty",
+            "text": "Keep the warning that his memories may be unreliable.",
+            "value": "cautious",
+            "trust": 0,
+            "clue": "subject_03_memory_uncertain",
+            "next": "end"
+          },
+          {
+            "id": "subject03_seek_direct_answer",
+            "text": "Save the note and demand an answer from him.",
+            "value": "confront",
+            "trust": 0,
+            "clue": "subject_03_direct_question",
+            "next": "end"
           }
         ]
       }
@@ -454,14 +520,36 @@
             "text": "Listen for the next message.",
             "value": "listen",
             "trust": 0,
-            "next": ""
+            "next": "signal_after_watch"
           },
           {
             "id": "watcher_signal_ignore",
             "text": "Ignore the signal and move on.",
             "value": "ignore",
             "trust": 0,
-            "next": ""
+            "next": "signal_after_watch"
+          }
+        ]
+      },
+      "signal_after_watch": {
+        "speaker": "RADIO",
+        "text": "The radio drops into a lower frequency. A second voice, almost identical to yours, says: “The Watcher was only checking whether the memory key matched. The route below the city is still active.” The transmission ends before giving a location.",
+        "choices": [
+          {
+            "id": "watcher_log_frequency",
+            "text": "Record the frequency for the tower.",
+            "value": "record",
+            "trust": 0,
+            "clue": "watcher_frequency_recorded",
+            "next": "end"
+          },
+          {
+            "id": "watcher_trace_route",
+            "text": "Mark the underground route for later.",
+            "value": "mark",
+            "trust": 0,
+            "clue": "watcher_underground_route",
+            "next": "end"
           }
         ]
       }
@@ -506,14 +594,36 @@
             "text": "I need to know how many versions came before me.",
             "value": "seek_versions",
             "trust": 0,
-            "next": ""
+            "next": "version_count"
           },
           {
             "id": "lost_version_reject",
             "text": "I will decide who I am.",
             "value": "reject_versions",
             "trust": 0,
-            "next": ""
+            "next": "version_count"
+          }
+        ]
+      },
+      "version_count": {
+        "speaker": "LOST VERSION",
+        "text": "The figure answers through a damaged speaker: “There were several attempts. Some failed before waking; others woke with broken memories. The archive counted each attempt as progress. It never counted what was lost.” The voice then asks whether you will preserve the record or erase the label attached to you.",
+        "choices": [
+          {
+            "id": "lost_version_preserve_count",
+            "text": "Preserve the record of earlier attempts.",
+            "value": "preserve",
+            "trust": 0,
+            "clue": "reconstruction_attempts",
+            "next": "end"
+          },
+          {
+            "id": "lost_version_reject_label",
+            "text": "Reject the project’s label and keep moving.",
+            "value": "reject",
+            "trust": 0,
+            "clue": "project_label_rejected",
+            "next": "end"
           }
         ]
       }
@@ -663,7 +773,7 @@
             "value": "ask",
             "trust": 5,
             "clue": "sara_folder_question",
-            "next": "end"
+            "next": "folder_explanation"
           },
           {
             "id": "sara_respect_pause",
@@ -671,6 +781,28 @@
             "value": "wait",
             "trust": 8,
             "clue": "sara_trust_respected",
+            "next": "folder_explanation"
+          }
+        ]
+      },
+      "folder_explanation": {
+        "speaker": "SARA",
+        "text": "Sara opens the copy she kept. It contains a transfer authorization linked to Parham’s hospital record and a note asking that the original file not be used to select another reconstruction. “I kept it because I thought you might need proof that this was your decision,” she says.",
+        "choices": [
+          {
+            "id": "sara_keep_folder_copy",
+            "text": "Keep the transfer authorization as evidence.",
+            "value": "keep",
+            "trust": 3,
+            "clue": "sara_folder_contents",
+            "next": "end"
+          },
+          {
+            "id": "sara_return_folder_copy",
+            "text": "Let Sara keep the copy until she is ready.",
+            "value": "respect",
+            "trust": 5,
+            "clue": "sara_folder_contents",
             "next": "end"
           }
         ]
