@@ -32,6 +32,18 @@ func _ready() -> void:
 		_torso_base_y = torso.position.y
 		_torso_base_rotation = torso.rotation
 		_initialized = true
+	call_deferred("_attach_head_details", actor)
+
+func _attach_head_details(actor: CharacterBody3D) -> void:
+	var head_pivot := actor.get_node_or_null("Head") as Node3D
+	if head_pivot == null:
+		return
+	# Keep facial details attached to the animated head instead of the actor root.
+	for detail_name in ["Hair", "LeftEye", "RightEye", "Mouth", "DoctorFacePlate", "FacePlate"]:
+		var detail := actor.get_node_or_null(detail_name) as Node3D
+		if detail == null or detail == head_pivot or detail.get_parent() != actor:
+			continue
+		detail.reparent(head_pivot, true)
 
 func _ensure_joint_pivot(actor: CharacterBody3D, part_name: String) -> Node3D:
 	var existing := actor.get_node_or_null(part_name)
