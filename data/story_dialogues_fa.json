@@ -107,13 +107,57 @@
             "text": "سارا، منظورت چیست؟ این صدا را از کجا می‌شناسی؟",
             "value": "ask",
             "trust": 8,
-            "next": "end"
+            "next": "sara_answer"
           },
           {
             "id": "focus_evidence",
             "text": "فعلاً چیزی نگو. باید بفهمیم چه کسی او را کشته.",
             "value": "focus",
             "trust": 0,
+            "next": "evidence_answer"
+          }
+        ]
+      },
+      "sara_answer": {
+        "speaker": "سارا",
+        "text": "صدای کیان را از فایل‌های بایگانی می‌شناسم. پیش از مرگش چند بار برای اصلاح پرونده‌های انتقال به من مراجعه کرد. هیچ‌وقت نگفت چه کسی مسئول خاموشی بوده؛ فقط خواست نسخه‌های پنهان را حفظ کنم.",
+        "choices": [
+          {
+            "id": "sara_preserve_hidden_copies",
+            "text": "نسخه‌های پنهان را حفظ کن.",
+            "value": "preserve",
+            "trust": 3,
+            "clue": "kian_hidden_copies",
+            "next": "end"
+          },
+          {
+            "id": "sara_ask_transfer_records",
+            "text": "درباره پرونده‌های انتقال بیشتر بپرس.",
+            "value": "ask",
+            "trust": 1,
+            "clue": "kian_transfer_records",
+            "next": "end"
+          }
+        ]
+      },
+      "evidence_answer": {
+        "speaker": "سامانه بایگانی",
+        "text": "گزارش تکمیلی نشان می‌دهد پرونده کیان پس از آخرین ورودش بسته شده، اما امضای تأییدکننده با شناسه خودش مطابقت ندارد. این اختلاف، دخالت فرد دیگری را محتمل می‌کند؛ هویت او هنوز مشخص نیست.",
+        "choices": [
+          {
+            "id": "kian_signature_discrepancy",
+            "text": "اختلاف امضا را به‌عنوان مدرک ثبت کن.",
+            "value": "record",
+            "trust": 0,
+            "clue": "kian_signature_discrepancy",
+            "next": "end"
+          },
+          {
+            "id": "kian_keep_identity_unknown",
+            "text": "هویت فرد دخیل را نامشخص ثبت کن.",
+            "value": "unknown",
+            "trust": 0,
+            "clue": "kian_interference_unknown",
             "next": "end"
           }
         ]
@@ -426,7 +470,7 @@
             "text": "تا زمان روبه‌رو شدن با او، هویتش را محرمانه نگه دار.",
             "value": "sealed",
             "trust": 0,
-            "next": "",
+            "next": "subject_three_context",
             "clue": "subject_03_identity"
           },
           {
@@ -434,8 +478,30 @@
             "text": "این پرونده را با سارا در میان بگذار.",
             "value": "share",
             "trust": 8,
-            "next": "",
+            "next": "subject_three_context",
             "clue": "subject_03_identity"
+          }
+        ]
+      },
+      "subject_three_context": {
+        "speaker": "بایگانی سامانه",
+        "text": "بایگانی یادداشت نهایی را باز می‌کند: سوژه ۰۳ بخش‌هایی از خاطرات منبع مشترک را دارد، اما پس از فعال‌سازی مسیر بازسازی‌اش متفاوت شده است. مرد نقاب‌دار شاید درباره سوژه اصلی اطلاعات بیشتری بداند، ولی پرونده نمی‌تواند قابل‌اعتماد بودن خاطرات او را ثابت کند.",
+        "choices": [
+          {
+            "id": "subject03_preserve_uncertainty",
+            "text": "هشدار درباره نامطمئن بودن خاطرات او را نگه دار.",
+            "value": "cautious",
+            "trust": 0,
+            "clue": "subject_03_memory_uncertain",
+            "next": "end"
+          },
+          {
+            "id": "subject03_seek_direct_answer",
+            "text": "یادداشت را ذخیره کن و از خودش جواب بخواه.",
+            "value": "confront",
+            "trust": 0,
+            "clue": "subject_03_direct_question",
+            "next": "end"
           }
         ]
       }
@@ -454,14 +520,36 @@
             "text": "به پیام بعدی گوش بده.",
             "value": "listen",
             "trust": 0,
-            "next": ""
+            "next": "signal_after_watch"
           },
           {
             "id": "watcher_signal_ignore",
             "text": "سیگنال را نادیده بگیر و ادامه بده.",
             "value": "ignore",
             "trust": 0,
-            "next": ""
+            "next": "signal_after_watch"
+          }
+        ]
+      },
+      "signal_after_watch": {
+        "speaker": "رادیو",
+        "text": "رادیو روی فرکانسی پایین‌تر می‌افتد. صدایی دیگر، تقریباً شبیه صدای خودت، می‌گوید: «واچر فقط بررسی می‌کرد کلید حافظه با تو مطابقت دارد یا نه. مسیر زیر شهر هنوز فعال است.» پیام پیش از اعلام محل قطع می‌شود.",
+        "choices": [
+          {
+            "id": "watcher_log_frequency",
+            "text": "فرکانس را برای برج مخابرات ضبط کن.",
+            "value": "record",
+            "trust": 0,
+            "clue": "watcher_frequency_recorded",
+            "next": "end"
+          },
+          {
+            "id": "watcher_trace_route",
+            "text": "مسیر زیرزمینی را برای بعد علامت بزن.",
+            "value": "mark",
+            "trust": 0,
+            "clue": "watcher_underground_route",
+            "next": "end"
           }
         ]
       }
@@ -506,14 +594,36 @@
             "text": "باید بدانم چند نسخه پیش از من وجود داشته‌اند.",
             "value": "seek_versions",
             "trust": 0,
-            "next": ""
+            "next": "version_count"
           },
           {
             "id": "lost_version_reject",
             "text": "خودم تصمیم می‌گیرم چه کسی هستم.",
             "value": "reject_versions",
             "trust": 0,
-            "next": ""
+            "next": "version_count"
+          }
+        ]
+      },
+      "version_count": {
+        "speaker": "نسخه گمشده",
+        "text": "پیکر از بلندگوی خراب پاسخ می‌دهد: «چندین تلاش انجام شد. بعضی پیش از بیداری شکست خوردند؛ بعضی دیگر با خاطراتی شکسته بیدار شدند. بایگانی هر تلاش را پیشرفت حساب کرد، اما هرگز چیزهایی را که از دست رفت ثبت نکرد.» سپس می‌پرسد آیا سابقه تلاش‌های قبلی را حفظ می‌کنی یا برچسبی را که پروژه به تو زده رد می‌کنی.",
+        "choices": [
+          {
+            "id": "lost_version_preserve_count",
+            "text": "سابقه تلاش‌های قبلی را حفظ کن.",
+            "value": "preserve",
+            "trust": 0,
+            "clue": "reconstruction_attempts",
+            "next": "end"
+          },
+          {
+            "id": "lost_version_reject_label",
+            "text": "برچسب پروژه را رد کن و به مسیرت ادامه بده.",
+            "value": "reject",
+            "trust": 0,
+            "clue": "project_label_rejected",
+            "next": "end"
           }
         ]
       }
@@ -663,7 +773,7 @@
             "value": "ask",
             "trust": 5,
             "clue": "sara_folder_question",
-            "next": "end"
+            "next": "folder_explanation"
           },
           {
             "id": "sara_respect_pause",
@@ -671,6 +781,28 @@
             "value": "wait",
             "trust": 8,
             "clue": "sara_trust_respected",
+            "next": "folder_explanation"
+          }
+        ]
+      },
+      "folder_explanation": {
+        "speaker": "سارا",
+        "text": "سارا نسخه‌ای را که نگه داشته باز می‌کند. داخل آن مجوز انتقالی مرتبط با پرونده بیمارستانی پرهام و یادداشتی است که می‌گوید از پرونده اصلی برای انتخاب بازسازی بعدی استفاده نشود. می‌گوید: «نگهش داشتم چون فکر کردم شاید لازم داشته باشی ثابت کنی این تصمیم خودت بوده.»",
+        "choices": [
+          {
+            "id": "sara_keep_folder_copy",
+            "text": "مجوز انتقال را به‌عنوان مدرک نگه دار.",
+            "value": "keep",
+            "trust": 3,
+            "clue": "sara_folder_contents",
+            "next": "end"
+          },
+          {
+            "id": "sara_return_folder_copy",
+            "text": "بگذار نسخه تا وقتی سارا آماده است پیش او بماند.",
+            "value": "respect",
+            "trust": 5,
+            "clue": "sara_folder_contents",
             "next": "end"
           }
         ]
