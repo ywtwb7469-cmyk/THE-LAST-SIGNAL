@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/puzzle_gate.gd" id="1_gate"]
+
+[sub_resource type="BoxShape3D" id="GateCollision"]
+size = Vector3(5.0, 4.0, 0.7)
+
+[sub_resource type="BoxMesh" id="GateMesh"]
+size = Vector3(5.0, 4.0, 0.7)
+
+[node name="PuzzleGate" type="StaticBody3D"]
+script = ExtResource("1_gate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("GateCollision")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("GateMesh")
