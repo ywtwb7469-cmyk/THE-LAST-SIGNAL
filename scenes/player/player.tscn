@@ -1,8 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="2_combat"]
 [ext_resource type="Script" path="res://scripts/gameplay/flashlight.gd" id="3_flashlight"]
+[ext_resource type="Script" path="res://scripts/world/procedural_character_animation.gd" id="anim"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
 radius = 0.35
@@ -44,6 +45,9 @@ albedo_color = Color(0.025, 0.03, 0.04, 1)
 roughness = 0.9
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
+
+[node name="ProceduralAnimator" type="Node" parent="."]
+script = ExtResource("anim")
 position = Vector3(0, 1, 4)
 script = ExtResource("1_player")
 
