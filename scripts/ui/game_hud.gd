@@ -28,7 +28,7 @@ func _on_mission_started(_mission_id: String, title: String) -> void:
     set_objective(title)
 
 func _on_objective_updated(_mission_id: String, objective_id: String) -> void:
-    set_objective(objective_id.replace("_", " ").capitalize())
+    set_objective(objective_id)
 
 func _on_mission_finished(_mission_id: String) -> void:
     set_objective("MISSION COMPLETE")
@@ -48,11 +48,11 @@ func set_ammo(current: int, reserve: int) -> void:
 
 func set_objective(value: String) -> void:
     if objective_label:
-        objective_label.text = value
+        objective_label.text = LocalizationManager.tr_key(value)
 
 func _refresh_trust(value: int) -> void:
     if trust_label:
-        trust_label.text = "SARA TRUST  %d" % value
+        trust_label.text = LocalizationManager.tr_key("trust") + "  %d" % value
 
 func _refresh_labels(_code: String) -> void:
     if trust_label:
