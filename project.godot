@@ -9,6 +9,7 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]
 GameState="*res://scripts/core/game_state.gd"
+GameDirector="*res://scripts/core/game_director.gd"
 SaveManager="*res://scripts/core/save_manager.gd"
 DialogueManager="*res://scripts/systems/dialogue_manager.gd"
 MissionManager="*res://scripts/systems/mission_manager.gd"
