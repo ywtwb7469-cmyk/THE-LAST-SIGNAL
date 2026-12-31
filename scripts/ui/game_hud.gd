@@ -52,7 +52,8 @@ func set_ammo(current: int, reserve: int) -> void:
 
 func set_battery(current: float, maximum: float) -> void:
     if battery_label:
-        battery_label.text = LocalizationManager.tr_key("battery") + "  %d%%" % roundi(current / maxf(1.0, maximum) * 100.0)
+        var percent := roundi(current / maxf(1.0, maximum) * 100.0)
+        battery_label.text = LocalizationManager.tr_key("battery") + "  " + str(percent) + "%"
 
 func set_objective(value: String) -> void:
     if objective_label:
