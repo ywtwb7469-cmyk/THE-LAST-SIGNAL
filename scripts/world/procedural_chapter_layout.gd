@@ -107,6 +107,11 @@ func _build_style_details() -> void:
 				_add_box("MetroPlatformStripe_%02d" % i, Vector3(-6.8, 0.11, z), Vector3(0.28, 0.08, 7.0), _warning_material, false)
 			_add_box("MetroSignalCabinet", Vector3(6.7, 1.4, -18.0), Vector3(1.0, 2.8, 0.8), _trim_material, true)
 		1:
+			for i in range(4):
+				var divider_z := -15.0 - float(i) * 15.0
+				_add_box("HospitalPartitionLeft_%02d" % i, Vector3(-3.7, 1.8, divider_z), Vector3(5.0, 3.6, 0.42), _wall_material, true)
+				_add_box("HospitalPartitionRight_%02d" % i, Vector3(3.7, 1.8, divider_z), Vector3(5.0, 3.6, 0.42), _wall_material, true)
+				_add_box("HospitalDoorHeader_%02d" % i, Vector3(0.0, 3.3, divider_z), Vector3(2.4, 0.5, 0.42), _trim_material, true)
 			for i in range(5):
 				var z := -8.0 - float(i) * 12.0
 				var side := -1.0 if i % 2 == 0 else 1.0
@@ -115,6 +120,11 @@ func _build_style_details() -> void:
 				_add_box("HospitalCabinet_%02d" % i, Vector3(-side * 6.7, 1.0, z - 2.0), Vector3(1.0, 2.0, 0.8), _trim_material, true)
 			_add_box("HospitalNurseDesk", Vector3(0.0, 0.7, -18.0), Vector3(3.8, 1.4, 1.1), _trim_material, true)
 		3:
+			for i in range(4):
+				var divider_z := -13.0 - float(i) * 15.0
+				_add_box("ResearchPartitionLeft_%02d" % i, Vector3(-3.7, 1.8, divider_z), Vector3(5.0, 3.6, 0.42), _wall_material, true)
+				_add_box("ResearchPartitionRight_%02d" % i, Vector3(3.7, 1.8, divider_z), Vector3(5.0, 3.6, 0.42), _wall_material, true)
+				_add_box("ResearchDoorHeader_%02d" % i, Vector3(0.0, 3.3, divider_z), Vector3(2.4, 0.5, 0.42), _trim_material, true)
 			for i in range(6):
 				var z := -7.0 - float(i) * 10.0
 				var side := -1.0 if i % 2 == 0 else 1.0
