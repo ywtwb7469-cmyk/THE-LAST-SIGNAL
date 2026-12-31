@@ -61,4 +61,6 @@ All imported maps are 1K resolution to keep memory and download size appropriate
 - GLB models are instantiated in the chapter layout and selected story pickups.
 - PBR textures are sampled by `shaders/chapter_surface.gdshader`.
 - Imported GLB assets and texture maps still require visual review in Godot on the target Android device before being considered final production art.
+- Humanoid prototype scene meshes are wrapped in runtime joint pivots for shoulder/hip-based procedural locomotion, idle breathing, and stealth posture. Enemy, boss, and story-NPC material assignment resolves through those pivots to their visual meshes.
+- Decorative imported GLB props have dynamic shadow casting disabled to reduce mobile rendering cost; structural chapter geometry retains its separately configured collision and shadow behavior.
 - This repository update does not include final humanoid character models, final enemy/boss models, full environment kits, or skeletal animation replacements.
