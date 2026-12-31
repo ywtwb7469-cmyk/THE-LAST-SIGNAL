@@ -16,7 +16,11 @@ func load_dialogue(dialogue_id: String) -> bool:
     if typeof(parsed) != TYPE_DICTIONARY or not parsed.has(dialogue_id):
         push_error("Dialogue not found: " + dialogue_id)
         return false
-    start_dialogue(parsed[dialogue_id])
+    var dialogue: Dictionary = parsed[dialogue_id]
+    if not _is_dialogue_valid(dialogue):
+        push_error("Dialogue data is invalid: " + dialogue_id)
+        return false
+    start_dialogue(dialogue)
     return true
 
 func start_dialogue(dialogue_data: Dictionary) -> void:
@@ -69,3 +73,32 @@ func finish_dialogue() -> void:
     active_dialogue.clear()
     active_node_id = ""
     dialogue_finished.emit(dialogue_id)
+
+
+func _is_dialogue_valid(dialogue_data: Dictionary) -> bool:
+    var nodes_value: Variant = dialogue_data.get("nodes", {})
+    if typeof(nodes_value) != TYPE_DICTIONARY or nodes_value.is_empty():
+        return false
+    var nodes: Dictionary = nodes_value
+    var start_id := str(dialogue_data.get("start", ""))
+    if start_id.is_empty() or not nodes.has(start_id):
+        return false
+    for node_id in nodes:
+        var node_value: Variant = nodes[node_id]
+        if typeof(node_value) != TYPE_DICTIONARY:
+            return false
+        var choices_value: Variant = node_value.get("choices", [])
+        if typeof(choices_value) != TYPE_ARRAY or choices_value.size() != 2:
+            return false
+        for choice_value in choices_value:
+            if typeof(choice_value) != TYPE_DICTIONARY:
+                return false
+            var next_value: Variant = choice_value.get("next", "")
+            if next_value == null:
+                continue
+            var next_id := str(next_value)
+            if next_id.is_empty() or next_id == "end":
+                continue
+            if not nodes.has(next_id):
+                return false
+    return true
