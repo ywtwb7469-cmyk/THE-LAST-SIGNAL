@@ -74,5 +74,13 @@
   "silent_hospital_subtitle": "A file in the hospital archive reveals a buried past.",
   "forgotten_city_subtitle": "At sunset over the silent city, another signal awakens.",
   "last_signal_project_subtitle": "Deep beneath the research center, the project's truth waits.",
-  "truth_subtitle": "At the heart of the archive, the identities of three subjects are revealed."
+  "truth_subtitle": "At the heart of the archive, the identities of three subjects are revealed.",
+  "circuit_instruction": "Activate the switches in the correct order to restore the circuit.",
+  "circuit_sequence_empty": "No switches selected yet.",
+  "circuit_wrong": "Incorrect sequence. Reset and try again.",
+  "circuit_progress": "Entered sequence:",
+  "circuit_solved": "Circuit restored successfully.",
+  "switch": "Switch",
+  "reset": "Reset",
+  "TELECOM CIRCUIT SEQUENCE": "TELECOM CIRCUIT SEQUENCE"
 }
