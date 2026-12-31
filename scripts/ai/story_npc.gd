@@ -79,10 +79,13 @@ func _apply_appearance() -> void:
 	pants.roughness = 0.92
 	skin.albedo_color = Color(0.48, 0.34, 0.27)
 	skin.roughness = 0.9
-	if display_name.to_upper() == "YOUNES":
+	var identity := display_name.to_upper()
+	if identity == "YOUNES":
 		jacket.albedo_color = Color(0.20, 0.24, 0.19)
-	else:
+	elif identity == "ARMAN":
 		jacket.albedo_color = Color(0.18, 0.12, 0.11)
+	else:
+		jacket.albedo_color = Color(0.12, 0.15, 0.18)
 	for node_name in ["Torso", "LeftArm", "RightArm"]:
 		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
 		if mesh_node != null:
@@ -101,3 +104,25 @@ func _apply_appearance() -> void:
 			head.material_override = mask
 		else:
 			head.material_override = skin
+
+	if identity == "YOUNES":
+		_add_identity_box("TelecomRadioPack", Vector3(0.0, 0.05, 0.3), Vector3(0.48, 0.58, 0.22), Color(0.055, 0.075, 0.065))
+		_add_identity_box("RadioAntennaBase", Vector3(0.16, 0.43, 0.3), Vector3(0.045, 0.18, 0.045), Color(0.32, 0.35, 0.28))
+		_add_identity_box("UtilityBelt", Vector3(0.0, -0.3, -0.03), Vector3(0.62, 0.12, 0.34), Color(0.09, 0.075, 0.055))
+	elif identity == "ARMAN":
+		_add_identity_box("SurvivorScarf", Vector3(0.0, 0.39, -0.02), Vector3(0.56, 0.14, 0.34), Color(0.36, 0.20, 0.12))
+		_add_identity_box("FamilySatchel", Vector3(0.34, 0.02, 0.24), Vector3(0.32, 0.42, 0.18), Color(0.12, 0.085, 0.055))
+
+func _add_identity_box(node_name: String, local_position: Vector3, dimensions: Vector3, color: Color) -> void:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.86
+	var mesh := MeshInstance3D.new()
+	mesh.name = node_name
+	mesh.position = local_position
+	var box := BoxMesh.new()
+	box.size = dimensions
+	mesh.mesh = box
+	mesh.material_override = material
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mesh)
