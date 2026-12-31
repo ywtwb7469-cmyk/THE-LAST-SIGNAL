@@ -193,27 +193,26 @@
       },
       "younes_warning": {
         "speaker": "YOUNES",
-        "text": "The signal carries fragments of a memory transfer. Do not activate the transmitter until you have checked the three-subject report.",
+        "text": "The signal carries fragments of a memory transfer. And someone left a warning about Sara. I do not know whether it is true. Do you want to question that warning before we continue?",
         "choices": [
           {
-            "id": "younes_report",
-            "text": "I will look for the report first.",
-            "value": "report",
+            "id": "question_sara_warning",
+            "text": "Yes. Who left the warning, and why?",
+            "value": "question_warning",
             "trust": 0,
-            "clue": "three_subject_report_hint",
-            "next": "end"
+            "clue": "sara_warning_questioned"
           },
           {
-            "id": "younes_transmitter",
-            "text": "The transmitter comes first.",
-            "value": "transmitter",
+            "id": "set_sara_warning_aside",
+            "text": "Not now. We need to repair the radio first.",
+            "value": "defer_warning",
             "trust": 0,
-            "clue": "telecom_transmitter_plan",
-            "next": "end"
+            "clue": "sara_warning_deferred"
           }
         ]
       }
-    }
+    },
+    "objective_id": "Decide whether to question the warning about Sara"
   },
   "arman_shelter": {
     "id": "arman_shelter",
@@ -1357,6 +1356,55 @@
             "trust": 0,
             "clue": "protocol_warning_recorded",
             "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "opening_radio_message": {
+    "id": "opening_radio_message",
+    "objective_id": "Listen to the radio message in Parham's voice",
+    "start": "radio_voice",
+    "nodes": {
+      "radio_voice": {
+        "speaker": "RADIO",
+        "text": "If you can hear this, Parham, do not trust the first memory that comes back. The voice you are hearing is yours—but this recording was made before you woke up.",
+        "choices": [
+          {
+            "id": "radio_follow_voice",
+            "text": "Who recorded this message?",
+            "value": "investigate",
+            "trust": 0,
+            "clue": "opening_radio_voice_question",
+            "next": "radio_reply"
+          },
+          {
+            "id": "radio_mark_warning",
+            "text": "I need to find out where this came from.",
+            "value": "trace",
+            "trust": 0,
+            "clue": "opening_radio_voice_trace",
+            "next": "radio_reply"
+          }
+        ]
+      },
+      "radio_reply": {
+        "speaker": "PARHAM",
+        "text": "That is my voice. I remember saying none of this. The recording is real, but the memory behind it is missing.",
+        "choices": [
+          {
+            "id": "radio_keep_recording",
+            "text": "Keep the recording and move on.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "parham_voice_recording_kept"
+          },
+          {
+            "id": "radio_search_source",
+            "text": "Search for the source of the recording.",
+            "value": "search",
+            "trust": 0,
+            "clue": "parham_voice_source_to_find"
           }
         ]
       }
