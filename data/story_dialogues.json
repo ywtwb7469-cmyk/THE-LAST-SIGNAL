@@ -986,5 +986,29 @@
         ]
       }
     }
+  },
+  "memory_keeper_echo": {
+    "id": "memory_keeper_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "MEMORY KEEPER / ARCHIVE",
+        "text": "The core has preserved every version it could recover. It calls that preservation. The records show something else: each reconstruction inherited fragments, but none restored the original person. You must decide what deserves to survive.",
+        "choices": [
+          {
+            "id": "keeper_preserve_truth",
+            "text": "Preserve the evidence and end the reconstruction cycle.",
+            "value": "preserve_truth",
+            "clue": "memory_keeper_truth"
+          },
+          {
+            "id": "keeper_question_archive",
+            "text": "Search the archive for the missing original.",
+            "value": "seek_original",
+            "clue": "subject_01_search_final"
+          }
+        ]
+      }
+    }
   }
 }
