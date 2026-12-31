@@ -51,45 +51,45 @@ script = ExtResource("1_player")
 shape = SubResource("PlayerShape")
 
 [node name="Torso" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.0, 0)
+position = Vector3(0, 0.0, 0)
 mesh = SubResource("TorsoMesh")
 material_override = SubResource("JacketMaterial")
 
 [node name="Head" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.65, 0)
+position = Vector3(0, 0.65, 0)
 mesh = SubResource("HeadMesh")
 material_override = SubResource("SkinMaterial")
 
 [node name="Hair" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.83, 0)
+position = Vector3(0, 0.83, 0)
 mesh = SubResource("HeadMesh")
 scale = Vector3(1.02, 0.48, 1.02)
 material_override = SubResource("HairMaterial")
 
 [node name="LeftArm" type="MeshInstance3D" parent="."]
-position = Vector3(-0.36, 1.02, 0)
+position = Vector3(-0.36, 0.02, 0)
 rotation_degrees = Vector3(0, 0, -8)
 mesh = SubResource("ArmMesh")
 material_override = SubResource("JacketMaterial")
 
 [node name="RightArm" type="MeshInstance3D" parent="."]
-position = Vector3(0.36, 1.02, 0)
+position = Vector3(0.36, 0.02, 0)
 rotation_degrees = Vector3(0, 0, 8)
 mesh = SubResource("ArmMesh")
 material_override = SubResource("JacketMaterial")
 
 [node name="LeftLeg" type="MeshInstance3D" parent="."]
-position = Vector3(-0.14, 0.42, 0)
+position = Vector3(-0.14, -0.58, 0)
 mesh = SubResource("LegMesh")
 material_override = SubResource("PantsMaterial")
 
 [node name="RightLeg" type="MeshInstance3D" parent="."]
-position = Vector3(0.14, 0.42, 0)
+position = Vector3(0.14, -0.58, 0)
 mesh = SubResource("LegMesh")
 material_override = SubResource("PantsMaterial")
 
 [node name="Backpack" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.0, 0.28)
+position = Vector3(0, 0.0, 0.28)
 mesh = SubResource("BackpackMesh")
 material_override = SubResource("PantsMaterial")
 
