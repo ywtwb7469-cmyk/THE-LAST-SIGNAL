@@ -60,7 +60,12 @@ func _is_valid_save_file(path: String) -> bool:
         return false
     var parsed = JSON.parse_string(file.get_as_text())
     file.close()
-    return typeof(parsed) == TYPE_DICTIONARY and parsed.has("game_state") and typeof(parsed.game_state) == TYPE_DICTIONARY
+    if typeof(parsed) != TYPE_DICTIONARY:
+        return false
+    if not parsed.has("game_state") or typeof(parsed.game_state) != TYPE_DICTIONARY:
+        return false
+    var version := int(parsed.get("format_version", 1))
+    return version >= 1 and version <= 1
 
 func save_slot(slot: int) -> bool:
     if slot < 1 or slot > SLOT_COUNT:
@@ -122,6 +127,10 @@ func load_slot(slot: int) -> bool:
     if typeof(parsed) != TYPE_DICTIONARY:
         return false
     if not parsed.has("game_state") or typeof(parsed.game_state) != TYPE_DICTIONARY:
+        return false
+    var version := int(parsed.get("format_version", 1))
+    if version < 1 or version > 1:
+        push_warning("Unsupported save format version: %d" % version)
         return false
     GameState.from_dictionary(parsed.game_state)
     return true
