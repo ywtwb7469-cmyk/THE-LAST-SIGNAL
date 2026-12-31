@@ -532,7 +532,7 @@ func _build_chapter_props() -> void:
 			_add_imported_prop("res://assets/models/props/wood_chair.glb", "HospitalArchiveChair", Vector3(-14.2, 0.0, -34.0), 180.0, 0.86)
 			_add_imported_prop("res://assets/models/props/wood_crate.glb", "HospitalSupplyCrate", Vector3(14.0, 0.0, -64.0), 22.0, 0.84)
 			_add_imported_prop("res://assets/models/props/archive_shelf.glb", "HospitalArchiveShelf", Vector3(-18.7, 0.0, -34.0), 90.0, 0.82)
-			_add_imported_prop("res://assets/models/props/abandoned_plant.glb", "HospitalDeadPlant", Vector3(-18.2, 0.0, -18.0), 0.0, 0.78)
+			_add_imported_prop("res://assets/models/props/abandoned_plant.glb", "HospitalDeadPlant", Vector3(18.2, 0.0, -18.0), 0.0, 0.78)
 		2:
 			_add_environment_prop(2, "CityGenerator_A", Vector3(-7.0, 0.0, -37.0), 90.0)
 			_add_environment_prop(2, "CityGenerator_B", Vector3(7.0, 0.0, -66.0), -90.0)
