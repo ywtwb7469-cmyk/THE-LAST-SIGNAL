@@ -131,6 +131,8 @@ func _on_mission_started(_mission_id: String, _title: String) -> void:
 	_try_complete_objective()
 
 func _try_complete_objective() -> void:
+	if not PuzzleManager.is_solved(puzzle_id):
+		return
 	if objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
 		return
 	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
