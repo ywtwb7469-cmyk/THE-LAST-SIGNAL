@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="14_water"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="15_power"]
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="16_gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/circuit_puzzle.tscn" id="17_circuit"]
 
 [sub_resource type="Environment" id="Environment_city"]
 background_mode = 2
@@ -189,11 +190,11 @@ objective_id = ""
 clue_id = "telecom_power_restored"
 switch_title = "TELECOM GENERATOR"
 
-[node name="TelecomCircuitPanel" parent="." instance=ExtResource("13_terminal")]
-position = Vector3(-5.0, 0.8, -15.0)
+[node name="TelecomCircuitPanel" parent="." instance=ExtResource("17_circuit")]
+position = Vector3(-5.0, 1.0, -15.0)
 puzzle_id = "telecom_circuit_sequence"
 terminal_title = "TELECOM CIRCUIT SEQUENCE"
-correct_code = "3182"
+correct_sequence = "3142"
 required_item_id = "radio_parts"
 required_clue_id = "telecom_power_restored"
 clue_id = "telecom_circuit_solved"
