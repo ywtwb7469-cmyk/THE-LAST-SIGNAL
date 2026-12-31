@@ -1,6 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="3_mobile_hud"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -38,6 +41,11 @@ fog_density = 0
 ambient_energy = 0.38
 sun_color = Color(0.36, 0.48, 0.68, 1)
 sun_energy = 0.32
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="MobileHUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_mobile_hud")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
