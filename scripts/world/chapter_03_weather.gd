@@ -6,6 +6,7 @@ extends Node3D
 
 func _ready() -> void:
 	_apply_overcast_sunset()
+	_add_western_wind_dust()
 
 func _apply_overcast_sunset() -> void:
 	var world_environment := get_node_or_null("WorldEnvironment") as WorldEnvironment
@@ -82,3 +83,35 @@ void sky() {
 		sun.light_color = Color(1.0, 0.78, 0.58)
 		sun.rotation_degrees = Vector3(-24.0, -90.0, 0.0)
 		sun.shadow_enabled = true
+
+
+func _add_western_wind_dust() -> void:
+	# A few slow, low-contrast particles add movement without introducing fog.
+	var particles := CPUParticles3D.new()
+	particles.name = "WesternWindDust"
+	particles.amount = 12
+	particles.lifetime = 7.0
+	particles.preprocess = 1.5
+	particles.emitting = true
+	particles.position = Vector3(0.0, 0.65, -38.0)
+	particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	particles.emission_box_extents = Vector3(18.0, 0.45, 42.0)
+	var process := ParticleProcessMaterial.new()
+	process.direction = Vector3(-1.0, 0.04, 0.0)
+	process.spread = 8.0
+	process.gravity = Vector3(0.0, -0.015, 0.0)
+	process.initial_velocity_min = 0.06
+	process.initial_velocity_max = 0.13
+	process.scale_min = 0.018
+	process.scale_max = 0.04
+	particles.process_material = process
+	var dust_mesh := SphereMesh.new()
+	dust_mesh.radius = 0.035
+	dust_mesh.height = 0.07
+	var dust_material := StandardMaterial3D.new()
+	dust_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dust_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dust_material.albedo_color = Color(0.82, 0.68, 0.5, 0.16)
+	dust_mesh.material = dust_material
+	particles.draw_pass_1 = dust_mesh
+	add_child(particles)
