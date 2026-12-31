@@ -240,5 +240,8 @@
   "THE TRUTH": "حقیقت",
   "save_slot": "ذخیره در خانه",
   "saved": "بازی ذخیره شد",
-  "save_failed": "ذخیره‌سازی ناموفق بود"
+  "save_failed": "ذخیره‌سازی ناموفق بود",
+  "achievement_unlocked": "دستاورد باز شد",
+  "unlocked_achievements": "دستاوردهای بازشده",
+  "no_achievements": "هنوز دستاوردی باز نشده است."
 }
