@@ -92,7 +92,7 @@ func _can_see_candidate(candidate: Node3D) -> bool:
     if not is_instance_valid(candidate):
         return false
     var effective_range := detection_range
-    if "is_stealthed" in candidate and bool(candidate.get("is_stealthed")):
+    if bool(candidate.get("is_stealthed")):
         effective_range *= 0.65
     if global_position.distance_to(candidate.global_position) > effective_range:
         return false
