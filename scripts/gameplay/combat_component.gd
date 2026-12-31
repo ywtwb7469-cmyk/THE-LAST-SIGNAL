@@ -2,6 +2,7 @@ extends Node
 class_name CombatComponent
 
 signal health_changed(current: float, maximum: float)
+signal ammo_changed(current: int, maximum: int)
 signal defeated
 
 @export var max_health := 100.0
@@ -15,6 +16,8 @@ var is_defeated := false
 
 func _ready() -> void:
     health = max_health
+    ammo = mini(ammo, max_ammo)
+    ammo_changed.emit(ammo, max_ammo)
 
 func apply_damage(amount: float) -> void:
     if is_defeated or amount <= 0.0:
@@ -35,10 +38,12 @@ func fire() -> bool:
     if is_defeated or ammo <= 0:
         return false
     ammo -= 1
+    ammo_changed.emit(ammo, max_ammo)
     return true
 
 func reload(reserve_ammo: int) -> int:
     var needed := maxi(0, max_ammo - ammo)
     var loaded := mini(needed, maxi(0, reserve_ammo))
     ammo += loaded
+    ammo_changed.emit(ammo, max_ammo)
     return loaded
