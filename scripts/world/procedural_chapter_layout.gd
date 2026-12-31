@@ -550,7 +550,10 @@ func _add_imported_prop(resource_path: String, node_name: String, prop_position:
 	if packed_scene == null:
 		push_warning("Imported prop could not be loaded: " + resource_path)
 		return
-	var instance := packed_scene.instantiate()
+	var instance := packed_scene.instantiate() as Node3D
+	if instance == null:
+		push_warning("Imported prop root is not Node3D: " + resource_path)
+		return
 	instance.name = node_name
 	instance.position = prop_position
 	instance.rotation_degrees.y = yaw_degrees
