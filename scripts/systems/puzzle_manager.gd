@@ -39,4 +39,4 @@ func is_solved(puzzle_id: String) -> bool:
     return puzzle_states.has(puzzle_id) and bool(puzzle_states[puzzle_id].solved)
 
 func reset_runtime_state() -> void:
-	puzzle_states.clear()
+    puzzle_states.clear()
