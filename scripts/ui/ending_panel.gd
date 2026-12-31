@@ -34,6 +34,8 @@ const CHOICE_LABELS := {
 }
 
 func _ready() -> void:
+	_refresh_layout_direction(LocalizationManager.language_code)
+	LocalizationManager.language_changed.connect(_refresh_layout_direction)
 	hide()
 	_choices_box = VBoxContainer.new()
 	_choices_box.name = "EndingChoices"
@@ -83,3 +85,6 @@ func _clear_choices() -> void:
 		return
 	for child in _choices_box.get_children():
 		child.queue_free()
+
+func _refresh_layout_direction(code: String) -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_RTL if code == "fa" else Control.LAYOUT_DIRECTION_LTR
