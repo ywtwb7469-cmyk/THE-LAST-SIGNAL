@@ -35,7 +35,11 @@ func play_chapter_intro(chapter_id: String) -> void:
     title.add_theme_color_override("font_color", Color(0.88, 0.82, 0.68))
     root.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = LocalizationManager.tr_key(chapter_id + "_subtitle")
+    var chapter_data: Dictionary = ChapterFlow.get_current_chapter()
+    var narrative: Dictionary = chapter_data.get("narrative", {})
+    var location_text := str(chapter_data.get("location", ""))
+    var opening_text := str(narrative.get("opening", ""))
+    subtitle.text = location_text + "\n\n" + opening_text if not opening_text.is_empty() else LocalizationManager.tr_key(chapter_id + "_subtitle")
     subtitle.anchor_left = 0.12
     subtitle.anchor_right = 0.88
     subtitle.anchor_top = 0.51
