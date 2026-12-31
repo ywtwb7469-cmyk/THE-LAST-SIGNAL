@@ -63,6 +63,9 @@ func select_choice(index: int) -> void:
 
 func finish_dialogue() -> void:
     var dialogue_id := str(active_dialogue.get("id", ""))
+    var objective_id := str(active_dialogue.get("objective_id", ""))
+    if not objective_id.is_empty():
+        MissionManager.complete_objective(objective_id)
     active_dialogue.clear()
     active_node_id = ""
     dialogue_finished.emit(dialogue_id)
