@@ -53,7 +53,7 @@ func continue_game(slot: int = 1) -> bool:
     return true
 
 func begin_first_scene() -> void:
-    await get_tree().create_timer(3.2).timeout
+    await get_tree().create_timer(3.2, true).timeout
     DialogueManager.load_dialogue("awakening_radio")
 
 func transition_to_chapter(chapter_id: String) -> bool:
