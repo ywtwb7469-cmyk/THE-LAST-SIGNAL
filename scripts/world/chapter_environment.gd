@@ -107,7 +107,7 @@ func _setup_chapter_particles() -> void:
 	particle_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	particle_material.albedo_color = particle_color
 	particle_mesh.material = particle_material
-	particles.draw_pass_1 = particle_mesh
+	particles.mesh = particle_mesh
 	add_child(particles)
 
 func _add_steam_vent(vent_position: Vector3) -> void:
@@ -135,5 +135,5 @@ func _add_steam_vent(vent_position: Vector3) -> void:
 	particle_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	particle_material.albedo_color = Color(0.62, 0.72, 0.82, 0.12)
 	particle_mesh.material = particle_material
-	particles.draw_pass_1 = particle_mesh
+	particles.mesh = particle_mesh
 	add_child(particles)
