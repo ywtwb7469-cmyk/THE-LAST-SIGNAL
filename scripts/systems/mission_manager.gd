@@ -11,7 +11,16 @@ func register_mission(mission: Dictionary) -> void:
     var mission_id := str(mission.get("id", ""))
     if mission_id.is_empty():
         return
-    missions[mission_id] = mission.duplicate(true)
+    var normalized := mission.duplicate(true)
+    var normalized_objectives: Array = []
+    for item in mission.get("objectives", []):
+        if typeof(item) == TYPE_DICTIONARY:
+            normalized_objectives.append(item.duplicate(true))
+        else:
+            normalized_objectives.append({"id": str(item), "title": str(item), "completed": false})
+    normalized["objectives"] = normalized_objectives
+    normalized["status"] = str(normalized.get("status", "locked"))
+    missions[mission_id] = normalized
 
 func start_mission(mission_id: String) -> bool:
     if not missions.has(mission_id):
@@ -45,7 +54,8 @@ func _all_objectives_complete(objectives: Array) -> bool:
 func finish_mission() -> void:
     if active_mission_id.is_empty():
         return
-    missions[active_mission_id]["status"] = "completed"
-    GameState.complete_mission(active_mission_id)
-    mission_finished.emit(active_mission_id)
+    var finished_id := active_mission_id
+    missions[finished_id]["status"] = "completed"
+    GameState.complete_mission(finished_id)
+    mission_finished.emit(finished_id)
     active_mission_id = ""
