@@ -212,7 +212,7 @@ dialogue_id = "lost_version_echo"
 [node name="TelecomPowerSwitch" parent="." instance=ExtResource("15_power")]
 position = Vector3(-5.0, 0.8, -11.0)
 switch_id = "telecom_generator_power"
-required_item_id = "radio_parts"
+required_item_ids = Array[String](["radio_parts", "generator_control_relay"])
 objective_id = ""
 clue_id = "telecom_power_restored"
 switch_title = "TELECOM GENERATOR"
