@@ -11,9 +11,18 @@ var channel_volume := {
     AudioChannel.DIALOGUE: 1.0,
     AudioChannel.AMBIENCE: 0.8
 }
+var _music_player: AudioStreamPlayer
+var _current_music_chapter := ""
+
+func _ready() -> void:
+    _music_player = AudioStreamPlayer.new()
+    _music_player.name = "ChapterAmbientMusic"
+    add_child(_music_player)
 
 func set_channel_volume(channel: AudioChannel, value: float) -> void:
     channel_volume[channel] = clampf(value, 0.0, 1.0)
+    if _music_player != null:
+        _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.MASTER)))
 
 func get_channel_volume(channel: AudioChannel) -> float:
     return float(channel_volume.get(channel, 1.0))
@@ -102,4 +111,45 @@ func _make_tone(frequency: float, duration: float, volume: float, rough: bool) -
     stream.mix_rate = sample_rate
     stream.stereo = false
     stream.data = bytes
+    return stream
+
+func play_chapter_music(chapter_id: String) -> void:
+    if _music_player == null or _current_music_chapter == chapter_id:
+        return
+    var frequencies := Vector3(43.0, 64.5, 86.0)
+    match chapter_id:
+        "silent_hospital":
+            frequencies = Vector3(48.0, 72.0, 96.0)
+        "forgotten_city":
+            frequencies = Vector3(55.0, 82.5, 110.0)
+        "last_signal_project":
+            frequencies = Vector3(39.0, 58.5, 78.0)
+        "truth":
+            frequencies = Vector3(36.0, 54.0, 72.0)
+    _current_music_chapter = chapter_id
+    _music_player.stream = _make_ambient_stream(frequencies)
+    _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.MASTER)))
+    _music_player.play()
+
+func _make_ambient_stream(frequencies: Vector3) -> AudioStreamWAV:
+    var sample_rate := 22050
+    var frame_count := sample_rate * 4
+    var bytes := PackedByteArray()
+    bytes.resize(frame_count * 2)
+    for i in range(frame_count):
+        var t := float(i) / float(sample_rate)
+        var slow_breath := 0.68 + 0.32 * sin(TAU * 0.25 * t)
+        var wave := sin(TAU * frequencies.x * t) * 0.46
+        wave += sin(TAU * frequencies.y * t) * 0.30
+        wave += sin(TAU * frequencies.z * t) * 0.16
+        var sample := int(clampf(wave * slow_breath * 0.11, -1.0, 1.0) * 32767.0)
+        bytes.encode_s16(i * 2, sample)
+    var stream := AudioStreamWAV.new()
+    stream.format = AudioStreamWAV.FORMAT_16_BITS
+    stream.mix_rate = sample_rate
+    stream.stereo = false
+    stream.data = bytes
+    stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+    stream.loop_begin = 0
+    stream.loop_end = frame_count
     return stream
