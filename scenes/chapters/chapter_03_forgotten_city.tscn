@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="13_terminal"]
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="14_water"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="15_power"]
+[ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="16_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="15_power"]
 
 [sub_resource type="Environment" id="Environment_city"]
@@ -138,6 +139,10 @@ required_item_id = "radio_parts"
 clue_id = "telecom_transmitter_access"
 required_clue_id = "telecom_circuit_solved"
 objective_id = "Activate the transmitter"
+
+[node name="TelecomSecurityGate" parent="." instance=ExtResource("16_gate")]
+position = Vector3(0, 2.0, -24.0)
+required_puzzle_id = "telecom_transmitter_keypad"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_city")
