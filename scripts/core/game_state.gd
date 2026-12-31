@@ -35,6 +35,11 @@ var flashlight_enabled := true
 var discovered_secret_evidence: Dictionary = {}
 
 func set_chapter(chapter_id: String) -> void:
+    if not VALID_CHAPTER_IDS.has(chapter_id):
+        push_warning("Ignored unknown chapter ID: " + chapter_id)
+        return
+    if current_chapter == chapter_id:
+        return
     current_chapter = chapter_id
     chapter_changed.emit(chapter_id)
 
@@ -50,19 +55,23 @@ func trust_level() -> String:
     return "high"
 
 func add_item(item_id: String) -> void:
-    if not inventory.has(item_id):
-        inventory.append(item_id)
-        item_added.emit(item_id)
+    item_id = item_id.strip_edges()
+    if item_id.is_empty() or inventory.has(item_id):
+        return
+    inventory.append(item_id)
+    item_added.emit(item_id)
 
 func has_item(item_id: String) -> bool:
     return inventory.has(item_id)
 
 func add_clue(clue_id: String) -> void:
-    if not clues.has(clue_id):
-        clues.append(clue_id)
-        clue_added.emit(clue_id)
-        if EVIDENCE_CLUE_MAP.has(clue_id):
-            mark_secret_evidence(str(EVIDENCE_CLUE_MAP[clue_id]))
+    clue_id = clue_id.strip_edges()
+    if clue_id.is_empty() or clues.has(clue_id):
+        return
+    clues.append(clue_id)
+    clue_added.emit(clue_id)
+    if EVIDENCE_CLUE_MAP.has(clue_id):
+        mark_secret_evidence(str(EVIDENCE_CLUE_MAP[clue_id]))
 
 func complete_objective(mission_id: String, objective_id: String) -> void:
     var objective_key := mission_id + "::" + objective_id
@@ -79,6 +88,10 @@ func complete_mission(mission_id: String) -> void:
         mission_completed.emit(mission_id)
 
 func record_choice(choice_id: String, selected_value: String) -> void:
+    choice_id = choice_id.strip_edges()
+    selected_value = selected_value.strip_edges()
+    if choice_id.is_empty() or selected_value.is_empty():
+        return
     choices[choice_id] = selected_value
 
 func mark_secret_evidence(evidence_id: String) -> void:
@@ -156,7 +169,11 @@ func from_dictionary(data: Dictionary) -> void:
     flashlight_enabled = bool(data.get("flashlight_enabled", true))
 
     var saved_evidence = data.get("discovered_secret_evidence", {})
-    discovered_secret_evidence = saved_evidence.duplicate(true) if typeof(saved_evidence) == TYPE_DICTIONARY else {}
+    discovered_secret_evidence = {}
+    if typeof(saved_evidence) == TYPE_DICTIONARY:
+        for evidence_id in saved_evidence:
+            if VALID_CHAPTER_IDS.has(str(evidence_id)) and bool(saved_evidence[evidence_id]):
+                discovered_secret_evidence[str(evidence_id)] = true
 
     # Rebuild chapter evidence from collected clues for older save formats too.
     for clue_id in clues:
