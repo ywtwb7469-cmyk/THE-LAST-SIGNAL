@@ -111,12 +111,14 @@ item_id = "patient_record_link"
 clue_id = "hospital_patient_record_link"
 objective_id = "Connect Parham to the hospital records"
 
+dialogue_id = "hospital_archive_detail"
 [node name="SaraMeetingEvidence" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(4.0, 0.45, -18.0)
 item_id = "sara_meeting_evidence"
 clue_id = "sara_previous_meeting_evidence"
 objective_id = "Find evidence of the earlier meeting"
 
+dialogue_id = "hospital_sara_evidence"
 [node name="SaraPersonalArchive" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-4.0, 0.45, -21.0)
 item_id = "sara_personal_archive"
@@ -141,6 +143,7 @@ item_id = "project_terminal_log"
 clue_id = "project_last_signal_terminal"
 objective_id = "Read PROJECT: LAST SIGNAL terminal"
 
+dialogue_id = "project_terminal_detail"
 [node name="MaskedManResponse" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-4.0, 0.45, -42.0)
 item_id = "masked_man_response"
