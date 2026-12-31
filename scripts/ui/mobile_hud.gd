@@ -173,10 +173,10 @@ func _toggle_journal() -> void:
 		mission_text.text = _localized("مأموریت فعالی وجود ندارد", "No active mission")
 	else:
 		var mission: Dictionary = MissionManager.missions.get(mission_id, {})
-		var lines := [str(mission.get("title", mission_id))]
+		var lines := [LocalizationManager.tr_key(str(mission.get("title", mission_id)))]
 		for objective in mission.get("objectives", []):
 			var mark := "[x]" if bool(objective.get("completed", false)) else "[ ]"
-			lines.append(mark + " " + str(objective.get("title", objective.get("id", "Objective"))))
+			lines.append(mark + " " + LocalizationManager.tr_key(str(objective.get("title", objective.get("id", "Objective")))))
 		mission_text.text = "\n".join(lines)
 	column.add_child(mission_text)
 
