@@ -6,10 +6,11 @@ func _ready() -> void:
 		return
 	var profile := source.duplicate() as ShaderMaterial
 	material_override = profile
-	var scene_root: Node = self
-	while scene_root.get_parent() != null and scene_root.get_parent() != get_tree().root:
-		scene_root = scene_root.get_parent()
-	var scene_name := scene_root.name.to_lower()
+	var chapter_root := _find_chapter_root()
+	if chapter_root == null:
+		push_warning("Water profile: chapter root was not found; using shared defaults.")
+		return
+	var scene_name := chapter_root.name.to_lower()
 	if scene_name.contains("awakening"):
 		_set_profile(profile, Color(0.014, 0.065, 0.11), Color(0.08, 0.24, 0.34), 0.045, 0.16, 0.52, 0.34)
 	elif scene_name.contains("silent") or scene_name.contains("hospital"):
@@ -20,6 +21,18 @@ func _ready() -> void:
 		_set_profile(profile, Color(0.012, 0.055, 0.10), Color(0.08, 0.25, 0.42), 0.018, 0.19, 0.5, 0.28)
 	elif scene_name.contains("truth"):
 		_set_profile(profile, Color(0.012, 0.025, 0.09), Color(0.16, 0.22, 0.48), 0.024, 0.11, 0.72, 0.36)
+	else:
+		push_warning("Water profile: no chapter-specific preset for " + chapter_root.name)
+
+func _find_chapter_root() -> Node:
+	# Chapter scenes are instantiated below the main scene, so walking all the
+	# way to SceneTree.root would incorrectly resolve "Main" instead.
+	var ancestor := get_parent()
+	while ancestor != null:
+		if ancestor.name.to_lower().begins_with("chapter"):
+			return ancestor
+		ancestor = ancestor.get_parent()
+	return null
 
 func _set_profile(material: ShaderMaterial, deep: Color, edge: Color, wave: float, roughness: float, reflection: float, metallic: float) -> void:
 	material.set_shader_parameter("deep_water_color", deep)
