@@ -52,7 +52,7 @@ func _followup_requirements_met() -> bool:
 	return true
 
 func _on_dialogue_finished(finished_id: String) -> void:
-	if finished_id == dialogue_id:
+	if finished_id == dialogue_id or finished_id == followup_dialogue_id:
 		state = BrainState.IDLE
 	if not _pending_dialogue_id.is_empty() and finished_id == _pending_dialogue_id:
 		_pending_dialogue_id = ""
