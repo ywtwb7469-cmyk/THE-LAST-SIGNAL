@@ -515,5 +515,408 @@
         ]
       }
     }
+  },
+  "metro_record": {
+    "id": "metro_record",
+    "objective_id": "Recover recording SUBJECT: P-2041",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ضبط‌صوت پرهام",
+        "text": "روی پرونده نوشته شده P-2041. تاریخ ضبط پاک شده، اما صدا می‌گوید: «اگر دوباره بیدار شدم، به اولین خاطره اعتماد نکن.»",
+        "choices": [
+          {
+            "id": "keep_p2041_context",
+            "text": "ضبط را به‌عنوان مدرک نگه دار.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "subject_p2041",
+            "next": "end"
+          },
+          {
+            "id": "question_p2041_context",
+            "text": "منبع ضبط را در اتاق کنترل پیدا کن.",
+            "value": "search",
+            "trust": 0,
+            "clue": "p2041_source_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "second_voice_detail": {
+    "id": "second_voice_detail",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ضبط‌صوت",
+        "text": "در ضبط دوم همان صدا شنیده می‌شود، اما در پس‌زمینه صدای بلندگوی بیمارستان و شماره اتاقی تکرارشونده وجود دارد.",
+        "choices": [
+          {
+            "id": "save_second_voice",
+            "text": "ضبط را نگه دار.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "second_parham_recording",
+            "next": "end"
+          },
+          {
+            "id": "compare_second_voice",
+            "text": "آن را با ضبط اول مقایسه کن.",
+            "value": "compare",
+            "trust": 0,
+            "clue": "voice_match_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "hospital_archive_detail": {
+    "id": "hospital_archive_detail",
+    "objective_id": "Connect Parham to the hospital records",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "پایانه بایگانی",
+        "text": "پرونده پزشکی پرهام وجود دارد، اما چند بخش آن با شناسه‌های پروژه جایگزین شده‌اند. مجوز انتقال، امضای کیان راد را دارد.",
+        "choices": [
+          {
+            "id": "preserve_hospital_file",
+            "text": "نسخه کامل پرونده را بردار.",
+            "value": "copy",
+            "trust": 0,
+            "clue": "parham_hospital_file",
+            "next": "end"
+          },
+          {
+            "id": "inspect_timestamps",
+            "text": "زمان‌های دست‌کاری‌شده را بررسی کن.",
+            "value": "timestamps",
+            "trust": 0,
+            "clue": "hospital_record_tampering",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "hospital_sara_evidence": {
+    "id": "hospital_sara_evidence",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "سارا",
+        "text": "این عکس پیش از خاموشی گرفته شده. هنوز در بایگانی کار می‌کردم. از من خواستی یک پوشه را از کارکنان پروژه پنهان کنم. آن زمان دلیلش را نمی‌فهمیدم.",
+        "choices": [
+          {
+            "id": "sara_ask_folder",
+            "text": "بپرس داخل پوشه چه بوده.",
+            "value": "ask",
+            "trust": 5,
+            "clue": "sara_folder_question",
+            "next": "end"
+          },
+          {
+            "id": "sara_respect_pause",
+            "text": "بگو هر وقت آماده بود توضیح بدهد.",
+            "value": "wait",
+            "trust": 8,
+            "clue": "sara_trust_respected",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "project_terminal_detail": {
+    "id": "project_terminal_detail",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "پایانه پروژه",
+        "text": "LAST SIGNAL فقط یک برنامه بیمارستانی نبود. بیمارستان یکی از مراکز جمع‌آوری و مشاهده بود. پرونده‌های مرکزی به مرکز تحقیقاتی زیر شبکه مخابرات اشاره می‌کنند.",
+        "choices": [
+          {
+            "id": "copy_project_terminal",
+            "text": "پرونده پروژه را کپی کن.",
+            "value": "copy",
+            "trust": 0,
+            "clue": "last_signal_project_record",
+            "next": "end"
+          },
+          {
+            "id": "trace_project_origin",
+            "text": "منبع مجوز را ردیابی کن.",
+            "value": "trace",
+            "trust": 0,
+            "clue": "project_origin_trace",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "memory_transfer_detail": {
+    "id": "memory_transfer_detail",
+    "objective_id": "Search memory-transfer records",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "گزارش انتقال",
+        "text": "گزارش انتقال به قطعات حافظه اشاره می‌کند، نه جابه‌جایی معمول بیماران. چند ثبت زمان یکسان اما شناسه سوژه متفاوت دارند.",
+        "choices": [
+          {
+            "id": "save_transfer_log",
+            "text": "گزارش انتقال را نگه دار.",
+            "value": "save",
+            "trust": 0,
+            "clue": "memory_transfer_log",
+            "next": "end"
+          },
+          {
+            "id": "compare_transfer_ids",
+            "text": "شناسه سوژه‌ها را مقایسه کن.",
+            "value": "compare",
+            "trust": 0,
+            "clue": "transfer_subject_comparison",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_photo_detail": {
+    "id": "sara_photo_detail",
+    "objective_id": "Find the photograph of Parham and Sara",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "پرهام",
+        "text": "در عکس سارا کنار فردی ایستاده که صورتش کامل در کادر نیست. تاریخ عکس مربوط به چند ماه پیش از حادثه متروی ۷ است.",
+        "choices": [
+          {
+            "id": "keep_sara_photo",
+            "text": "عکس را نگه دار.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "sara_previous_meeting",
+            "next": "end"
+          },
+          {
+            "id": "ask_sara_photo",
+            "text": "درباره تاریخ عکس از سارا بپرس.",
+            "value": "ask",
+            "trust": 0,
+            "clue": "sara_photo_date_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "three_subject_report_detail": {
+    "id": "three_subject_report_detail",
+    "objective_id": "Read the three-subject project report",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "یونس / رادیو",
+        "text": "گزارش وجود سه پرونده سوژه را تأیید می‌کند. سوژه ۰۱ مفقود است. سوژه ۰۲ فعال است. سوژه ۰۳ هم فعال است، اما بخش هویت آن مهروموم شده.",
+        "choices": [
+          {
+            "id": "preserve_three_subject_report",
+            "text": "گزارش را نگه دار.",
+            "value": "preserve",
+            "trust": 0,
+            "clue": "three_subject_report",
+            "next": "end"
+          },
+          {
+            "id": "defer_sealed_identity",
+            "text": "فعلاً پرونده هویت مهروموم‌شده را باز نکن.",
+            "value": "defer",
+            "trust": 0,
+            "clue": "sealed_subject_three_record",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "subject01_file_detail": {
+    "id": "subject01_file_detail",
+    "objective_id": "Inspect Subject 01 file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "سامانه بایگانی",
+        "text": "سوژه ۰۱ به‌عنوان منبع اصلی ثبت شده است. وضعیت فعلی: مفقود. هیچ محل بازیابی‌شده یا سیگنال فعال تأییدشده‌ای ثبت نشده است.",
+        "choices": [
+          {
+            "id": "keep_subject01_file",
+            "text": "پرونده سوژه اصلی را ذخیره کن.",
+            "value": "save",
+            "trust": 0,
+            "clue": "subject_01_missing",
+            "next": "end"
+          },
+          {
+            "id": "flag_subject01_search",
+            "text": "وضعیت مفقودی را برای بررسی علامت بزن.",
+            "value": "flag",
+            "trust": 0,
+            "clue": "subject_01_search_flag",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "subject02_file_detail": {
+    "id": "subject02_file_detail",
+    "objective_id": "Inspect Subject 02 file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "سامانه بایگانی",
+        "text": "سوژه ۰۲: پرهام. وضعیت بازسازی: فعال. پیوستگی حافظه مصنوعی است. فردی که اکنون پرهام شناخته می‌شود نسخه بازسازی‌شده است، نه منبع اصلی.",
+        "choices": [
+          {
+            "id": "accept_subject02_file",
+            "text": "مدرک را می‌پذیرم.",
+            "value": "accept",
+            "trust": 0,
+            "clue": "subject_02_identity_accepted",
+            "next": "end"
+          },
+          {
+            "id": "challenge_subject02_file",
+            "text": "ردی از وضعیت نسخه اصلی پیدا کن.",
+            "value": "challenge",
+            "trust": 0,
+            "clue": "subject_02_origin_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "subject03_sealed_detail": {
+    "id": "subject03_sealed_detail",
+    "objective_id": "Inspect Subject 03 file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "سامانه بایگانی",
+        "text": "سوژه ۰۳ فعال و بازسازی‌شده ثبت شده است. بخش هویت رمزگذاری شده و در این سطح امنیتی قابل مشاهده نیست. سامانه هشدار می‌دهد افشای زودهنگام می‌تواند پرونده نهایی را مخدوش کند.",
+        "choices": [
+          {
+            "id": "preserve_subject03_seal",
+            "text": "پرونده مهروموم‌شده را حفظ کن.",
+            "value": "preserve",
+            "trust": 0,
+            "clue": "subject_03_sealed",
+            "next": "end"
+          },
+          {
+            "id": "request_subject03_access",
+            "text": "برای دسترسی آرشیو نهایی درخواست بده.",
+            "value": "request",
+            "trust": 0,
+            "clue": "subject_03_clearance_requested",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "kian_final_record": {
+    "id": "kian_final_record",
+    "objective_id": "Learn that Kian is dead",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "دکتر کیان / ویدئوی آرشیوی",
+        "text": "مرگ من در این پرونده ثبت شده است. اگر این ویدئو پخش می‌شود، پروژه بدون من ادامه یافته. خاطرات بازسازی‌شده را با زنده‌ماندن فرد اصلی اشتباه نگیر.",
+        "choices": [
+          {
+            "id": "save_kian_final_record",
+            "text": "ضبط نهایی کیان را ذخیره کن.",
+            "value": "save",
+            "trust": 0,
+            "clue": "kian_death_confirmed",
+            "next": "end"
+          },
+          {
+            "id": "inspect_kian_signature",
+            "text": "امضای پروتکل را بررسی کن.",
+            "value": "inspect",
+            "trust": 0,
+            "clue": "kian_protocol_signature",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_destruction_detail": {
+    "id": "sara_destruction_detail",
+    "objective_id": "Learn why Parham asked Sara to destroy his file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "سارا",
+        "text": "از من خواستی پرونده پزشکی‌ات را نابود کنم، چون ارتباط میان پرونده اصلی و روند بازسازی را نشان می‌داد. گفتی پروژه از آن برای پیدا کردن نسخه فعال بعدی استفاده می‌کند.",
+        "choices": [
+          {
+            "id": "sara_believe_destruction",
+            "text": "حرفش را باور کن و بپرس چه چیزی نگه داشته.",
+            "value": "believe",
+            "trust": 10,
+            "clue": "sara_destruction_reason",
+            "next": "end"
+          },
+          {
+            "id": "sara_demand_proof",
+            "text": "اول مدرک باقی‌مانده را بخواه.",
+            "value": "proof",
+            "trust": -3,
+            "clue": "sara_destruction_reason",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_final_secret": {
+    "id": "sara_final_secret",
+    "objective_id": "Recover evidence of the old meeting",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "سارا",
+        "text": "یک صفحه را نگه داشتم. ثابت می‌کند خودت، پیش از بازسازی خاطرات، این درخواست را از من کرده بودی. نابودش نکردم چون فکر می‌کردم شاید روزی لازم باشد بدانی چرا.",
+        "choices": [
+          {
+            "id": "keep_sara_page",
+            "text": "صفحه را نگه دار و از او تشکر کن.",
+            "value": "keep",
+            "trust": 8,
+            "clue": "sara_last_secret",
+            "next": "end"
+          },
+          {
+            "id": "ask_why_now",
+            "text": "بپرس چرا تا حالا صبر کرده.",
+            "value": "ask",
+            "trust": 0,
+            "clue": "sara_last_secret",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
