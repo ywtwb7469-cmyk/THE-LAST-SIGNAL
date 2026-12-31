@@ -29,7 +29,12 @@ func open_chapter(chapter_id: String) -> bool:
         if str(chapter.get("id", "")) == chapter_id:
             GameState.set_chapter(chapter_id)
             chapter_loaded.emit(chapter_id, str(chapter.get("title", chapter_id)))
-            mission_data_ready.emit(chapter.get("missions", []))
+            var chapter_missions: Array = chapter.get("missions", [])
+            mission_data_ready.emit(chapter_missions)
+            if not chapter_missions.is_empty():
+                var first_mission_id := str(chapter_missions[0].get("id", ""))
+                if not first_mission_id.is_empty():
+                    MissionManager.start_mission(first_mission_id)
             var scene_path := str(chapter.get("scene", ""))
             if not scene_path.is_empty():
                 if not ResourceLoader.exists(scene_path):
