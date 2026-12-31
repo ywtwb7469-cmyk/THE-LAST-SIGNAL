@@ -2,6 +2,7 @@ extends Node
 
 signal chapter_loaded(chapter_id: String, title: String)
 signal mission_data_ready(missions: Array)
+signal chapter_narrative_ready(chapter_id: String, narrative: Dictionary)
 
 var chapter_data: Dictionary = {}
 
@@ -30,6 +31,8 @@ func open_chapter(chapter_id: String) -> bool:
             GameState.set_chapter(chapter_id)
             AudioManager.play_chapter_music(chapter_id)
             chapter_loaded.emit(chapter_id, str(chapter.get("title", chapter_id)))
+            var narrative: Dictionary = chapter.get("narrative", {})
+            chapter_narrative_ready.emit(chapter_id, narrative)
             var chapter_missions: Array = chapter.get("missions", [])
             mission_data_ready.emit(chapter_missions)
             for mission in chapter_missions:
@@ -76,6 +79,9 @@ func start_next_mission() -> bool:
         GameDirector.finish_final_chapter()
         return true
     return false
+
+func get_current_narrative() -> Dictionary:
+    return get_current_chapter().get("narrative", {})
 
 func get_current_chapter() -> Dictionary:
     for chapter in chapter_data.get("chapters", []):
