@@ -7,7 +7,30 @@ extends Control
 
 func _ready() -> void:
     GameState.trust_changed.connect(_refresh_trust)
+    MissionManager.mission_started.connect(_on_mission_started)
+    MissionManager.objective_updated.connect(_on_objective_updated)
+    MissionManager.mission_finished.connect(_on_mission_finished)
     _refresh_trust(GameState.sara_trust)
+    var player := get_tree().get_first_node_in_group("player")
+    if player != null:
+        var combat := player.get_node_or_null("CombatComponent")
+        if combat != null:
+            combat.health_changed.connect(set_health)
+            combat.ammo_changed.connect(_on_ammo_changed)
+            set_health(combat.health, combat.max_health)
+            _on_ammo_changed(combat.ammo, combat.max_ammo)
+
+func _on_mission_started(_mission_id: String, title: String) -> void:
+    set_objective(title)
+
+func _on_objective_updated(_mission_id: String, objective_id: String) -> void:
+    set_objective(objective_id.replace("_", " ").capitalize())
+
+func _on_mission_finished(_mission_id: String) -> void:
+    set_objective("MISSION COMPLETE")
+
+func _on_ammo_changed(current: int, _maximum: int) -> void:
+    set_ammo(current, 48)
 
 func set_health(current: float, maximum: float) -> void:
     if health_label:
