@@ -37,22 +37,20 @@ func open_chapter(chapter_id: String) -> bool:
             chapter_narrative_ready.emit(chapter_id, narrative)
             var chapter_missions: Array = chapter.get("missions", [])
             mission_data_ready.emit(chapter_missions)
-            for mission in chapter_missions:
-                var mission_id := str(mission.get("id", ""))
-                if not GameState.completed_missions.has(mission_id):
-                    MissionManager.start_mission(mission_id)
-                    break
             var scene_path := str(chapter.get("scene", ""))
             if not scene_path.is_empty():
                 if not ResourceLoader.exists(scene_path):
                     push_error("Chapter scene not found: " + scene_path)
                     return false
+                get_tree().scene_changed.connect(_on_chapter_scene_changed.bind(chapter_missions), CONNECT_ONE_SHOT)
                 var change_error := get_tree().change_scene_to_file(scene_path)
                 if change_error != OK:
                     push_error("Could not open chapter scene: " + scene_path)
                     return false
                 CutsceneManager.intro_finished.connect(_on_chapter_intro_finished.bind(chapter_id), CONNECT_ONE_SHOT)
                 CutsceneManager.play_chapter_intro(chapter_id)
+            else:
+                _start_first_pending_mission(chapter_missions)
             return true
     return false
 
@@ -104,3 +102,14 @@ func _on_chapter_intro_finished(chapter_id: String) -> void:
         DialogueManager.load_dialogue("awakening_radio")
     elif chapter_id == "silent_hospital":
         DialogueManager.load_dialogue("sara_first_meeting")
+
+
+func _on_chapter_scene_changed(_new_scene: Node, chapter_missions: Array) -> void:
+    _start_first_pending_mission(chapter_missions)
+
+func _start_first_pending_mission(chapter_missions: Array) -> void:
+    for mission in chapter_missions:
+        var mission_id := str(mission.get("id", ""))
+        if not GameState.completed_missions.has(mission_id):
+            MissionManager.start_mission(mission_id)
+            return
