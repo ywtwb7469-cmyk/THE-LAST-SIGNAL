@@ -14,6 +14,7 @@ func start_new_game() -> void:
     GameState.discovered_secret_evidence.clear()
     GameState.ending_id = ""
     ChapterFlow.open_chapter("awakening")
+    begin_first_scene()
     game_started.emit()
 
 func continue_game(slot: int = 1) -> bool:
