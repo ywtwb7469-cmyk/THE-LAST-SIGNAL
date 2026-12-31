@@ -15,6 +15,15 @@ var phase := 0
 var attack_timer := 0.0
 var defeated := false
 
+func _ready() -> void:
+    if GameState.difficulty == "story":
+        max_health = 220.0
+        attack_damage = 8.0
+    elif GameState.difficulty == "hard":
+        max_health = 420.0
+        attack_damage = 18.0
+    health = max_health
+
 func receive_hit(damage: float) -> void:
     if defeated:
         return
@@ -39,6 +48,9 @@ func _update_phase() -> void:
 func _physics_process(delta: float) -> void:
     if defeated:
         return
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if is_instance_valid(player) and global_position.distance_to(player.global_position) <= detection_range:
+        see_target(player)
     attack_timer += delta
     if is_instance_valid(target) and attack_timer >= attack_interval:
         attack_timer = 0.0
