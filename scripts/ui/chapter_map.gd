@@ -45,4 +45,14 @@ func _draw() -> void:
 		player_marker = Vector2(route_top.x + x_ratio * area.size.x * 0.34, lerpf(route_top.y, route_bottom.y, z_ratio))
 	draw_circle(player_marker, 7.0, Color(0.2, 0.85, 1.0))
 	draw_arc(player_marker, 10.0, 0.0, TAU, 24, Color(0.8, 0.95, 1.0), 1.5)
+	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+	var objectives: Array = mission.get("objectives", [])
+	var completed_count := 0
+	for objective in objectives:
+		if bool(objective.get("completed", false)):
+			completed_count += 1
+	var objective_ratio := float(completed_count + 1) / float(maxi(1, objectives.size() + 1))
+	var objective_marker := Vector2(route_top.x, lerpf(route_top.y, route_bottom.y, objective_ratio))
+	draw_circle(objective_marker, 5.0, Color(0.95, 0.55, 0.18))
 	draw_string(get_theme_default_font(), Vector2(area.position.x + 10, area.end.y - 8), LocalizationManager.tr_key("player_location"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.7, 0.85, 0.95))
+	draw_string(get_theme_default_font(), Vector2(area.position.x + 10, area.end.y - 24), LocalizationManager.tr_key("objective_marker"), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.95, 0.65, 0.3))
