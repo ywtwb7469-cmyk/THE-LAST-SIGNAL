@@ -20,6 +20,7 @@ func _ready() -> void:
 	_build_architecture_accents()
 	_build_chapter_props()
 	_build_ground_wear()
+	_build_structural_damage()
 	_build_landmarks()
 	_build_environmental_accents()
 	_build_lighting()
@@ -648,3 +649,35 @@ func _build_ground_wear() -> void:
 			_add_box("ResearchFloorPanelSeam_%02d" % i, Vector3(0.0, 0.078, z), Vector3(15.8, 0.012, 0.045), _trim_material, false)
 		else:
 			_add_box("ArchiveFloorSignalLine_%02d" % i, Vector3(0.0, 0.085, z), Vector3(12.0, 0.018, 0.055), _accent_material, false)
+
+
+func _build_structural_damage() -> void:
+	# Deterministic, low-cost damage dressing. Geometry is deliberately non-colliding
+	# except for the existing structural walls, keeping mobile physics inexpensive.
+	if chapter_style == 2:
+		for i in range(8):
+			var side := -1.0 if i % 2 == 0 else 1.0
+			var z := -11.0 - float(i) * 9.0
+			var x := side * (5.0 + float(i % 3) * 0.8)
+			_add_rotated_box("CityRubbleSlab_%02d" % i, Vector3(x, 0.16, z), Vector3(2.4, 0.24, 1.1), Vector3(float(i % 3) * 3.0, float(i * 17 % 31), side * (8.0 + float(i % 4) * 4.0)), _solid_material)
+			_add_rotated_box("CityExposedRebar_%02d" % i, Vector3(x + side * 0.55, 0.42, z - 0.18), Vector3(0.055, 0.055, 1.35), Vector3(0.0, float(i * 13 % 40), side * 18.0), _trim_material)
+			if i % 2 == 0:
+				_add_box("CityDustyPavementPatch_%02d" % i, Vector3(-side * 3.6, 0.035, z - 1.4), Vector3(2.8, 0.018, 1.6), _trim_material, false)
+		return
+
+	for i in range(6):
+		var z := -9.0 - float(i) * 11.0
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var wall_x := side * 8.43
+		_add_rotated_box("WallCrackA_%02d" % i, Vector3(wall_x, 2.2 + float(i % 3) * 0.55, z), Vector3(0.035, 1.25, 0.045), Vector3(0.0, 0.0, -18.0 + float(i % 4) * 9.0), _trim_material)
+		_add_rotated_box("WallCrackB_%02d" % i, Vector3(wall_x, 2.75 + float(i % 2) * 0.4, z - 0.32), Vector3(0.035, 0.82, 0.04), Vector3(0.0, 0.0, 24.0 - float(i % 3) * 8.0), _trim_material)
+		if chapter_style == 0 or chapter_style == 3:
+			var cable_x := side * (6.8 + float(i % 2) * 0.55)
+			_add_cylinder("ExposedCableRun_%02d" % i, Vector3(cable_x, 5.85, z - 2.4), 0.045, 4.6, _trim_material)
+			_add_box("CableWarningSleeve_%02d" % i, Vector3(cable_x, 5.85, z - 2.4), Vector3(0.13, 0.12, 0.38), _warning_material, false)
+		if chapter_style == 1 and i % 2 == 0:
+			_add_rotated_box("HospitalFallenCeilingPanel_%02d" % i, Vector3(side * 5.8, 0.18, z - 1.8), Vector3(2.1, 0.12, 0.9), Vector3(0.0, float(i * 11), -7.0), _solid_material)
+		elif chapter_style == 3 and i % 2 == 1:
+			_add_box("ResearchContainmentLeak_%02d" % i, Vector3(side * 7.9, 0.12, z), Vector3(0.55, 0.025, 1.8), _warning_material, false)
+		elif chapter_style == 4:
+			_add_rotated_box("ArchiveBrokenPanel_%02d" % i, Vector3(side * 7.4, 0.2, z), Vector3(1.2, 0.12, 0.55), Vector3(0.0, float(i * 19), 4.0), _trim_material)
