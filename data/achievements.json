@@ -1,0 +1,46 @@
+{
+  "achievements": [
+    {
+      "id": "first_step",
+      "title_en": "First Step",
+      "title_fa": "قدم اول",
+      "description_en": "Complete your first mission.",
+      "description_fa": "اولین مأموریتت را کامل کن."
+    },
+    {
+      "id": "evidence_hunter",
+      "title_en": "Evidence Hunter",
+      "title_fa": "شکارچی مدرک",
+      "description_en": "Collect ten clues.",
+      "description_fa": "ده سرنخ جمع‌آوری کن."
+    },
+    {
+      "id": "sara_trust",
+      "title_en": "A Trusted Ally",
+      "title_fa": "همراه مورد اعتماد",
+      "description_en": "Earn Sara's high trust.",
+      "description_fa": "اعتماد بالای سارا را به دست بیاور."
+    },
+    {
+      "id": "all_chapters",
+      "title_en": "The Whole Signal",
+      "title_fa": "تمام سیگنال",
+      "description_en": "Complete all five chapters.",
+      "description_fa": "هر پنج فصل را کامل کن."
+    },
+    {
+      "id": "hidden_archive",
+      "title_en": "Buried Truth",
+      "title_fa": "حقیقت مدفون",
+      "description_en": "Unlock the hidden archive.",
+      "description_fa": "بایگانی مخفی را باز کن."
+    },
+    {
+      "id": "ending_reached",
+      "title_en": "The Last Choice",
+      "title_fa": "آخرین انتخاب",
+      "description_en": "Reach an ending.",
+      "description_fa": "به یکی از پایان‌ها برس."
+    }
+  ]
+}
