@@ -77,6 +77,21 @@ position = Vector3(2.5, 1, -12)
 position = Vector3(-2.2, 0.45, -2)
 item_id = "flashlight_kit"
 clue_id = "parham_radio_recording"
+
+[node name="BrokenPhonePickup" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-3.2, 0.45, -3.8)
+item_id = "broken_phone"
+clue_id = "parham_broken_phone"
+
+[node name="ParhamIdentityCardPickup" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-2.0, 0.45, -4.8)
+item_id = "parham_identity_card"
+clue_id = "parham_identity_card_record"
+
+[node name="MetroWarningNotePickup" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-1.0, 0.45, -5.8)
+item_id = "metro_warning_note"
+clue_id = "metro_warning_note"
 objective_id = "Find flashlight, broken phone, ID card and warning note"
 
 [node name="StoryItem2" parent="." instance=ExtResource("7_story_item")]
