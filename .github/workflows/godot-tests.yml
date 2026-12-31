@@ -198,7 +198,7 @@ jobs:
           do
             echo "=== Testing $scene ==="
             log="chapter-logs/$(basename "$scene" .tscn).log"
-            xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility "$scene" --quit-after 90 2>&1 | tee "$log"
+            xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy "$scene" --quit-after 90 2>&1 | tee "$log"
             if grep -E '^(SCRIPT ERROR:|ERROR:)' "$log"; then
               echo "FAIL: $scene logged script/runtime errors"
               exit 1
