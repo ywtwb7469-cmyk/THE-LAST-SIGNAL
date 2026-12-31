@@ -75,7 +75,7 @@ Implemented in source:
 - Chapter-specific concrete/tile/asphalt/painted-metal material profiles use the imported 1K PBR maps.
 - Interior chapters use a maximum of five animated local lights; the open city uses its directional sunset light rather than extra point lights.
 - Water uses animated waves, Fresnel edge tint, and direct-light specular highlights. Its mesh has an expanded culling margin so vertex-displaced wave crests are not prematurely clipped.
-- True environment/mirror reflections are still unavailable: the project currently targets Godot's GL Compatibility renderer, which does not support ReflectionProbe. Moving to the Mobile renderer and reviewing it on the target Android device is a separate graphics migration; it must not be assumed safe without Godot/device review.
+- True environment/mirror reflections are still not implemented. This project declares Godot 4.4 and uses GL Compatibility; the Godot 4.4 ReflectionProbe documentation lists Compatibility as unsupported. Newer Godot renderer documentation now lists ReflectionProbe support in Compatibility (limited to two probes per mesh), so an engine-version upgrade may offer a path without changing renderers. That upgrade and any probe setup still require a later Godot/device review; no renderer migration or engine-version change is made here.
 - Humanoid actors currently use procedural primitive-mesh silhouettes with joint-pivot locomotion. These are implementation placeholders, not approved final character art or skeletal animation replacements.
 
 Still not production-complete:
