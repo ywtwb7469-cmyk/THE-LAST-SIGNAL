@@ -2,6 +2,8 @@ extends Node
 
 enum AudioChannel { MASTER, MUSIC, SFX, DIALOGUE, AMBIENCE }
 
+signal noise_emitted(world_position: Vector3, strength: float, noise_kind: String)
+
 var channel_volume := {
     AudioChannel.MASTER: 1.0,
     AudioChannel.MUSIC: 0.75,
@@ -79,6 +81,8 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     player.finished.connect(player.queue_free)
     get_tree().current_scene.add_child(player)
     player.play()
+    if kind in ["footstep", "shot", "reload", "interact", "door"]:
+        noise_emitted.emit(world_position, clampf(volume_scale, 0.0, 1.0), kind)
 
 func _make_tone(frequency: float, duration: float, volume: float, rough: bool) -> AudioStreamWAV:
     var sample_rate := 22050
