@@ -100,7 +100,7 @@ func _apply_variant() -> void:
 			core_material.albedo_color = Color(0.42, 0.025, 0.22)
 			core_material.emission = Color(0.72, 0.015, 0.3)
 	_core_material = core_material
-	for node_name in ["Torso", "Head", "LeftArm", "RightArm"]:
+	for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
 		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
 		if mesh_node != null:
 			mesh_node.material_override = body_material
