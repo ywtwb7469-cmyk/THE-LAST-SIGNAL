@@ -16,6 +16,7 @@ extends CharacterBody3D
 var reserve_ammo := 48
 var is_stealthed := false
 var _normal_move_speed := 4.0
+var _animation_clock := 0.0
 var _footstep_timer := 0.0
 var _pause_layer: CanvasLayer
 var _paused_by_button := false
@@ -73,6 +74,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	_animate_player(delta, direction.length_squared() > 0.04)
 
 	if is_on_floor() and direction.length_squared() > 0.04:
 		_footstep_timer += delta
@@ -81,6 +83,25 @@ func _physics_process(delta: float) -> void:
 			AudioManager.play_sfx("footstep", global_position, 0.28 if is_stealthed else 1.0)
 	else:
 		_footstep_timer = 0.0
+
+
+func _animate_player(delta: float, moving: bool) -> void:
+	var swing := 0.0
+	if moving:
+		_animation_clock += delta * move_speed * 2.5
+		var amplitude := 0.24 if is_stealthed else 0.5
+		swing = sin(_animation_clock) * amplitude
+	else:
+		_animation_clock = lerpf(_animation_clock, 0.0, delta * 4.0)
+	for node_name in ["LeftLeg", "RightLeg", "LeftArm", "RightArm"]:
+		var limb := get_node_or_null(node_name) as Node3D
+		if limb == null:
+			continue
+		var direction := 1.0 if node_name in ["LeftLeg", "RightArm"] else -1.0
+		var amount := swing * direction
+		if node_name.ends_with("Arm"):
+			amount *= 0.7
+		limb.rotation.x = amount
 
 func _raycast_from_camera(distance: float) -> Dictionary:
 	var origin := camera_pivot.get_node("Camera3D").global_position
