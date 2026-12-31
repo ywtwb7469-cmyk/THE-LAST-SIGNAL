@@ -65,6 +65,8 @@ func get_unlocked_titles() -> Array[String]:
 	return result
 
 func refresh_from_state() -> void:
+	# Restore lifetime achievements after a new game or save-slot load replaces run state.
+	_load_unlocked()
 	if GameState.completed_missions.size() >= 1:
 		unlock("first_step")
 	if GameState.completed_missions.size() >= 29:
