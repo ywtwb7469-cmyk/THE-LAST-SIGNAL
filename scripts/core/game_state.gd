@@ -91,7 +91,7 @@ func has_all_chapter_evidence() -> bool:
 func choose_ending() -> String:
     if has_all_chapter_evidence() and clues.has("hidden_archive"):
         return "last_signal"
-    if _choice_enabled("masked_alliance"):
+    if _choice_enabled("masked_alliance") and clues.has("subject_03_identity"):
         return "subject_three"
     if sara_trust >= 75 and _choice_enabled("sara_cooperation"):
         return "two_survivors"
