@@ -33,19 +33,25 @@ func set_player(target_player: Node3D) -> void:
 	player = target_player
 
 func interact(_actor: Node3D) -> bool:
-	if has_revealed_previous_meeting:
-		warn_player("I have already told you what happened before the hospital.")
-	elif reveal_previous_meeting():
-		warn_player("Sara reveals the truth about your earlier meeting.")
+	if DialogueManager.active_node_id != "":
+		return false
+	if not bool(GameState.choices.get("sara_city_talk_done", false)):
+		if DialogueManager.load_dialogue("sara_city_talk"):
+			GameState.record_choice("sara_city_talk_done", "yes")
+			state = BrainState.TALK
+			return true
+		return false
+	if reveal_previous_meeting():
+		warn_player("Sara finally tells you about the meeting before the hospital.")
 	else:
-		warn_player("Sara is not ready to talk about the past yet.")
+		warn_player("Sara is not ready to reveal the rest yet.")
 	return true
 
 func warn_player(message: String) -> void:
 	warning_given.emit(message)
 
 func reveal_previous_meeting() -> bool:
-	if GameState.trust_level() != "high":
+	if has_revealed_previous_meeting or GameState.trust_level() != "high":
 		return false
 	has_revealed_previous_meeting = true
 	secret_revealed.emit("previous_hospital_meeting")
