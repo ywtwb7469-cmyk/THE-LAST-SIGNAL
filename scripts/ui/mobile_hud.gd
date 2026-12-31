@@ -4,6 +4,7 @@ signal interaction_requested
 signal attack_requested
 signal reload_requested
 signal flashlight_toggled
+signal stealth_toggled
 signal pause_requested
 signal journal_requested
 
@@ -35,6 +36,7 @@ func _ready() -> void:
 	_create_button("ATTACK", Vector2(1.0, 1.0), Vector2(-100, -190), Vector2(88, 62), attack_requested)
 	_create_button("RELOAD", Vector2(1.0, 1.0), Vector2(-190, -112), Vector2(82, 54), reload_requested)
 	_create_button("LIGHT", Vector2(1.0, 1.0), Vector2(-100, -112), Vector2(88, 54), flashlight_toggled)
+	_create_button("SNEAK", Vector2(1.0, 1.0), Vector2(-285, -112), Vector2(88, 54), stealth_toggled)
 	_create_button("PAUSE", Vector2(1.0, 0.0), Vector2(-105, 18), Vector2(88, 48), pause_requested)
 	_create_button("FILES", Vector2(0.0, 0.0), Vector2(18, 18), Vector2(88, 48), journal_requested)
 	journal_requested.connect(_toggle_journal)
