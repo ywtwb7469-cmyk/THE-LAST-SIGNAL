@@ -3,6 +3,7 @@ class_name PowerSwitch
 
 @export var switch_id := "power_switch"
 @export var required_item_id := ""
+@export var required_item_ids: Array[String] = []
 @export var objective_id := ""
 @export var clue_id := ""
 @export var switch_title := "EMERGENCY POWER"
@@ -20,7 +21,7 @@ func interact(_actor: Node3D) -> bool:
 	if powered:
 		_show_notice("برق از قبل وصل شده است" if LocalizationManager.language_code == "fa" else "POWER ALREADY RESTORED")
 		return true
-	if not required_item_id.is_empty() and not GameState.has_item(required_item_id):
+	if not _has_required_items():
 		_show_notice("قطعه موردنیاز را پیدا نکرده‌ای" if LocalizationManager.language_code == "fa" else "REQUIRED COMPONENT MISSING")
 		return true
 	powered = true
@@ -29,6 +30,15 @@ func interact(_actor: Node3D) -> bool:
 	_try_complete_objective()
 	AudioManager.play_sfx("terminal", global_position)
 	_show_notice("برق وصل شد" if LocalizationManager.language_code == "fa" else "POWER RESTORED")
+	return true
+
+func _has_required_items() -> bool:
+	var required := required_item_ids.duplicate()
+	if required.is_empty() and not required_item_id.is_empty():
+		required.append(required_item_id)
+	for item_id in required:
+		if not GameState.has_item(item_id):
+			return false
 	return true
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
