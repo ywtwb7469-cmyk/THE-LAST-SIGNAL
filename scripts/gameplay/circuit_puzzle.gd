@@ -127,8 +127,13 @@ func _solve() -> void:
 	timer.timeout.connect(_close_panel)
 
 func _try_complete_objective() -> void:
-	if solved and not objective_id.is_empty():
-		MissionManager.complete_objective(objective_id)
+	if not solved or objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
+		return
+	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+	for objective in mission.get("objectives", []):
+		if str(objective.get("id", "")) == objective_id and not bool(objective.get("completed", false)):
+			MissionManager.complete_objective(objective_id)
+			return
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
 	_try_complete_objective()
