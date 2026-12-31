@@ -150,7 +150,7 @@ low_trust_dialogue_id = "sara_project_access_low"
 position = Vector3(0.0, 0.45, -33.0)
 item_id = "central_protocol_terminal"
 clue_id = "central_protocol_terminal"
-dialogue_id = "final_protocol_choice"
+dialogue_id = "chapter_four_protocol_preview"
 objective_id = "Choose whether to activate or stop the central system"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
