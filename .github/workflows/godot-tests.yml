@@ -161,11 +161,18 @@ jobs:
           print(f"PASS: ZIP integrity, 8 Gobkit GLBs and license, {checked} GLB containers")
           PY
 
+      - name: Install virtual display and software OpenGL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri
+          xvfb-run -a glxinfo -B
+
       - name: Import project and parse resources
         run: |
           set -o pipefail
-          "$GODOT_BIN" --headless --editor --import --path . --quit 2>&1 | tee godot-import.log
-          if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-import.log; then
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT_BIN" --rendering-driver opengl3 --editor --import --path . --quit 2>&1 | tee godot-import.log
+          # Ignore only the known Godot 4.4.1 renderer-shutdown diagnostic.
+          if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-import.log | grep -vF 'This function (finalize) can only be called from the render thread.'; then
             echo "FAIL: Godot import logged script/resource errors"
             exit 1
           fi
@@ -173,7 +180,7 @@ jobs:
       - name: Launch configured main scene for 120 frames
         run: |
           set -o pipefail
-          "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee godot-runtime.log
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT_BIN" --rendering-driver opengl3 --path . --quit-after 120 2>&1 | tee godot-runtime.log
           if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-runtime.log; then
             echo "FAIL: main-scene startup logged script/runtime errors"
             exit 1
@@ -192,7 +199,7 @@ jobs:
           do
             echo "=== Testing $scene ==="
             log="chapter-logs/$(basename "$scene" .tscn).log"
-            "$GODOT_BIN" --headless --path . "$scene" --quit-after 90 2>&1 | tee "$log"
+            xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT_BIN" --rendering-driver opengl3 --path . "$scene" --quit-after 90 2>&1 | tee "$log"
             if grep -E '^(SCRIPT ERROR:|ERROR:)' "$log"; then
               echo "FAIL: $scene logged script/runtime errors"
               exit 1
