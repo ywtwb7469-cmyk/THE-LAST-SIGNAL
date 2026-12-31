@@ -18,6 +18,7 @@ func _ready() -> void:
     MissionManager.objective_updated.connect(_on_objective_updated)
     MissionManager.mission_finished.connect(_on_mission_finished)
     _refresh_trust(GameState.sara_trust)
+    call_deferred("_connect_active_boss")
     if not MissionManager.active_mission_id.is_empty():
         _refresh_current_objective()
     var player := get_tree().get_first_node_in_group("player")
