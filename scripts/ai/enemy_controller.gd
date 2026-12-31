@@ -106,3 +106,29 @@ func _apply_variant() -> void:
         var mesh_node := get_node_or_null(node_name) as MeshInstance3D
         if mesh_node != null:
             mesh_node.material_override = eye_material
+    var torso := get_node_or_null("Torso") as Node3D
+    var head := get_node_or_null("Head") as Node3D
+    var left_arm := get_node_or_null("LeftArm") as Node3D
+    var right_arm := get_node_or_null("RightArm") as Node3D
+    match enemy_variant:
+        "ShadeStalker":
+            if torso != null:
+                torso.scale = Vector3(0.82, 1.18, 0.82)
+            if head != null:
+                head.scale = Vector3(0.9, 1.0, 0.9)
+            if left_arm != null:
+                left_arm.scale.y = 1.12
+            if right_arm != null:
+                right_arm.scale.y = 1.12
+        "SecuritySentinel":
+            if torso != null:
+                torso.scale = Vector3(1.18, 1.08, 1.12)
+            if left_arm != null:
+                left_arm.scale = Vector3(1.12, 1.12, 1.12)
+            if right_arm != null:
+                right_arm.scale = Vector3(1.12, 1.12, 1.12)
+        "Hunter":
+            if torso != null:
+                torso.scale = Vector3(0.92, 1.12, 0.92)
+            if head != null:
+                head.scale = Vector3(0.95, 1.05, 0.95)
