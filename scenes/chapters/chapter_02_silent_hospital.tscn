@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sara_companion.tscn" id="11_sara"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="12_power"]
+[ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="12_power"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="3_mobile_hud"]
 [ext_resource type="Script" path="res://scripts/world/procedural_chapter_layout.gd" id="10_layout"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="4_dialogue_panel"]
@@ -88,6 +89,19 @@ clue_id = "hospital_project_report"
 position = Vector3(0, 1.4, -34)
 objective_id = "Use environmental equipment to survive"
 
+
+[node name="BackupCellPickup" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-3.0, 0.45, -3.0)
+item_id = "hospital_backup_cell"
+clue_id = "hospital_backup_cell_found"
+
+[node name="HospitalPowerSwitch" parent="." instance=ExtResource("12_power")]
+position = Vector3(-4.0, 0.8, -11.0)
+switch_id = "hospital_backup_power"
+required_item_id = "hospital_backup_cell"
+objective_id = "Restore backup power"
+clue_id = "hospital_backup_power_restored"
+switch_title = "HOSPITAL BACKUP POWER"
 
 [node name="BackupCellPickup" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-3.0, 0.45, -3.0)
