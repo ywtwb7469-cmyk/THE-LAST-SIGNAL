@@ -27,10 +27,19 @@ func _find_player() -> void:
 	var hud := get_tree().get_first_node_in_group("mobile_hud")
 	if hud != null and hud.has_method("show_notice"):
 		_mobile_hud = hud
-		warning_given.connect(_mobile_hud.show_notice)
+		warning_given.connect(Callable(_mobile_hud, "show_notice"))
 
 func set_player(target_player: Node3D) -> void:
 	player = target_player
+
+func interact(_actor: Node3D) -> bool:
+	if has_revealed_previous_meeting:
+		warn_player("I have already told you what happened before the hospital.")
+	elif reveal_previous_meeting():
+		warn_player("Sara reveals the truth about your earlier meeting.")
+	else:
+		warn_player("Sara is not ready to talk about the past yet.")
+	return true
 
 func warn_player(message: String) -> void:
 	warning_given.emit(message)
