@@ -17,6 +17,9 @@ void vertex() {
 	float wave_a = sin((VERTEX.x * wave_scale) + t);
 	float wave_b = cos((VERTEX.z * wave_scale * 1.37) - t * 0.83);
 	VERTEX.y += (wave_a + wave_b) * wave_height * 0.5;
+	float slope_x = cos((VERTEX.x * wave_scale) + t) * wave_height * wave_scale * 0.5;
+	float slope_z = -sin((VERTEX.z * wave_scale * 1.37) - t * 0.83) * wave_height * wave_scale * 1.37 * 0.5;
+	NORMAL = normalize(vec3(-slope_x, 1.0, -slope_z));
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
