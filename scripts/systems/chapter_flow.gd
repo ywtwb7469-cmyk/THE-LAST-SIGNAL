@@ -47,8 +47,6 @@ func open_chapter(chapter_id: String) -> bool:
                     return false
             if chapter_id == "silent_hospital":
                 DialogueManager.load_dialogue("sara_first_meeting")
-            elif chapter_id == "last_signal_project":
-                DialogueManager.load_dialogue("chapter_four_finale")
             return true
     return false
 
