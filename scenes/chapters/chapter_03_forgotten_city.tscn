@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -14,6 +14,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="13_terminal"]
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="14_water"]
+[ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="15_power"]
 
 [sub_resource type="Environment" id="Environment_city"]
 background_mode = 2
@@ -99,6 +100,15 @@ clue_id = "three_subject_report"
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
 objective_id = "Survive the pursuit"
+
+
+[node name="TelecomPowerSwitch" parent="." instance=ExtResource("15_power")]
+position = Vector3(-5.0, 0.8, -11.0)
+switch_id = "telecom_generator_power"
+required_item_id = "radio_parts"
+objective_id = "Restore power and solve circuit puzzle"
+clue_id = "telecom_power_restored"
+switch_title = "TELECOM GENERATOR"
 
 [node name="TelecomKeypad" parent="." instance=ExtResource("13_terminal")]
 position = Vector3(5.0, 0.8, -16.0)
