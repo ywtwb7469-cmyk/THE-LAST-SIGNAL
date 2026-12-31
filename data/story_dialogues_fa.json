@@ -311,8 +311,7 @@
           }
         ]
       }
-    },
-    "objective_id": "Decide whether to question the warning about Sara"
+    }
   },
   "final_protocol_choice": {
     "id": "final_protocol_choice",
