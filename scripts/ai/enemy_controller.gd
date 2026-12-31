@@ -198,6 +198,10 @@ func _add_enemy_spike(node_name: String, local_position: Vector3, lean: float, m
 
 func _get_actor_mesh(node_name: String) -> MeshInstance3D:
 	var node := get_node_or_null(node_name)
+	if node == null:
+		var head := get_node_or_null("Head") as Node3D
+		if head != null:
+			node = head.get_node_or_null(node_name)
 	if node is MeshInstance3D:
 		return node as MeshInstance3D
 	if node is Node3D:
