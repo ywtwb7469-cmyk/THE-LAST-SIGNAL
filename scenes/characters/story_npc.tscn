@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/story_npc.gd" id="1_npc"]
 [ext_resource type="Script" path="res://scripts/world/procedural_character_animation.gd" id="anim"]
@@ -35,6 +35,14 @@ roughness = 0.88
 albedo_color = Color(0.025, 0.028, 0.035, 1)
 roughness = 0.94
 
+[sub_resource type="SphereMesh" id="NpcEyeMesh"]
+radius = 0.022
+height = 0.044
+
+[sub_resource type="StandardMaterial3D" id="NpcEyeMaterial"]
+albedo_color = Color(0.055, 0.035, 0.028, 1)
+roughness = 0.68
+
 [node name="StoryNPC" type="CharacterBody3D" groups=["story_npcs"]]
 
 script = ExtResource("1_npc")
@@ -58,6 +66,16 @@ position = Vector3(0, 0.77, 0.015)
 scale = Vector3(1.04, 0.55, 1.04)
 mesh = SubResource("NpcHead")
 material_override = SubResource("NpcHair")
+
+[node name="LeftEye" type="MeshInstance3D" parent="."]
+position = Vector3(-0.068, 0.615, -0.176)
+mesh = SubResource("NpcEyeMesh")
+material_override = SubResource("NpcEyeMaterial")
+
+[node name="RightEye" type="MeshInstance3D" parent="."]
+position = Vector3(0.068, 0.615, -0.176)
+mesh = SubResource("NpcEyeMesh")
+material_override = SubResource("NpcEyeMaterial")
 
 [node name="LeftArm" type="MeshInstance3D" parent="."]
 position = Vector3(-0.33, 0.0, 0)
