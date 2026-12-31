@@ -15,6 +15,8 @@ var last_known_position := Vector3.ZERO
 var gravity := 18.0
 var _animation_clock := 0.0
 var _footstep_timer := 0.0
+var _sight_timer := 0.0
+@export var sight_check_interval := 0.25
 
 func hear_noise(world_position: Vector3, strength: float = 1.0) -> void:
     if global_position.distance_to(world_position) <= hearing_range * strength:
@@ -34,8 +36,16 @@ func _physics_process(delta: float) -> void:
     if state == BrainState.DISABLED:
         velocity = Vector3.ZERO
         return
+    _sight_timer = maxf(0.0, _sight_timer - delta)
+    if is_hostile and _sight_timer <= 0.0:
+        _sight_timer = maxf(0.05, sight_check_interval)
+        var player := get_tree().get_first_node_in_group("player") as Node3D
+        if is_instance_valid(player) and _can_see_candidate(player):
+            see_target(player)
     if not is_on_floor():
         velocity.y -= gravity * delta
+    else:
+        velocity.y = 0.0
     match state:
         BrainState.IDLE, BrainState.TALK, BrainState.ALERT:
             velocity.x = move_toward(velocity.x, 0.0, walk_speed * 5.0 * delta)
@@ -43,6 +53,9 @@ func _physics_process(delta: float) -> void:
         BrainState.INVESTIGATE:
             _move_toward_point(last_known_position, walk_speed, delta)
             if global_position.distance_to(last_known_position) < 1.0:
+                velocity.x = 0.0
+                velocity.z = 0.0
+                target = null
                 state = BrainState.IDLE
         BrainState.CHASE:
             if is_instance_valid(target):
@@ -74,6 +87,25 @@ func _physics_process(delta: float) -> void:
             AudioManager.play_sfx("footstep", global_position, 0.62, false)
     else:
         _footstep_timer = 0.0
+
+func _can_see_candidate(candidate: Node3D) -> bool:
+    if not is_instance_valid(candidate):
+        return false
+    var effective_range := detection_range
+    if "is_stealthed" in candidate and bool(candidate.get("is_stealthed")):
+        effective_range *= 0.65
+    if global_position.distance_to(candidate.global_position) > effective_range:
+        return false
+    var origin := global_position + Vector3.UP * 1.3
+    var destination := candidate.global_position + Vector3.UP * 1.0
+    var query := PhysicsRayQueryParameters3D.create(origin, destination)
+    query.exclude = [get_rid()]
+    query.collide_with_areas = false
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    if hit.is_empty():
+        return true
+    var collider = hit.get("collider")
+    return collider == candidate or (collider is Node and candidate.is_ancestor_of(collider))
 
 func _animate_character(delta: float) -> void:
     var speed := Vector2(velocity.x, velocity.z).length()
