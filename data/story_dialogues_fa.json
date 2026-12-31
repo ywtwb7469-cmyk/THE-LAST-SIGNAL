@@ -357,7 +357,7 @@
             "value": "true",
             "trust": 0,
             "clue": "masked_man_alliance",
-            "next": "end"
+            "next": "alliance_answer"
           },
           {
             "id": "masked_reject",
@@ -365,6 +365,72 @@
             "value": "false",
             "trust": 0,
             "clue": "masked_man_rejected",
+            "next": "rejection_answer"
+          }
+        ]
+      },
+      "alliance_answer": {
+        "speaker": "مرد نقاب‌دار",
+        "text": "بایگانی در یک مورد درست می‌گوید: من سوژه ۰۳ هستم. خاطرات من با خاطرات تو هم‌پوشانی دارند، اما ثابت نمی‌کنند نسخه اصلی زنده مانده است. من تکه‌هایی از خاطرات را به یاد دارم، نه یک زندگی کامل. نمی‌توانم بگویم سوژه ۰۱ زنده است یا نه.",
+        "choices": [
+          {
+            "id": "masked_record_uncertainty",
+            "text": "ثبت کن که سرنوشت سوژه ۰۱ هنوز نامشخص است.",
+            "value": "record_uncertainty",
+            "trust": 0,
+            "clue": "subject_01_fate_unverified",
+            "next": "end"
+          },
+          {
+            "id": "masked_ask_divergence",
+            "text": "بپرس بعد از انحراف روند بازسازی چه اتفاقی افتاد.",
+            "value": "ask_divergence",
+            "trust": 0,
+            "clue": "subject_03_divergence_question",
+            "next": "divergence_answer"
+          }
+        ]
+      },
+      "divergence_answer": {
+        "speaker": "مرد نقاب‌دار",
+        "text": "با خاطراتی بیدار شدم که با هم جور درنمی‌آمدند. پروژه آن را فعال‌سازی موفق نامید؛ من آن را شکاف می‌نامم. نمی‌دانم کدام خاطرات متعلق به منبع اصلی بودند و کدام‌یک بعداً کپی شدند.",
+        "choices": [
+          {
+            "id": "masked_preserve_fragmented_memory",
+            "text": "حرف‌هایش را به‌عنوان شهادتی تأییدنشده نگه دار.",
+            "value": "preserve_testimony",
+            "trust": 0,
+            "clue": "subject_03_fragmented_testimony",
+            "next": "end"
+          },
+          {
+            "id": "masked_refuse_claim",
+            "text": "خاطرات او را مدرک قطعی حساب نکن.",
+            "value": "refuse_proof",
+            "trust": 0,
+            "clue": "subject_03_memory_uncertain",
+            "next": "end"
+          }
+        ]
+      },
+      "rejection_answer": {
+        "speaker": "مرد نقاب‌دار",
+        "text": "پس فاصله‌ات را حفظ کن. اما این را بدان: رد کردن من بایگانی را از بین نمی‌برد. هنوز به‌عنوان یک بازسازی فعال ثبت شده‌ام و سرنوشت نسخه اصلی همچنان تأییدنشده است.",
+        "choices": [
+          {
+            "id": "masked_rejection_record",
+            "text": "حرفش را بدون اعتماد کردن به او ثبت کن.",
+            "value": "record",
+            "trust": 0,
+            "clue": "subject_03_rejection_statement",
+            "next": "end"
+          },
+          {
+            "id": "masked_rejection_leave",
+            "text": "بدون پذیرفتن حرفش آنجا را ترک کن.",
+            "value": "leave",
+            "trust": 0,
+            "clue": "subject_03_account_unaccepted",
             "next": "end"
           }
         ]
