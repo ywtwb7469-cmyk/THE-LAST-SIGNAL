@@ -108,3 +108,34 @@ func _apply_variant() -> void:
         var mesh_node := get_node_or_null(node_name) as MeshInstance3D
         if mesh_node != null:
             mesh_node.material_override = core_material
+    var torso := get_node_or_null("Torso") as Node3D
+    var head := get_node_or_null("Head") as Node3D
+    var left_arm := get_node_or_null("LeftArm") as Node3D
+    var right_arm := get_node_or_null("RightArm") as Node3D
+    match boss_variant:
+        "Watcher":
+            if torso != null:
+                torso.scale = Vector3(0.9, 1.12, 0.9)
+            if left_arm != null:
+                left_arm.scale.y = 1.18
+            if right_arm != null:
+                right_arm.scale.y = 1.18
+        "SilentDoctor":
+            if torso != null:
+                torso.scale = Vector3(0.92, 1.0, 0.92)
+            if head != null:
+                head.scale = Vector3(0.9, 0.9, 0.9)
+        "LostVersion":
+            if torso != null:
+                torso.scale = Vector3(1.05, 1.08, 0.95)
+            if head != null:
+                head.scale = Vector3(0.92, 1.05, 0.92)
+        "MemoryKeeper":
+            if torso != null:
+                torso.scale = Vector3(1.22, 1.2, 1.18)
+            if head != null:
+                head.scale = Vector3(1.08, 1.08, 1.08)
+            if left_arm != null:
+                left_arm.scale = Vector3(1.15, 1.2, 1.15)
+            if right_arm != null:
+                right_arm.scale = Vector3(1.15, 1.2, 1.15)
