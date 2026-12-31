@@ -24,7 +24,7 @@ func register_mission(mission: Dictionary) -> void:
         if mission_already_completed or GameState.completed_objectives.has(mission_id + "::" + objective_id):
             objective["completed"] = true
     normalized["objectives"] = normalized_objectives
-    normalized["status"] = str(normalized.get("status", "locked"))
+    normalized["status"] = "completed" if mission_already_completed else "locked"
     missions[mission_id] = normalized
 
 func start_mission(mission_id: String) -> bool:
@@ -75,10 +75,11 @@ func finish_mission() -> void:
     if active_mission_id.is_empty():
         return
     var finished_id := active_mission_id
+    # Clear the active ID before emitting signals so callbacks cannot finish it twice.
+    active_mission_id = ""
     missions[finished_id]["status"] = "completed"
     GameState.complete_mission(finished_id)
     mission_finished.emit(finished_id)
-    active_mission_id = ""
     ChapterFlow.start_next_mission()
 
 func reset_progress() -> void:
