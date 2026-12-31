@@ -6,6 +6,7 @@ class_name PuzzleTerminal
 @export var terminal_title_fa := "صفحه‌کلید امنیتی"
 @export var correct_code := "2041"
 @export var required_item_id := ""
+@export var required_clue_id := ""
 @export var clue_id := ""
 @export var objective_id := ""
 
@@ -107,6 +108,11 @@ func _update_code_display() -> void:
 func _submit_code() -> void:
 	if not required_item_id.is_empty() and not GameState.has_item(required_item_id):
 		_status_label.text = _localized("آیتم موردنیاز را پیدا نکرده‌ای", "REQUIRED ITEM MISSING")
+		_entered_code = ""
+		_update_code_display()
+		return
+	if not required_clue_id.is_empty() and not GameState.clues.has(required_clue_id):
+		_status_label.text = _localized("ابتدا مدار قبلی را فعال کن", "PREVIOUS SYSTEM MUST BE RESTORED FIRST")
 		_entered_code = ""
 		_update_code_display()
 		return
