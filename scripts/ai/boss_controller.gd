@@ -7,6 +7,7 @@ signal boss_defeated
 @export var phase_names: Array[String] = ["Search", "Pressure", "Desperation"]
 @export var phase_health_thresholds: Array[float] = [0.7, 0.35]
 @export var attack_interval := 2.5
+@export var attack_range := 2.2
 @export var attack_damage := 12.0
 
 var health := 300.0
@@ -54,7 +55,7 @@ func _physics_process(delta: float) -> void:
     attack_timer += delta
     if is_instance_valid(target) and attack_timer >= attack_interval:
         attack_timer = 0.0
-        if global_position.distance_to(target.global_position) < detection_range:
+        if global_position.distance_to(target.global_position) < attack_range:
             var combat := target.get_node_or_null("CombatComponent")
             if combat and combat.has_method("apply_damage"):
                 combat.apply_damage(attack_damage * (1.0 + phase * 0.25))
