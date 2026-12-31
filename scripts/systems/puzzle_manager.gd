@@ -35,6 +35,12 @@ func submit_code(puzzle_id: String, entered_code: String) -> bool:
     puzzle_failed.emit(puzzle_id)
     return false
 
+func mark_solved(puzzle_id: String) -> void:
+    if not puzzle_states.has(puzzle_id):
+        return
+    puzzle_states[puzzle_id]["solved"] = true
+    GameState.complete_puzzle(puzzle_id)
+
 func is_solved(puzzle_id: String) -> bool:
     return puzzle_states.has(puzzle_id) and bool(puzzle_states[puzzle_id].solved)
 
