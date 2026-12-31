@@ -88,3 +88,8 @@ Source pages:
 3. For Android, run polygon/material/texture optimization before committing any model. The Vinish base bodies' published triangle count is too high to accept unchanged as a default mobile character.
 4. Use static factory/warehouse models only as optional background/set-dressing candidates until they pass a visual and collision review.
 5. The current connected GitHub file writer supports UTF-8 text, not binary GLB uploads. No model is marked integrated until the actual binary and its license are present in the repository and a Godot import audit succeeds.
+
+
+## Received-file intake update (31 Dec 2026)
+
+See [ACQUIRED_ASSET_INTAKE_REVIEW.md](ACQUIRED_ASSET_INTAKE_REVIEW.md) for the structural inspection of the currently accessible Industrial Metal Warehouse GLB and Gobkit ZIP. Important correction: the Gobkit README describes Idle, Attack and Dead as consecutive ranges inside one `movement` animation object per GLB; the files do not contain three separately named animation objects. The two earlier environment uploads are recorded in conversation history but were not present in the current working directory for this intake pass. No binary asset has been committed or integrated, and no Godot import test has been run for these uploads.
