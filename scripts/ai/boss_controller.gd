@@ -21,43 +21,18 @@ var defeated := false
 var _core_material: StandardMaterial3D
 
 func _ready() -> void:
-    if GameState.difficulty == "story":
-        max_health = 220.0
-        attack_damage = 8.0
-    elif GameState.difficulty == "hard":
-        max_health = 420.0
-        attack_damage = 18.0
-    health = max_health
     _apply_variant()
+    var difficulty := GameState.difficulty
+    if difficulty == "story":
+        max_health *= 0.8
+        attack_damage *= 0.8
+        run_speed *= 0.9
+    elif difficulty == "hard":
+        max_health *= 1.35
+        attack_damage *= 1.25
+        run_speed *= 1.08
+    health = max_health
     boss_defeated.connect(_on_boss_defeated)
-
-func _on_boss_defeated() -> void:
-    if not objective_id.is_empty():
-        MissionManager.complete_objective(objective_id)
-    AudioManager.play_sfx("enemy_down", global_position)
-
-func receive_hit(damage: float) -> void:
-    if defeated:
-        return
-    health = maxf(0.0, health - maxf(0.0, damage))
-    _update_phase()
-    if health <= 0.0:
-        defeated = true
-        state = BrainState.DISABLED
-        boss_defeated.emit()
-
-func _update_phase() -> void:
-    var ratio := health / max_health
-    var new_phase := 0
-    for i in range(phase_health_thresholds.size()):
-        if ratio <= phase_health_thresholds[i]:
-            new_phase = i + 1
-    if new_phase != phase:
-        phase = new_phase
-        if _core_material != null:
-            _core_material.emission_energy_multiplier = 1.4 + float(phase) * 0.9
-        var label := phase_names[mini(phase, phase_names.size() - 1)] if not phase_names.is_empty() else "Phase"
-        phase_changed.emit(phase, label)
 
 func _physics_process(delta: float) -> void:
     if defeated:
@@ -85,18 +60,42 @@ func _apply_variant() -> void:
     core_material.emission_energy_multiplier = 1.4
     match boss_variant:
         "Watcher":
+            max_health = 300.0
+            detection_range = 17.0
+            attack_range = 2.2
+            run_speed = 2.9
+            attack_interval = 1.8
+            attack_damage = 12.0
             body_material.albedo_color = Color(0.055, 0.075, 0.11)
             core_material.albedo_color = Color(0.55, 0.025, 0.02)
             core_material.emission = Color(0.8, 0.015, 0.01)
         "SilentDoctor":
+            max_health = 360.0
+            detection_range = 13.0
+            attack_range = 2.0
+            run_speed = 1.9
+            attack_interval = 2.5
+            attack_damage = 18.0
             body_material.albedo_color = Color(0.24, 0.29, 0.27)
             core_material.albedo_color = Color(0.12, 0.42, 0.46)
             core_material.emission = Color(0.08, 0.55, 0.62)
         "LostVersion":
+            max_health = 280.0
+            detection_range = 17.0
+            attack_range = 2.4
+            run_speed = 3.4
+            attack_interval = 1.55
+            attack_damage = 14.0
             body_material.albedo_color = Color(0.20, 0.075, 0.055)
             core_material.albedo_color = Color(0.65, 0.22, 0.035)
             core_material.emission = Color(0.9, 0.2, 0.02)
         "MemoryKeeper":
+            max_health = 460.0
+            detection_range = 20.0
+            attack_range = 2.6
+            run_speed = 2.5
+            attack_interval = 2.0
+            attack_damage = 20.0
             body_material.albedo_color = Color(0.085, 0.055, 0.13)
             core_material.albedo_color = Color(0.42, 0.025, 0.22)
             core_material.emission = Color(0.72, 0.015, 0.3)
