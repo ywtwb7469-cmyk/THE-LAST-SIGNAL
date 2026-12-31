@@ -21,6 +21,7 @@ var _stick_knob: Panel
 var _stick_radius := 76.0
 var _journal_overlay: Control
 var _map_overlay: Control
+var _touch_buttons: Dictionary = {}
 var _notice_label: Label
 var _notice_timer: Timer
 
@@ -291,3 +292,9 @@ func consume_look_delta() -> Vector2:
 
 func _localized(persian: String, english: String) -> String:
 	return persian if LocalizationManager.language_code == "fa" else english
+
+func _refresh_touch_labels(_code: String) -> void:
+	for label_key in _touch_buttons:
+		var button := _touch_buttons[label_key] as Button
+		if button != null:
+			button.text = LocalizationManager.tr_key(str(label_key))
