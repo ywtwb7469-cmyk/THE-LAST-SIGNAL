@@ -5,6 +5,7 @@ class_name EnemyController
 @export var attack_interval := 1.4
 @export var attack_damage := 8.0
 @export var max_health := 60.0
+@export var objective_id := ""
 
 var health := 60.0
 var attack_timer := 0.0
@@ -32,7 +33,8 @@ func receive_hit(amount: float) -> void:
         defeated = true
         disable_brain()
         AudioManager.play_sfx("enemy_down", global_position)
-        MissionManager.complete_next_objective()
+        if not objective_id.is_empty():
+            MissionManager.complete_objective(objective_id)
         queue_free()
 
 func _physics_process(delta: float) -> void:
