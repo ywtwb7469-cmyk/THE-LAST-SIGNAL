@@ -28,6 +28,12 @@ Imported GLB files:
 - `models/props/industrial_box.glb` — Factory Simulator closed storage box.
 - `models/props/steel_bollard.glb` — Gas Station Simulator steel bollard.
 
+Additional imported environment props:
+- `models/props/archive_shelf.glb` — Store Simulator wall shelving, reused as a hospital/research archive shelf.
+- `models/props/industrial_warning_sign.glb` — Factory Simulator industrial safety sign, reused as an abandoned-city warning sign.
+- `models/props/abandoned_plant.glb` — Modular Apartment Interior small plant, reused as neglected hospital set dressing.
+- `models/props/ceramic_mug.glb` — Modular Apartment Interior ceramic mug, used as research desk clutter.
+
 ## Character visual prototypes — not final art
 Source repository: https://github.com/Vuena/free-game-assets-mega-starter-cc0
 
