@@ -1,0 +1,42 @@
+extends CharacterBrain
+class_name EnemyController
+
+@export var attack_range := 1.7
+@export var attack_interval := 1.4
+@export var attack_damage := 8.0
+@export var max_health := 60.0
+
+var health := 60.0
+var attack_timer := 0.0
+var defeated := false
+
+func _ready() -> void:
+    health = max_health
+    is_hostile = true
+
+func receive_hit(amount: float) -> void:
+    if defeated:
+        return
+    health = maxf(0.0, health - maxf(0.0, amount))
+    if health <= 0.0:
+        defeated = true
+        disable_brain()
+        queue_free()
+
+func _physics_process(delta: float) -> void:
+    if defeated:
+        return
+    var player := get_tree().get_first_node_in_group("player") as Node3D
+    if is_instance_valid(player):
+        if global_position.distance_to(player.global_position) <= detection_range:
+            see_target(player)
+        if global_position.distance_to(player.global_position) <= attack_range:
+            attack_timer += delta
+            if attack_timer >= attack_interval:
+                attack_timer = 0.0
+                var combat := player.get_node_or_null("CombatComponent")
+                if combat != null and combat.has_method("apply_damage"):
+                    combat.apply_damage(attack_damage)
+        else:
+            attack_timer = 0.0
+    super._physics_process(delta)
