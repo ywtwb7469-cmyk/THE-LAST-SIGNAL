@@ -24,7 +24,10 @@ var _base_run_speed := 2.5
 var _base_attack_interval := 2.0
 
 func _ready() -> void:
+    can_melee_attack = false
     _apply_variant()
+    phase_health_thresholds.sort()
+    phase_health_thresholds.reverse()
     var difficulty := GameState.difficulty
     if difficulty == "story":
         max_health *= 0.8
@@ -164,7 +167,7 @@ func _apply_variant() -> void:
                 right_arm.scale = Vector3(1.15, 1.2, 1.15)
 
 func receive_hit(amount: float) -> void:
-	if defeated or amount <= 0.0:
+	if defeated or not is_finite(amount) or amount <= 0.0:
 		return
 	health = maxf(0.0, health - amount)
 	var next_phase := phase
