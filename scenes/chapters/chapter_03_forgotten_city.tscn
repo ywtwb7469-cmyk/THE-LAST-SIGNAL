@@ -98,6 +98,7 @@ clue_id = "three_subject_report"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
+objective_id = "Survive the pursuit"
 
 [node name="TelecomKeypad" parent="." instance=ExtResource("13_terminal")]
 position = Vector3(5.0, 0.8, -16.0)
