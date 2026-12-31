@@ -39,7 +39,7 @@ func _attach_head_details(actor: CharacterBody3D) -> void:
 	if head_pivot == null:
 		return
 	# Keep facial details attached to the animated head instead of the actor root.
-	for detail_name in ["Hair", "LeftEye", "RightEye", "Mouth", "DoctorFacePlate", "FacePlate"]:
+	for detail_name in ["Hair", "LeftEye", "RightEye", "Mouth", "DoctorFacePlate", "FacePlate", "SentinelVisor"]:
 		var detail := actor.get_node_or_null(detail_name) as Node3D
 		if detail == null or detail == head_pivot or detail.get_parent() != actor:
 			continue
