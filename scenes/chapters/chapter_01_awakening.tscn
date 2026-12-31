@@ -113,6 +113,7 @@ objective_id = "Recover recording SUBJECT: P-2041"
 position = Vector3(0, 1.4, -34)
 objective_id = "Evade the Watcher's attack patterns"
 boss_variant = "Watcher"
+dialogue_id = "watcher_echo"
 
 
 [node name="MetroFusePickup" parent="." instance=ExtResource("7_story_item")]
