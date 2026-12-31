@@ -30,6 +30,15 @@ func open_chapter(chapter_id: String) -> bool:
             GameState.set_chapter(chapter_id)
             chapter_loaded.emit(chapter_id, str(chapter.get("title", chapter_id)))
             mission_data_ready.emit(chapter.get("missions", []))
+            var scene_path := str(chapter.get("scene", ""))
+            if not scene_path.is_empty():
+                if not ResourceLoader.exists(scene_path):
+                    push_error("Chapter scene not found: " + scene_path)
+                    return false
+                var change_error := get_tree().change_scene_to_file(scene_path)
+                if change_error != OK:
+                    push_error("Could not open chapter scene: " + scene_path)
+                    return false
             return true
     return false
 
