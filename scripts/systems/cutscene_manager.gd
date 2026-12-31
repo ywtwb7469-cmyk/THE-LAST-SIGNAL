@@ -24,6 +24,10 @@ var _pages: Array = []
 var _page_index := 0
 var _active_chapter_id := ""
 var _is_outro := false
+var _camera_tween: Tween
+var _signal_tween: Tween
+var _scene_drift_tween: Tween
+var _accent_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -36,6 +40,7 @@ func play_chapter_outro(chapter_id: String) -> void:
 
 func _start_sequence(chapter_id: String, is_outro: bool) -> void:
 	_generation += 1
+	_stop_cinematic_tweens()
 	var token := _generation
 	_active_chapter_id = chapter_id
 	_is_outro = is_outro
@@ -308,14 +313,14 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 	signal_core.position = Vector3(0.0, 1.45, -3.8)
 	signal_core.material_override = _cinematic_material(_chapter_light_color(chapter_id), _chapter_light_color(chapter_id))
 	stage.add_child(signal_core)
-	var pulse := create_tween()
-	pulse.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	pulse.set_loops()
-	pulse.tween_property(signal_core, "scale", Vector3.ONE * 1.28, 1.2)
-	pulse.tween_property(signal_core, "scale", Vector3.ONE * 0.82, 1.2)
-	var camera_move := create_tween()
-	camera_move.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	camera_move.tween_property(camera, "position", Vector3(0.8, 2.5, 8.6), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_signal_tween = create_tween()
+	_signal_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_signal_tween.set_loops()
+	_signal_tween.tween_property(signal_core, "scale", Vector3.ONE * 1.28, 1.2)
+	_signal_tween.tween_property(signal_core, "scale", Vector3.ONE * 0.82, 1.2)
+	_camera_tween = create_tween()
+	_camera_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_camera_tween.tween_property(camera, "position", Vector3(0.8, 2.5, 8.6), 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _chapter_light_color(chapter_id: String) -> Color:
 	match chapter_id:
@@ -373,11 +378,11 @@ func _build_chapter_silhouette(chapter_id: String) -> void:
 			_add_scene_shape(0.86, 0.28, 0.9, 0.86, shadow)
 			_add_scene_shape(0.3, 0.26, 0.7, 0.28, glow)
 			_add_scene_shape(0.39, 0.72, 0.61, 0.74, mid)
-	var drift := create_tween()
-	drift.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	drift.set_loops()
-	drift.tween_property(_scene_art, "position:x", 7.0, 4.0)
-	drift.tween_property(_scene_art, "position:x", -7.0, 4.0)
+	_scene_drift_tween = create_tween()
+	_scene_drift_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_scene_drift_tween.set_loops()
+	_scene_drift_tween.tween_property(_scene_art, "position:x", 7.0, 4.0)
+	_scene_drift_tween.tween_property(_scene_art, "position:x", -7.0, 4.0)
 
 func _apply_chapter_palette(chapter_id: String) -> void:
 	if not is_instance_valid(_signal_accent):
@@ -399,11 +404,11 @@ func _apply_chapter_palette(chapter_id: String) -> void:
 func _animate_signal_accent(token: int) -> void:
 	if token != _generation or not is_instance_valid(_signal_accent):
 		return
-	var pulse := create_tween()
-	pulse.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	pulse.set_loops()
-	pulse.tween_property(_signal_accent, "modulate:a", 0.28, 1.1)
-	pulse.tween_property(_signal_accent, "modulate:a", 0.95, 1.1)
+	_accent_tween = create_tween()
+	_accent_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_accent_tween.set_loops()
+	_accent_tween.tween_property(_signal_accent, "modulate:a", 0.28, 1.1)
+	_accent_tween.tween_property(_signal_accent, "modulate:a", 0.95, 1.1)
 
 func _load_pages(chapter_id: String, is_outro: bool = false) -> void:
 	_pages.clear()
@@ -479,6 +484,7 @@ func _render_page() -> void:
 	_body_label.text = str(page.get("body", ""))
 	_reveal_label.text = str(page.get("reveal", ""))
 	_progress_label.text = "%d / %d" % [_page_index + 1, _pages.size()]
+	_animate_page_camera()
 	for label in [_chapter_label, _beat_label, _body_label, _reveal_label, _progress_label]:
 		label.modulate.a = 0.0
 		var page_fade := create_tween()
@@ -488,6 +494,45 @@ func _render_page() -> void:
 		_next_button.text = "رفتن به فصل بعد" if LocalizationManager.language_code == "fa" else "CONTINUE TO NEXT CHAPTER"
 	else:
 		_next_button.text = ("شروع بازی" if _page_index == _pages.size() - 1 else "ادامه") if LocalizationManager.language_code == "fa" else ("BEGIN" if _page_index == _pages.size() - 1 else "CONTINUE")
+
+func _animate_page_camera() -> void:
+	if not is_instance_valid(_cinematic_camera):
+		return
+	if _camera_tween != null and _camera_tween.is_running():
+		_camera_tween.kill()
+	var start_position := Vector3(0.0, 2.8, 10.5)
+	var end_position := Vector3(0.8, 2.5, 8.6)
+	var progress := float(_page_index) / maxf(1.0, float(_pages.size() - 1))
+	match _active_chapter_id:
+		"awakening":
+			start_position = Vector3(-0.9, 2.6, 10.8)
+			end_position = Vector3(0.5, 1.9, 7.8)
+		"silent_hospital":
+			start_position = Vector3(0.0, 2.1, 10.2)
+			end_position = Vector3(-0.5, 2.4, 7.9)
+		"forgotten_city":
+			start_position = Vector3(-1.1, 3.0, 11.0)
+			end_position = Vector3(1.0, 2.3, 8.0)
+		"last_signal_project":
+			start_position = Vector3(0.8, 2.7, 10.6)
+			end_position = Vector3(-0.4, 2.0, 7.6)
+		"truth":
+			start_position = Vector3(0.0, 3.3, 11.5)
+			end_position = Vector3(0.0, 1.7, 7.1)
+	var target := start_position.lerp(end_position, progress)
+	_camera_tween = create_tween()
+	_camera_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_camera_tween.tween_property(_cinematic_camera, "position", target, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_camera_tween.parallel().tween_property(_cinematic_camera, "fov", 48.0 - progress * 3.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _stop_cinematic_tweens() -> void:
+	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween]:
+		if tween != null and tween.is_running():
+			tween.kill()
+	_camera_tween = null
+	_signal_tween = null
+	_scene_drift_tween = null
+	_accent_tween = null
 
 func _advance(token: int) -> void:
 	if token != _generation:
@@ -505,6 +550,7 @@ func _advance(token: int) -> void:
 func _finish(token: int) -> void:
 	if token != _generation or not is_instance_valid(_active_layer):
 		return
+	_stop_cinematic_tweens()
 	var layer := _active_layer
 	_active_layer = null
 	var fade_out := create_tween()
@@ -513,6 +559,8 @@ func _finish(token: int) -> void:
 	fade_out.finished.connect(_cleanup_intro.bind(layer, token))
 
 func _cleanup_intro(layer: CanvasLayer, token: int) -> void:
+	if token == _generation:
+		_stop_cinematic_tweens()
 	if is_instance_valid(layer):
 		layer.queue_free()
 	if token == _generation:
