@@ -274,6 +274,7 @@ func _add_cylinder(node_name: String, position: Vector3, radius: float, height: 
 	cylinder.height = height
 	mesh_instance.mesh = cylinder
 	mesh_instance.material_override = material
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mesh_instance)
 
 func _build_lighting() -> void:
@@ -301,6 +302,7 @@ func _add_box(node_name: String, position: Vector3, dimensions: Vector3, materia
 	box.size = dimensions
 	mesh_instance.mesh = box
 	mesh_instance.material_override = material
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if collision else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if collision:
 		var body := StaticBody3D.new()
 		body.name = node_name + "_Body"
