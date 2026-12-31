@@ -8,6 +8,10 @@ enum BrainState { IDLE, PATROL, INVESTIGATE, ALERT, CHASE, ATTACK, FLEE, TALK, D
 @export var detection_range := 12.0
 @export var hearing_range := 9.0
 @export var is_hostile := true
+@export var melee_damage := 8.0
+@export var melee_range := 1.65
+@export var attack_interval := 1.8
+@export var can_melee_attack := true
 
 var state: BrainState = BrainState.IDLE
 var target: Node3D
@@ -16,6 +20,7 @@ var gravity := 18.0
 var _animation_clock := 0.0
 var _footstep_timer := 0.0
 var _sight_timer := 0.0
+var _attack_cooldown := 0.0
 @export var sight_check_interval := 0.25
 
 func hear_noise(world_position: Vector3, strength: float = 1.0) -> void:
@@ -60,9 +65,29 @@ func _physics_process(delta: float) -> void:
         BrainState.CHASE:
             if is_instance_valid(target):
                 last_known_position = target.global_position
-                _move_toward_point(last_known_position, run_speed, delta)
+                if can_melee_attack and global_position.distance_to(target.global_position) <= melee_range and _can_see_candidate(target):
+                    velocity.x = move_toward(velocity.x, 0.0, run_speed * 6.0 * delta)
+                    velocity.z = move_toward(velocity.z, 0.0, run_speed * 6.0 * delta)
+                    state = BrainState.ATTACK
+                else:
+                    _move_toward_point(last_known_position, run_speed, delta)
             else:
                 state = BrainState.INVESTIGATE
+        BrainState.ATTACK:
+            if not is_instance_valid(target):
+                state = BrainState.INVESTIGATE
+            elif global_position.distance_to(target.global_position) > melee_range * 1.25 or not _can_see_candidate(target):
+                state = BrainState.CHASE
+                _move_toward_point(target.global_position, run_speed, delta)
+            else:
+                velocity.x = move_toward(velocity.x, 0.0, run_speed * 6.0 * delta)
+                velocity.z = move_toward(velocity.z, 0.0, run_speed * 6.0 * delta)
+                if _attack_cooldown <= 0.0:
+                    var target_combat := target.get_node_or_null("CombatComponent")
+                    if target_combat != null and target_combat.has_method("apply_damage"):
+                        target_combat.apply_damage(maxf(0.0, melee_damage))
+                        AudioManager.play_sfx("damage", target.global_position)
+                    _attack_cooldown = maxf(0.35, attack_interval)
         BrainState.FLEE:
             if is_instance_valid(target):
                 var away := (global_position - target.global_position).normalized()
