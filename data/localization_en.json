@@ -68,5 +68,11 @@
   "objective_marker": "NEXT OBJECTIVE",
   "battery": "FLASHLIGHT BATTERY",
   "flashlight_battery": "Flashlight Battery",
-  "sneak": "SNEAK"
+  "sneak": "SNEAK",
+  "skip": "SKIP",
+  "awakening_subtitle": "In the dark metro, a familiar voice calls your name.",
+  "silent_hospital_subtitle": "A file in the hospital archive reveals a buried past.",
+  "forgotten_city_subtitle": "At sunset over the silent city, another signal awakens.",
+  "last_signal_project_subtitle": "Deep beneath the research center, the project's truth waits.",
+  "truth_subtitle": "At the heart of the archive, the identities of three subjects are revealed."
 }
