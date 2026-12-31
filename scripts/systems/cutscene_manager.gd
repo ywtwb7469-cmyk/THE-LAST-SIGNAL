@@ -12,6 +12,9 @@ var _body_label: Label
 var _reveal_label: Label
 var _progress_label: Label
 var _next_button: Button
+var _signal_accent: ColorRect
+var _cinematic_top_bar: ColorRect
+var _cinematic_bottom_bar: ColorRect
 var _generation := 0
 var _was_paused := false
 var _pages: Array = []
@@ -51,6 +54,7 @@ func _start_sequence(chapter_id: String, is_outro: bool) -> void:
 	get_tree().root.add_child(_active_layer)
 	_load_pages(chapter_id, is_outro)
 	_render_page()
+	_animate_signal_accent(token)
 	var fade_in := create_tween()
 	fade_in.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	fade_in.tween_property(_root, "modulate:a", 1.0, 0.45)
@@ -60,6 +64,31 @@ func _build_intro_ui() -> void:
 	backdrop.color = Color(0.008, 0.015, 0.028, 0.97)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(backdrop)
+
+	_cinematic_top_bar = ColorRect.new()
+	_cinematic_top_bar.color = Color(0.002, 0.004, 0.008, 1.0)
+	_cinematic_top_bar.anchor_right = 1.0
+	_cinematic_top_bar.anchor_bottom = 0.085
+	_cinematic_top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_cinematic_top_bar)
+
+	_cinematic_bottom_bar = ColorRect.new()
+	_cinematic_bottom_bar.color = Color(0.002, 0.004, 0.008, 1.0)
+	_cinematic_bottom_bar.anchor_top = 0.915
+	_cinematic_bottom_bar.anchor_right = 1.0
+	_cinematic_bottom_bar.anchor_bottom = 1.0
+	_cinematic_bottom_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_cinematic_bottom_bar)
+
+	_signal_accent = ColorRect.new()
+	_signal_accent.color = Color(0.82, 0.25, 0.13, 0.9)
+	_signal_accent.anchor_left = 0.12
+	_signal_accent.anchor_right = 0.34
+	_signal_accent.anchor_top = 0.19
+	_signal_accent.anchor_bottom = 0.19
+	_signal_accent.offset_bottom = 2.0
+	_signal_accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_signal_accent)
 
 	var top_line := ColorRect.new()
 	top_line.color = Color(0.72, 0.31, 0.16, 0.95)
@@ -164,6 +193,15 @@ func _build_intro_ui() -> void:
 	skip_button.pressed.connect(_finish.bind(_generation))
 	_root.add_child(skip_button)
 
+func _animate_signal_accent(token: int) -> void:
+	if token != _generation or not is_instance_valid(_signal_accent):
+		return
+	var pulse := create_tween()
+	pulse.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	pulse.set_loops()
+	pulse.tween_property(_signal_accent, "modulate:a", 0.28, 1.1)
+	pulse.tween_property(_signal_accent, "modulate:a", 0.95, 1.1)
+
 func _load_pages(chapter_id: String, is_outro: bool = false) -> void:
 	_pages.clear()
 	var language_file := "res://data/chapter_narratives_fa.json" if LocalizationManager.language_code == "fa" else "res://data/chapter_narratives_en.json"
@@ -214,6 +252,11 @@ func _render_page() -> void:
 	_body_label.text = str(page.get("body", ""))
 	_reveal_label.text = str(page.get("reveal", ""))
 	_progress_label.text = "%d / %d" % [_page_index + 1, _pages.size()]
+	for label in [_chapter_label, _beat_label, _body_label, _reveal_label, _progress_label]:
+		label.modulate.a = 0.0
+		var page_fade := create_tween()
+		page_fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		page_fade.tween_property(label, "modulate:a", 1.0, 0.32)
 	if _is_outro:
 		_next_button.text = "رفتن به فصل بعد" if LocalizationManager.language_code == "fa" else "CONTINUE TO NEXT CHAPTER"
 	else:
