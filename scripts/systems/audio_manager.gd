@@ -163,7 +163,9 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
             volume = 0.2
         _:
             frequency = 440.0
-    var stream := _make_tone(frequency, duration, volume * clampf(volume_scale, 0.0, 1.0), kind == "shot" or kind == "damage" or kind in ["footstep_wet", "footstep_gravel", "footstep_metal"])
+    var stream := _load_sfx_stream(kind)
+    if stream == null:
+        stream = _make_tone(frequency, duration, volume, kind == "shot" or kind == "damage" or kind in ["footstep_wet", "footstep_gravel", "footstep_metal"])
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
     player.volume_db = linear_to_db(maxf(0.001, clampf(volume_scale, 0.0, 1.0)))
@@ -178,6 +180,26 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     player.play()
     if emit_noise and kind in ["footstep", "footstep_wet", "footstep_tile", "footstep_gravel", "footstep_metal", "footstep_stone", "shot", "reload", "interact", "door"]:
         noise_emitted.emit(world_position, clampf(volume_scale, 0.0, 1.0), kind)
+
+func _load_sfx_stream(kind: String) -> AudioStreamWAV:
+    var sfx_paths := {
+        "pickup": "res://assets/audio/sfx/pickup.wav",
+        "terminal": "res://assets/audio/sfx/terminal.wav",
+        "interact": "res://assets/audio/sfx/terminal.wav",
+        "flashlight": "res://assets/audio/sfx/flashlight.wav",
+        "door": "res://assets/audio/sfx/door.wav",
+        "footstep": "res://assets/audio/sfx/footstep_concrete.wav",
+        "footstep_tile": "res://assets/audio/sfx/footstep_concrete.wav",
+        "footstep_stone": "res://assets/audio/sfx/footstep_concrete.wav",
+        "footstep_gravel": "res://assets/audio/sfx/footstep_concrete.wav",
+        "footstep_wet": "res://assets/audio/sfx/footstep_wet.wav",
+        "footstep_metal": "res://assets/audio/sfx/footstep_metal.wav",
+        "radio_static": "res://assets/audio/sfx/radio_static.wav"
+    }
+    var path := str(sfx_paths.get(kind, ""))
+    if path.is_empty() or not ResourceLoader.exists(path):
+        return null
+    return load(path) as AudioStreamWAV
 
 func _make_tone(frequency: float, duration: float, volume: float, rough: bool) -> AudioStreamWAV:
     var sample_rate := 22050
