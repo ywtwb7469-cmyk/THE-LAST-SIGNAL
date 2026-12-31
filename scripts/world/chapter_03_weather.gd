@@ -40,11 +40,10 @@ float noise2(vec2 p) {
 }
 
 float cloud_field(vec2 p) {
-	float n = 0.0;
-	n += noise2(p) * 0.58;
-	n += noise2(p * 2.1 + vec2(7.4, 3.2)) * 0.27;
-	n += noise2(p * 4.3 + vec2(2.8, 8.1)) * 0.15;
-	return n;
+	// Two inexpensive noise layers retain broad cloud shapes while reducing sky cost on mobile.
+	float broad_clouds = noise2(p) * 0.72;
+	float fine_clouds = noise2(p * 2.1 + vec2(7.4, 3.2)) * 0.28;
+	return broad_clouds + fine_clouds;
 }
 
 void sky() {
