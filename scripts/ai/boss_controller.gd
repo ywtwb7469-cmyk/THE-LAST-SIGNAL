@@ -139,3 +139,33 @@ func _apply_variant() -> void:
                 left_arm.scale = Vector3(1.15, 1.2, 1.15)
             if right_arm != null:
                 right_arm.scale = Vector3(1.15, 1.2, 1.15)
+
+func receive_hit(amount: float) -> void:
+	if defeated or amount <= 0.0:
+		return
+	health = maxf(0.0, health - amount)
+	var next_phase := phase
+	for i in range(phase_health_thresholds.size()):
+		if health <= max_health * phase_health_thresholds[i]:
+			next_phase = i + 1
+	if next_phase != phase:
+		phase = next_phase
+		var phase_name := phase_names[mini(phase, phase_names.size() - 1)] if not phase_names.is_empty() else "Phase " + str(phase + 1)
+		phase_changed.emit(phase, phase_name)
+		if _core_material != null:
+			_core_material.emission_energy_multiplier = 1.4 + float(phase) * 0.45
+	if health <= 0.0:
+		defeated = true
+		boss_defeated.emit()
+
+func _on_boss_defeated() -> void:
+	disable_brain()
+	set_deferred("collision_layer", 0)
+	set_deferred("collision_mask", 0)
+	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collision != null:
+		collision.set_deferred("disabled", true)
+	if not objective_id.is_empty():
+		MissionManager.complete_objective(objective_id)
+	if not dialogue_id.is_empty():
+		DialogueManager.load_dialogue(dialogue_id)
