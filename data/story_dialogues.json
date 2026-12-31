@@ -356,5 +356,86 @@
         ]
       }
     }
+  },
+  "subject_one_identity": {
+    "id": "subject_one_identity",
+    "objective_id": "Confirm Subject 01 is missing",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "SYSTEM ARCHIVE",
+        "text": "SUBJECT 01 was the original biological source. Status: missing. No verified body or active signal has been recorded.",
+        "choices": [
+          {
+            "id": "keep_subject_01_record",
+            "text": "Keep the record and continue.",
+            "value": "keep",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "search_subject_01_signal",
+            "text": "Search for a trace of the original.",
+            "value": "search",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "subject_two_identity": {
+    "id": "subject_two_identity",
+    "objective_id": "Confirm Parham is reconstructed Subject 02",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "SYSTEM ARCHIVE",
+        "text": "SUBJECT 02: PARHAM. Reconstruction status: active. Memory continuity is artificial. The person standing here is a reconstructed subject, not the original source.",
+        "choices": [
+          {
+            "id": "accept_identity",
+            "text": "I am the reconstructed version.",
+            "value": "accept_identity",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "reject_subject_02",
+            "text": "There must be another explanation.",
+            "value": "reject",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "subject_three_reveal": {
+    "id": "subject_three_reveal",
+    "objective_id": "Reveal the masked man as Subject 03",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "SYSTEM ARCHIVE",
+        "text": "SUBJECT 03: active reconstruction. Identity concealed. The masked man is not an outside observer; he is another reconstructed version tied to the same project.",
+        "choices": [
+          {
+            "id": "masked_alliance",
+            "text": "Keep the truth hidden until I confront him.",
+            "value": "true",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "share_subject_three",
+            "text": "Share this record with Sara.",
+            "value": "share",
+            "trust": 8,
+            "next": ""
+          }
+        ]
+      }
+    }
   }
 }
