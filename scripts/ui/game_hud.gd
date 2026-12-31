@@ -35,11 +35,11 @@ func _on_ammo_changed(current: int, _maximum: int) -> void:
 
 func set_health(current: float, maximum: float) -> void:
     if health_label:
-        health_label.text = "HP  %d / %d" % [roundi(current), roundi(maximum)]
+        health_label.text = LocalizationManager.tr_key("health") + "  %d / %d" % [roundi(current), roundi(maximum)]
 
 func set_ammo(current: int, reserve: int) -> void:
     if ammo_label:
-        ammo_label.text = "AMMO  %d / %d" % [current, reserve]
+        ammo_label.text = LocalizationManager.tr_key("ammo") + "  %d / %d" % [current, reserve]
 
 func set_objective(value: String) -> void:
     if objective_label:
