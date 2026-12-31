@@ -47,8 +47,8 @@ move_right={
 }
 
 [rendering]
-rendering_device/driver.linuxbsd="opengl3"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+rendering/gl_compatibility/driver.linuxbsd="opengl3"
 textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.012, 0.02, 0.035, 1)
