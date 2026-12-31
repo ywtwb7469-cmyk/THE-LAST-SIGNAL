@@ -1,0 +1,60 @@
+{
+  "awakening_radio": {
+    "id": "awakening_radio",
+    "start": "radio",
+    "nodes": {
+      "radio": {
+        "speaker": "RADIO / PARHAM'S VOICE",
+        "text": "Parham... if you can hear me, do not return to the city center. They still know who you are.",
+        "choices": [
+          {"id":"radio_question","text":"Who is speaking?","value":"question","trust":0,"next":"answer"},
+          {"id":"radio_ignore","text":"Turn the radio off and move on.","value":"ignore","trust":0,"next":"end"}
+        ]
+      },
+      "answer": {
+        "speaker": "RADIO",
+        "text": "The voice is unmistakably yours. The signal breaks before the next sentence.",
+        "choices": [
+          {"id":"radio_keep","text":"Keep the recording.","value":"keep","trust":0,"clue":"parham_radio_recording","next":"end"},
+          {"id":"radio_leave","text":"Leave the radio here.","value":"leave","trust":0,"next":"end"}
+        ]
+      }
+    }
+  },
+  "sara_first_meeting": {
+    "id": "sara_first_meeting",
+    "start": "meeting",
+    "nodes": {
+      "meeting": {
+        "speaker": "SARA",
+        "text": "Parham? Is it really you? I thought I would never see you again.",
+        "choices": [
+          {"id":"sara_ask","text":"How do you know my name?","value":"ask","trust":1,"next":"urgent"},
+          {"id":"sara_follow","text":"We can talk later. We need to leave.","value":"follow","trust":2,"next":"urgent"}
+        ]
+      },
+      "urgent": {
+        "speaker": "SARA",
+        "text": "This is not the time. The hospital is not safe, and you need to see the file they kept under your name.",
+        "choices": [
+          {"id":"sara_file","text":"Show me the file.","value":"file","trust":1,"clue":"parham_hospital_file","next":"end"},
+          {"id":"sara_explain","text":"Tell me what you are hiding first.","value":"explain","trust":-1,"next":"end"}
+        ]
+      }
+    }
+  },
+  "chapter_four_finale": {
+    "id": "chapter_four_finale",
+    "start": "kian_recording",
+    "nodes": {
+      "kian_recording": {
+        "speaker": "DR. KIAN / RECORDING",
+        "text": "If you hear this, I am no longer alive. The person responsible is still inside this project. Trust no one, not even someone you think you know.",
+        "choices": [
+          {"id":"ask_sara_recording","text":"Sara, what do you mean? How do you know this voice?","value":"ask","trust":1,"next":"end"},
+          {"id":"focus_evidence","text":"Say nothing for now. We need to find who killed him.","value":"focus","trust":0,"next":"end"}
+        ]
+      }
+    }
+  }
+}
