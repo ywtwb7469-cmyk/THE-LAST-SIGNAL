@@ -124,7 +124,7 @@ func has_complete_subject_evidence() -> bool:
 func can_escape_with_sara() -> bool:
     if sara_trust < 75:
         return false
-    if _choice_enabled("sara_trust_access_alone") or _choice_enabled("sara_low_trust_proceed"):
+    if choices.has("sara_trust_access_alone") or choices.has("sara_low_trust_proceed"):
         return false
     return _choice_enabled("sara_cooperation") or _choice_enabled("sara_trust_access_accept")
 
