@@ -14,6 +14,7 @@ func _ready() -> void:
 		_build_city_blocks()
 	else:
 		_build_interior()
+	_build_side_rooms()
 	_build_style_details()
 	_build_surface_details()
 	_build_architecture_accents()
@@ -80,8 +81,8 @@ func _floor_color() -> Color:
 func _build_interior() -> void:
 	var width := 18.0
 	var length := 76.0
-	_add_box("LeftStructuralWall", Vector3(-width * 0.5, 3.5, -length * 0.5 + 2.0), Vector3(0.8, 7.0, length), _solid_material, true)
-	_add_box("RightStructuralWall", Vector3(width * 0.5, 3.5, -length * 0.5 + 2.0), Vector3(0.8, 7.0, length), _solid_material, true)
+	_build_corridor_wall_segments(-1.0, width, length)
+	_build_corridor_wall_segments(1.0, width, length)
 	for i in range(9):
 		var z := -float(i) * 8.0 - 2.0
 		_add_box("FloorPanel_%02d" % i, Vector3(0, 0.035, z), Vector3(16.8, 0.07, 7.7), _floor_material, false)
@@ -130,6 +131,54 @@ func _build_city_blocks() -> void:
 		var window_z := -18.0 - float(i) * 8.0
 		var side := -1.0 if i % 2 == 0 else 1.0
 		_add_box("BrokenWindow_%02d" % i, Vector3(side * 15.1, window_y, window_z), Vector3(0.06, 0.62, 1.15), _accent_material, false)
+
+
+func _build_corridor_wall_segments(side: float, width: float, length: float) -> void:
+	var spans := [
+		Vector2(2.0, -15.8),
+		Vector2(-20.2, -39.8),
+		Vector2(-44.2, -61.8),
+		Vector2(-66.2, -length)
+	]
+	for i in range(spans.size()):
+		var span: Vector2 = spans[i]
+		var segment_length := absf(span.y - span.x)
+		if segment_length > 0.1:
+			_add_box("CorridorWall_%s_%02d" % [str(side), i], Vector3(side * width * 0.5, 3.5, (span.x + span.y) * 0.5), Vector3(0.8, 7.0, segment_length), _solid_material, true)
+	for i in range(3):
+		var door_z := -18.0 - float(i) * 23.0
+		_add_box("SideRoomDoorPost_%s_%02d_A" % [str(side), i], Vector3(side * width * 0.5, 3.0, door_z - 2.2), Vector3(0.8, 6.0, 0.35), _trim_material, true)
+		_add_box("SideRoomDoorPost_%s_%02d_B" % [str(side), i], Vector3(side * width * 0.5, 3.0, door_z + 2.2), Vector3(0.8, 6.0, 0.35), _trim_material, true)
+		_add_box("SideRoomDoorHeader_%s_%02d" % [str(side), i], Vector3(side * width * 0.5, 6.25, door_z), Vector3(0.8, 0.5, 4.4), _trim_material, true)
+
+func _build_side_rooms() -> void:
+	# Three accessible side spaces branch off each indoor chapter corridor.
+	for i in range(3):
+		var door_z := -18.0 - float(i) * 23.0
+		var side := -1.0 if (i + chapter_style) % 2 == 0 else 1.0
+		var room_center := Vector3(side * 14.5, 0.0, door_z)
+		_add_box("SideRoomFloor_%02d" % i, room_center + Vector3(0.0, 0.04, 0.0), Vector3(11.0, 0.08, 10.2), _floor_material, true)
+		_add_box("SideRoomOuterWall_%02d" % i, room_center + Vector3(side * 5.5, 3.2, 0.0), Vector3(0.5, 6.4, 10.2), _solid_material, true)
+		_add_box("SideRoomBackWallA_%02d" % i, room_center + Vector3(0.0, 3.2, -5.0), Vector3(11.0, 6.4, 0.5), _solid_material, true)
+		_add_box("SideRoomBackWallB_%02d" % i, room_center + Vector3(0.0, 3.2, 5.0), Vector3(11.0, 6.4, 0.5), _solid_material, true)
+		_add_box("SideRoomCeiling_%02d" % i, room_center + Vector3(0.0, 6.45, 0.0), Vector3(11.0, 0.2, 10.2), _solid_material, false)
+		_add_box("SideRoomLight_%02d" % i, room_center + Vector3(0.0, 6.2, 0.0), Vector3(2.0, 0.06, 0.28), _accent_material, false)
+		match chapter_style:
+			0:
+				_add_box("MetroSideBench_%02d" % i, room_center + Vector3(side * -1.2, 0.62, -1.2), Vector3(2.8, 0.16, 0.72), _trim_material, false)
+				_add_box("MetroSideBenchLeg_%02d" % i, room_center + Vector3(side * -1.2, 0.3, -1.2), Vector3(2.45, 0.48, 0.12), _trim_material, false)
+				_add_box("MetroSideMap_%02d" % i, room_center + Vector3(side * -4.8, 2.5, 0.0), Vector3(0.06, 1.2, 2.0), _accent_material, false)
+			1:
+				_add_box("HospitalSideBed_%02d" % i, room_center + Vector3(side * -1.0, 0.58, 0.0), Vector3(3.0, 0.28, 1.25), _trim_material, false)
+				_add_box("HospitalSideMattress_%02d" % i, room_center + Vector3(side * -1.0, 0.78, 0.0), Vector3(2.85, 0.2, 1.12), _floor_material, false)
+				_add_box("HospitalSideMonitor_%02d" % i, room_center + Vector3(side * -4.5, 1.65, -1.2), Vector3(0.12, 0.85, 0.65), _accent_material, false)
+			3:
+				_add_box("ResearchSideConsole_%02d" % i, room_center + Vector3(side * -1.0, 1.0, 0.0), Vector3(3.0, 2.0, 1.2), _trim_material, true)
+				for rack in range(2):
+					_add_box("ResearchSideRack_%02d_%02d" % [i, rack], room_center + Vector3(side * 3.6, 1.65, -2.0 + float(rack) * 4.0), Vector3(1.1, 3.3, 1.25), _trim_material, true)
+			4:
+				_add_cylinder("MemorySidePillar_%02d" % i, room_center + Vector3(side * -1.2, 2.4, 0.0), 0.34, 4.8, _accent_material)
+				_add_box("MemorySideConsole_%02d" % i, room_center + Vector3(side * 3.4, 1.0, 0.0), Vector3(1.2, 2.0, 2.4), _trim_material, true)
 
 func _build_style_details() -> void:
 	match chapter_style:
