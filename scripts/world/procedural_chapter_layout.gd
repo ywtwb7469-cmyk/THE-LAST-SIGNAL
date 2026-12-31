@@ -16,6 +16,8 @@ func _ready() -> void:
 		_build_interior()
 	_build_style_details()
 	_build_surface_details()
+	_build_architecture_accents()
+	_build_ground_wear()
 	_build_landmarks()
 	_build_environmental_accents()
 	_build_lighting()
@@ -317,3 +319,63 @@ func _add_box(node_name: String, position: Vector3, dimensions: Vector3, materia
 		add_child(mesh_instance)
 	if collision:
 		add_child(mesh_instance)
+
+
+func _build_architecture_accents() -> void:
+	# Chapter-specific silhouettes and equipment; deliberately low-poly for mobile.
+	match chapter_style:
+		0:
+			for i in range(6):
+				var z := -7.0 - float(i) * 11.0
+				_add_cylinder("MetroCeilingConduit_%02d" % i, Vector3(6.9, 6.05, z), 0.075, 8.5, _trim_material)
+				_add_box("MetroCableClamp_%02d" % i, Vector3(6.9, 6.05, z), Vector3(0.42, 0.12, 0.16), _warning_material, false)
+			_add_box("MetroServiceDoor", Vector3(-8.05, 2.0, -55.0), Vector3(0.12, 4.0, 2.2), _trim_material, false)
+		1:
+			for i in range(4):
+				var z := -12.0 - float(i) * 17.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("HospitalIVStandBase_%02d" % i, Vector3(side * 5.0, 0.12, z), Vector3(0.62, 0.12, 0.62), _trim_material, false)
+				_add_cylinder("HospitalIVStandPole_%02d" % i, Vector3(side * 5.0, 1.35, z), 0.035, 2.5, _trim_material)
+				_add_box("HospitalBedRail_%02d" % i, Vector3(side * 5.0, 1.08, z - 0.45), Vector3(2.15, 0.12, 0.08), _accent_material, false)
+			_add_box("HospitalNurseStationSign", Vector3(0.0, 4.2, -17.5), Vector3(2.8, 0.32, 0.08), _accent_material, false)
+		2:
+			for i in range(7):
+				var z := -10.0 - float(i) * 10.5
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("CityFacadeLintel_%02d" % i, Vector3(side * 15.0, 5.8, z), Vector3(0.18, 0.22, 3.2), _trim_material, false)
+				_add_box("CityCableSpan_%02d" % i, Vector3(0.0, 7.0 + float(i % 2) * 0.45, z), Vector3(30.0, 0.045, 0.045), _trim_material, false)
+			_add_box("CityBusStopCanopy", Vector3(-9.0, 2.8, -31.0), Vector3(3.8, 0.16, 1.8), _trim_material, false)
+		3:
+			for i in range(5):
+				var z := -11.0 - float(i) * 12.0
+				_add_box("ResearchCeilingCableTray_%02d" % i, Vector3(0.0, 6.25, z), Vector3(7.5, 0.16, 0.38), _trim_material, false)
+				_add_box("ResearchFloorDrain_%02d" % i, Vector3(0.0, 0.035, z - 3.0), Vector3(1.1, 0.025, 0.34), _trim_material, false)
+			_add_box("ResearchContainmentWindow", Vector3(0.0, 2.4, -43.0), Vector3(5.2, 2.8, 0.12), _accent_material, false)
+		4:
+			for i in range(6):
+				var angle := TAU * float(i) / 6.0
+				var p := Vector3(cos(angle) * 9.0, 2.4, -42.0 + sin(angle) * 9.0)
+				_add_box("ArchiveMemoryMonolith_%02d" % i, p, Vector3(0.42, 4.8, 1.15), _trim_material, false)
+				_add_box("ArchiveMonolithSignal_%02d" % i, p + Vector3(0.0, 0.0, -0.59), Vector3(0.16, 3.4, 0.035), _accent_material, false)
+			_add_cylinder("ArchiveCoreColumn", Vector3(0.0, 4.0, -42.0), 0.42, 8.0, _accent_material)
+
+func _build_ground_wear() -> void:
+	# Surface markings and damage are non-colliding decals made from simple meshes.
+	if chapter_style == 2:
+		for i in range(9):
+			var z := -9.0 - float(i) * 8.2
+			var side := -1.0 if i % 2 == 0 else 1.0
+			_add_box("AsphaltRepairPatch_%02d" % i, Vector3(side * (2.8 + float(i % 3)), 0.026, z), Vector3(1.8, 0.018, 0.72), _solid_material, false)
+			if i % 3 == 0:
+				_add_box("RoadPuddleRim_%02d" % i, Vector3(-side * 4.8, 0.028, z - 1.4), Vector3(1.25, 0.012, 0.48), _trim_material, false)
+		return
+	for i in range(7):
+		var z := -8.0 - float(i) * 9.0
+		if chapter_style == 0:
+			_add_box("MetroFloorGrate_%02d" % i, Vector3(5.6, 0.085, z), Vector3(1.25, 0.025, 0.48), _trim_material, false)
+		elif chapter_style == 1:
+			_add_box("HospitalTileSeam_%02d" % i, Vector3(0.0, 0.078, z), Vector3(15.8, 0.012, 0.035), _trim_material, false)
+		elif chapter_style == 3:
+			_add_box("ResearchFloorPanelSeam_%02d" % i, Vector3(0.0, 0.078, z), Vector3(15.8, 0.012, 0.045), _trim_material, false)
+		else:
+			_add_box("ArchiveFloorSignalLine_%02d" % i, Vector3(0.0, 0.085, z), Vector3(12.0, 0.018, 0.055), _accent_material, false)
