@@ -107,7 +107,6 @@ func _physics_process(delta: float) -> void:
             var target_yaw := atan2(-face_direction.x, -face_direction.z)
             rotation.y = lerp_angle(rotation.y, target_yaw, delta * 6.0)
     move_and_slide()
-    _animate_character(delta)
     var moving_speed := Vector2(velocity.x, velocity.z).length()
     if is_on_floor() and moving_speed > 0.5:
         _footstep_timer += delta
@@ -135,27 +134,6 @@ func _can_see_candidate(candidate: Node3D) -> bool:
         return true
     var collider = hit.get("collider")
     return collider == candidate or (collider is Node and candidate.is_ancestor_of(collider))
-
-func _animate_character(delta: float) -> void:
-    var speed := Vector2(velocity.x, velocity.z).length()
-    var swing := 0.0
-    if speed > 0.15:
-        _animation_clock += delta * speed * 2.4
-        swing = sin(_animation_clock) * 0.42
-    else:
-        _animation_clock = lerpf(_animation_clock, 0.0, delta * 3.5)
-    var left_leg := get_node_or_null("LeftLeg") as Node3D
-    var right_leg := get_node_or_null("RightLeg") as Node3D
-    var left_arm := get_node_or_null("LeftArm") as Node3D
-    var right_arm := get_node_or_null("RightArm") as Node3D
-    if left_leg != null:
-        left_leg.rotation.x = swing
-    if right_leg != null:
-        right_leg.rotation.x = -swing
-    if left_arm != null:
-        left_arm.rotation.x = -swing * 0.72
-    if right_arm != null:
-        right_arm.rotation.x = swing * 0.72
 
 func _move_toward_point(point: Vector3, speed: float, delta: float) -> void:
     var direction := point - global_position
