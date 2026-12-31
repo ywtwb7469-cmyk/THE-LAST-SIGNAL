@@ -170,7 +170,7 @@ jobs:
       - name: Import project and parse resources
         run: |
           set -o pipefail
-          xvfb-run -a "$GODOT_BIN" --editor --path . --rendering-method gl_compatibility --quit 2>&1 | tee godot-import.log
+          xvfb-run -a "$GODOT_BIN" --editor --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --quit 2>&1 | tee godot-import.log
           if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-import.log; then
             echo "FAIL: Godot import logged script/resource errors"
             exit 1
@@ -179,7 +179,7 @@ jobs:
       - name: Launch configured main scene for 120 frames
         run: |
           set -o pipefail
-          xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --quit-after 120 2>&1 | tee godot-runtime.log
+          xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --quit-after 120 2>&1 | tee godot-runtime.log
           if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-runtime.log; then
             echo "FAIL: main-scene startup logged script/runtime errors"
             exit 1
