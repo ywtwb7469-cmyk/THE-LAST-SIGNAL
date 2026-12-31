@@ -34,7 +34,12 @@
         "Leave the tunnel and follow the first lead beyond Metro 7.",
         "A caller says: “someone who was you before.” The coordinates point toward Central Hospital."
       ]
-    ]
+    ],
+    "outro": {
+      "title": "END OF CHAPTER 1",
+      "body": "The city answers the call with a set of hospital coordinates. Parham leaves Metro 7 carrying a recording in his own voice and a question that cannot be answered underground.",
+      "reveal": "NEXT: CENTRAL HOSPITAL"
+    }
   },
   "silent_hospital": {
     "title": "THE SILENT HOSPITAL",
@@ -71,7 +76,12 @@
         "Recover the project terminal record and leave the hospital with a clear lead.",
         "LAST SIGNAL is revealed as an organized project extending beyond the hospital."
       ]
-    ]
+    ],
+    "outro": {
+      "title": "END OF CHAPTER 2",
+      "body": "The hospital archive points beyond patient records to a city-wide communications project. Sara agrees to travel with Parham, but the trust between them is still fragile.",
+      "reveal": "NEXT: THE FORGOTTEN CITY"
+    }
   },
   "forgotten_city": {
     "title": "THE FORGOTTEN CITY",
@@ -113,7 +123,12 @@
         "Find the concealed route and follow it toward the research center.",
         "The underground route leads to the project's main research facility. The city was never the final destination."
       ]
-    ]
+    ],
+    "outro": {
+      "title": "END OF CHAPTER 3",
+      "body": "The transmitter reveals three subject identifiers and a route below the tower. The identity of Subject 03 remains sealed. Parham and Sara descend toward the research center.",
+      "reveal": "NEXT: THE LAST SIGNAL PROJECT"
+    }
   },
   "last_signal_project": {
     "title": "THE LAST SIGNAL PROJECT",
@@ -145,7 +160,12 @@
         "Connect Sara's trust and the recovered evidence to the system decision.",
         "Sara reveals that Parham once asked her to destroy a file. The reason is reserved for the final chapter."
       ]
-    ]
+    ],
+    "outro": {
+      "title": "END OF CHAPTER 4",
+      "body": "Kian's final recording confirms that the center was built around reconstructed memories. Sara's withheld secret remains unresolved. The central archive is waiting below.",
+      "reveal": "NEXT: THE TRUTH"
+    }
   },
   "truth": {
     "title": "THE TRUTH",
