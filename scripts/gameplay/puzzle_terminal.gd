@@ -58,6 +58,7 @@ func _open_keypad() -> void:
 	panel.custom_minimum_size = Vector2(310, 420)
 	center.add_child(panel)
 	var column := VBoxContainer.new()
+	column.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
 	column.add_theme_constant_override("separation", 8)
 	panel.add_child(column)
 
