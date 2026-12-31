@@ -28,6 +28,7 @@ func open_chapter(chapter_id: String) -> bool:
     for chapter in chapter_data.get("chapters", []):
         if str(chapter.get("id", "")) == chapter_id:
             GameState.set_chapter(chapter_id)
+            AudioManager.play_chapter_music(chapter_id)
             chapter_loaded.emit(chapter_id, str(chapter.get("title", chapter_id)))
             var chapter_missions: Array = chapter.get("missions", [])
             mission_data_ready.emit(chapter_missions)
