@@ -24,6 +24,7 @@ func _ready() -> void:
             attack_damage = 8.0
     health = max_health
     is_hostile = true
+    AudioManager.noise_emitted.connect(_on_noise_emitted)
 
 func receive_hit(amount: float) -> void:
     if defeated:
@@ -56,3 +57,8 @@ func _physics_process(delta: float) -> void:
         else:
             attack_timer = 0.0
     super._physics_process(delta)
+
+func _on_noise_emitted(world_position: Vector3, strength: float, noise_kind: String) -> void:
+    if defeated or noise_kind not in ["footstep", "shot", "reload", "interact", "door"]:
+        return
+    hear_noise(world_position, strength)
