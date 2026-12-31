@@ -4,7 +4,7 @@ signal game_started
 signal checkpoint_saved
 signal chapter_transitioned(chapter_id: String)
 
-func start_new_game() -> void:
+func _reset_new_game_state() -> void:
     GameState.current_chapter = "awakening"
     GameState.sara_trust = 50
     GameState.inventory.clear()
@@ -17,9 +17,29 @@ func start_new_game() -> void:
     GameState.ending_id = ""
     MissionManager.reset_progress()
     PuzzleManager.reset_runtime_state()
+
+func start_new_game() -> void:
+    _reset_new_game_state()
     ChapterFlow.open_chapter("awakening")
     begin_first_scene()
     game_started.emit()
+
+func start_chapter(chapter_id: String) -> bool:
+    var chapter_exists := false
+    for chapter in ChapterFlow.chapter_data.get("chapters", []):
+        if str(chapter.get("id", "")) == chapter_id:
+            chapter_exists = true
+            break
+    if not chapter_exists:
+        return false
+    _reset_new_game_state()
+    if not ChapterFlow.open_chapter(chapter_id):
+        return false
+    if chapter_id == "awakening":
+        begin_first_scene()
+    chapter_transitioned.emit(chapter_id)
+    game_started.emit()
+    return true
 
 func continue_game(slot: int = 1) -> bool:
     if not SaveManager.load_slot(slot):
