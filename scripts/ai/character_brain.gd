@@ -55,6 +55,15 @@ func _physics_process(delta: float) -> void:
                 var away := (global_position - target.global_position).normalized()
                 velocity.x = away.x * run_speed
                 velocity.z = away.z * run_speed
+    var face_point := last_known_position
+    if is_instance_valid(target) and state == BrainState.CHASE:
+        face_point = target.global_position
+    if state in [BrainState.CHASE, BrainState.INVESTIGATE, BrainState.ATTACK]:
+        var face_direction := face_point - global_position
+        face_direction.y = 0.0
+        if face_direction.length_squared() > 0.04:
+            var target_yaw := atan2(-face_direction.x, -face_direction.z)
+            rotation.y = lerp_angle(rotation.y, target_yaw, delta * 6.0)
     move_and_slide()
     _animate_character(delta)
     var moving_speed := Vector2(velocity.x, velocity.z).length()
