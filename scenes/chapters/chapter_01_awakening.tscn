@@ -94,6 +94,7 @@ position = Vector3(-1.0, 0.45, -5.8)
 item_id = "metro_warning_note"
 clue_id = "metro_warning_note"
 objective_id = "Find flashlight, broken phone, ID card and warning note"
+required_item_ids = Array[String](["flashlight_kit", "broken_phone", "parham_identity_card", "metro_warning_note"])
 
 [node name="StoryItem2" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0, 0.45, -4.5)
