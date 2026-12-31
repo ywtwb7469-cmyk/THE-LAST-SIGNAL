@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/story_interactable.tscn" id="7_story_item"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="12_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -79,6 +80,14 @@ clue_id = "kian_last_recording"
 position = Vector3(2.2, 0.45, -7)
 item_id = "subject_archive"
 clue_id = "subject_01_02_03_archive"
+
+[node name="ResearchPowerSwitch" parent="." instance=ExtResource("13_power")]
+position = Vector3(-5.0, 0.8, -10.0)
+switch_id = "research_emergency_power"
+required_item_id = "research_access_card"
+objective_id = "Restore emergency power"
+clue_id = "research_emergency_power_restored"
+switch_title = "RESEARCH EMERGENCY POWER"
 
 [node name="ResearchKeypad" parent="." instance=ExtResource("12_terminal")]
 position = Vector3(5.0, 0.8, -12.0)
