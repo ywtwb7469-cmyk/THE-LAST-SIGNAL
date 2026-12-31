@@ -6,11 +6,14 @@ signal puzzle_failed(puzzle_id: String)
 var puzzle_states: Dictionary = {}
 
 func register_puzzle(puzzle_id: String, expected_code: String, required_items: Array = []) -> void:
+    var was_solved := GameState.completed_puzzles.has(puzzle_id)
+    if puzzle_states.has(puzzle_id):
+        was_solved = was_solved or bool(puzzle_states[puzzle_id].get("solved", false))
     puzzle_states[puzzle_id] = {
         "code": expected_code,
-        "required_items": required_items,
-        "solved": false,
-        "attempts": 0
+        "required_items": required_items.duplicate(),
+        "solved": was_solved,
+        "attempts": int(puzzle_states.get(puzzle_id, {}).get("attempts", 0))
     }
 
 func submit_code(puzzle_id: String, entered_code: String) -> bool:
@@ -26,6 +29,7 @@ func submit_code(puzzle_id: String, entered_code: String) -> bool:
             return false
     if entered_code == str(puzzle.code):
         puzzle.solved = true
+        GameState.complete_puzzle(puzzle_id)
         puzzle_solved.emit(puzzle_id)
         return true
     puzzle_failed.emit(puzzle_id)
