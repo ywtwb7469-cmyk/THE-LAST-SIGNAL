@@ -13,7 +13,6 @@ var player: Node3D
 var follow_enabled := true
 var has_revealed_previous_meeting := false
 var _warning_timer := 0.0
-var _footstep_timer := 0.0
 var _mobile_hud: Node
 
 func _ready() -> void:
