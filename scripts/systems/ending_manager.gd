@@ -1,24 +1,42 @@
 extends Node
 
 signal ending_selected(ending_id: String, ending_title: String)
+signal final_choices_requested(hidden_ending_unlocked: bool)
 
 const TITLES := {
-    "freedom":"FREEDOM",
-    "reset":"THE RESET",
-    "last_copy":"THE LAST COPY",
-    "two_survivors":"TWO SURVIVORS",
-    "subject_three":"SUBJECT THREE",
-    "silence":"THE SILENCE",
-    "last_signal":"THE LAST SIGNAL"
+	"freedom": "FREEDOM",
+	"reset": "THE RESET",
+	"last_copy": "THE LAST COPY",
+	"two_survivors": "TWO SURVIVORS",
+	"subject_three": "SUBJECT THREE",
+	"silence": "THE SILENCE",
+	"last_signal": "THE LAST SIGNAL"
 }
 
+func present_final_choices() -> void:
+	final_choices_requested.emit(is_hidden_ending_unlocked())
+
+func is_hidden_ending_unlocked() -> bool:
+	return GameState.has_all_chapter_evidence() and GameState.clues.has("hidden_archive")
+
+func select_ending(ending_id: String) -> bool:
+	if not TITLES.has(ending_id):
+		return false
+	if ending_id == "last_signal" and not is_hidden_ending_unlocked():
+		return false
+	GameState.ending_id = ending_id
+	GameState.record_choice("final_ending", ending_id)
+	ending_selected.emit(ending_id, str(TITLES[ending_id]))
+	return true
+
 func resolve_final_ending() -> String:
-    var ending_id := GameState.choose_ending()
-    if not TITLES.has(ending_id):
-        ending_id = "freedom"
-    GameState.ending_id = ending_id
-    ending_selected.emit(ending_id, str(TITLES[ending_id]))
-    return ending_id
+	var ending_id := GameState.choose_ending()
+	if ending_id == "last_signal" and not is_hidden_ending_unlocked():
+		ending_id = "freedom"
+	if not select_ending(ending_id):
+		select_ending("freedom")
+		return "freedom"
+	return ending_id
 
 func get_ending_title(ending_id: String) -> String:
-    return str(TITLES.get(ending_id, "UNKNOWN ENDING"))
+	return str(TITLES.get(ending_id, "UNKNOWN ENDING"))
