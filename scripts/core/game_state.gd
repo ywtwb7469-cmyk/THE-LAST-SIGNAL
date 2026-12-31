@@ -107,7 +107,7 @@ func _choice_enabled(choice_id: String) -> bool:
     var value = choices.get(choice_id, false)
     if typeof(value) == TYPE_BOOL:
         return value
-    return str(value).to_lower() in ["true", "yes", "1", "join", "cooperate", "accept"]
+    return str(value).to_lower() in ["true", "yes", "1", "join", "cooperate", "accept", "accept_identity"]
 
 func to_dictionary() -> Dictionary:
     return {
