@@ -18,9 +18,12 @@ void vertex() {
 	float t = TIME * wave_speed;
 	float wave_a = sin((VERTEX.x * wave_scale) + t);
 	float wave_b = cos((VERTEX.z * wave_scale * 1.37) - t * 0.83);
-	VERTEX.y += (wave_a + wave_b) * wave_height * 0.5;
-	float slope_x = cos((VERTEX.x * wave_scale) + t) * wave_height * wave_scale * 0.5;
-	float slope_z = -sin((VERTEX.z * wave_scale * 1.37) - t * 0.83) * wave_height * wave_scale * 1.37 * 0.5;
+	float wave_c = sin((VERTEX.x * wave_scale * 2.4 + VERTEX.z * wave_scale * 1.7) + t * 0.58) * 0.22;
+	VERTEX.y += (wave_a + wave_b + wave_c) * wave_height * 0.42;
+	float slope_x = (cos((VERTEX.x * wave_scale) + t) * wave_scale * 0.5
+		+ cos((VERTEX.x * wave_scale * 2.4 + VERTEX.z * wave_scale * 1.7) + t * 0.58) * wave_scale * 2.4 * 0.22) * wave_height * 0.42;
+	float slope_z = (-sin((VERTEX.z * wave_scale * 1.37) - t * 0.83) * wave_scale * 1.37 * 0.5
+		+ cos((VERTEX.x * wave_scale * 2.4 + VERTEX.z * wave_scale * 1.7) + t * 0.58) * wave_scale * 1.7 * 0.22) * wave_height * 0.42;
 	NORMAL = normalize(vec3(-slope_x, 1.0, -slope_z));
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
@@ -28,8 +31,9 @@ void vertex() {
 void fragment() {
 	float ripple_a = sin(world_position.x * 1.8 + TIME * wave_speed);
 	float ripple_b = cos(world_position.z * 1.45 - TIME * wave_speed * 0.8);
+	float fine_ripple = sin((world_position.x + world_position.z) * 3.1 + TIME * wave_speed * 1.4) * 0.35;
 	float fresnel_edge = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.2);
-	float ripple = (ripple_a + ripple_b) * ripple_detail;
+	float ripple = (ripple_a + ripple_b + fine_ripple) * ripple_detail;
 	ALBEDO = mix(deep_water_color.rgb, edge_water_color.rgb, clamp(fresnel_edge + ripple + 0.08, 0.0, 0.7));
 	METALLIC = metallic_amount;
 	ROUGHNESS = surface_roughness;
