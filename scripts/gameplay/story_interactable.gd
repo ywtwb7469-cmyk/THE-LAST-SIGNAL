@@ -16,6 +16,8 @@ class_name StoryInteractable
 
 var used := false
 var _dialogue_started := false
+var _pending_dialogue_id := ""
+var _pending_objective_ids: Array[String] = []
 
 func _ready() -> void:
 	MissionManager.mission_started.connect(_on_mission_started)
@@ -58,17 +60,25 @@ func _try_complete_objective() -> void:
 			return
 	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
 	var objective_is_active := targets.is_empty()
+	var matched_objectives: Array[String] = []
 	for target_id in targets:
 		for objective in mission.get("objectives", []):
 			if str(objective.get("id", "")) == target_id:
 				objective_is_active = true
-				if not bool(objective.get("completed", false)):
-					MissionManager.complete_objective(target_id)
+				if not bool(objective.get("completed", false)) and not matched_objectives.has(target_id):
+					matched_objectives.append(target_id)
 				break
 	var selected_dialogue_id := _get_selected_dialogue_id()
 	if used and objective_is_active and not selected_dialogue_id.is_empty() and not _dialogue_started and DialogueManager.active_node_id.is_empty():
 		_dialogue_started = DialogueManager.load_dialogue(selected_dialogue_id)
-
+		if _dialogue_started:
+			_pending_dialogue_id = selected_dialogue_id
+			_pending_objective_ids = matched_objectives
+			return
+	if _dialogue_started and not _pending_dialogue_id.is_empty():
+		return
+	for target_id in matched_objectives:
+		MissionManager.complete_objective(target_id)
 
 func _get_selected_dialogue_id() -> String:
 	if trust_dialogue_threshold >= 0 and (not high_trust_dialogue_id.is_empty() or not low_trust_dialogue_id.is_empty()):
@@ -78,5 +88,11 @@ func _get_selected_dialogue_id() -> String:
 			return low_trust_dialogue_id
 	return dialogue_id
 
-func _on_dialogue_finished(_dialogue_id: String) -> void:
+func _on_dialogue_finished(dialogue_id: String) -> void:
+	if not _pending_dialogue_id.is_empty() and dialogue_id == _pending_dialogue_id:
+		var pending := _pending_objective_ids.duplicate()
+		_pending_objective_ids.clear()
+		_pending_dialogue_id = ""
+		for target_id in pending:
+			MissionManager.complete_objective(target_id)
 	_try_complete_objective()
