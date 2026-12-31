@@ -31,6 +31,7 @@ func _process(delta: float) -> void:
         if battery <= 0.0:
             enabled_by_player = false
             visible = false
+            GameState.flashlight_enabled = false
     elif recharge_per_second > 0.0:
         battery = minf(max_battery, battery + recharge_per_second * delta)
     _emit_battery_if_changed()
