@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/story_npc.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/world/procedural_character_animation.gd" id="anim"]
 
 [sub_resource type="CapsuleShape3D" id="NpcShape"]
 radius = 0.34
@@ -23,6 +24,9 @@ radius = 0.13
 height = 0.78
 
 [node name="StoryNPC" type="CharacterBody3D" groups=["story_npcs"]]
+
+[node name="ProceduralAnimator" type="Node" parent="."]
+script = ExtResource("anim")
 script = ExtResource("1_npc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
