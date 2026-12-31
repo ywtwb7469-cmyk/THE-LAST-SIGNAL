@@ -10,9 +10,6 @@ func _ready() -> void:
     layer = 30
     LocalizationManager.language_changed.connect(_refresh_language)
     GameState.difficulty = str(SettingsManager.get_setting("difficulty", GameState.difficulty))
-    for channel in [AudioManager.AudioChannel.MASTER, AudioManager.AudioChannel.MUSIC, AudioManager.AudioChannel.SFX, AudioManager.AudioChannel.DIALOGUE, AudioManager.AudioChannel.AMBIENCE]:
-        var key := "volume_" + str(channel)
-        AudioManager.set_channel_volume(channel, float(SettingsManager.get_setting(key, AudioManager.get_channel_volume(channel))))
     _build_menu()
     _refresh_language(LocalizationManager.language_code)
 
@@ -165,8 +162,8 @@ func _open_settings() -> void:
     window.popup_centered()
 
 func _set_audio_volume(value: float, channel: int) -> void:
+    # AudioManager writes the canonical per-channel setting and applies the bus level.
     AudioManager.set_channel_volume(channel, value)
-    SettingsManager.set_setting("volume_" + str(channel), value)
 
 func _open_extras() -> void:
     var dialog := AcceptDialog.new()
