@@ -105,7 +105,7 @@ jobs:
 
   godot-validation:
     name: Godot 4.4.1 import and headless startup (no APK)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout
