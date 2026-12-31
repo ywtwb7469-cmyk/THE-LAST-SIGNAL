@@ -9,8 +9,16 @@ var _completed := false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	MissionManager.mission_started.connect(_on_mission_started)
 
 func _on_body_entered(body: Node3D) -> void:
+	_try_complete(body)
+
+func _on_mission_started(_mission_id: String, _title: String) -> void:
+	for body in get_overlapping_bodies():
+		_try_complete(body)
+
+func _try_complete(body: Node3D) -> void:
 	if _completed or not body.is_in_group("player"):
 		return
 	if requires_stealth and not bool(body.get("is_stealthed")):
