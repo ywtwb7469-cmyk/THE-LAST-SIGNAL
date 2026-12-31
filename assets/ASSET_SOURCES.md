@@ -70,6 +70,7 @@ All imported maps are 1K resolution to keep memory and download size appropriate
 
 Implemented in source:
 - Five chapter-specific layout profiles: indoor metro, indoor hospital, open ruined city, underground research center, and memory archive.
+- Procedural chapter dressing now adds deterministic wall fractures, exposed cable runs, fallen ceiling panels, damaged archive panels, city rubble slabs/rebar, wet-surface sheen and chapter-specific floor wear accents using shared low-cost materials and non-colliding meshes.
 - Three accessible side rooms in each indoor chapter, with chapter-themed furniture and equipment.
 - The city uses a cloudy western-sunset sky, no global fog, windblown dust, road debris, damaged building facades, and broken-window details.
 - Chapter-specific concrete/tile/asphalt/painted-metal material profiles use the imported 1K PBR maps.
