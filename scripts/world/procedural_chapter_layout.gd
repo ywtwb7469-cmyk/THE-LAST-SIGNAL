@@ -73,6 +73,25 @@ func _make_surface_material(base: Color, detail: Color, roughness: float, metall
 	shader_material.set_shader_parameter("surface_roughness", roughness)
 	shader_material.set_shader_parameter("surface_metallic", metallic)
 	shader_material.set_shader_parameter("surface_kind", kind)
+	var texture_folder := "concrete"
+	if kind == 2:
+		texture_folder = "asphalt"
+	elif kind == 3:
+		texture_folder = "painted_metal"
+	var texture_prefix := "concrete"
+	if kind == 2:
+		texture_prefix = "asphalt"
+	elif kind == 3:
+		texture_prefix = "metal"
+	var color_map := load("res://assets/textures/%s/%s_color_1k.jpg" % [texture_folder, texture_prefix]) as Texture2D
+	var normal_map := load("res://assets/textures/%s/%s_normal_1k.jpg" % [texture_folder, texture_prefix]) as Texture2D
+	var roughness_map := load("res://assets/textures/%s/%s_roughness_1k.jpg" % [texture_folder, texture_prefix]) as Texture2D
+	if color_map != null and normal_map != null and roughness_map != null:
+		shader_material.set_shader_parameter("surface_color_map", color_map)
+		shader_material.set_shader_parameter("surface_normal_map", normal_map)
+		shader_material.set_shader_parameter("surface_roughness_map", roughness_map)
+		shader_material.set_shader_parameter("use_texture_maps", true)
+		shader_material.set_shader_parameter("texture_tiling", 3.2 if kind == 2 else 2.4)
 	return shader_material
 
 func _wall_color() -> Color:
@@ -500,24 +519,43 @@ func _build_chapter_props() -> void:
 		0:
 			_add_environment_prop(0, "MetroSignalCabinet_A", Vector3(6.6, 0.0, -18.0), 0.0)
 			_add_environment_prop(0, "MetroSignalCabinet_B", Vector3(-6.6, 0.0, -49.0), 180.0)
+			_add_imported_prop("res://assets/models/industrial/steel_barrel.glb", "MetroServiceBarrel", Vector3(-14.2, 0.0, -18.0), 12.0, 0.9)
 		1:
 			_add_environment_prop(1, "HospitalMedicalCart_A", Vector3(-5.0, 0.0, -23.0), 0.0)
 			_add_environment_prop(1, "HospitalMedicalCart_B", Vector3(5.0, 0.0, -54.0), 180.0)
 			_add_environment_prop(1, "HospitalMedicalCart_C", Vector3(-5.0, 0.0, -70.0), 0.0)
+			_add_imported_prop("res://assets/models/interior/armchair.glb", "HospitalWaitingArmchair", Vector3(13.0, 0.0, -18.8), 180.0, 0.82)
+			_add_imported_prop("res://assets/models/interior/coffee_table.glb", "HospitalWaitingTable", Vector3(16.1, 0.0, -18.5), 0.0, 0.78)
+			_add_imported_prop("res://assets/models/interior/table_lamp.glb", "HospitalDeskLamp", Vector3(16.1, 0.72, -18.5), 0.0, 0.72)
 		2:
 			_add_environment_prop(2, "CityGenerator_A", Vector3(-7.0, 0.0, -37.0), 90.0)
 			_add_environment_prop(2, "CityGenerator_B", Vector3(7.0, 0.0, -66.0), -90.0)
 			_add_environment_prop(5, "CityWreckedVehicle_A", Vector3(-5.0, 0.0, -22.0), 8.0)
 			_add_environment_prop(5, "CityWreckedVehicle_B", Vector3(5.5, 0.0, -57.0), -14.0)
+			_add_imported_prop("res://assets/models/industrial/steel_barrel.glb", "CityRoadsideBarrel", Vector3(7.5, 0.0, -47.5), 28.0, 0.92)
 		3:
 			_add_environment_prop(3, "ResearchServerRack_A", Vector3(-5.6, 0.0, -20.0), 0.0)
 			_add_environment_prop(3, "ResearchServerRack_B", Vector3(5.6, 0.0, -35.0), 180.0)
 			_add_environment_prop(3, "ResearchServerRack_C", Vector3(-5.6, 0.0, -54.0), 0.0)
+			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "ResearchArchiveTape", Vector3(4.2, 0.16, -30.0), 24.0, 0.72)
 		4:
 			for i in range(4):
 				var angle := TAU * float(i) / 4.0
 				var p := Vector3(cos(angle) * 7.5, 0.0, -42.0 + sin(angle) * 7.5)
 				_add_environment_prop(4, "MemoryPylon_%02d" % i, p, -rad_to_deg(angle))
+			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "MemoryArchiveEvidenceTape", Vector3(3.5, 0.16, -30.0), -12.0, 0.72)
+
+func _add_imported_prop(resource_path: String, node_name: String, prop_position: Vector3, yaw_degrees: float, uniform_scale: float) -> void:
+	var packed_scene := load(resource_path) as PackedScene
+	if packed_scene == null:
+		push_warning("Imported prop could not be loaded: " + resource_path)
+		return
+	var instance := packed_scene.instantiate()
+	instance.name = node_name
+	instance.position = prop_position
+	instance.rotation_degrees.y = yaw_degrees
+	instance.scale = Vector3.ONE * uniform_scale
+	add_child(instance)
 
 func _add_environment_prop(kind: int, prop_name: String, prop_position: Vector3, yaw_degrees: float) -> void:
 	var prop := Node3D.new()

@@ -1,0 +1,40 @@
+# Imported Art Assets and Provenance
+
+These files are project-local copies of free assets. They are not generated placeholders.
+
+## 3D models — Vuena CC0 Mega Starter
+
+Source repository: https://github.com/Vuena/free-game-assets-mega-starter-cc0
+
+License: CC0 1.0 Universal (public domain). The source repository includes the CC0 license and states that its GLB files may be used in personal and commercial projects without attribution.
+
+Imported GLB files:
+- `models/pickups/battery.glb` — PSX First-Person Items battery.
+- `models/pickups/keycard.glb` — PSX First-Person Items keycard.
+- `models/pickups/note.glb` — PSX First-Person Items paper note.
+- `models/props/vhs_tape.glb` — PSX Horror Props VHS tape.
+- `models/industrial/steel_barrel.glb` — Factory Simulator steel barrel.
+- `models/interior/armchair.glb` — Modular Apartment Interior armchair.
+- `models/interior/coffee_table.glb` — Modular Apartment Interior coffee table.
+- `models/interior/table_lamp.glb` — Modular Apartment Interior table lamp.
+
+## PBR surface textures — ambientCG
+
+Source collection: https://github.com/zuujis-cc0
+Original asset library: https://ambientcg.com
+
+License: CC0 1.0 Universal. The selected mirror repositories each include the CC0 license. The project keeps the original asset family names for provenance.
+
+Imported 1K JPG maps:
+- Concrete002: color, OpenGL normal, roughness.
+- Asphalt003: color, OpenGL normal, roughness.
+- PaintedMetal002: color, OpenGL normal, roughness.
+
+All imported maps are 1K resolution to keep memory and download size appropriate for an Android target. The chapter surface shader uses these maps for concrete/tile, asphalt, and painted-metal surface classes.
+
+## Integration notes
+
+- GLB models are instantiated in the chapter layout and selected story pickups.
+- PBR textures are sampled by `shaders/chapter_surface.gdshader`.
+- Imported GLB assets and texture maps still require visual review in Godot on the target Android device before being considered final production art.
+- This repository update does not include final humanoid character models, final enemy/boss models, full environment kits, or skeletal animation replacements.

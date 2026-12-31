@@ -22,6 +22,7 @@ var _pending_dialogue_id := ""
 var _pending_objective_ids: Array[String] = []
 
 func _ready() -> void:
+	_setup_imported_pickup_visual()
 	MissionManager.mission_started.connect(_on_mission_started)
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 	GameState.item_added.connect(_on_item_added)
@@ -109,3 +110,33 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 		if show_final_choices_after_dialogue:
 			EndingManager.present_final_choices()
 	_try_complete_objective()
+
+func _setup_imported_pickup_visual() -> void:
+	var model_path := ""
+	var visual_scale := 0.62
+	match item_id:
+		"flashlight_kit", "flashlight_battery", "metro_fuse", "hospital_backup_cell":
+			model_path = "res://assets/models/pickups/battery.glb"
+			visual_scale = 0.58
+		"metro_access_card", "project_access_card", "archive_key", "parham_identity_card", "project_exit_card":
+			model_path = "res://assets/models/pickups/keycard.glb"
+			visual_scale = 0.58
+		"metro_warning_note", "watcher_pattern_note", "hospital_coordinates", "parham_hospital_file", "sara_personal_archive", "lab_route_map", "hospital_wall_message":
+			model_path = "res://assets/models/pickups/note.glb"
+			visual_scale = 0.64
+		"subject_p2041_recording", "second_parham_recording", "project_terminal_log":
+			model_path = "res://assets/models/props/vhs_tape.glb"
+			visual_scale = 0.62
+	if model_path.is_empty():
+		return
+	var packed_scene := load(model_path) as PackedScene
+	if packed_scene == null:
+		push_warning("Pickup visual could not be loaded: " + model_path)
+		return
+	var placeholder := get_node_or_null("MeshInstance3D") as MeshInstance3D
+	if placeholder != null:
+		placeholder.visible = false
+	var visual := packed_scene.instantiate()
+	visual.name = "ImportedPickupVisual"
+	visual.scale = Vector3.ONE * visual_scale
+	add_child(visual)

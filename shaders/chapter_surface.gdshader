@@ -8,6 +8,11 @@ uniform float noise_strength = 0.16;
 uniform float surface_roughness = 0.88;
 uniform float surface_metallic = 0.0;
 uniform int surface_kind = 0; // 0 concrete, 1 tile, 2 asphalt, 3 metal
+uniform sampler2D surface_color_map : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D surface_normal_map : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D surface_roughness_map : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool use_texture_maps = false;
+uniform float texture_tiling = 3.0;
 
 varying vec3 world_position;
 
@@ -60,8 +65,17 @@ void fragment() {
 
 	float variation = (grain - 0.5) * noise_strength;
 	vec3 color = mix(base_color.rgb, detail_color.rgb, clamp(0.18 + variation + surface_mask, 0.0, 0.72));
+	float roughness_value = clamp(surface_roughness + (grain - 0.5) * 0.12, 0.18, 1.0);
+	if (use_texture_maps) {
+		vec2 material_uv = UV * texture_tiling;
+		vec3 scanned_color = texture(surface_color_map, material_uv).rgb;
+		color *= mix(vec3(1.0), scanned_color * 1.35, 0.82);
+		roughness_value = mix(texture(surface_roughness_map, material_uv).r, surface_roughness, 0.42);
+		NORMAL_MAP = texture(surface_normal_map, material_uv).rgb;
+		NORMAL_MAP_DEPTH = 0.62;
+	}
 	ALBEDO = color;
-	ROUGHNESS = clamp(surface_roughness + (grain - 0.5) * 0.12, 0.18, 1.0);
+	ROUGHNESS = clamp(roughness_value, 0.18, 1.0);
 	METALLIC = surface_metallic;
 	SPECULAR = 0.42;
 }
