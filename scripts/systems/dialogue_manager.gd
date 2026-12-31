@@ -69,5 +69,3 @@ func finish_dialogue() -> void:
     active_dialogue.clear()
     active_node_id = ""
     dialogue_finished.emit(dialogue_id)
-    if dialogue_id == "final_protocol_choice":
-        EndingManager.resolve_final_ending()
