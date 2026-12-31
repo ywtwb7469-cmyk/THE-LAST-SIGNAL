@@ -80,6 +80,18 @@ rotation_degrees = Vector3(0, 0, 7)
 mesh = SubResource("SaraArm")
 material_override = SubResource("SaraJacket")
 
+[node name="JacketHem" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, -0.31, -0.015)
+scale = Vector3(1.08, 0.36, 1.08)
+mesh = SubResource("SaraTorso")
+material_override = SubResource("SaraPants")
+
+[node name="ShoulderBag" type="MeshInstance3D" parent="."]
+position = Vector3(0.29, 0.13, 0.22)
+scale = Vector3(0.52, 0.72, 0.65)
+mesh = SubResource("SaraTorso")
+material_override = SubResource("SaraPants")
+
 [node name="LeftLeg" type="MeshInstance3D" parent="."]
 position = Vector3(-0.13, -0.55, 0)
 mesh = SubResource("SaraLeg")
