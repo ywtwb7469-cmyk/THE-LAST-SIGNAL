@@ -154,12 +154,14 @@ item_id = "memory_transfer_records"
 clue_id = "memory_transfer_records"
 objective_id = "Search memory-transfer records"
 
+dialogue_id = "memory_transfer_detail"
 [node name="ParhamSaraPhotograph" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(6.0, 0.45, -14.0)
 item_id = "parham_sara_photo"
 clue_id = "parham_sara_photo"
 objective_id = "Find the photograph of Parham and Sara"
 
+dialogue_id = "sara_photo_detail"
 [node name="HiddenDocumentBundle" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-6.0, 0.45, -17.0)
 item_id = "three_hidden_documents"
@@ -178,6 +180,7 @@ item_id = "three_subject_report_file"
 clue_id = "three_subject_report"
 objective_id = "Read the three-subject project report"
 
+dialogue_id = "three_subject_report_detail"
 [node name="LabSequenceTerminal" parent="." instance=ExtResource("13_terminal")]
 position = Vector3(6.0, 0.8, -31.0)
 puzzle_id = "lost_version_lab_sequence"
