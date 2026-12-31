@@ -36,7 +36,7 @@ func _try_restore_completed_state() -> void:
 	if objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
 		return
 	var key := MissionManager.active_mission_id + "::" + objective_id
-	_completed = GameState.completed_objectives.has(key) or GameState.completed_objectives.has(objective_id)
+	_completed = GameState.completed_objectives.has(key)
 
 func _try_complete(body: Node3D) -> void:
 	if _completed or not body.is_in_group("player"):
