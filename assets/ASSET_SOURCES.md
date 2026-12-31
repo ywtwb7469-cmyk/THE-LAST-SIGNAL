@@ -64,3 +64,20 @@ All imported maps are 1K resolution to keep memory and download size appropriate
 - Humanoid prototype scene meshes are wrapped in runtime joint pivots for shoulder/hip-based procedural locomotion, idle breathing, and stealth posture. Enemy, boss, and story-NPC material assignment resolves through those pivots to their visual meshes.
 - Decorative imported GLB props have dynamic shadow casting disabled to reduce mobile rendering cost; structural chapter geometry retains its separately configured collision and shadow behavior.
 - This repository update does not include final humanoid character models, final enemy/boss models, full environment kits, or skeletal animation replacements.
+
+## Chapter visual implementation and remaining art work
+
+Implemented in source:
+- Five chapter-specific layout profiles: indoor metro, indoor hospital, open ruined city, underground research center, and memory archive.
+- Three accessible side rooms in each indoor chapter, with chapter-themed furniture and equipment.
+- The city uses a cloudy western-sunset sky, no global fog, windblown dust, road debris, damaged building facades, and broken-window details.
+- Chapter-specific concrete/tile/asphalt/painted-metal material profiles use the imported 1K PBR maps.
+- Interior chapters use a maximum of five animated local lights; the open city uses its directional sunset light rather than extra point lights.
+- Water uses animated waves, Fresnel edge tint, and direct-light specular highlights. It does not yet provide true environment or mirror reflections.
+- Humanoid actors currently use procedural primitive-mesh silhouettes with joint-pivot locomotion. These are implementation placeholders, not approved final character art or skeletal animation replacements.
+
+Still not production-complete:
+- Final Parham, Sara, Younes, Arman, Masked Man, enemy, and boss models.
+- Full production environment kits and final room-by-room level art for all five chapters.
+- Final rigged character skeletons and authored animation clips.
+- Visual review and performance profiling on the target Android phone.
