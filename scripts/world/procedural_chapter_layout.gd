@@ -15,6 +15,8 @@ func _ready() -> void:
 	else:
 		_build_interior()
 	_build_style_details()
+	_build_surface_details()
+	_build_landmarks()
 	_build_environmental_accents()
 	_build_lighting()
 
@@ -73,6 +75,8 @@ func _build_interior() -> void:
 		_add_box("FloorPanel_%02d" % i, Vector3(0, 0.035, z), Vector3(16.8, 0.07, 7.7), _floor_material, false)
 		if i % 2 == 0:
 			_add_box("CeilingBeam_%02d" % i, Vector3(0, 6.7, z), Vector3(18.0, 0.35, 0.5), _trim_material, false)
+		_add_box("CeilingPanel_%02d" % i, Vector3(0, 7.02, z - 3.8), Vector3(17.2, 0.18, 7.2), _solid_material, false)
+		_add_box("FloorJoint_%02d" % i, Vector3(0, 0.078, z - 3.8), Vector3(16.7, 0.012, 0.035), _trim_material, false)
 		if i > 0 and i % 2 == 1:
 			_add_box("SupportLeft_%02d" % i, Vector3(-7.5, 3.2, z), Vector3(0.65, 6.4, 0.65), _trim_material, true)
 			_add_box("SupportRight_%02d" % i, Vector3(7.5, 3.2, z), Vector3(0.65, 6.4, 0.65), _trim_material, true)
@@ -103,6 +107,17 @@ func _build_city_blocks() -> void:
 		var z := -5.0 - float(i) * 6.5
 		_add_box("RoadDebris_%02d" % i, Vector3(side * (5.0 + float(i % 3)), 0.28, z), Vector3(1.0 + float(i % 2), 0.55, 1.4), _trim_material, true)
 	_add_box("SignalTowerBase", Vector3(0, 5, -77), Vector3(5, 10, 5), _trim_material, true)
+	_add_box("SignalTowerMast", Vector3(0, 13.5, -77), Vector3(0.42, 7.0, 0.42), _trim_material, false)
+	for level in range(3):
+		var y := 8.0 + float(level) * 3.0
+		_add_box("TowerCrossbar_%02d" % level, Vector3(0, y, -77), Vector3(5.8, 0.18, 0.18), _trim_material, false)
+		_add_box("TowerBraceL_%02d" % level, Vector3(-1.35, y + 1.0, -77), Vector3(0.14, 2.1, 0.14), _warning_material, false)
+		_add_box("TowerBraceR_%02d" % level, Vector3(1.35, y + 1.0, -77), Vector3(0.14, 2.1, 0.14), _warning_material, false)
+	for i in range(8):
+		var window_y := 2.0 + float(i % 4) * 1.45
+		var window_z := -18.0 - float(i) * 8.0
+		var side := -1.0 if i % 2 == 0 else 1.0
+		_add_box("BrokenWindow_%02d" % i, Vector3(side * 15.1, window_y, window_z), Vector3(0.06, 0.62, 1.15), _accent_material, false)
 
 func _build_style_details() -> void:
 	match chapter_style:
@@ -147,6 +162,66 @@ func _build_style_details() -> void:
 			_add_box("MemoryCorePlatform", Vector3(0.0, 0.25, -38.0), Vector3(10.0, 0.5, 10.0), _floor_material, false)
 			_add_box("MemoryArchiveConsole", Vector3(0.0, 1.2, -30.0), Vector3(3.0, 2.4, 1.2), _trim_material, true)
 
+
+
+func _build_surface_details() -> void:
+	# Small repeated details create readable scale while keeping geometry inexpensive.
+	if chapter_style == 2:
+		for i in range(10):
+			var z := -6.0 - float(i) * 8.0
+			_add_box("RoadCenterMark_%02d" % i, Vector3(0.0, 0.018, z), Vector3(0.16, 0.025, 2.4), _warning_material, false)
+			_add_box("RoadCurbLeft_%02d" % i, Vector3(-8.8, 0.22, z), Vector3(0.22, 0.42, 5.2), _trim_material, false)
+			_add_box("RoadCurbRight_%02d" % i, Vector3(8.8, 0.22, z), Vector3(0.22, 0.42, 5.2), _trim_material, false)
+			if i % 2 == 0:
+				_add_box("CollapsedConcrete_%02d" % i, Vector3(-5.4, 0.18, z - 2.1), Vector3(1.8, 0.32, 0.85), _solid_material, false)
+			else:
+				_add_box("BentRoadBarrier_%02d" % i, Vector3(5.7, 0.48, z - 2.0), Vector3(2.2, 0.16, 0.24), _warning_material, false)
+		return
+
+	for i in range(8):
+		var z := -5.0 - float(i) * 8.0
+		_add_box("WallServicePanel_%02d" % i, Vector3(-8.48, 2.5, z), Vector3(0.055, 1.15, 1.45), _trim_material, false)
+		if i % 2 == 0:
+			_add_box("FloorDrain_%02d" % i, Vector3(6.6, 0.09, z - 2.0), Vector3(0.72, 0.035, 0.42), _trim_material, false)
+		if chapter_style == 1 and i % 2 == 1:
+			_add_box("HospitalWallHandrail_%02d" % i, Vector3(8.25, 1.05, z), Vector3(0.08, 0.08, 3.2), _trim_material, false)
+		elif chapter_style == 3 and i % 2 == 0:
+			_add_box("ResearchCableDuct_%02d" % i, Vector3(8.25, 5.65, z), Vector3(0.22, 0.22, 3.4), _trim_material, false)
+		elif chapter_style == 4:
+			_add_box("ArchiveDataStrip_%02d" % i, Vector3(8.28, 3.0, z), Vector3(0.035, 0.72, 1.7), _accent_material, false)
+
+func _build_landmarks() -> void:
+	match chapter_style:
+		0:
+			for i in range(4):
+				var z := -12.0 - float(i) * 16.0
+				_add_box("MetroSignalSign_%02d" % i, Vector3(0.0, 5.7, z), Vector3(2.2, 0.42, 0.12), _warning_material, false)
+		1:
+			for i in range(3):
+				var z := -18.0 - float(i) * 22.0
+				_add_box("HospitalCurtainRail_%02d" % i, Vector3(0.0, 3.15, z), Vector3(5.8, 0.12, 0.12), _trim_material, false)
+				_add_box("HospitalMonitor_%02d" % i, Vector3(0.0, 1.75, z - 1.0), Vector3(0.72, 0.92, 0.18), _accent_material, false)
+		2:
+			for i in range(5):
+				var z := -14.0 - float(i) * 14.0
+				_add_box("CityStreetLampPole_%02d" % i, Vector3(10.2, 2.5, z), Vector3(0.12, 5.0, 0.12), _trim_material, false)
+				_add_box("CityStreetLampHead_%02d" % i, Vector3(9.7, 5.0, z), Vector3(1.1, 0.12, 0.28), _accent_material, false)
+		3:
+			for i in range(4):
+				var z := -17.0 - float(i) * 16.0
+				_add_box("ResearchHazardStripe_%02d" % i, Vector3(0.0, 0.22, z), Vector3(2.8, 0.045, 0.22), _warning_material, false)
+				_add_box("ResearchOverheadCable_%02d" % i, Vector3(0.0, 6.1, z), Vector3(6.5, 0.12, 0.16), _trim_material, false)
+		4:
+			for i in range(3):
+				var ring := MeshInstance3D.new()
+				ring.name = "MemoryArchiveRing_%02d" % i
+				ring.position = Vector3(0.0, 1.0 + float(i) * 0.7, -38.0)
+				var torus := TorusMesh.new()
+				torus.inner_radius = 4.2 + float(i) * 0.45
+				torus.outer_radius = 4.32 + float(i) * 0.45
+				ring.mesh = torus
+				ring.material_override = _accent_material
+				add_child(ring)
 
 func _accent_color() -> Color:
 	match chapter_style:
