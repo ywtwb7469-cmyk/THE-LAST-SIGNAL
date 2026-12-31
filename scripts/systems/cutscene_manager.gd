@@ -16,6 +16,7 @@ func play_chapter_intro(chapter_id: String) -> void:
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     root.process_mode = Node.PROCESS_MODE_ALWAYS
+    root.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     root.modulate.a = 0.0
     _active_layer.add_child(root)
     var backdrop := ColorRect.new()
