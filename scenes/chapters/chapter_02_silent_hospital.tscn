@@ -144,6 +144,7 @@ dialogue_id = "masked_man_response"
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
 objective_id = "Use environmental equipment to survive"
+boss_variant = "SilentDoctor"
 
 
 [node name="BackupCellPickup" parent="." instance=ExtResource("7_story_item")]
