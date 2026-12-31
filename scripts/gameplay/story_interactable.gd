@@ -50,7 +50,7 @@ func _on_item_added(_item_id: String) -> void:
 	_try_complete_objective()
 
 func _try_complete_objective() -> void:
-	if MissionManager.active_mission_id.is_empty():
+	if MissionManager.active_mission_id.is_empty() or not used:
 		return
 	var targets := objective_ids.duplicate()
 	if not objective_id.is_empty() and not targets.has(objective_id):
