@@ -136,6 +136,16 @@ clue_id = "final_protocol_recording"
 objective_id = "Recover the final protocol recording"
 
 dialogue_id = "kian_final_record"
+
+[node name="SaraTrustAccessTerminal" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-3.0, 0.45, -30.0)
+item_id = "sara_project_access_terminal"
+clue_id = "sara_project_access_checked"
+objective_id = "Check Sara trust-dependent access"
+trust_dialogue_threshold = 75
+high_trust_dialogue_id = "sara_project_access_high"
+low_trust_dialogue_id = "sara_project_access_low"
+
 [node name="CentralProtocolDecision" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0.0, 0.45, -33.0)
 item_id = "central_protocol_terminal"
