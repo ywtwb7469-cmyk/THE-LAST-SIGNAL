@@ -55,11 +55,10 @@ func _on_final_choices_requested(hidden_ending_unlocked: bool) -> void:
 	if description_label:
 		description_label.text = "Choose how the story ends." if LocalizationManager.language_code != "fa" else "پایان داستان را انتخاب کن."
 	_clear_choices()
-	var endings := ["freedom", "reset", "last_copy", "subject_three", "silence"]
-	if GameState.sara_trust >= 75:
-		endings.append("two_survivors")
-	if hidden_ending_unlocked:
-		endings.append("last_signal")
+	var endings := ["freedom"]
+	for ending_id in ["reset", "last_copy", "two_survivors", "subject_three", "silence", "last_signal"]:
+		if EndingManager.is_ending_available(ending_id):
+			endings.append(ending_id)
 	for ending_id in endings:
 		var labels: Array = CHOICE_LABELS[ending_id]
 		var button := Button.new()
