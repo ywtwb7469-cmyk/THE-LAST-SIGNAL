@@ -21,6 +21,8 @@ var sara_trust := 50
 var inventory: Array[String] = []
 var clues: Array[String] = []
 var completed_missions: Array[String] = []
+var completed_objectives: Array[String] = []
+var completed_puzzles: Array[String] = []
 var choices: Dictionary = {}
 var ending_id := ""
 var difficulty := "normal"
@@ -54,6 +56,14 @@ func add_clue(clue_id: String) -> void:
         clue_added.emit(clue_id)
         if EVIDENCE_CLUE_MAP.has(clue_id):
             mark_secret_evidence(str(EVIDENCE_CLUE_MAP[clue_id]))
+
+func complete_objective(objective_id: String) -> void:
+    if not completed_objectives.has(objective_id):
+        completed_objectives.append(objective_id)
+
+func complete_puzzle(puzzle_id: String) -> void:
+    if not completed_puzzles.has(puzzle_id):
+        completed_puzzles.append(puzzle_id)
 
 func complete_mission(mission_id: String) -> void:
     if not completed_missions.has(mission_id):
@@ -94,6 +104,8 @@ func to_dictionary() -> Dictionary:
         "inventory": inventory,
         "clues": clues,
         "completed_missions": completed_missions,
+        "completed_objectives": completed_objectives,
+        "completed_puzzles": completed_puzzles,
         "choices": choices,
         "ending_id": ending_id,
         "difficulty": difficulty,
@@ -106,6 +118,8 @@ func from_dictionary(data: Dictionary) -> void:
     inventory.assign(data.get("inventory", []))
     clues.assign(data.get("clues", []))
     completed_missions.assign(data.get("completed_missions", []))
+    completed_objectives.assign(data.get("completed_objectives", []))
+    completed_puzzles.assign(data.get("completed_puzzles", []))
     choices = data.get("choices", {})
     ending_id = str(data.get("ending_id", ""))
     difficulty = str(data.get("difficulty", "normal"))
