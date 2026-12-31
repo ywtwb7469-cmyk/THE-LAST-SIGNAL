@@ -214,5 +214,8 @@
   "empty_save_slot": "این خانه ذخیره خالی یا در دسترس نیست.",
   "sneaking": "در حالت مخفی‌کاری",
   "moving_normally": "حرکت عادی",
-  "mission_complete": "مأموریت کامل شد"
+  "mission_complete": "مأموریت کامل شد",
+  "Sara finally tells you about the meeting before the hospital.": "سارا بالاخره درباره ملاقات پیش از بیمارستان برایت توضیح می‌دهد.",
+  "Sara is not ready to reveal the rest yet.": "سارا هنوز آماده نیست بقیه حقیقت را فاش کند.",
+  "Hostile movement nearby.": "حرکت یک تهدید در نزدیکی دیده شد."
 }
