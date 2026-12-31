@@ -1,0 +1,67 @@
+extends CharacterBody3D
+class_name CharacterBrain
+
+enum BrainState { IDLE, PATROL, INVESTIGATE, ALERT, CHASE, ATTACK, FLEE, TALK, DISABLED }
+
+@export var walk_speed := 2.0
+@export var run_speed := 4.0
+@export var detection_range := 12.0
+@export var hearing_range := 9.0
+@export var is_hostile := true
+
+var state: BrainState = BrainState.IDLE
+var target: Node3D
+var last_known_position := Vector3.ZERO
+var gravity := 18.0
+
+func hear_noise(world_position: Vector3, strength: float = 1.0) -> void:
+    if global_position.distance_to(world_position) <= hearing_range * strength:
+        last_known_position = world_position
+        if state != BrainState.DISABLED:
+            state = BrainState.INVESTIGATE
+
+func see_target(candidate: Node3D) -> void:
+    if candidate == null or state == BrainState.DISABLED:
+        return
+    if global_position.distance_to(candidate.global_position) <= detection_range:
+        target = candidate
+        last_known_position = candidate.global_position
+        state = BrainState.CHASE if is_hostile else BrainState.ALERT
+
+func _physics_process(delta: float) -> void:
+    if state == BrainState.DISABLED:
+        velocity = Vector3.ZERO
+        return
+    if not is_on_floor():
+        velocity.y -= gravity * delta
+    match state:
+        BrainState.IDLE, BrainState.TALK, BrainState.ALERT:
+            velocity.x = move_toward(velocity.x, 0.0, walk_speed * 5.0 * delta)
+            velocity.z = move_toward(velocity.z, 0.0, walk_speed * 5.0 * delta)
+        BrainState.INVESTIGATE:
+            _move_toward_point(last_known_position, walk_speed, delta)
+            if global_position.distance_to(last_known_position) < 1.0:
+                state = BrainState.IDLE
+        BrainState.CHASE:
+            if is_instance_valid(target):
+                last_known_position = target.global_position
+                _move_toward_point(last_known_position, run_speed, delta)
+            else:
+                state = BrainState.INVESTIGATE
+        BrainState.FLEE:
+            if is_instance_valid(target):
+                var away := (global_position - target.global_position).normalized()
+                velocity.x = away.x * run_speed
+                velocity.z = away.z * run_speed
+    move_and_slide()
+
+func _move_toward_point(point: Vector3, speed: float, delta: float) -> void:
+    var direction := point - global_position
+    direction.y = 0.0
+    direction = direction.normalized()
+    velocity.x = direction.x * speed
+    velocity.z = direction.z * speed
+
+func disable_brain() -> void:
+    state = BrainState.DISABLED
+    velocity = Vector3.ZERO
