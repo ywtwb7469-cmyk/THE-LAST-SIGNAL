@@ -534,7 +534,7 @@
             "value": "keep",
             "trust": 0,
             "clue": "subject_p2041",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "question_p2041_context",
@@ -542,6 +542,28 @@
             "value": "search",
             "trust": 0,
             "clue": "p2041_source_question",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "PARHAM'S RECORDER",
+        "text": "A second layer appears beneath the voice track. It is a timestamp from a session recorded before the city blackout. The file was prepared for someone expected to wake without the memory of making it.",
+        "choices": [
+          {
+            "id": "p2041_keep_timestamp",
+            "text": "Keep the timestamp with the recording.",
+            "value": "keep_timestamp",
+            "trust": 0,
+            "clue": "p2041_pre_blackout_timestamp",
+            "next": "end"
+          },
+          {
+            "id": "p2041_mark_session",
+            "text": "Mark the session for later comparison.",
+            "value": "compare_later",
+            "trust": 0,
+            "clue": "p2041_session_comparison",
             "next": "end"
           }
         ]
@@ -591,7 +613,7 @@
             "value": "copy",
             "trust": 0,
             "clue": "parham_hospital_file",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "inspect_timestamps",
@@ -599,6 +621,28 @@
             "value": "timestamps",
             "trust": 0,
             "clue": "hospital_record_tampering",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "ARCHIVE TERMINAL",
+        "text": "The transfer authorization predates the blackout. A note attached to it says the patient record must remain separate from the active reconstruction record. Someone expected the two identities to be confused.",
+        "choices": [
+          {
+            "id": "hospital_separate_records",
+            "text": "Preserve both records separately.",
+            "value": "separate",
+            "trust": 0,
+            "clue": "hospital_identity_separation",
+            "next": "end"
+          },
+          {
+            "id": "hospital_compare_records",
+            "text": "Compare the signatures and dates.",
+            "value": "compare",
+            "trust": 0,
+            "clue": "hospital_identity_comparison",
             "next": "end"
           }
         ]
@@ -676,7 +720,7 @@
             "value": "save",
             "trust": 0,
             "clue": "memory_transfer_log",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "compare_transfer_ids",
@@ -684,6 +728,28 @@
             "value": "compare",
             "trust": 0,
             "clue": "transfer_subject_comparison",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "TRANSFER LOG",
+        "text": "One transfer entry is marked SOURCE, another ACTIVE, and a third SEALED. The log does not prove that the original person survived; it only proves that data was copied between records.",
+        "choices": [
+          {
+            "id": "transfer_keep_caveat",
+            "text": "Record the distinction between data and a person.",
+            "value": "distinction",
+            "trust": 0,
+            "clue": "transfer_copy_not_survival",
+            "next": "end"
+          },
+          {
+            "id": "transfer_trace_source",
+            "text": "Trace the missing source entry.",
+            "value": "trace_source",
+            "trust": 0,
+            "clue": "transfer_source_trace",
             "next": "end"
           }
         ]
@@ -850,7 +916,7 @@
             "value": "save",
             "trust": 0,
             "clue": "kian_death_confirmed",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "inspect_kian_signature",
@@ -858,6 +924,28 @@
             "value": "inspect",
             "trust": 0,
             "clue": "kian_protocol_signature",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "DR. KIAN / ARCHIVED VIDEO",
+        "text": "I approved the separation of the source record from the active copy. I told myself it would protect the original. I cannot prove that it did. The archive must not be allowed to call a successful copy a rescued life.",
+        "choices": [
+          {
+            "id": "kian_record_admission",
+            "text": "Preserve Kian's admission as evidence.",
+            "value": "preserve_admission",
+            "trust": 0,
+            "clue": "kian_source_separation_admission",
+            "next": "end"
+          },
+          {
+            "id": "kian_flag_unverified",
+            "text": "Flag the original's fate as unverified.",
+            "value": "unverified",
+            "trust": 0,
+            "clue": "subject_01_fate_unverified",
             "next": "end"
           }
         ]
@@ -879,7 +967,7 @@
             "value": "believe",
             "trust": 10,
             "clue": "sara_destruction_reason",
-            "next": "end"
+            "next": "followup"
           },
           {
             "id": "sara_demand_proof",
@@ -887,6 +975,28 @@
             "value": "proof",
             "trust": -3,
             "clue": "sara_destruction_reason",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "SARA",
+        "text": "You said the file could be used to identify and activate another copy. You did not ask me to erase what happened. You asked me to stop the project from using your record again. I kept one page because it was the only proof that the request came from you.",
+        "choices": [
+          {
+            "id": "sara_acknowledge_reason",
+            "text": "I understand why you kept the page.",
+            "value": "understand",
+            "trust": 8,
+            "clue": "sara_kept_proof_reason",
+            "next": "end"
+          },
+          {
+            "id": "sara_need_time",
+            "text": "I need time before I can accept this.",
+            "value": "time",
+            "trust": -2,
+            "clue": "sara_kept_proof_reason",
             "next": "end"
           }
         ]
@@ -1002,13 +1112,37 @@
             "id": "keeper_preserve_truth",
             "text": "Preserve the evidence and end the reconstruction cycle.",
             "value": "preserve_truth",
-            "clue": "memory_keeper_truth"
+            "clue": "memory_keeper_truth",
+            "next": "followup"
           },
           {
             "id": "keeper_question_archive",
             "text": "Search the archive for the missing original.",
             "value": "seek_original",
-            "clue": "subject_01_search_final"
+            "clue": "subject_01_search_final",
+            "next": "followup"
+          }
+        ]
+      },
+      "followup": {
+        "speaker": "MEMORY KEEPER / ARCHIVE",
+        "text": "The original source is still listed as missing. No record confirms its location or survival. The archive can preserve evidence, but it cannot turn an unknown outcome into certainty.",
+        "choices": [
+          {
+            "id": "keeper_accept_unknown",
+            "text": "Preserve the truth, including what remains unknown.",
+            "value": "accept_unknown",
+            "trust": 0,
+            "clue": "subject_01_status_unresolved",
+            "next": "end"
+          },
+          {
+            "id": "keeper_search_source",
+            "text": "Keep searching for the original source.",
+            "value": "search_source",
+            "trust": 0,
+            "clue": "subject_01_search_final",
+            "next": "end"
           }
         ]
       }
