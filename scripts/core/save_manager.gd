@@ -6,6 +6,22 @@ const SLOT_COUNT := 3
 
 func _ready() -> void:
     DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SAVE_DIR))
+    _recover_interrupted_saves()
+
+func _recover_interrupted_saves() -> void:
+    for slot in range(1, SLOT_COUNT + 1):
+        var path := SAVE_DIR + "slot_%d.json" % slot
+        var backup_path := path + ".bak"
+        var temp_path := path + ".tmp"
+        var absolute_path := ProjectSettings.globalize_path(path)
+        var absolute_backup := ProjectSettings.globalize_path(backup_path)
+        var absolute_temp := ProjectSettings.globalize_path(temp_path)
+        if not FileAccess.file_exists(path) and FileAccess.file_exists(backup_path):
+            DirAccess.rename_absolute(absolute_backup, absolute_path)
+        elif FileAccess.file_exists(path) and FileAccess.file_exists(backup_path):
+            DirAccess.remove_absolute(absolute_backup)
+        if FileAccess.file_exists(temp_path):
+            DirAccess.remove_absolute(absolute_temp)
 
 func save_slot(slot: int) -> bool:
     if slot < 1 or slot > SLOT_COUNT:
@@ -26,10 +42,31 @@ func save_slot(slot: int) -> bool:
     file.close()
     var absolute_temp := ProjectSettings.globalize_path(temp_path)
     var absolute_path := ProjectSettings.globalize_path(path)
+    var backup_path := path + ".bak"
+    var absolute_backup := ProjectSettings.globalize_path(backup_path)
+
+    # Preserve the previous slot while replacing it. This also allows recovery
+    # if the app is interrupted between the two rename operations.
+    if FileAccess.file_exists(path):
+        if FileAccess.file_exists(backup_path):
+            DirAccess.remove_absolute(absolute_backup)
+        var backup_error := DirAccess.rename_absolute(absolute_path, absolute_backup)
+        if backup_error != OK:
+            DirAccess.remove_absolute(absolute_temp)
+            push_error("Could not preserve the previous save. Error: %s" % backup_error)
+            return false
+
     var err := DirAccess.rename_absolute(absolute_temp, absolute_path)
     if err != OK:
+        if FileAccess.file_exists(backup_path):
+            DirAccess.rename_absolute(absolute_backup, absolute_path)
+        if FileAccess.file_exists(temp_path):
+            DirAccess.remove_absolute(absolute_temp)
         push_error("Could not commit save file. Error: %s" % err)
         return false
+
+    if FileAccess.file_exists(backup_path):
+        DirAccess.remove_absolute(absolute_backup)
     return true
 
 func load_slot(slot: int) -> bool:
