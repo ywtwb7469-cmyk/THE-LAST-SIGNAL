@@ -15,14 +15,69 @@ var _music_player: AudioStreamPlayer
 var _current_music_chapter := ""
 
 func _ready() -> void:
+    _ensure_audio_buses()
+    _load_saved_channel_volumes()
     _music_player = AudioStreamPlayer.new()
     _music_player.name = "ChapterAmbientMusic"
+    _music_player.bus = "Music"
     add_child(_music_player)
+    _apply_music_volume()
+
+func _ensure_audio_buses() -> void:
+    # Keep the built-in Master bus and create independent routed buses once.
+    for bus_name in ["Music", "SFX", "Dialogue", "Ambience"]:
+        var bus_index := AudioServer.get_bus_index(bus_name)
+        if bus_index == -1:
+            AudioServer.add_bus()
+            bus_index = AudioServer.bus_count - 1
+            AudioServer.set_bus_name(bus_index, bus_name)
+        AudioServer.set_bus_send(bus_index, "Master")
+    AudioServer.set_bus_name(0, "Master")
+
+func _load_saved_channel_volumes() -> void:
+    if not is_instance_valid(SettingsManager):
+        return
+    channel_volume[AudioChannel.MASTER] = clampf(float(SettingsManager.get_setting("master_volume", 1.0)), 0.0, 1.0)
+    channel_volume[AudioChannel.MUSIC] = clampf(float(SettingsManager.get_setting("music_volume", 0.75)), 0.0, 1.0)
+    channel_volume[AudioChannel.SFX] = clampf(float(SettingsManager.get_setting("sfx_volume", 0.9)), 0.0, 1.0)
+    channel_volume[AudioChannel.DIALOGUE] = clampf(float(SettingsManager.get_setting("dialogue_volume", 1.0)), 0.0, 1.0)
+    channel_volume[AudioChannel.AMBIENCE] = clampf(float(SettingsManager.get_setting("ambience_volume", 0.8)), 0.0, 1.0)
+    _apply_all_bus_volumes()
+
+func _bus_name(channel: AudioChannel) -> String:
+    match channel:
+        AudioChannel.MUSIC: return "Music"
+        AudioChannel.SFX: return "SFX"
+        AudioChannel.DIALOGUE: return "Dialogue"
+        AudioChannel.AMBIENCE: return "Ambience"
+        _: return "Master"
+
+func _apply_all_bus_volumes() -> void:
+    AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), get_channel_volume(AudioChannel.MASTER))
+    AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), get_channel_volume(AudioChannel.MUSIC))
+    AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SFX"), get_channel_volume(AudioChannel.SFX))
+    AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Dialogue"), get_channel_volume(AudioChannel.DIALOGUE))
+    AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Ambience"), get_channel_volume(AudioChannel.AMBIENCE))
+    _apply_music_volume()
+
+func _apply_music_volume() -> void:
+    if _music_player != null:
+        _music_player.volume_db = 0.0
 
 func set_channel_volume(channel: AudioChannel, value: float) -> void:
     channel_volume[channel] = clampf(value, 0.0, 1.0)
-    if _music_player != null:
-        _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.AMBIENCE) * get_channel_volume(AudioChannel.MASTER)))
+    var bus_index := AudioServer.get_bus_index(_bus_name(channel))
+    if bus_index >= 0:
+        AudioServer.set_bus_volume_linear(bus_index, get_channel_volume(channel))
+    var setting_keys := {
+        AudioChannel.MASTER: "master_volume",
+        AudioChannel.MUSIC: "music_volume",
+        AudioChannel.SFX: "sfx_volume",
+        AudioChannel.DIALOGUE: "dialogue_volume",
+        AudioChannel.AMBIENCE: "ambience_volume"
+    }
+    if setting_keys.has(channel):
+        SettingsManager.set_setting(str(setting_keys[channel]), get_channel_volume(channel))
 
 func get_channel_volume(channel: AudioChannel) -> float:
     return float(channel_volume.get(channel, 1.0))
@@ -32,7 +87,7 @@ func play_at_player(stream: AudioStream, world_position: Vector3, channel: Audio
         return null
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
-    player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(channel) * get_channel_volume(AudioChannel.MASTER)))
+    player.bus = _bus_name(channel)
     player.global_position = world_position
     player.finished.connect(player.queue_free)
     get_tree().current_scene.add_child(player)
@@ -105,7 +160,7 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     var stream := _make_tone(frequency, duration, volume * clampf(volume_scale, 0.0, 1.0), kind == "shot" or kind == "damage" or kind in ["footstep_wet", "footstep_gravel", "footstep_metal"])
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
-    player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.SFX) * get_channel_volume(AudioChannel.MASTER)))
+    player.bus = "SFX"
     player.global_position = world_position
     player.finished.connect(player.queue_free)
     get_tree().current_scene.add_child(player)
@@ -148,7 +203,7 @@ func play_chapter_music(chapter_id: String) -> void:
             frequencies = Vector3(36.0, 54.0, 72.0)
     _current_music_chapter = chapter_id
     _music_player.stream = _make_ambient_stream(frequencies)
-    _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.AMBIENCE) * get_channel_volume(AudioChannel.MASTER)))
+    _music_player.bus = "Music"
     _music_player.play()
 
 func _make_ambient_stream(frequencies: Vector3) -> AudioStreamWAV:
