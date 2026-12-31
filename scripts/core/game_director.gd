@@ -23,20 +23,7 @@ func continue_game(slot: int = 1) -> bool:
     return true
 
 func begin_first_scene() -> void:
-    DialogueManager.start_dialogue({
-        "id":"opening_radio",
-        "start":"radio",
-        "nodes":{
-            "radio":{
-                "speaker":"RADIO",
-                "text":"Parham... if you can hear me, do not return to the city center. They still know who you are.",
-                "choices":[
-                    {"id":"opening_question","text":"Who is speaking?","value":"question","trust":0,"clue":"parham_radio_recording","next":""},
-                    {"id":"opening_leave","text":"Turn off the radio and move on.","value":"leave","trust":0,"next":""}
-                ]
-            }
-        }
-    })
+    DialogueManager.load_dialogue("awakening_radio")
 
 func transition_to_chapter(chapter_id: String) -> bool:
     if not ChapterFlow.open_chapter(chapter_id):
