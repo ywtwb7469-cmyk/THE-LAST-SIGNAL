@@ -116,7 +116,7 @@ func _solve() -> void:
     _try_complete_objective()
     _status_label.text = LocalizationManager.tr_key("circuit_solved")
     AudioManager.play_sfx("terminal", global_position, 0.75)
-    var timer := get_tree().create_timer(0.8)
+    var timer := get_tree().create_timer(0.8, true)
     timer.timeout.connect(_close_panel)
 
 func _try_complete_objective() -> void:
