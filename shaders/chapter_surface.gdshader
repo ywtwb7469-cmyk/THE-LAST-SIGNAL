@@ -47,7 +47,7 @@ void fragment() {
 	if (surface_kind == 1) {
 		vec2 tile_uv = world_position.xz * 0.52;
 		vec2 tile_edge = abs(fract(tile_uv) - vec2(0.5));
-		float grout = 1.0 - smoothstep(0.465, 0.49, max(tile_edge.x, tile_edge.y));
+		float grout = smoothstep(0.465, 0.49, max(tile_edge.x, tile_edge.y));
 		surface_mask = grout * 0.26;
 	} else if (surface_kind == 2) {
 		float aggregate = value_noise(world_position * 2.6);
