@@ -22,6 +22,11 @@ Imported GLB files:
 - `models/props/candle.glb` — PSX Horror Props Kit candle.
 - `models/props/wood_pallet.glb` — Factory Simulator wooden pallet.
 - `models/props/jerry_can.glb` — Gas Station Simulator jerry can.
+- `models/props/traffic_barrier.glb` — Factory Simulator traffic barrier.
+- `models/props/traffic_cone.glb` — Gas Station Simulator traffic cone.
+- `models/props/tire.glb` — Gas Station Simulator tire.
+- `models/props/industrial_box.glb` — Factory Simulator closed storage box.
+- `models/props/steel_bollard.glb` — Gas Station Simulator steel bollard.
 
 ## PBR surface textures — ambientCG
 
