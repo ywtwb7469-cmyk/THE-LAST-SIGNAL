@@ -30,7 +30,7 @@ func play_at_player(stream: AudioStream, world_position: Vector3, channel: Audio
     player.play()
     return player
 
-func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale: float = 1.0) -> void:
+func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale: float = 1.0, emit_noise: bool = true) -> void:
     var frequency := 440.0
     var duration := 0.12
     var volume := 0.18
@@ -81,7 +81,7 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     player.finished.connect(player.queue_free)
     get_tree().current_scene.add_child(player)
     player.play()
-    if kind in ["footstep", "shot", "reload", "interact", "door"]:
+    if emit_noise and kind in ["footstep", "shot", "reload", "interact", "door"]:
         noise_emitted.emit(world_position, clampf(volume_scale, 0.0, 1.0), kind)
 
 func _make_tone(frequency: float, duration: float, volume: float, rough: bool) -> AudioStreamWAV:
