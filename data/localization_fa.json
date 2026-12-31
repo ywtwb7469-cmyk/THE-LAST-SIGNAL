@@ -266,5 +266,13 @@
   "silent_hospital_subtitle": "پرونده‌ای در بایگانی بیمارستان، گذشته‌ای را آشکار می‌کند.",
   "forgotten_city_subtitle": "در غروب شهر خاموش، سیگنال دیگری بیدار می‌شود.",
   "last_signal_project_subtitle": "در اعماق مرکز تحقیقات، حقیقت پروژه منتظر توست.",
-  "truth_subtitle": "در قلب آرشیو، هویت سه سوژه آشکار می‌شود."
+  "truth_subtitle": "در قلب آرشیو، هویت سه سوژه آشکار می‌شود.",
+  "circuit_instruction": "کلیدها را به ترتیب درست فعال کن تا مدار دوباره برقرار شود.",
+  "circuit_sequence_empty": "هنوز کلیدی انتخاب نشده است.",
+  "circuit_wrong": "ترتیب اشتباه است. دوباره تلاش کن.",
+  "circuit_progress": "ترتیب واردشده:",
+  "circuit_solved": "مدار با موفقیت برقرار شد.",
+  "switch": "کلید",
+  "reset": "بازنشانی",
+  "TELECOM CIRCUIT SEQUENCE": "توالی مدار مخابرات"
 }
