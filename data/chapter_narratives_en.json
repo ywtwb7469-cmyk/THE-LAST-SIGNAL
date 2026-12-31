@@ -1,0 +1,182 @@
+{
+  "awakening": {
+    "title": "AWAKENING",
+    "location": "METRO 7 — THE EMPTY PLATFORM",
+    "opening": "Parham wakes beneath a failing emergency light. The station ventilation rattles above him; water drips through the ceiling. His recent memories are missing. A broken phone, an identity card and a warning note are the only things that feel familiar. Then the radio speaks in his own voice.",
+    "beats": [
+      [
+        "Platform 7",
+        "Learn the touch controls and explore the abandoned platform without a guide.",
+        "A radio message uses Parham's name and voice. Its origin is unknown."
+      ],
+      [
+        "Control Room",
+        "Restore emergency power and connect the access card and keypad into one route.",
+        "The SUBJECT: P-2041 recording places Parham inside a confidential file."
+      ],
+      [
+        "The Dark Tunnel",
+        "Read environmental sound cues and choose a careful route through the tunnel.",
+        "A second recording repeats Parham's voice. Something in the tunnel reacts to sound."
+      ],
+      [
+        "Emergency Exit",
+        "Combine the fuse, access card and keypad to open the route forward.",
+        "The exit route appears to have been prepared for one specific person."
+      ],
+      [
+        "The Watcher",
+        "Use the environment and observed patterns to survive the encounter.",
+        "The Watcher's behavior suggests it was waiting for Parham, but its nature remains unclear."
+      ],
+      [
+        "The Street Call",
+        "Leave the tunnel and follow the first lead beyond Metro 7.",
+        "A caller says: “someone who was you before.” The coordinates point toward Central Hospital."
+      ]
+    ]
+  },
+  "silent_hospital": {
+    "title": "THE SILENT HOSPITAL",
+    "location": "CENTRAL HOSPITAL — MEDICAL ARCHIVE",
+    "opening": "Parham follows the coordinates into a damaged hospital. Broken tiles, cold fluorescent lights and a thin layer of corridor mist replace the open streets. A message on the wall suggests he has been here before. Someone inside recognizes him.",
+    "beats": [
+      [
+        "You Were Here Before",
+        "Follow the Metro 7 coordinates and search the hospital entrance and archive.",
+        "Parham's medical file exists, but its dates and several fields have been altered."
+      ],
+      [
+        "The Missing File",
+        "Meet Sara and learn why a former archive employee knows Parham.",
+        "Sara recognizes him but avoids explaining the full reason. Her help is cautious, not automatic."
+      ],
+      [
+        "Emergency Power",
+        "Restore backup power and open restricted hospital records.",
+        "Medical records are indexed by project identifiers as well as ordinary patient numbers."
+      ],
+      [
+        "Sara's Truth",
+        "Compare the photograph and archive evidence before deciding how much to trust Sara.",
+        "Evidence confirms Parham and Sara had contact before the Metro incident. The full reason remains hidden."
+      ],
+      [
+        "The Silent Doctor",
+        "Survive the underground laboratory encounter and use the facility to navigate the threat.",
+        "The Silent Doctor's records refer to memory reconstruction monitoring and Kian's authorization."
+      ],
+      [
+        "The Next Stage",
+        "Recover the project terminal record and leave the hospital with a clear lead.",
+        "LAST SIGNAL is revealed as an organized project extending beyond the hospital."
+      ]
+    ]
+  },
+  "forgotten_city": {
+    "title": "THE FORGOTTEN CITY",
+    "location": "ABANDONED CITY — COMMUNICATIONS TOWER",
+    "opening": "The city opens beneath a cloudy western sky. The sunset is slightly brighter than the earlier chapters; distant buildings remain visible through clear air. Cracked asphalt, stone debris and muted amber light frame a place that is empty, but not silent.",
+    "beats": [
+      [
+        "The City's Signal",
+        "Explore the semi-open district and locate Younes's workshop.",
+        "The city still carries scattered signals from the communications tower and underground routes."
+      ],
+      [
+        "The Last Technician",
+        "Recover the radio parts and generator relay, restore power, solve the circuit and repair the transmitter.",
+        "Younes recognizes fragments of memory-transfer data in the signal and warns against activating it blindly."
+      ],
+      [
+        "The Silent Building",
+        "Search the abandoned building for the photograph and hidden documents.",
+        "The photograph confirms an earlier connection between Parham and Sara. Transfer records show the project reached beyond the hospital."
+      ],
+      [
+        "The Missing Family",
+        "Help Arman investigate the three recordings and transfer file without promising an unverified rescue.",
+        "The transfer file points beneath the telecom building. The family's fate remains unconfirmed."
+      ],
+      [
+        "The Telecom Station",
+        "Restore power, solve the circuit, activate the transmitter and read the three-subject report.",
+        "SUBJECT 01, SUBJECT 02 and SUBJECT 03 are confirmed. Subject 03's identity remains sealed."
+      ],
+      [
+        "The Lost Version",
+        "Survive the pursuit and follow the laboratory evidence.",
+        "The Lost Version says the project attempted reconstruction more than once, but provides no verified count."
+      ],
+      [
+        "Beneath the Tower",
+        "Find the concealed route and follow it toward the research center.",
+        "The underground route leads to the project's main research facility. The city was never the final destination."
+      ]
+    ]
+  },
+  "last_signal_project": {
+    "title": "THE LAST SIGNAL PROJECT",
+    "location": "UNDERGROUND RESEARCH CENTER",
+    "opening": "Parham enters the facility beneath the telecom network. Raw concrete, industrial metal and grid flooring catch cold white-blue light. Red emergency lamps mark sealed sectors; steam escapes only from isolated vents. The center remained partly active after the blackout.",
+    "beats": [
+      [
+        "Restricted Entry",
+        "Use the access card and emergency power to cross the facility's security boundary.",
+        "Access logs show that parts of the center remained active after the city-wide failure."
+      ],
+      [
+        "Artificial Memory",
+        "Review Parham's recordings and compare them with the laboratory archive.",
+        "His memories are linked to archived data, but the complete identity reveal is deliberately withheld."
+      ],
+      [
+        "Three Subjects",
+        "Inspect the three subject files in order and compare their status records.",
+        "SUBJECT 01 is the missing original source. SUBJECT 02 is active: Parham, reconstructed. SUBJECT 03 is active, but the identity field remains sealed."
+      ],
+      [
+        "The Control Room",
+        "Recover Kian Rad's confidential files and final archived recording.",
+        "Kian Rad is confirmed dead. He appears only through recordings, files and archived video."
+      ],
+      [
+        "The Final Protocol",
+        "Connect Sara's trust and the recovered evidence to the system decision.",
+        "Sara reveals that Parham once asked her to destroy a file. The reason is reserved for the final chapter."
+      ]
+    ]
+  },
+  "truth": {
+    "title": "THE TRUTH",
+    "location": "CORE ARCHIVE — MEMORY FACILITY",
+    "opening": "The archive opens into monumental concrete and metal architecture. Dark stone floors catch restrained blue reflections, while red and amber lights mark the central systems. There is no global fog, only sparse dust in the beams. Every clue from the previous chapters now has a place.",
+    "beats": [
+      [
+        "The Last Archive",
+        "Collect Kian's final files and connect them to the sealed Subject 03 record.",
+        "The evidence links the project to Subject 03. The identity is revealed only at the planned point."
+      ],
+      [
+        "Three Identities",
+        "Compare the final subject records and verify each identity.",
+        "SUBJECT 01 is the missing original. SUBJECT 02 is Parham, an active reconstruction. SUBJECT 03 is the Masked Man, an active reconstruction."
+      ],
+      [
+        "Sara's Last Secret",
+        "Recover the old meeting evidence and hear why Sara kept the remaining page.",
+        "Parham had asked Sara to destroy his file before the reconstruction. The reason is finally explained through evidence and conversation."
+      ],
+      [
+        "The Project's Truth",
+        "Reach the central core and face the Memory Keeper.",
+        "The player must weigh the evidence gathered across all five chapters before deciding what to preserve, reset or shut down."
+      ],
+      [
+        "The Last Choice",
+        "Review the conditions and make the final decision that determines the ending.",
+        "Seven endings are possible. The hidden ending requires evidence from all five chapters and the hidden archive. A post-credit transmission suggests the project is not fully over."
+      ]
+    ]
+  }
+}
