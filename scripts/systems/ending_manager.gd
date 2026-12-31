@@ -24,6 +24,8 @@ func select_ending(ending_id: String) -> bool:
 		return false
 	if ending_id == "last_signal" and not is_hidden_ending_unlocked():
 		return false
+	if ending_id == "two_survivors" and GameState.sara_trust < 75:
+		return false
 	GameState.ending_id = ending_id
 	GameState.record_choice("final_ending", ending_id)
 	ending_selected.emit(ending_id, str(TITLES[ending_id]))
