@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="2_combat"]
@@ -8,9 +8,40 @@
 radius = 0.35
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="PlayerMesh"]
-radius = 0.35
-height = 1.8
+[sub_resource type="CapsuleMesh" id="TorsoMesh"]
+radius = 0.29
+height = 0.86
+
+[sub_resource type="SphereMesh" id="HeadMesh"]
+radius = 0.22
+height = 0.44
+
+[sub_resource type="CapsuleMesh" id="ArmMesh"]
+radius = 0.12
+height = 0.72
+
+[sub_resource type="CapsuleMesh" id="LegMesh"]
+radius = 0.14
+height = 0.82
+
+[sub_resource type="BoxMesh" id="BackpackMesh"]
+size = Vector3(0.42, 0.55, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="JacketMaterial"]
+albedo_color = Color(0.055, 0.09, 0.14, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="PantsMaterial"]
+albedo_color = Color(0.045, 0.055, 0.075, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="SkinMaterial"]
+albedo_color = Color(0.48, 0.34, 0.27, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="HairMaterial"]
+albedo_color = Color(0.025, 0.03, 0.04, 1)
+roughness = 0.9
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 position = Vector3(0, 1, 4)
@@ -19,8 +50,48 @@ script = ExtResource("1_player")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("PlayerShape")
 
-[node name="BodyMesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("PlayerMesh")
+[node name="Torso" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("TorsoMesh")
+material_override = SubResource("JacketMaterial")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.65, 0)
+mesh = SubResource("HeadMesh")
+material_override = SubResource("SkinMaterial")
+
+[node name="Hair" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.83, 0)
+mesh = SubResource("HeadMesh")
+scale = Vector3(1.02, 0.48, 1.02)
+material_override = SubResource("HairMaterial")
+
+[node name="LeftArm" type="MeshInstance3D" parent="."]
+position = Vector3(-0.36, 1.02, 0)
+rotation_degrees = Vector3(0, 0, -8)
+mesh = SubResource("ArmMesh")
+material_override = SubResource("JacketMaterial")
+
+[node name="RightArm" type="MeshInstance3D" parent="."]
+position = Vector3(0.36, 1.02, 0)
+rotation_degrees = Vector3(0, 0, 8)
+mesh = SubResource("ArmMesh")
+material_override = SubResource("JacketMaterial")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="."]
+position = Vector3(-0.14, 0.42, 0)
+mesh = SubResource("LegMesh")
+material_override = SubResource("PantsMaterial")
+
+[node name="RightLeg" type="MeshInstance3D" parent="."]
+position = Vector3(0.14, 0.42, 0)
+mesh = SubResource("LegMesh")
+material_override = SubResource("PantsMaterial")
+
+[node name="Backpack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.0, 0.28)
+mesh = SubResource("BackpackMesh")
+material_override = SubResource("PantsMaterial")
 
 [node name="CombatComponent" type="Node" parent="."]
 script = ExtResource("2_combat")
