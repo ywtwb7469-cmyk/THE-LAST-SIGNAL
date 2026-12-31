@@ -39,9 +39,9 @@ func is_ending_available(ending_id: String) -> bool:
 		"last_copy":
 			return GameState._choice_enabled("accept_identity")
 		"two_survivors":
-			return GameState.sara_trust >= 75 and (GameState._choice_enabled("sara_cooperation") or GameState._choice_enabled("sara_trust_access_accept"))
+			return GameState.can_escape_with_sara()
 		"subject_three":
-			return GameState._choice_enabled("masked_alliance") and GameState.clues.has("subject_03_identity")
+			return GameState._choice_enabled("masked_alliance") and not GameState._choice_enabled("masked_reject") and GameState.clues.has("subject_03_identity")
 		"silence":
 			return GameState._choice_enabled("cut_signal")
 		"last_signal":
