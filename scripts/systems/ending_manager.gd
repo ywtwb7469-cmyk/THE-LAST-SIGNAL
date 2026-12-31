@@ -59,7 +59,7 @@ func select_ending(ending_id: String) -> bool:
 		MissionManager.complete_objective("Resolve the project's fate")
 		MissionManager.complete_objective("Unlock one of seven endings")
 	GameState.record_choice("final_ending", ending_id)
-	var title := TITLES_FA[ending_id] if LocalizationManager.language_code == "fa" else TITLES[ending_id]
+	var title: String = TITLES_FA[ending_id] if LocalizationManager.language_code == "fa" else TITLES[ending_id]
 	ending_selected.emit(ending_id, str(title))
 	return true
 
