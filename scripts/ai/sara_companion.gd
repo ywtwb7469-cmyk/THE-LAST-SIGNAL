@@ -19,6 +19,7 @@ func _ready() -> void:
 	is_hostile = false
 	state = BrainState.IDLE
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
+	MissionManager.mission_started.connect(_on_mission_started)
 	call_deferred("_find_player")
 
 func _find_player() -> void:
@@ -58,6 +59,7 @@ func reveal_previous_meeting() -> bool:
 	has_revealed_previous_meeting = true
 	secret_revealed.emit("previous_hospital_meeting")
 	GameState.add_clue("sara_previous_meeting")
+	MissionManager.complete_objective("Check Sara trust-dependent access")
 	return true
 
 func _physics_process(delta: float) -> void:
@@ -100,3 +102,7 @@ func _physics_process(delta: float) -> void:
 func _on_dialogue_finished(finished_id: String) -> void:
 	if finished_id == "sara_city_talk":
 		state = BrainState.IDLE
+
+func _on_mission_started(_mission_id: String, _title: String) -> void:
+	if GameState.clues.has("sara_previous_meeting"):
+		MissionManager.complete_objective("Check Sara trust-dependent access")
