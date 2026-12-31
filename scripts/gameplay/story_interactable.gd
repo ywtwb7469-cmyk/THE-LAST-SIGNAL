@@ -6,6 +6,9 @@ class_name StoryInteractable
 @export var objective_id := ""
 @export var objective_ids: Array[String] = []
 @export var dialogue_id := ""
+@export var trust_dialogue_threshold := -1
+@export var high_trust_dialogue_id := ""
+@export var low_trust_dialogue_id := ""
 @export var required_item_ids: Array[String] = []
 @export var battery_charge := 0.0
 @export var one_shot := true
@@ -62,8 +65,18 @@ func _try_complete_objective() -> void:
 				if not bool(objective.get("completed", false)):
 					MissionManager.complete_objective(target_id)
 				break
-	if used and objective_is_active and not dialogue_id.is_empty() and not _dialogue_started and DialogueManager.active_node_id.is_empty():
-		_dialogue_started = DialogueManager.load_dialogue(dialogue_id)
+	var selected_dialogue_id := _get_selected_dialogue_id()
+	if used and objective_is_active and not selected_dialogue_id.is_empty() and not _dialogue_started and DialogueManager.active_node_id.is_empty():
+		_dialogue_started = DialogueManager.load_dialogue(selected_dialogue_id)
+
+
+func _get_selected_dialogue_id() -> String:
+	if trust_dialogue_threshold >= 0 and (not high_trust_dialogue_id.is_empty() or not low_trust_dialogue_id.is_empty()):
+		if GameState.sara_trust >= trust_dialogue_threshold and not high_trust_dialogue_id.is_empty():
+			return high_trust_dialogue_id
+		if GameState.sara_trust < trust_dialogue_threshold and not low_trust_dialogue_id.is_empty():
+			return low_trust_dialogue_id
+	return dialogue_id
 
 func _on_dialogue_finished(_dialogue_id: String) -> void:
 	_try_complete_objective()
