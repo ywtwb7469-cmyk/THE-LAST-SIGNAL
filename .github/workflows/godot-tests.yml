@@ -178,7 +178,7 @@ jobs:
       - name: Import project and parse resources
         run: |
           set -o pipefail
-          xvfb-run -a "$GODOT_BIN" --editor --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --quit 2>&1 | tee godot-import.log
+          xvfb-run -a "$GODOT_BIN" --editor --import --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --quit 2>&1 | tee godot-import.log
           if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-import.log; then
             echo "FAIL: Godot import logged script/resource errors"
             exit 1
