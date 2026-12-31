@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/chapter_03_weather.gd" id="1_weather"]
+
+[sub_resource type="Environment" id="Environment_city"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_color = Color(0.58, 0.61, 0.66, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+fog_enabled = false
+volumetric_fog_enabled = false
+
+[sub_resource type="StandardMaterial3D" id="StoneGround"]
+albedo_color = Color(0.24, 0.25, 0.26, 1)
+roughness = 1.0
+metallic = 0.0
+
+[sub_resource type="BoxShape3D" id="GroundCollision"]
+size = Vector3(180, 1, 180)
+
+[node name="Chapter03_ForgottenCity" type="Node3D"]
+script = ExtResource("1_weather")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_city")
+
+[node name="WestSun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-24, -90, 0)
+light_color = Color(1, 0.78, 0.58, 1)
+light_energy = 0.72
+shadow_enabled = true
+
+[node name="StoneGround" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StoneGround"]
+shape = SubResource("GroundCollision")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StoneGround"]
+mesh = BoxMesh.new()
+surface_material_override/0 = SubResource("StoneGround")
+
+[node name="RuinedBuilding_A" type="MeshInstance3D" parent="."]
+position = Vector3(-12, 4, -22)
+mesh = BoxMesh.new()
