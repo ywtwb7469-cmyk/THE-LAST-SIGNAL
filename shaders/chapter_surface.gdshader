@@ -43,7 +43,6 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 n = abs(normalize(world_normal));
 	float grain = value_noise(world_position * pattern_scale);
 	float surface_mask = 0.0;
 
