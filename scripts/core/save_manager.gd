@@ -135,6 +135,26 @@ func load_slot(slot: int) -> bool:
     GameState.from_dictionary(parsed.game_state)
     return true
 
+func get_latest_slot() -> int:
+	var latest_slot := 0
+	var latest_timestamp := ""
+	for slot in range(1, SLOT_COUNT + 1):
+		var path := SAVE_DIR + "slot_%d.json" % slot
+		if not _is_valid_save_file(path):
+			continue
+		var file := FileAccess.open(path, FileAccess.READ)
+		if file == null:
+			continue
+		var parsed = JSON.parse_string(file.get_as_text())
+		file.close()
+		if typeof(parsed) != TYPE_DICTIONARY:
+			continue
+		var timestamp := str(parsed.get("saved_at", ""))
+		if latest_slot == 0 or timestamp > latest_timestamp:
+			latest_slot = slot
+			latest_timestamp = timestamp
+	return latest_slot
+
 func slot_exists(slot: int) -> bool:
     return slot >= 1 and slot <= SLOT_COUNT and FileAccess.file_exists(SAVE_DIR + "slot_%d.json" % slot)
 
