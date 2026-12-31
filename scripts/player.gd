@@ -102,7 +102,7 @@ func _footstep_sound() -> String:
 	return "footstep"
 
 func _raycast_from_camera(distance: float) -> Dictionary:
-	var origin := camera_pivot.get_node("Camera3D").global_position
+	var origin: Vector3 = camera_pivot.get_node("Camera3D").global_position
 	var direction := -camera_pivot.global_basis.z
 	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * distance)
 	query.collide_with_areas = true
@@ -204,7 +204,7 @@ func _on_player_defeated() -> void:
 	column.add_child(menu_button)
 
 func _retry_last_save() -> void:
-	var latest_slot := SaveManager.get_latest_slot()
+	var latest_slot: int = SaveManager.get_latest_slot()
 	if latest_slot == 0:
 		return
 	get_tree().paused = false
