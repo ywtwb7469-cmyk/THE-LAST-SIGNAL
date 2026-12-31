@@ -23,6 +23,11 @@ func _ready() -> void:
 		if property_info.name == "is_stealthed":
 			_has_stealth_property = true
 			break
+	call_deferred("_initialize_actor", actor)
+
+func _initialize_actor(actor: CharacterBody3D) -> void:
+	if not is_instance_valid(actor) or not is_inside_tree():
+		return
 	for part_name in ["LeftArm", "RightArm", "LeftLeg", "RightLeg", "Head"]:
 		var joint := _ensure_joint_pivot(actor, part_name)
 		if joint != null:
@@ -32,7 +37,7 @@ func _ready() -> void:
 		_torso_base_y = torso.position.y
 		_torso_base_rotation = torso.rotation
 		_initialized = true
-	call_deferred("_attach_head_details", actor)
+	_attach_head_details(actor)
 
 func _attach_head_details(actor: CharacterBody3D) -> void:
 	var head_pivot := actor.get_node_or_null("Head") as Node3D
@@ -73,6 +78,8 @@ func _ensure_joint_pivot(actor: CharacterBody3D, part_name: String) -> Node3D:
 	return pivot
 
 func _process(delta: float) -> void:
+	if not _initialized:
+		return
 	var actor := get_parent() as CharacterBody3D
 	if actor == null:
 		return
