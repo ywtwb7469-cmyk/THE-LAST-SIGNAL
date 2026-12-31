@@ -1,9 +1,10 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="3_mobile_hud"]
+[ext_resource type="Script" path="res://scripts/world/procedural_chapter_layout.gd" id="10_layout"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="4_dialogue_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="6_game_hud"]
 [ext_resource type="PackedScene" path="res://scenes/props/story_interactable.tscn" id="7_story_item"]
@@ -46,6 +47,10 @@ fog_density = 0.018
 ambient_energy = 0.38
 sun_color = Color(0.28, 0.36, 0.5, 1)
 sun_energy = 0.28
+
+[node name="ProceduralLayout" type="Node3D" parent="."]
+script = ExtResource("10_layout")
+chapter_style = 0
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 
