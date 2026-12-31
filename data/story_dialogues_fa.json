@@ -252,9 +252,9 @@
         "text": "گفتی آن پرونده می‌تواند روند بازسازی را افشا کند. همچنین گفتی کسی که برای پیدا کردنش می‌آید، شاید پرهام اصلی نباشد.",
         "choices": [
           {
-            "id": "sara_city_promise",
+            "id": "sara_cooperation",
             "text": "قبل از قضاوت به حرفت گوش می‌دهم.",
-            "value": "listen",
+            "value": "cooperate",
             "trust": 10,
             "clue": "sara_previous_meeting",
             "next": "end"
