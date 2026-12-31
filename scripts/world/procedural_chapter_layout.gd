@@ -148,8 +148,8 @@ func _build_city_blocks() -> void:
 func _build_corridor_wall_segments(side: float, width: float, length: float) -> void:
 	var spans := [
 		Vector2(2.0, -15.8),
-		Vector2(-20.2, -38.8),
-		Vector2(-43.2, -61.8),
+		Vector2(-20.2, -31.8),
+		Vector2(-36.2, -61.8),
 		Vector2(-66.2, -length)
 	]
 	for i in range(spans.size()):
@@ -157,16 +157,18 @@ func _build_corridor_wall_segments(side: float, width: float, length: float) -> 
 		var segment_length := absf(span.y - span.x)
 		if segment_length > 0.1:
 			_add_box("CorridorWall_%s_%02d" % [str(side), i], Vector3(side * width * 0.5, 3.5, (span.x + span.y) * 0.5), Vector3(0.8, 7.0, segment_length), _solid_material, true)
-	for i in range(3):
-		var door_z := -18.0 - float(i) * 23.0
+	var door_positions := [-18.0, -34.0, -64.0]
+	for i in range(door_positions.size()):
+		var door_z: float = door_positions[i]
 		_add_box("SideRoomDoorPost_%s_%02d_A" % [str(side), i], Vector3(side * width * 0.5, 3.0, door_z - 2.2), Vector3(0.8, 6.0, 0.35), _trim_material, true)
 		_add_box("SideRoomDoorPost_%s_%02d_B" % [str(side), i], Vector3(side * width * 0.5, 3.0, door_z + 2.2), Vector3(0.8, 6.0, 0.35), _trim_material, true)
 		_add_box("SideRoomDoorHeader_%s_%02d" % [str(side), i], Vector3(side * width * 0.5, 6.25, door_z), Vector3(0.8, 0.5, 4.4), _trim_material, true)
 
 func _build_side_rooms() -> void:
 	# Three accessible side spaces branch off each indoor chapter corridor.
-	for i in range(3):
-		var door_z := -18.0 - float(i) * 23.0
+	var room_positions := [-18.0, -34.0, -64.0]
+	for i in range(room_positions.size()):
+		var door_z: float = room_positions[i]
 		var side := -1.0 if (i + chapter_style) % 2 == 0 else 1.0
 		var room_center := Vector3(side * 14.5, 0.0, door_z)
 		_add_box("SideRoomFloor_%02d" % i, room_center + Vector3(0.0, 0.04, 0.0), Vector3(11.0, 0.08, 10.2), _floor_material, true)
