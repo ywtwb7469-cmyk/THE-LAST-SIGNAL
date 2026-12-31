@@ -40,9 +40,9 @@ emission_energy_multiplier = 2.2
 
 [node name="Enemy" type="CharacterBody3D" groups=["enemies"]]
 
+script = ExtResource("1_enemy")
 [node name="ProceduralAnimator" type="Node" parent="."]
 script = ExtResource("anim")
-script = ExtResource("1_enemy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("EnemyShape")
