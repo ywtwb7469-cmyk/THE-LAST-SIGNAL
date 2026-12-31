@@ -12,7 +12,8 @@ var enabled_by_player := true
 var _last_reported_battery := -1
 
 func _ready() -> void:
-    battery = max_battery
+    battery = clampf(GameState.flashlight_battery, 0.0, max_battery)
+    enabled_by_player = GameState.flashlight_enabled and battery > 0.0
     visible = enabled_by_player
     _emit_battery_if_changed(true)
 
@@ -22,6 +23,7 @@ func toggle() -> void:
     else:
         enabled_by_player = not enabled_by_player
     visible = enabled_by_player
+    GameState.flashlight_enabled = enabled_by_player
 
 func _process(delta: float) -> void:
     if enabled_by_player and battery > 0.0:
@@ -43,4 +45,5 @@ func _emit_battery_if_changed(force: bool = false) -> void:
     var rounded := roundi(battery)
     if force or rounded != _last_reported_battery:
         _last_reported_battery = rounded
+        GameState.flashlight_battery = battery
         battery_changed.emit(battery, max_battery)
