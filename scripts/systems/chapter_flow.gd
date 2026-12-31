@@ -49,9 +49,8 @@ func open_chapter(chapter_id: String) -> bool:
                 if change_error != OK:
                     push_error("Could not open chapter scene: " + scene_path)
                     return false
+                CutsceneManager.intro_finished.connect(_on_chapter_intro_finished.bind(chapter_id), CONNECT_ONE_SHOT)
                 CutsceneManager.play_chapter_intro(chapter_id)
-            if chapter_id == "silent_hospital":
-                get_tree().create_timer(3.2, true).timeout.connect(_load_dialogue_after_intro.bind("sara_first_meeting"))
             return true
     return false
 
@@ -89,5 +88,8 @@ func get_current_chapter() -> Dictionary:
             return chapter
     return {}
 
-func _load_dialogue_after_intro(dialogue_id: String) -> void:
-    DialogueManager.load_dialogue(dialogue_id)
+func _on_chapter_intro_finished(chapter_id: String) -> void:
+    if chapter_id == "awakening":
+        DialogueManager.load_dialogue("awakening_radio")
+    elif chapter_id == "silent_hospital":
+        DialogueManager.load_dialogue("sara_first_meeting")
