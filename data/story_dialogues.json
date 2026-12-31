@@ -834,7 +834,7 @@
   },
   "kian_final_record": {
     "id": "kian_final_record",
-    "objective_id": "Learn that Kian is dead",
+    "objective_id": "Recover the final protocol recording",
     "start": "record",
     "nodes": {
       "record": {
