@@ -21,7 +21,7 @@ func register_mission(mission: Dictionary) -> void:
             normalized_objectives.append({"id": str(item), "title": str(item), "completed": false})
     for objective in normalized_objectives:
         var objective_id := str(objective.get("id", ""))
-        if mission_already_completed or GameState.completed_objectives.has(mission_id + "::" + objective_id) or GameState.completed_objectives.has(str(mission_id) + "::" + objective_id) or GameState.completed_objectives.has(objective_id):
+        if mission_already_completed or GameState.completed_objectives.has(mission_id + "::" + objective_id) or GameState.completed_objectives.has(objective_id):
             objective["completed"] = true
     normalized["objectives"] = normalized_objectives
     normalized["status"] = str(normalized.get("status", "locked"))
@@ -97,4 +97,4 @@ func restore_progress() -> void:
 		mission["status"] = "completed" if mission_done else "locked"
 		for objective in mission.get("objectives", []):
 			var objective_id := str(objective.get("id", ""))
-			objective["completed"] = mission_done or GameState.completed_objectives.has(objective_id)
+			objective["completed"] = mission_done or GameState.completed_objectives.has(str(mission_id) + "::" + objective_id) or GameState.completed_objectives.has(objective_id)
