@@ -20,6 +20,7 @@ AchievementManager="*res://scripts/systems/achievement_manager.gd"
 AudioManager="*res://scripts/systems/audio_manager.gd"
 SettingsManager="*res://scripts/systems/settings_manager.gd"
 LocalizationManager="*res://scripts/systems/localization_manager.gd"
+CutsceneManager="*res://scripts/systems/cutscene_manager.gd"
 
 [display]
 window/size/viewport_width=1280
