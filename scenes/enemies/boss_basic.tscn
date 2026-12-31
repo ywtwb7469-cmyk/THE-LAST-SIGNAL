@@ -10,7 +10,7 @@ height = 2.8
 radius = 0.8
 height = 2.8
 
-[node name="Boss" type="CharacterBody3D"]
+[node name="Boss" type="CharacterBody3D" groups=["enemies"]]
 script = ExtResource("1_boss")
 max_health = 300.0
 detection_range = 16.0
