@@ -51,6 +51,7 @@ func _start_sequence(chapter_id: String, is_outro: bool) -> void:
 	_root.modulate.a = 0.0
 	_active_layer.add_child(_root)
 	_build_intro_ui()
+	_apply_chapter_palette(chapter_id)
 	get_tree().root.add_child(_active_layer)
 	_load_pages(chapter_id, is_outro)
 	_render_page()
@@ -192,6 +193,23 @@ func _build_intro_ui() -> void:
 	skip_button.text = "رد شدن" if LocalizationManager.language_code == "fa" else "SKIP"
 	skip_button.pressed.connect(_finish.bind(_generation))
 	_root.add_child(skip_button)
+
+func _apply_chapter_palette(chapter_id: String) -> void:
+	if not is_instance_valid(_signal_accent):
+		return
+	match chapter_id:
+		"awakening":
+			_signal_accent.color = Color(0.35, 0.58, 0.82, 0.95)
+		"silent_hospital":
+			_signal_accent.color = Color(0.48, 0.72, 0.68, 0.95)
+		"forgotten_city":
+			_signal_accent.color = Color(0.92, 0.58, 0.28, 0.95)
+		"last_signal_project":
+			_signal_accent.color = Color(0.82, 0.25, 0.13, 0.95)
+		"truth":
+			_signal_accent.color = Color(0.48, 0.62, 0.92, 0.95)
+		_:
+			_signal_accent.color = Color(0.82, 0.25, 0.13, 0.95)
 
 func _animate_signal_accent(token: int) -> void:
 	if token != _generation or not is_instance_valid(_signal_accent):
