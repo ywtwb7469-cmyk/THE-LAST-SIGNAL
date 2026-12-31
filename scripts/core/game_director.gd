@@ -51,4 +51,4 @@ func finish_final_chapter() -> String:
     if GameState.current_chapter != "truth" or not GameState.ending_id.is_empty():
         return ""
     EndingManager.present_final_choices()
-	return ""
+    return ""
