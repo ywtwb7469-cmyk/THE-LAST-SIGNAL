@@ -184,7 +184,7 @@ func _toggle_pause() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pause_layer.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(300, 220)
+	panel.custom_minimum_size = Vector2(300, 360)
 	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 14)
@@ -197,10 +197,20 @@ func _toggle_pause() -> void:
 	resume_button.text = LocalizationManager.tr_key("resume")
 	resume_button.pressed.connect(_resume_game)
 	column.add_child(resume_button)
+	for slot in [1, 2, 3]:
+		var save_button := Button.new()
+		save_button.text = LocalizationManager.tr_key("save_slot") + " " + str(slot)
+		save_button.pressed.connect(_save_slot.bind(slot))
+		column.add_child(save_button)
 	var menu_button := Button.new()
 	menu_button.text = LocalizationManager.tr_key("main_menu")
 	menu_button.pressed.connect(_return_to_menu)
 	column.add_child(menu_button)
+
+func _save_slot(slot: int) -> void:
+	var saved := GameDirector.checkpoint(slot)
+	if mobile_hud != null and mobile_hud.has_method("show_notice"):
+		mobile_hud.show_notice(LocalizationManager.tr_key("saved") if saved else LocalizationManager.tr_key("save_failed"))
 
 func _resume_game() -> void:
 	get_tree().paused = false
