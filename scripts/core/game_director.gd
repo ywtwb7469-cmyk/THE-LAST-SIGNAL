@@ -44,7 +44,7 @@ func mark_chapter_evidence(chapter_id: String) -> void:
     GameState.mark_secret_evidence(chapter_id)
 
 func finish_final_chapter() -> String:
-    if GameState.current_chapter != "truth":
+    if GameState.current_chapter != "truth" or not GameState.ending_id.is_empty():
         return ""
     EndingManager.present_final_choices()
 	return ""
