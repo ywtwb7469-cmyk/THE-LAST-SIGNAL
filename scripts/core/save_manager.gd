@@ -16,12 +16,51 @@ func _recover_interrupted_saves() -> void:
         var absolute_path := ProjectSettings.globalize_path(path)
         var absolute_backup := ProjectSettings.globalize_path(backup_path)
         var absolute_temp := ProjectSettings.globalize_path(temp_path)
-        if not FileAccess.file_exists(path) and FileAccess.file_exists(backup_path):
-            DirAccess.rename_absolute(absolute_backup, absolute_path)
-        elif FileAccess.file_exists(path) and FileAccess.file_exists(backup_path):
+        var main_valid := _is_valid_save_file(path)
+        var backup_valid := _is_valid_save_file(backup_path)
+        var temp_valid := _is_valid_save_file(temp_path)
+
+        if main_valid:
+            if FileAccess.file_exists(backup_path):
+                DirAccess.remove_absolute(absolute_backup)
+            if FileAccess.file_exists(temp_path):
+                DirAccess.remove_absolute(absolute_temp)
+            continue
+
+        if backup_valid:
+            if FileAccess.file_exists(path):
+                DirAccess.remove_absolute(absolute_path)
+            var restore_error := DirAccess.rename_absolute(absolute_backup, absolute_path)
+            if restore_error != OK:
+                push_warning("Could not restore backup save for slot %d. Error: %s" % [slot, restore_error])
+            if FileAccess.file_exists(temp_path):
+                DirAccess.remove_absolute(absolute_temp)
+            continue
+
+        if temp_valid:
+            if FileAccess.file_exists(path):
+                DirAccess.remove_absolute(absolute_path)
+            var recover_error := DirAccess.rename_absolute(absolute_temp, absolute_path)
+            if recover_error != OK:
+                push_warning("Could not recover temporary save for slot %d. Error: %s" % [slot, recover_error])
+            continue
+
+        if FileAccess.file_exists(path):
+            DirAccess.remove_absolute(absolute_path)
+        if FileAccess.file_exists(backup_path):
             DirAccess.remove_absolute(absolute_backup)
         if FileAccess.file_exists(temp_path):
             DirAccess.remove_absolute(absolute_temp)
+
+func _is_valid_save_file(path: String) -> bool:
+    if not FileAccess.file_exists(path):
+        return false
+    var file := FileAccess.open(path, FileAccess.READ)
+    if file == null:
+        return false
+    var parsed = JSON.parse_string(file.get_as_text())
+    file.close()
+    return typeof(parsed) == TYPE_DICTIONARY and parsed.has("game_state") and typeof(parsed.game_state) == TYPE_DICTIONARY
 
 func save_slot(slot: int) -> bool:
     if slot < 1 or slot > SLOT_COUNT:
