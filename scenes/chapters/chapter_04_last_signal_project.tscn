@@ -77,6 +77,8 @@ objective_id = "Find access card"
 position = Vector3(0, 0.45, -4.5)
 item_id = "kian_recording"
 clue_id = "kian_last_recording"
+objective_id = "Find Kian's confidential records"
+dialogue_id = "chapter_four_finale"
 
 [node name="StoryItem3" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(2.2, 0.45, -7)
@@ -124,23 +126,17 @@ item_id = "subject_02_file"
 clue_id = "subject_02_file"
 objective_id = "Inspect Subject 02 file"
 
-[node name="KianConfidentialFile" parent="." instance=ExtResource("7_story_item")]
-position = Vector3(-4.0, 0.45, -24.0)
-item_id = "kian_confidential_file"
-clue_id = "kian_confidential_file"
-objective_id = "Find Kian's confidential records"
-
 [node name="FinalProtocolRecording" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(4.0, 0.45, -27.0)
 item_id = "final_protocol_recording"
 clue_id = "final_protocol_recording"
 objective_id = "Recover the final protocol recording"
 
-[node name="SaraAccessArchive" parent="." instance=ExtResource("7_story_item")]
-position = Vector3(0.0, 0.45, -30.0)
-item_id = "sara_access_archive"
-clue_id = "sara_access_archive"
-objective_id = "Check Sara trust-dependent access"
+[node name="CentralProtocolDecision" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(0.0, 0.45, -33.0)
+item_id = "central_protocol_terminal"
+clue_id = "central_protocol_terminal"
+dialogue_id = "final_protocol_choice"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
