@@ -2,7 +2,6 @@ extends CharacterBrain
 class_name EnemyController
 
 @export var attack_range := 1.7
-@export var attack_interval := 1.4
 @export var attack_damage := 8.0
 @export var max_health := 60.0
 @export var objective_id := ""
@@ -197,13 +196,13 @@ func _add_enemy_spike(node_name: String, local_position: Vector3, lean: float, m
 
 
 func _get_actor_mesh(node_name: String) -> MeshInstance3D:
-	var node := get_node_or_null(node_name)
-	if node == null:
-		var head := get_node_or_null("Head") as Node3D
-		if head != null:
-			node = head.get_node_or_null(node_name)
-	if node is MeshInstance3D:
-		return node as MeshInstance3D
-	if node is Node3D:
-		return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
-	return null
+    var node := get_node_or_null(node_name)
+    if node == null:
+        var head := get_node_or_null("Head") as Node3D
+        if head != null:
+            node = head.get_node_or_null(node_name)
+    if node is MeshInstance3D:
+        return node as MeshInstance3D
+    if node is Node3D:
+        return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
+    return null
