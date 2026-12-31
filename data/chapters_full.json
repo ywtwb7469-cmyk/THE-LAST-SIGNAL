@@ -1,0 +1,43 @@
+{
+  "chapters": [
+    {"id":"awakening","title":"AWAKENING","target_minutes":60,"location":"Metro 7 and surrounding streets","missions":[
+      {"id":"wake_up","title":"Wake Up","objectives":["Find flashlight, broken phone, ID card and warning note","Listen to the radio message in Parham's voice"]},
+      {"id":"control_room","title":"Control Room","objectives":["Restore emergency power","Find access card and security code","Recover recording SUBJECT: P-2041"]},
+      {"id":"dark_tunnel","title":"The Dark Tunnel","objectives":["Avoid the sound-sensitive Shade Stalker","Find the second recording in Parham's voice"]},
+      {"id":"emergency_exit","title":"Emergency Exit","objectives":["Solve fuse, access-card and keypad puzzles","Unlock the emergency route"]},
+      {"id":"the_watcher","title":"The Watcher","boss":"THE WATCHER","objectives":["Read the environment","Evade the Watcher's attack patterns","Escape the tunnel"]},
+      {"id":"street_call","title":"The Call","objectives":["Reach the empty street","Answer the call: 'Someone who used to be you.'"]}
+    ]},
+    {"id":"silent_hospital","title":"THE SILENT HOSPITAL","target_minutes":75,"location":"Central Hospital","missions":[
+      {"id":"hospital_entry","title":"You Were Here Before","objectives":["Follow the coordinates","Find the message on the wall","Locate Parham's medical file"]},
+      {"id":"lost_file","title":"The Missing File","objectives":["Find Sara's missing archive file","Connect Parham to the hospital records"]},
+      {"id":"emergency_power","title":"Emergency Power","objectives":["Restore backup power","Access the medical archive"]},
+      {"id":"sara_truth","title":"Sara's Truth","objectives":["Find evidence of the earlier meeting","Unlock Sara's personal scene"]},
+      {"id":"silent_doctor","title":"The Silent Doctor","boss":"THE SILENT DOCTOR","objectives":["Navigate the underground lab","Use environmental equipment to survive","Escape with the project access card"]},
+      {"id":"hospital_signal","title":"Next Phase","objectives":["Read PROJECT: LAST SIGNAL terminal","Decide how to respond to the masked man"]}
+    ]},
+    {"id":"forgotten_city","title":"THE FORGOTTEN CITY","target_minutes":100,"location":"Abandoned city and communications tower","missions":[
+      {"id":"city_start","title":"The City Signal","objectives":["Reach Younes's workshop before dark","Decide whether to question the warning about Sara"]},
+      {"id":"last_technician","title":"The Last Technician","objectives":["Find Younes","Recover parts and generator","Repair the radio and obtain tower code"]},
+      {"id":"silent_building","title":"The Silent Building","objectives":["Search memory-transfer records","Find the photograph of Parham and Sara","Recover three hidden documents"]},
+      {"id":"missing_family","title":"The Missing Family","objectives":["Help Arman search for his family","Recover three recordings and transfer file","Find the hidden route below the telecom building"]},
+      {"id":"telecom_station","title":"Telecommunications Station","objectives":["Restore power and solve circuit puzzle","Activate the transmitter","Read the three-subject project report"]},
+      {"id":"lost_version","title":"The Lost Version","boss":"THE LOST VERSION","objectives":["Survive the pursuit","Solve the lab sequence","Discover the three-subject archive"]},
+      {"id":"under_tower","title":"Below the Tower","objectives":["Find the hidden route","Enter the research center"]}
+    ]},
+    {"id":"last_signal_project","title":"THE LAST SIGNAL PROJECT","target_minutes":105,"location":"Underground research center","missions":[
+      {"id":"restricted_entry","title":"Restricted Entry","objectives":["Find access card","Restore emergency power","Pass the security section"]},
+      {"id":"artificial_memory","title":"Artificial Memory","objectives":["Enter memory laboratory","Review Parham's past recordings"]},
+      {"id":"three_subjects","title":"Three Subjects","objectives":["Inspect Subject 01 file","Inspect Subject 02 file","Inspect Subject 03 file"]},
+      {"id":"kian_records","title":"Command Room","objectives":["Find Kian's confidential records","Learn that Kian is dead","Recover the final protocol recording"]},
+      {"id":"final_protocol","title":"Final Protocol","objectives":["Check Sara trust-dependent access","Choose whether to activate or stop the central system"]}
+    ]},
+    {"id":"truth","title":"THE TRUTH","target_minutes":90,"location":"Core archive and memory facility","missions":[
+      {"id":"last_day_archive","title":"The Last Day Archive","objectives":["Find Kian's final files","Connect Kian to Subject 03"]},
+      {"id":"three_identities","title":"Three Identities","objectives":["Confirm Subject 01 is missing","Confirm Parham is reconstructed Subject 02","Reveal the masked man as Subject 03"]},
+      {"id":"sara_secret","title":"Sara's Last Secret","objectives":["Recover evidence of the old meeting","Learn why Parham asked Sara to destroy his file"]},
+      {"id":"project_truth","title":"The Project Truth","objectives":["Access the central core","Defeat the Memory Keeper"]},
+      {"id":"final_choice","title":"The Last Choice","boss":"THE MEMORY KEEPER","objectives":["Resolve the project's fate","Unlock one of seven endings"]}
+    ]}
+  ]
+}
