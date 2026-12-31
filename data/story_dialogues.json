@@ -426,14 +426,16 @@
             "text": "Keep the identity sealed until I confront him.",
             "value": "sealed",
             "trust": 0,
-            "next": ""
+            "next": "",
+            "clue": "subject_03_identity"
           },
           {
             "id": "share_subject_three",
             "text": "Share this record with Sara.",
             "value": "share",
             "trust": 8,
-            "next": ""
+            "next": "",
+            "clue": "subject_03_identity"
           }
         ]
       }
