@@ -197,6 +197,11 @@
         "Review the conditions and make the final decision that determines the ending.",
         "Seven endings are possible. The hidden ending requires evidence from all five chapters and the hidden archive. A post-credit transmission suggests the project is not fully over."
       ]
-    ]
+    ],
+    "outro": {
+      "title": "THE LAST CHOICE",
+      "body": "The archive has finally separated the three identities: the missing original, Parham's active reconstruction, and the masked reconstruction. Sara's last evidence explains why the original Parham asked her to hide the file. Kian's recordings leave one question unanswered: what should happen to the system that made all of this possible? The evidence is complete. The decision belongs to Parham.",
+      "reveal": "SEVEN POSSIBLE ENDINGS — ONE FINAL DECISION"
+    }
   }
 }
