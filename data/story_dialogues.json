@@ -298,5 +298,34 @@
         ]
       }
     }
+  },
+  "masked_man_response": {
+    "id": "masked_man_response",
+    "objective_id": "Decide how to respond to the masked man",
+    "start": "response",
+    "nodes": {
+      "response": {
+        "speaker": "MASKED MAN",
+        "text": "You heard the radio. You know I hold part of the truth. Choose: will you hear me out, or keep your distance?",
+        "choices": [
+          {
+            "id": "masked_alliance",
+            "text": "I will hear you out. Tell me the truth.",
+            "value": "true",
+            "trust": 0,
+            "clue": "masked_man_alliance",
+            "next": "end"
+          },
+          {
+            "id": "masked_reject",
+            "text": "I do not trust you. Stay away.",
+            "value": "false",
+            "trust": 0,
+            "clue": "masked_man_rejected",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
