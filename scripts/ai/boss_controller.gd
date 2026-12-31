@@ -10,6 +10,7 @@ signal boss_defeated
 @export var attack_range := 2.2
 @export var attack_damage := 12.0
 @export var objective_id := ""
+@export var clue_id := ""
 @export var dialogue_id := ""
 @export_enum("Watcher", "SilentDoctor", "LostVersion", "MemoryKeeper") var boss_variant := "Watcher"
 
@@ -160,6 +161,8 @@ func receive_hit(amount: float) -> void:
 
 func _on_boss_defeated() -> void:
 	disable_brain()
+	if not clue_id.is_empty():
+		GameState.add_clue(clue_id)
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
