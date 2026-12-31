@@ -1333,5 +1333,33 @@
         ]
       }
     }
+  },
+  "chapter_four_protocol_preview": {
+    "id": "chapter_four_protocol_preview",
+    "start": "preview",
+    "nodes": {
+      "preview": {
+        "speaker": "سامانه مرکزی",
+        "text": "پروتکل نهایی آماده است، اما هسته هنوز قفل است. اسناد هشدار می‌دهند که فعال‌سازی یا توقف سامانه در این مرحله زودهنگام است. تصمیم نهایی باید پس از رسیدن به بایگانی مرکزی گرفته شود.",
+        "choices": [
+          {
+            "id": "preview_review_evidence",
+            "text": "پیش از تصمیم‌گیری، شواهد باقی‌مانده را بررسی کن.",
+            "value": "review_evidence",
+            "trust": 0,
+            "clue": "protocol_requires_final_decision",
+            "next": "end"
+          },
+          {
+            "id": "preview_mark_protocol",
+            "text": "پروتکل را ثبت کن و ادامه بده.",
+            "value": "mark_protocol",
+            "trust": 0,
+            "clue": "protocol_warning_recorded",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
