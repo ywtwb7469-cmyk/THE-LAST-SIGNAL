@@ -1,6 +1,6 @@
 extends Node3D
 ## Reusable low-poly set dressing props, built from lightweight primitive meshes.
-@export_enum("MetroSignalCabinet", "HospitalMedicalCart", "CityGenerator", "ResearchServerRack", "MemoryPylon") var prop_type: int = 0
+@export_enum("MetroSignalCabinet", "HospitalMedicalCart", "CityGenerator", "ResearchServerRack", "MemoryPylon", "CityWreckedVehicle") var prop_type: int = 0
 
 var _body: StandardMaterial3D
 var _edge: StandardMaterial3D
@@ -15,6 +15,7 @@ func _ready() -> void:
 		2: _build_city_generator()
 		3: _build_server_rack()
 		4: _build_memory_pylon()
+		5: _build_wrecked_vehicle()
 	_animate_prop()
 
 
@@ -126,6 +127,24 @@ func _build_server_rack() -> void:
 		for j in range(4):
 			_box("ServerVent_%02d_%02d" % [i, j], Vector3(0.12 + float(j) * 0.12, y, -0.49), Vector3(0.035, 0.16, 0.02), _body)
 	_box("RackTop", Vector3(0, 2.76, 0), Vector3(1.22, 0.12, 0.9), _edge)
+
+
+func _build_wrecked_vehicle() -> void:
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.055, 0.13, 0.17, 0.62)
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.roughness = 0.22
+	_box("VehicleChassis", Vector3(0, 0.58, 0), Vector3(2.0, 0.58, 3.65), _body)
+	_box("VehicleHood", Vector3(0, 0.96, -1.12), Vector3(1.95, 0.18, 1.28), _edge)
+	_box("VehicleRoof", Vector3(0, 1.55, 0.42), Vector3(1.58, 0.16, 1.72), _body)
+	_box("VehicleWindshield", Vector3(0, 1.28, -0.48), Vector3(1.52, 0.55, 0.055), glass)
+	_box("VehicleRearWindow", Vector3(0, 1.28, 1.3), Vector3(1.48, 0.48, 0.055), glass)
+	_box("VehicleBrokenDoor", Vector3(-1.01, 0.86, 0.35), Vector3(0.07, 0.82, 1.15), _edge)
+	_box("VehicleTailLight", Vector3(0.72, 0.7, 1.84), Vector3(0.28, 0.16, 0.06), _warning)
+	for x in [-0.98, 0.98]:
+		for z in [-1.18, 1.18]:
+			_cylinder("VehicleWheel_%s_%s" % [str(x), str(z)], Vector3(x, 0.42, z), 0.39, 0.2, _body, true)
+	_box("VehicleBumper", Vector3(0, 0.4, 1.92), Vector3(2.0, 0.18, 0.16), _edge)
 
 func _build_memory_pylon() -> void:
 	_box("PylonBase", Vector3(0, 0.12, 0), Vector3(1.35, 0.24, 1.35), _edge)
