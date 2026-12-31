@@ -135,7 +135,11 @@ func start_next_mission() -> bool:
             return started
     if current_index >= chapters.size() - 1:
         if GameState.current_chapter == "truth":
-            GameDirector.finish_final_chapter()
+            if _transition_pending:
+                return true
+            _transition_pending = true
+            CutsceneManager.outro_finished.connect(_on_final_chapter_outro_finished, CONNECT_ONE_SHOT)
+            CutsceneManager.play_chapter_outro("truth")
             return true
         return false
     if _transition_pending:
@@ -178,3 +182,8 @@ func _start_first_pending_mission(chapter_missions: Array) -> void:
         if not GameState.completed_missions.has(mission_id):
             MissionManager.start_mission(mission_id)
             return
+
+
+func _on_final_chapter_outro_finished(_chapter_id: String) -> void:
+    _transition_pending = false
+    GameDirector.finish_final_chapter()
