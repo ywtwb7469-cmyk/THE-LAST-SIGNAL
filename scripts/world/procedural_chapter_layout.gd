@@ -520,6 +520,8 @@ func _build_chapter_props() -> void:
 			_add_environment_prop(0, "MetroSignalCabinet_A", Vector3(6.6, 0.0, -18.0), 0.0)
 			_add_environment_prop(0, "MetroSignalCabinet_B", Vector3(-6.6, 0.0, -49.0), 180.0)
 			_add_imported_prop("res://assets/models/industrial/steel_barrel.glb", "MetroServiceBarrel", Vector3(-14.2, 0.0, -18.0), 12.0, 0.9)
+			_add_imported_prop("res://assets/models/props/wood_crate.glb", "MetroStorageCrate", Vector3(14.2, 0.0, -34.0), -8.0, 0.88)
+			_add_imported_prop("res://assets/models/props/candle.glb", "MetroServiceCandle", Vector3(-14.4, 0.0, -64.0), 0.0, 0.72)
 		1:
 			_add_environment_prop(1, "HospitalMedicalCart_A", Vector3(-5.0, 0.0, -23.0), 0.0)
 			_add_environment_prop(1, "HospitalMedicalCart_B", Vector3(5.0, 0.0, -54.0), 180.0)
@@ -527,23 +529,32 @@ func _build_chapter_props() -> void:
 			_add_imported_prop("res://assets/models/interior/armchair.glb", "HospitalWaitingArmchair", Vector3(13.0, 0.0, -18.8), 180.0, 0.82)
 			_add_imported_prop("res://assets/models/interior/coffee_table.glb", "HospitalWaitingTable", Vector3(16.1, 0.0, -18.5), 0.0, 0.78)
 			_add_imported_prop("res://assets/models/interior/table_lamp.glb", "HospitalDeskLamp", Vector3(16.1, 0.72, -18.5), 0.0, 0.72)
+			_add_imported_prop("res://assets/models/props/wood_chair.glb", "HospitalArchiveChair", Vector3(-14.2, 0.0, -34.0), 180.0, 0.86)
+			_add_imported_prop("res://assets/models/props/wood_crate.glb", "HospitalSupplyCrate", Vector3(14.0, 0.0, -64.0), 22.0, 0.84)
 		2:
 			_add_environment_prop(2, "CityGenerator_A", Vector3(-7.0, 0.0, -37.0), 90.0)
 			_add_environment_prop(2, "CityGenerator_B", Vector3(7.0, 0.0, -66.0), -90.0)
 			_add_environment_prop(5, "CityWreckedVehicle_A", Vector3(-5.0, 0.0, -22.0), 8.0)
 			_add_environment_prop(5, "CityWreckedVehicle_B", Vector3(5.5, 0.0, -57.0), -14.0)
 			_add_imported_prop("res://assets/models/industrial/steel_barrel.glb", "CityRoadsideBarrel", Vector3(7.5, 0.0, -47.5), 28.0, 0.92)
+			_add_imported_prop("res://assets/models/props/wood_pallet.glb", "CityRoadsidePallet", Vector3(-7.8, 0.0, -62.0), -12.0, 0.9)
+			_add_imported_prop("res://assets/models/props/jerry_can.glb", "CityFuelCan", Vector3(6.6, 0.0, -49.0), 15.0, 0.82)
+			_add_imported_prop("res://assets/models/props/wood_crate.glb", "CitySupplyCrate", Vector3(-7.0, 0.0, -74.0), 4.0, 0.9)
 		3:
 			_add_environment_prop(3, "ResearchServerRack_A", Vector3(-5.6, 0.0, -20.0), 0.0)
 			_add_environment_prop(3, "ResearchServerRack_B", Vector3(5.6, 0.0, -35.0), 180.0)
 			_add_environment_prop(3, "ResearchServerRack_C", Vector3(-5.6, 0.0, -54.0), 0.0)
 			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "ResearchArchiveTape", Vector3(4.2, 0.16, -30.0), 24.0, 0.72)
+			_add_imported_prop("res://assets/models/props/wood_crate.glb", "ResearchStorageCrate", Vector3(-14.0, 0.0, -34.0), 10.0, 0.82)
+			_add_imported_prop("res://assets/models/props/candle.glb", "ResearchEmergencyCandle", Vector3(14.2, 0.0, -64.0), 0.0, 0.68)
 		4:
 			for i in range(4):
 				var angle := TAU * float(i) / 4.0
 				var p := Vector3(cos(angle) * 7.5, 0.0, -42.0 + sin(angle) * 7.5)
 				_add_environment_prop(4, "MemoryPylon_%02d" % i, p, -rad_to_deg(angle))
 			_add_imported_prop("res://assets/models/props/vhs_tape.glb", "MemoryArchiveEvidenceTape", Vector3(3.5, 0.16, -30.0), -12.0, 0.72)
+			_add_imported_prop("res://assets/models/props/candle.glb", "MemoryArchiveCandle_A", Vector3(-14.2, 0.0, -18.0), 0.0, 0.68)
+			_add_imported_prop("res://assets/models/props/candle.glb", "MemoryArchiveCandle_B", Vector3(14.2, 0.0, -64.0), 0.0, 0.68)
 
 func _add_imported_prop(resource_path: String, node_name: String, prop_position: Vector3, yaw_degrees: float, uniform_scale: float) -> void:
 	var packed_scene := load(resource_path) as PackedScene
