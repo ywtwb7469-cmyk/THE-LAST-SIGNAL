@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="2_mobile_hud"]
+[ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="3_combat"]
+[ext_resource type="Script" path="res://scripts/gameplay/flashlight.gd" id="4_flashlight"]
 
 [sub_resource type="Environment" id="Environment_main"]
 background_mode = 1
@@ -51,6 +53,9 @@ mesh = SubResource("BoxMesh_ground")
 position = Vector3(0, 1, 4)
 script = ExtResource("1_player")
 
+[node name="CombatComponent" type="Node" parent="Player"]
+script = ExtResource("3_combat")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 shape = SubResource("CapsuleShape_player")
 
@@ -59,6 +64,13 @@ mesh = SubResource("CapsuleMesh_player")
 
 [node name="CameraPivot" type="Node3D" parent="Player"]
 position = Vector3(0, 1.25, 0)
+
+[node name="Flashlight" type="SpotLight3D" parent="Player/CameraPivot"]
+position = Vector3(0, 0, -0.15)
+light_energy = 2.2
+spot_range = 22.0
+spot_angle = 34.0
+script = ExtResource("4_flashlight")
 
 [node name="Camera3D" type="Camera3D" parent="Player/CameraPivot"]
 position = Vector3(0, 0, 4.2)
