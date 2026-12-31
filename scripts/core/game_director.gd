@@ -12,6 +12,7 @@ func _reset_new_game_state() -> void:
     GameState.completed_missions.clear()
     GameState.completed_objectives.clear()
     GameState.completed_puzzles.clear()
+    GameState.achievements.clear()
     GameState.choices.clear()
     GameState.discovered_secret_evidence.clear()
     GameState.ending_id = ""
