@@ -28,6 +28,14 @@ Imported GLB files:
 - `models/props/industrial_box.glb` — Factory Simulator closed storage box.
 - `models/props/steel_bollard.glb` — Gas Station Simulator steel bollard.
 
+## Character visual prototypes — not final art
+Source repository: https://github.com/Vuena/free-game-assets-mega-starter-cc0
+
+License: CC0 1.0 Universal. These low-poly characters are stored only as temporary scale and rig/style references; they are not the approved final designs and are not connected to the player, companion, enemy, or boss scenes.
+- `models/character_reference/parham_placeholder.glb` — low-poly hero reference; not the approved Parham design.
+- `models/character_reference/infected_placeholder.glb` — low-poly zombie reference; not a final infected design.
+- `models/character_reference/security_sentinel_placeholder.glb` — low-poly robot reference; not a final Security Sentinel design.
+
 ## PBR surface textures — ambientCG
 
 Source collection: https://github.com/zuujis-cc0
