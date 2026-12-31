@@ -918,5 +918,73 @@
         ]
       }
     }
+  },
+  "arman_family_followup": {
+    "id": "arman_family_followup",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ARMAN",
+        "text": "These recordings confirm that a transfer convoy passed beneath the telecom building. They do not prove my family was on it. I need the route checked before I can accept what happened.",
+        "choices": [
+          {
+            "id": "arman_route_search",
+            "text": "I will check the route and bring back evidence.",
+            "value": "search",
+            "clue": "arman_route_investigation",
+            "next": "response"
+          },
+          {
+            "id": "arman_truth_first",
+            "text": "We should not assume they were transferred.",
+            "value": "cautious",
+            "clue": "arman_transfer_uncertain",
+            "next": "response"
+          }
+        ]
+      },
+      "response": {
+        "speaker": "ARMAN",
+        "text": "Thank you for not giving me an easy answer. The hidden access is below the old station. If you find a marked transfer file, keep it intact.",
+        "choices": [
+          {
+            "id": "arman_keep_transfer",
+            "text": "I will preserve the file.",
+            "value": "preserve",
+            "clue": "arman_transfer_file_preserved"
+          },
+          {
+            "id": "arman_no_guarantee",
+            "text": "I cannot promise what we will find.",
+            "value": "honest",
+            "clue": "arman_transfer_uncertain"
+          }
+        ]
+      }
+    }
+  },
+  "younes_repair_followup": {
+    "id": "younes_repair_followup",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "YOUNES",
+        "text": "The repair is holding. The transmitter can now send a narrow-band signal, but I have isolated a response from below the tower. It matches the access pattern in the project records.",
+        "choices": [
+          {
+            "id": "younes_trace_signal",
+            "text": "Trace the response beneath the tower.",
+            "value": "trace",
+            "clue": "tower_signal_below"
+          },
+          {
+            "id": "younes_record_signal",
+            "text": "Record the signal before moving.",
+            "value": "record",
+            "clue": "tower_signal_recorded"
+          }
+        ]
+      }
+    }
   }
 }
