@@ -87,11 +87,22 @@ func complete_mission(mission_id: String) -> void:
         completed_missions.append(mission_id)
         mission_completed.emit(mission_id)
 
+const EXCLUSIVE_CHOICE_GROUPS := [
+    ["masked_alliance", "masked_reject"],
+    ["activate_reset", "cut_signal"]
+]
+
 func record_choice(choice_id: String, selected_value: String) -> void:
     choice_id = choice_id.strip_edges()
     selected_value = selected_value.strip_edges()
     if choice_id.is_empty() or selected_value.is_empty():
         return
+    # If a dialogue is revisited, its new answer replaces the old opposing route.
+    for group in EXCLUSIVE_CHOICE_GROUPS:
+        if group.has(choice_id):
+            for sibling_id in group:
+                if sibling_id != choice_id:
+                    choices.erase(sibling_id)
     choices[choice_id] = selected_value
 
 func mark_secret_evidence(evidence_id: String) -> void:
@@ -110,12 +121,19 @@ func has_complete_subject_evidence() -> bool:
             return false
     return true
 
+func can_escape_with_sara() -> bool:
+    if sara_trust < 75:
+        return false
+    if _choice_enabled("sara_trust_access_alone") or _choice_enabled("sara_low_trust_proceed"):
+        return false
+    return _choice_enabled("sara_cooperation") or _choice_enabled("sara_trust_access_accept")
+
 func choose_ending() -> String:
     if has_all_chapter_evidence() and has_complete_subject_evidence() and clues.has("hidden_archive"):
         return "last_signal"
-    if _choice_enabled("masked_alliance") and clues.has("subject_03_identity"):
+    if _choice_enabled("masked_alliance") and not _choice_enabled("masked_reject") and clues.has("subject_03_identity"):
         return "subject_three"
-    if sara_trust >= 75 and (_choice_enabled("sara_cooperation") or _choice_enabled("sara_trust_access_accept")):
+    if can_escape_with_sara():
         return "two_survivors"
     if _choice_enabled("activate_reset"):
         return "reset"
