@@ -113,8 +113,6 @@ required_item_ids = Array[String](["family_recording", "family_recording_02", "f
 position = Vector3(2.2, 0.45, -7)
 item_id = "tower_code"
 clue_id = "three_subject_report"
-objective_id = "Repair the radio and obtain tower code"
-required_item_ids = Array[String](["radio_parts", "tower_code"])
 
 [node name="FamilyRecording_02" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(4.0, 0.45, -9.0)
@@ -216,6 +214,14 @@ required_item_ids = Array[String](["radio_parts", "generator_control_relay"])
 objective_id = ""
 clue_id = "telecom_power_restored"
 switch_title = "TELECOM GENERATOR"
+
+[node name="RadioRepairConsole" parent="." instance=ExtResource("15_power")]
+position = Vector3(4.0, 0.8, -22.0)
+switch_id = "radio_repair_console"
+required_item_ids = Array[String](["radio_parts", "tower_code", "generator_control_relay"])
+objective_id = "Repair the radio and obtain tower code"
+clue_id = "radio_repaired"
+switch_title = "RADIO REPAIR CONSOLE"
 
 [node name="TelecomCircuitPanel" parent="." instance=ExtResource("17_circuit")]
 position = Vector3(-5.0, 1.0, -15.0)
