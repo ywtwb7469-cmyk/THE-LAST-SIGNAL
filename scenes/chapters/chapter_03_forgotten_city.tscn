@@ -111,14 +111,6 @@ objective_id = ""
 clue_id = "telecom_power_restored"
 switch_title = "TELECOM GENERATOR"
 
-[node name="TelecomPowerSwitch" parent="." instance=ExtResource("15_power")]
-position = Vector3(-5.0, 0.8, -11.0)
-switch_id = "telecom_generator_power"
-required_item_id = "radio_parts"
-objective_id = "Restore power and solve circuit puzzle"
-clue_id = "telecom_power_restored"
-switch_title = "TELECOM GENERATOR"
-
 [node name="TelecomCircuitPanel" parent="." instance=ExtResource("13_terminal")]
 position = Vector3(-5.0, 0.8, -15.0)
 puzzle_id = "telecom_circuit_sequence"
