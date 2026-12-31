@@ -11,6 +11,10 @@ func _ready() -> void:
     hide()
     DialogueManager.dialogue_started.connect(_on_dialogue_started)
     DialogueManager.choices_presented.connect(_on_choices_presented)
+    DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
+    choice_selected.connect(DialogueManager.select_choice)
+    if DialogueManager.active_node_id != "":
+        DialogueManager._show_current_node()
     if first_button:
         first_button.pressed.connect(func(): choice_selected.emit(0))
     if second_button:
@@ -28,3 +32,6 @@ func _on_choices_presented(first_text: String, second_text: String) -> void:
         first_button.text = first_text
     if second_button:
         second_button.text = second_text
+
+func _on_dialogue_finished(_dialogue_id: String) -> void:
+    hide()
