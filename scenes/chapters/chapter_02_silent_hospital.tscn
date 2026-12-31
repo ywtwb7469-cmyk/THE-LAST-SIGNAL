@@ -85,6 +85,7 @@ clue_id = "hospital_project_report"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
+objective_id = "Use environmental equipment to survive"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
