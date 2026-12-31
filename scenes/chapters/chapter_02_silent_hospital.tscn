@@ -139,7 +139,7 @@ objective_id = "Read PROJECT: LAST SIGNAL terminal"
 position = Vector3(-4.0, 0.45, -42.0)
 item_id = "masked_man_response"
 clue_id = "masked_man_response_record"
-objective_id = "Decide how to respond to the masked man"
+dialogue_id = "masked_man_response"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
