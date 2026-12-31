@@ -7,7 +7,6 @@ signal boss_defeated
 
 @export var phase_names: Array[String] = ["Search", "Pressure", "Desperation"]
 @export var phase_health_thresholds: Array[float] = [0.7, 0.35]
-@export var attack_interval := 2.5
 @export var attack_range := 2.2
 @export var attack_damage := 12.0
 @export var objective_id := ""
