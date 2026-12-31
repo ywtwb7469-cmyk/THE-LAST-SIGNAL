@@ -57,9 +57,10 @@ func add_clue(clue_id: String) -> void:
         if EVIDENCE_CLUE_MAP.has(clue_id):
             mark_secret_evidence(str(EVIDENCE_CLUE_MAP[clue_id]))
 
-func complete_objective(objective_id: String) -> void:
-    if not completed_objectives.has(objective_id):
-        completed_objectives.append(objective_id)
+func complete_objective(mission_id: String, objective_id: String) -> void:
+    var objective_key := mission_id + "::" + objective_id
+    if not completed_objectives.has(objective_key):
+        completed_objectives.append(objective_key)
 
 func complete_puzzle(puzzle_id: String) -> void:
     if not completed_puzzles.has(puzzle_id):
