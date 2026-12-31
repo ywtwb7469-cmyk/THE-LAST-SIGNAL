@@ -18,6 +18,7 @@ var _mobile_hud: Node
 func _ready() -> void:
 	is_hostile = false
 	state = BrainState.IDLE
+	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 	call_deferred("_find_player")
 
 func _find_player() -> void:
@@ -94,3 +95,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+
+func _on_dialogue_finished(finished_id: String) -> void:
+	if finished_id == "sara_city_talk":
+		state = BrainState.IDLE
