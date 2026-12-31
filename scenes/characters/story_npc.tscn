@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/story_npc.gd" id="1_npc"]
+
+[sub_resource type="CapsuleShape3D" id="NpcShape"]
+radius = 0.34
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="NpcMesh"]
+radius = 0.34
+height = 1.7
+
+[node name="StoryNPC" type="CharacterBody3D" groups=["story_npcs"]]
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("NpcShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("NpcMesh")
