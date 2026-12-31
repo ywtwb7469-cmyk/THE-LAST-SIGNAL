@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
     super._physics_process(delta)
 
 func _on_noise_emitted(world_position: Vector3, strength: float, noise_kind: String) -> void:
-    if defeated or noise_kind not in ["footstep", "shot", "reload", "interact", "door"]:
+    if defeated or noise_kind not in ["footstep", "footstep_wet", "footstep_tile", "footstep_gravel", "footstep_metal", "footstep_stone", "shot", "reload", "interact", "door"]:
         return
     hear_noise(world_position, strength)
 
