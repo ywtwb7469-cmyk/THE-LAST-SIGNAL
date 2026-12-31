@@ -36,6 +36,8 @@ var _cinematic_subject: Node3D
 var _cinematic_torso: MeshInstance3D
 var _cinematic_key_light: DirectionalLight3D
 var _cinematic_signal_core: MeshInstance3D
+var _cinematic_subject_three: Node3D
+var _subject_three_tween: Tween
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -343,6 +345,31 @@ func _build_3d_cinematic_stage(chapter_id: String) -> void:
 	_cinematic_signal_core.position = Vector3(0.0, 1.45, -3.8)
 	_cinematic_signal_core.material_override = _cinematic_material(_chapter_light_color(chapter_id), _chapter_light_color(chapter_id))
 	stage.add_child(_cinematic_signal_core)
+	if chapter_id == "truth":
+		_cinematic_subject_three = Node3D.new()
+		_cinematic_subject_three.name = "SealedSubjectThreeSilhouette"
+		_cinematic_subject_three.position = Vector3(2.25, -0.15, -4.8)
+		_cinematic_subject_three.scale = Vector3.ZERO
+		stage.add_child(_cinematic_subject_three)
+		var masked_material := _cinematic_material(Color(0.018, 0.012, 0.018), Color(0.16, 0.025, 0.035))
+		var masked_body := MeshInstance3D.new()
+		var masked_body_mesh := CapsuleMesh.new()
+		masked_body_mesh.radius = 0.38
+		masked_body_mesh.height = 1.65
+		masked_body.mesh = masked_body_mesh
+		masked_body.position = Vector3(0.0, 0.0, 0.0)
+		masked_body.material_override = masked_material
+		_cinematic_subject_three.add_child(masked_body)
+		var masked_head := MeshInstance3D.new()
+		var masked_head_mesh := SphereMesh.new()
+		masked_head_mesh.radius = 0.25
+		masked_head_mesh.height = 0.5
+		masked_head.mesh = masked_head_mesh
+		masked_head.position = Vector3(0.0, 1.0, 0.0)
+		masked_head.material_override = masked_material
+		_cinematic_subject_three.add_child(masked_head)
+		var mask_line := _add_cinematic_box(_cinematic_subject_three, Vector3(0.32, 0.045, 0.035), Vector3(0.0, 1.02, -0.235), Color(0.22, 0.025, 0.035), Color(0.55, 0.025, 0.035))
+		mask_line.name = "SealedMaskMark"
 	_signal_tween = create_tween()
 	_signal_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_signal_tween.set_loops()
@@ -595,6 +622,16 @@ func _animate_page_camera() -> void:
 		_signal_motion_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 		var signal_target := Vector3(-1.45 + progress * 2.9, 1.35 + sin(progress * PI) * 0.55, -3.8)
 		_signal_motion_tween.tween_property(_cinematic_signal_core, "position", signal_target, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if is_instance_valid(_cinematic_subject_three):
+		if _subject_three_tween != null and _subject_three_tween.is_running():
+			_subject_three_tween.kill()
+		_subject_three_tween = create_tween()
+		_subject_three_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		var reveal_subject_three := _active_chapter_id == "truth" and _page_index >= 2
+		var target_scale := Vector3.ONE if reveal_subject_three else Vector3.ZERO
+		_subject_three_tween.tween_property(_cinematic_subject_three, "scale", target_scale, 0.48).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if reveal_subject_three:
+			_subject_three_tween.parallel().tween_property(_cinematic_subject_three, "rotation:y", deg_to_rad(-18.0), 0.48).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _set_cinematic_camera_position(position: Vector3) -> void:
 	if not is_instance_valid(_cinematic_camera):
@@ -603,7 +640,7 @@ func _set_cinematic_camera_position(position: Vector3) -> void:
 	_cinematic_camera.look_at(Vector3(0.0, 0.0, -1.5), Vector3.UP)
 
 func _stop_cinematic_tweens() -> void:
-	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween, _subject_breath_tween, _key_light_tween]:
+	for tween in [_camera_tween, _signal_tween, _scene_drift_tween, _accent_tween, _subject_tween, _signal_motion_tween, _subject_breath_tween, _key_light_tween, _subject_three_tween]:
 		if tween != null and tween.is_running():
 			tween.kill()
 	_camera_tween = null
@@ -614,6 +651,8 @@ func _stop_cinematic_tweens() -> void:
 	_signal_motion_tween = null
 	_subject_breath_tween = null
 	_key_light_tween = null
+	_subject_three_tween = null
+	_cinematic_subject_three = null
 
 func _advance(token: int) -> void:
 	if token != _generation:
