@@ -7,6 +7,7 @@ class_name StoryInteractable
 @export var objective_ids: Array[String] = []
 @export var dialogue_id := ""
 @export var required_item_ids: Array[String] = []
+@export var battery_charge := 0.0
 @export var one_shot := true
 @export_multiline var message := "You found something."
 
@@ -25,6 +26,12 @@ func interact(_actor: Node3D) -> bool:
 	used = true
 	if not item_id.is_empty():
 		GameState.add_item(item_id)
+	if battery_charge > 0.0:
+		var player := get_tree().get_first_node_in_group("player")
+		if player != null:
+			var flashlight := player.get_node_or_null("CameraPivot/Flashlight")
+			if flashlight != null and flashlight.has_method("recharge"):
+				flashlight.recharge(battery_charge)
 	if not clue_id.is_empty():
 		GameState.add_clue(clue_id)
 	_try_complete_objective()
