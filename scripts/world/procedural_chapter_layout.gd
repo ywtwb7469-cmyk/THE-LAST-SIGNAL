@@ -540,6 +540,11 @@ func _build_chapter_props() -> void:
 			_add_imported_prop("res://assets/models/props/wood_pallet.glb", "CityRoadsidePallet", Vector3(-7.8, 0.0, -62.0), -12.0, 0.9)
 			_add_imported_prop("res://assets/models/props/jerry_can.glb", "CityFuelCan", Vector3(6.6, 0.0, -49.0), 15.0, 0.82)
 			_add_imported_prop("res://assets/models/props/wood_crate.glb", "CitySupplyCrate", Vector3(-7.0, 0.0, -74.0), 4.0, 0.9)
+			_add_imported_prop("res://assets/models/props/traffic_barrier.glb", "CityRoadBarrier", Vector3(7.6, 0.0, -63.0), 90.0, 0.92)
+			_add_imported_prop("res://assets/models/props/traffic_cone.glb", "CityRoadCone", Vector3(8.3, 0.0, -29.0), 0.0, 0.86)
+			_add_imported_prop("res://assets/models/props/tire.glb", "CityDiscardedTire", Vector3(-7.5, 0.0, -53.0), 22.0, 0.88)
+			_add_imported_prop("res://assets/models/props/industrial_box.glb", "CityIndustrialBox", Vector3(-7.0, 0.0, -80.0), -12.0, 0.9)
+			_add_imported_prop("res://assets/models/props/steel_bollard.glb", "CityStreetBollard", Vector3(8.5, 0.0, -17.0), 0.0, 0.92)
 		3:
 			_add_environment_prop(3, "ResearchServerRack_A", Vector3(-5.6, 0.0, -20.0), 0.0)
 			_add_environment_prop(3, "ResearchServerRack_B", Vector3(5.6, 0.0, -35.0), 180.0)
