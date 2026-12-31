@@ -17,6 +17,7 @@ var _root: Control
 
 func _ready() -> void:
     layer = 20
+    process_mode = Node.PROCESS_MODE_ALWAYS
     _root = Control.new()
     _root.name = "TouchInterface"
     _root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
