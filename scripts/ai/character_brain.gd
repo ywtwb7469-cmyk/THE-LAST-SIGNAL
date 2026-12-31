@@ -14,6 +14,7 @@ var target: Node3D
 var last_known_position := Vector3.ZERO
 var gravity := 18.0
 var _animation_clock := 0.0
+var _footstep_timer := 0.0
 
 func hear_noise(world_position: Vector3, strength: float = 1.0) -> void:
     if global_position.distance_to(world_position) <= hearing_range * strength:
@@ -56,6 +57,14 @@ func _physics_process(delta: float) -> void:
                 velocity.z = away.z * run_speed
     move_and_slide()
     _animate_character(delta)
+    var moving_speed := Vector2(velocity.x, velocity.z).length()
+    if is_on_floor() and moving_speed > 0.5:
+        _footstep_timer += delta
+        if _footstep_timer >= 0.58:
+            _footstep_timer = 0.0
+            AudioManager.play_sfx("footstep", global_position, 0.62, false)
+    else:
+        _footstep_timer = 0.0
 
 func _animate_character(delta: float) -> void:
     var speed := Vector2(velocity.x, velocity.z).length()
