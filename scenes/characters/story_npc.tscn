@@ -73,8 +73,8 @@ material_override = SubResource("NpcClothing")
 position = Vector3(-0.13, -0.55, 0)
 mesh = SubResource("NpcLeg")
 material_override = SubResource("NpcClothing")
-material_override = SubResource("NpcClothing")
 
 [node name="RightLeg" type="MeshInstance3D" parent="."]
 position = Vector3(0.13, -0.55, 0)
 mesh = SubResource("NpcLeg")
+material_override = SubResource("NpcClothing")
