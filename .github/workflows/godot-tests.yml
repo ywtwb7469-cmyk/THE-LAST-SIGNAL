@@ -21,10 +21,64 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  project-validation:
-    name: Import and headless runtime validation (no APK)
+  static-audit:
+    name: Project structure and resource audit
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate project entry and fixed resource paths
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+
+          root = Path(".")
+          cfg = (root / "project.godot").read_text(encoding="utf-8")
+          if 'config/features=PackedStringArray("4.4"' not in cfg:
+              raise SystemExit("FAIL: project engine feature is not Godot 4.4")
+          match = re.search(r'^run/main_scene="(res://[^"]+)"', cfg, re.M)
+          if not match:
+              raise SystemExit("FAIL: run/main_scene is missing")
+          main_scene = root / match.group(1).removeprefix("res://")
+          if not main_scene.is_file():
+              raise SystemExit(f"FAIL: main scene not found: {main_scene}")
+          print(f"PASS: main scene exists: {main_scene}")
+
+          # Check literal res:// references in project text resources and scripts.
+          pattern = re.compile(r'["\'](res://[^"\']+)["\']')
+          checked, missing = 0, []
+          allowed = {".gd", ".tscn", ".tres", ".gdshader", ".godot"}
+          for path in root.rglob("*"):
+              if not path.is_file() or ".git" in path.parts or ".godot" in path.parts:
+                  continue
+              if path.suffix not in allowed:
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for ref in pattern.findall(text):
+                  # Only verify explicit file paths; skip known format placeholders.
+                  if "%" in ref or "{" in ref:
+                      continue
+                  target = root / ref.removeprefix("res://")
+                  checked += 1
+                  if not target.is_file():
+                      missing.append((str(path), ref))
+          if missing:
+              for source, ref in missing:
+                  print(f"MISSING: {source} -> {ref}")
+              raise SystemExit(f"FAIL: {len(missing)} missing fixed resource reference(s)")
+          print(f"PASS: {checked} fixed resource references exist")
+          print("PASS: project structure audit")
+          PY
+
+  godot-validation:
+    name: Godot 4.4.1 import and headless startup (no APK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,24 +89,23 @@ jobs:
           curl -L --fail -o "$HOME/godot/godot.zip" "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip"
           unzip -q "$HOME/godot/godot.zip" -d "$HOME/godot"
           chmod +x "$HOME/godot/Godot_v4.4.1-stable_linux.x86_64"
-          echo "$HOME/godot" >> "$GITHUB_PATH"
           echo "GODOT_BIN=$HOME/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
 
-      - name: Import project and validate resources
+      - name: Import project and parse resources
         run: |
           set -o pipefail
           "$GODOT_BIN" --headless --editor --path . --quit 2>&1 | tee godot-import.log
 
-      - name: Run project headlessly for 120 frames
+      - name: Launch configured main scene for 120 frames
         run: |
           set -o pipefail
           "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee godot-runtime.log
 
-      - name: Upload diagnostic logs on failure
-        if: failure()
+      - name: Upload test reports
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: godot-test-logs
+          name: the-last-signal-test-reports
           path: |
             godot-import.log
             godot-runtime.log
