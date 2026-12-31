@@ -257,5 +257,7 @@
   "light": "چراغ‌قوه",
   "files": "مدارک",
   "map": "نقشه",
-  "objective_marker": "هدف بعدی"
+  "objective_marker": "هدف بعدی",
+  "battery": "باتری چراغ‌قوه",
+  "flashlight_battery": "باتری چراغ‌قوه"
 }
