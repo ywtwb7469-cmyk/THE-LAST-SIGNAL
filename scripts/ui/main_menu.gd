@@ -165,6 +165,12 @@ func _open_settings() -> void:
     add_child(window)
     window.popup_centered()
 
+func _on_setting_option_selected(index: int, option: OptionButton, setting_key: String) -> void:
+    SettingsManager.set_setting(setting_key, str(option.get_item_metadata(index)))
+
+func _set_camera_sensitivity(value: float) -> void:
+    SettingsManager.set_setting("camera_sensitivity", value)
+
 func _set_audio_volume(value: float, channel: int) -> void:
     # AudioManager writes the canonical per-channel setting and applies the bus level.
     AudioManager.set_channel_volume(channel, value)

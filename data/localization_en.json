@@ -277,5 +277,13 @@
   "THE TRUTH": "THE TRUTH",
   "flashlight_battery_found": "Flashlight Battery Found",
   "The Last Choice": "The Last Choice",
-  "journal": "Journal"
+  "journal": "Journal",
+  "graphics_quality": "Graphics quality",
+  "frame_rate": "Frame rate",
+  "camera_sensitivity": "Camera sensitivity",
+  "low": "Low",
+  "medium": "Medium",
+  "high": "High",
+  "30_fps": "30 FPS",
+  "60_fps": "60 FPS"
 }

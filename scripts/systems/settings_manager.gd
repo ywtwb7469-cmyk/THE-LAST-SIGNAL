@@ -22,6 +22,7 @@ var settings := {
 
 func _ready() -> void:
     load_settings()
+    apply_runtime_settings()
 
 func set_setting(key: String, value: Variant) -> void:
     if not settings.has(key):
@@ -29,6 +30,17 @@ func set_setting(key: String, value: Variant) -> void:
         return
     settings[key] = _normalize_setting(key, value)
     save_settings()
+    apply_runtime_settings()
+
+func apply_runtime_settings() -> void:
+    Engine.max_fps = int(settings.get("fps_limit", 30))
+    var viewport := get_viewport()
+    if viewport == null:
+        return
+    match str(settings.get("graphics", "medium")):
+        "low": viewport.scaling_3d_scale = 0.75
+        "medium": viewport.scaling_3d_scale = 0.85
+        "high": viewport.scaling_3d_scale = 1.0
 
 func get_setting(key: String, fallback: Variant = null) -> Variant:
     return settings.get(key, fallback)

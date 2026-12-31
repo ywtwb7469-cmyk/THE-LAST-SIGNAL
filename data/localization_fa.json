@@ -277,5 +277,13 @@
   "TELECOM CIRCUIT SEQUENCE": "توالی مدار مخابرات",
   "flashlight_battery_found": "باتری اضافه چراغ‌قوه پیدا شد",
   "The Last Choice": "آخرین انتخاب",
-  "journal": "دفترچه"
+  "journal": "دفترچه",
+  "graphics_quality": "کیفیت گرافیک",
+  "frame_rate": "نرخ فریم",
+  "camera_sensitivity": "حساسیت دوربین",
+  "low": "پایین",
+  "medium": "متوسط",
+  "high": "بالا",
+  "30_fps": "۳۰ فریم",
+  "60_fps": "۶۰ فریم"
 }

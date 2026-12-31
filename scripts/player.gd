@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_rotate_camera(event.relative, mouse_sensitivity)
+		_rotate_camera(event.relative, mouse_sensitivity * float(SettingsManager.get_setting("camera_sensitivity", 1.0)))
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		_toggle_pause()
 	elif event is InputEventMouseButton and event.pressed and not get_tree().paused:
@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	if mobile_hud != null and mobile_hud.has_method("consume_look_delta"):
 		var look: Vector2 = mobile_hud.consume_look_delta()
 		if look.length_squared() > 0.0:
-			_rotate_camera(look, touch_sensitivity)
+			_rotate_camera(look, touch_sensitivity * float(SettingsManager.get_setting("camera_sensitivity", 1.0)))
 
 	var forward := -camera_pivot.global_basis.z
 	var right := camera_pivot.global_basis.x
