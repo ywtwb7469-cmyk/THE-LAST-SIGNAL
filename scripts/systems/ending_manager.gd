@@ -26,7 +26,7 @@ func present_final_choices() -> void:
 	final_choices_requested.emit(is_hidden_ending_unlocked())
 
 func is_hidden_ending_unlocked() -> bool:
-	return GameState.has_all_chapter_evidence() and GameState.clues.has("hidden_archive")
+	return GameState.has_all_chapter_evidence() and GameState.has_complete_subject_evidence() and GameState.clues.has("hidden_archive")
 
 func is_ending_available(ending_id: String) -> bool:
 	if not TITLES.has(ending_id):
