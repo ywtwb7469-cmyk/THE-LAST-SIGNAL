@@ -193,27 +193,26 @@
       },
       "younes_warning": {
         "speaker": "یونس",
-        "text": "سیگنال، تکه‌هایی از انتقال حافظه را حمل می‌کند. تا وقتی گزارش سه سوژه را بررسی نکرده‌ای، فرستنده را فعال نکن.",
+        "text": "سیگنال تکه‌هایی از انتقال حافظه را حمل می‌کند. یک نفر هم درباره سارا هشدار داده؛ نمی‌دانم این هشدار حقیقت دارد یا نه. قبل از ادامه می‌خواهی درباره‌اش تحقیق کنیم؟",
         "choices": [
           {
-            "id": "younes_report",
-            "text": "اول گزارش را پیدا می‌کنم.",
-            "value": "report",
+            "id": "question_sara_warning",
+            "text": "آره. چه کسی هشدار داده و چرا؟",
+            "value": "question_warning",
             "trust": 0,
-            "clue": "three_subject_report_hint",
-            "next": "end"
+            "clue": "sara_warning_questioned"
           },
           {
-            "id": "younes_transmitter",
-            "text": "اول فرستنده را فعال می‌کنم.",
-            "value": "transmitter",
+            "id": "set_sara_warning_aside",
+            "text": "فعلاً نه؛ اول باید رادیو را تعمیر کنیم.",
+            "value": "defer_warning",
             "trust": 0,
-            "clue": "telecom_transmitter_plan",
-            "next": "end"
+            "clue": "sara_warning_deferred"
           }
         ]
       }
-    }
+    },
+    "objective_id": "Decide whether to question the warning about Sara"
   },
   "arman_shelter": {
     "id": "arman_shelter",
@@ -1357,6 +1356,55 @@
             "trust": 0,
             "clue": "protocol_warning_recorded",
             "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "opening_radio_message": {
+    "id": "opening_radio_message",
+    "objective_id": "Listen to the radio message in Parham's voice",
+    "start": "radio_voice",
+    "nodes": {
+      "radio_voice": {
+        "speaker": "رادیو",
+        "text": "اگر صدای من را می‌شنوی، پرهام، به اولین خاطره‌ای که برمی‌گردد اعتماد نکن. صدایی که می‌شنوی صدای خودت است؛ اما این پیام پیش از بیدار شدنت ضبط شده.",
+        "choices": [
+          {
+            "id": "radio_follow_voice",
+            "text": "چه کسی این پیام را ضبط کرده؟",
+            "value": "investigate",
+            "trust": 0,
+            "clue": "opening_radio_voice_question",
+            "next": "radio_reply"
+          },
+          {
+            "id": "radio_mark_warning",
+            "text": "باید بفهمم این پیام از کجا آمده.",
+            "value": "trace",
+            "trust": 0,
+            "clue": "opening_radio_voice_trace",
+            "next": "radio_reply"
+          }
+        ]
+      },
+      "radio_reply": {
+        "speaker": "پرهام",
+        "text": "این صدای خودم است. یادم نمی‌آید چنین حرفی زده باشم. ضبط واقعی است، اما خاطره‌ای که پشت آن قرار دارد از ذهنم پاک شده.",
+        "choices": [
+          {
+            "id": "radio_keep_recording",
+            "text": "ضبط را نگه دار و ادامه بده.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "parham_voice_recording_kept"
+          },
+          {
+            "id": "radio_search_source",
+            "text": "دنبال منبع این ضبط بگرد.",
+            "value": "search",
+            "trust": 0,
+            "clue": "parham_voice_source_to_find"
           }
         ]
       }
