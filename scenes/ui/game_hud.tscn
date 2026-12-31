@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_hud"]
+
+[node name="GameHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="VBoxContainer" parent="."]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 240.0
+offset_bottom = 100.0
+
+[node name="HealthLabel" type="Label" parent="TopLeft"]
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "HP 100 / 100"
+
+[node name="AmmoLabel" type="Label" parent="TopLeft"]
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "AMMO 12 / 48"
+
+[node name="TopCenter" type="Control" parent="."]
+anchors_preset = 10
+anchor_left = 0.3
+anchor_right = 0.7
+offset_top = 18.0
+offset_bottom = 68.0
+
+[node name="ObjectiveLabel" type="Label" parent="TopCenter"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.92, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+text = "OBJECTIVE"
+
+[node name="TopRight" type="Control" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -230.0
+offset_top = 18.0
+offset_right = -18.0
+offset_bottom = 65.0
+
+[node name="TrustLabel" type="Label" parent="TopRight"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.65, 0.8, 0.92, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 2
+text = "SARA TRUST 50"
