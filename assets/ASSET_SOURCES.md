@@ -78,6 +78,7 @@ Implemented in source:
 - Water uses animated waves, Fresnel edge tint, and direct-light specular highlights. Its mesh has an expanded culling margin so vertex-displaced wave crests are not prematurely clipped.
 - True environment/mirror reflections are still not implemented. This project declares Godot 4.4 and uses GL Compatibility; the Godot 4.4 ReflectionProbe documentation lists Compatibility as unsupported. Newer Godot renderer documentation now lists ReflectionProbe support in Compatibility (limited to two probes per mesh), so an engine-version upgrade may offer a path without changing renderers. That upgrade and any probe setup still require a later Godot/device review; no renderer migration or engine-version change is made here.
 - Humanoid actors currently use procedural primitive-mesh silhouettes with joint-pivot locomotion. These are implementation placeholders, not approved final character art or skeletal animation replacements.
+- The Watcher boss now has layered emissive chest details and a lightweight per-instance pulse controller for its core, eyes and signal strips; this improves readability but does not replace a final authored boss model or animation rig.
 
 Still not production-complete:
 - Final Parham, Sara, Younes, Arman, Masked Man, enemy, and boss models.
