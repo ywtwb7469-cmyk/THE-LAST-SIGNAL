@@ -12,6 +12,9 @@ func _ready() -> void:
     MissionManager.objective_updated.connect(_on_objective_updated)
     MissionManager.mission_finished.connect(_on_mission_finished)
     _refresh_trust(GameState.sara_trust)
+    if not MissionManager.active_mission_id.is_empty():
+        var active: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+        set_objective(str(active.get("title", "OBJECTIVE")))
     var player := get_tree().get_first_node_in_group("player")
     if player != null:
         var combat := player.get_node_or_null("CombatComponent")
@@ -31,7 +34,9 @@ func _on_mission_finished(_mission_id: String) -> void:
     set_objective("MISSION COMPLETE")
 
 func _on_ammo_changed(current: int, _maximum: int) -> void:
-    set_ammo(current, 48)
+    var player := get_tree().get_first_node_in_group("player")
+    var reserve := int(player.get("reserve_ammo")) if player != null else 0
+    set_ammo(current, reserve)
 
 func set_health(current: float, maximum: float) -> void:
     if health_label:
