@@ -76,8 +76,13 @@ func _refresh_current_objective() -> void:
 func _refresh_labels(_code: String) -> void:
     if trust_label:
         trust_label.text = LocalizationManager.tr_key("trust") + "  " + str(GameState.sara_trust)
+    var player := get_tree().get_first_node_in_group("player")
+    if player != null:
+        var combat := player.get_node_or_null("CombatComponent")
+        if combat != null:
+            set_health(combat.health, combat.max_health)
+            _on_ammo_changed(combat.ammo, combat.max_ammo)
     if battery_label:
-        var player := get_tree().get_first_node_in_group("player")
         var flashlight := player.get_node_or_null("CameraPivot/Flashlight") if player != null else null
         if flashlight != null:
             set_battery(flashlight.battery, flashlight.max_battery)
