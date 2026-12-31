@@ -4,6 +4,7 @@ extends Node
 signal trust_changed(value: int)
 signal chapter_changed(chapter_id: String)
 signal clue_added(clue_id: String)
+signal item_added(item_id: String)
 signal mission_completed(mission_id: String)
 
 const MAX_TRUST := 100
@@ -46,6 +47,7 @@ func trust_level() -> String:
 func add_item(item_id: String) -> void:
     if not inventory.has(item_id):
         inventory.append(item_id)
+        item_added.emit(item_id)
 
 func has_item(item_id: String) -> bool:
     return inventory.has(item_id)
