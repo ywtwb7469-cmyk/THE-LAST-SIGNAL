@@ -6,6 +6,7 @@ class_name EnemyController
 @export var attack_damage := 8.0
 @export var max_health := 60.0
 @export var objective_id := ""
+@export_enum("Infected", "ShadeStalker", "SecuritySentinel", "Hunter") var enemy_variant := "Infected"
 
 var health := 60.0
 var attack_timer := 0.0
@@ -24,6 +25,7 @@ func _ready() -> void:
             attack_damage = 8.0
     health = max_health
     is_hostile = true
+    _apply_variant()
     AudioManager.noise_emitted.connect(_on_noise_emitted)
 
 func receive_hit(amount: float) -> void:
@@ -62,3 +64,37 @@ func _on_noise_emitted(world_position: Vector3, strength: float, noise_kind: Str
     if defeated or noise_kind not in ["footstep", "shot", "reload", "interact", "door"]:
         return
     hear_noise(world_position, strength)
+
+func _apply_variant() -> void:
+	var body_material := StandardMaterial3D.new()
+	var eye_material := StandardMaterial3D.new()
+	body_material.roughness = 0.94
+	eye_material.emission_enabled = true
+	eye_material.emission_energy_multiplier = 1.8
+	match enemy_variant:
+		"Infected":
+			body_material.albedo_color = Color(0.10, 0.12, 0.12)
+			eye_material.albedo_color = Color(0.55, 0.015, 0.008)
+			eye_material.emission = Color(0.8, 0.015, 0.005)
+		"ShadeStalker":
+			body_material.albedo_color = Color(0.025, 0.045, 0.075)
+			eye_material.albedo_color = Color(0.02, 0.32, 0.55)
+			eye_material.emission = Color(0.015, 0.45, 0.85)
+		"SecuritySentinel":
+			body_material.albedo_color = Color(0.20, 0.24, 0.28)
+			body_material.metallic = 0.72
+			body_material.roughness = 0.42
+			eye_material.albedo_color = Color(0.02, 0.25, 0.65)
+			eye_material.emission = Color(0.02, 0.35, 0.9)
+		"Hunter":
+			body_material.albedo_color = Color(0.18, 0.055, 0.035)
+			eye_material.albedo_color = Color(0.7, 0.18, 0.015)
+			eye_material.emission = Color(0.9, 0.16, 0.01)
+	for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
+		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+		if mesh_node != null:
+			mesh_node.material_override = body_material
+	for node_name in ["LeftEye", "RightEye"]:
+		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+		if mesh_node != null:
+			mesh_node.material_override = eye_material
