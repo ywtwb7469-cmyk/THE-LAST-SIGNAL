@@ -2,6 +2,7 @@ extends CanvasLayer
 
 var _buttons: Dictionary = {}
 var _title_label: Label
+var _menu_container: Control
 var _language_button: Button
 var _difficulty_button: Button
 
@@ -23,6 +24,8 @@ func _build_menu() -> void:
 
     var center := CenterContainer.new()
     center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    center.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
+    _menu_container = center
     add_child(center)
 
     var panel := PanelContainer.new()
@@ -59,6 +62,8 @@ func _add_button(parent: VBoxContainer, label: String, action: Callable) -> Butt
     return button
 
 func _refresh_language(_code: String) -> void:
+    if _menu_container:
+        _menu_container.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     if _title_label:
         _title_label.text = LocalizationManager.tr_key("game_title")
     if _buttons.has("new_game"):
@@ -98,6 +103,7 @@ func _load_slot(slot: int) -> void:
 func _open_chapter_select() -> void:
     var window := Window.new()
     window.title = LocalizationManager.tr_key("chapter_select")
+    window.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     window.size = Vector2i(340, 430)
     window.transient = true
     var column := VBoxContainer.new()
@@ -124,6 +130,7 @@ func _select_chapter(chapter_id: String, window: Window) -> void:
 func _open_settings() -> void:
     var window := Window.new()
     window.title = LocalizationManager.tr_key("settings")
+    window.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     window.size = Vector2i(360, 430)
     window.transient = true
     var column := VBoxContainer.new()
@@ -164,6 +171,7 @@ func _set_audio_volume(value: float, channel: int) -> void:
 func _open_extras() -> void:
     var dialog := AcceptDialog.new()
     dialog.title = LocalizationManager.tr_key("extras")
+    dialog.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
     var lines: Array[String] = [LocalizationManager.tr_key("collected_evidence")]
     for clue_id in GameState.clues:
         lines.append("- " + LocalizationManager.tr_key(clue_id))
