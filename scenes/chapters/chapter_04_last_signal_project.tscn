@@ -86,6 +86,7 @@ item_id = "subject_archive"
 clue_id = "subject_01_02_03_archive"
 objective_id = "Inspect Subject 03 file"
 
+dialogue_id = "subject03_sealed_detail"
 [node name="ResearchPowerSwitch" parent="." instance=ExtResource("13_power")]
 position = Vector3(-5.0, 0.8, -10.0)
 switch_id = "research_emergency_power"
@@ -120,12 +121,14 @@ item_id = "subject_01_file"
 clue_id = "subject_01_file"
 objective_id = "Inspect Subject 01 file"
 
+dialogue_id = "subject01_file_detail"
 [node name="Subject02File" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0.0, 0.45, -18.0)
 item_id = "subject_02_file"
 clue_id = "subject_02_file"
 objective_id = "Inspect Subject 02 file"
 
+dialogue_id = "subject02_file_detail"
 [node name="FinalProtocolRecording" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(4.0, 0.45, -27.0)
 item_id = "final_protocol_recording"
