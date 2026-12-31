@@ -67,5 +67,6 @@
   "map": "MAP",
   "objective_marker": "NEXT OBJECTIVE",
   "battery": "FLASHLIGHT BATTERY",
-  "flashlight_battery": "Flashlight Battery"
+  "flashlight_battery": "Flashlight Battery",
+  "sneak": "SNEAK"
 }
