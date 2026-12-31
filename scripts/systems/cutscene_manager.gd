@@ -278,10 +278,9 @@ func _animate_signal_accent(token: int) -> void:
 func _load_pages(chapter_id: String, is_outro: bool = false) -> void:
 	_pages.clear()
 	var language_file := "res://data/chapter_narratives_fa.json" if LocalizationManager.language_code == "fa" else "res://data/chapter_narratives_en.json"
-	var chapter_narratives: Variant = {}
-	if FileAccess.file_exists(language_file):
-		chapter_narratives = JSON.parse_string(FileAccess.get_file_as_string(language_file))
-	var chapter: Dictionary = chapter_narratives.get(chapter_id, {}) if typeof(chapter_narratives) == TYPE_DICTIONARY else {}
+	var chapter: Dictionary = _read_chapter_narrative(language_file, chapter_id)
+	if chapter.is_empty() and LocalizationManager.language_code == "fa":
+		chapter = _read_chapter_narrative("res://data/chapter_narratives_en.json", chapter_id)
 	if chapter.is_empty():
 		var fallback: Dictionary = ChapterFlow.get_current_chapter()
 		var narrative: Dictionary = fallback.get("narrative", {})
@@ -314,6 +313,31 @@ func _load_pages(chapter_id: String, is_outro: bool = false) -> void:
 				"body": str(beat.get("purpose", "")),
 				"reveal": str(beat.get("reveal", ""))
 			})
+
+func _read_chapter_narrative(path: String, chapter_id: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_warning("Chapter narrative file is invalid: " + path)
+		return {}
+	var chapter_value: Variant = parsed.get(chapter_id, {})
+	if typeof(chapter_value) != TYPE_DICTIONARY:
+		return {}
+	var chapter: Dictionary = chapter_value
+	if str(chapter.get("title", "")).strip_edges().is_empty():
+		return {}
+	if str(chapter.get("opening", "")).strip_edges().is_empty():
+		return {}
+	var beats: Variant = chapter.get("beats", [])
+	if typeof(beats) != TYPE_ARRAY:
+		return {}
+	for beat in beats:
+		if typeof(beat) == TYPE_ARRAY and beat.size() < 3:
+			return {}
+		if typeof(beat) != TYPE_ARRAY and typeof(beat) != TYPE_DICTIONARY:
+			return {}
+	return chapter
 
 func _render_page() -> void:
 	if _pages.is_empty():
