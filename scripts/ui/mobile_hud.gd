@@ -7,6 +7,7 @@ signal flashlight_toggled
 signal stealth_toggled
 signal pause_requested
 signal journal_requested
+signal map_requested
 
 var move_vector := Vector2.ZERO
 var look_delta := Vector2.ZERO
@@ -19,6 +20,7 @@ var _stick_base: Panel
 var _stick_knob: Panel
 var _stick_radius := 76.0
 var _journal_overlay: Control
+var _map_overlay: Control
 var _notice_label: Label
 var _notice_timer: Timer
 
@@ -40,7 +42,9 @@ func _ready() -> void:
 	_create_button("SNEAK", Vector2(1.0, 1.0), Vector2(-285, -112), Vector2(88, 54), stealth_toggled)
 	_create_button("PAUSE", Vector2(1.0, 0.0), Vector2(-105, 18), Vector2(88, 48), pause_requested)
 	_create_button("FILES", Vector2(0.0, 0.0), Vector2(18, 18), Vector2(88, 48), journal_requested)
+	_create_button("MAP", Vector2(0.0, 0.0), Vector2(18, 74), Vector2(88, 48), map_requested)
 	journal_requested.connect(_toggle_journal)
+	map_requested.connect(_toggle_map)
 	_create_notice()
 
 func _create_joystick() -> void:
@@ -207,6 +211,39 @@ func _toggle_journal() -> void:
 	var close_button := Button.new()
 	close_button.text = _localized("بستن", "CLOSE")
 	close_button.pressed.connect(_toggle_journal)
+	column.add_child(close_button)
+
+
+func _toggle_map() -> void:
+	if is_instance_valid(_map_overlay):
+		_map_overlay.queue_free()
+		_map_overlay = null
+		return
+	_map_overlay = Control.new()
+	_map_overlay.name = "ChapterMapOverlay"
+	_map_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_map_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	_map_overlay.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
+	_root.add_child(_map_overlay)
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.015, 0.025, 0.045, 0.9)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_map_overlay.add_child(backdrop)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_map_overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(340, 340)
+	center.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 8)
+	panel.add_child(column)
+	var map_view := ChapterMap.new()
+	map_view.custom_minimum_size = Vector2(320, 280)
+	column.add_child(map_view)
+	var close_button := Button.new()
+	close_button.text = _localized("بستن", "CLOSE")
+	close_button.pressed.connect(_toggle_map)
 	column.add_child(close_button)
 
 func _unhandled_input(event: InputEvent) -> void:
