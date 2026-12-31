@@ -150,3 +150,47 @@ func _apply_variant() -> void:
                 torso.scale = Vector3(0.92, 1.12, 0.92)
             if head != null:
                 head.scale = Vector3(0.95, 1.05, 0.95)
+    _build_variant_details(body_material, eye_material)
+
+func _build_variant_details(body_material: StandardMaterial3D, eye_material: StandardMaterial3D) -> void:
+    match enemy_variant:
+        "ShadeStalker":
+            _add_enemy_spike("ShadeClawLeft", Vector3(-0.43, -0.08, -0.16), -0.34, eye_material)
+            _add_enemy_spike("ShadeClawRight", Vector3(0.43, -0.08, -0.16), 0.34, eye_material)
+            _add_enemy_box("ShadeBackRidge", Vector3(0.0, 0.24, 0.31), Vector3(0.52, 0.7, 0.12), body_material)
+        "SecuritySentinel":
+            _add_enemy_box("SentinelChestPlate", Vector3(0.0, 0.18, -0.36), Vector3(0.62, 0.62, 0.12), body_material)
+            _add_enemy_box("SentinelVisor", Vector3(0.0, 0.72, -0.24), Vector3(0.42, 0.14, 0.055), eye_material)
+            _add_enemy_box("SentinelShoulderLeft", Vector3(-0.48, 0.34, 0.0), Vector3(0.28, 0.28, 0.34), body_material)
+            _add_enemy_box("SentinelShoulderRight", Vector3(0.48, 0.34, 0.0), Vector3(0.28, 0.28, 0.34), body_material)
+        "Hunter":
+            _add_enemy_spike("HunterShoulderLeft", Vector3(-0.48, 0.48, 0.0), -0.52, eye_material)
+            _add_enemy_spike("HunterShoulderRight", Vector3(0.48, 0.48, 0.0), 0.52, eye_material)
+            _add_enemy_box("HunterChestScar", Vector3(0.0, 0.22, -0.38), Vector3(0.08, 0.68, 0.045), eye_material)
+
+func _add_enemy_box(node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
+    var mesh := MeshInstance3D.new()
+    mesh.name = node_name
+    mesh.position = local_position
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = material
+    mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(mesh)
+
+func _add_enemy_spike(node_name: String, local_position: Vector3, lean: float, material: Material) -> void:
+    var mesh := MeshInstance3D.new()
+    mesh.name = node_name
+    mesh.position = local_position
+    mesh.rotation.z = lean
+    var spike := CylinderMesh.new()
+    spike.top_radius = 0.012
+    spike.bottom_radius = 0.11
+    spike.height = 0.42
+    spike.radial_segments = 6
+    mesh.mesh = spike
+    mesh.material_override = material
+    mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(mesh)
+
