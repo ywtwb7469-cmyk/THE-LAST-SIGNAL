@@ -37,7 +37,7 @@ func _on_objective_updated(_mission_id: String, _objective_id: String) -> void:
     _refresh_current_objective()
 
 func _on_mission_finished(_mission_id: String) -> void:
-    set_objective("MISSION COMPLETE")
+    set_objective("mission_complete")
 
 func _on_ammo_changed(current: int, _maximum: int) -> void:
     var player := get_tree().get_first_node_in_group("player")
