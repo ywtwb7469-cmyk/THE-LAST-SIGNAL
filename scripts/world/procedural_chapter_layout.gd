@@ -23,6 +23,7 @@ func _ready() -> void:
 	_build_landmarks()
 	_build_environmental_accents()
 	_build_lighting()
+	_animate_chapter_lighting()
 
 func _setup_materials() -> void:
 	var wall := _wall_color()
@@ -354,6 +355,37 @@ func _build_lighting() -> void:
 		else:
 			light.light_color = Color(0.68, 0.8, 1.0)
 		add_child(light)
+
+
+func _animate_chapter_lighting() -> void:
+	for i in range(5):
+		var light := get_node_or_null("ChapterLight_%02d" % i) as OmniLight3D
+		if light == null:
+			continue
+		var base_energy := light.light_energy
+		var low_energy := base_energy * 0.84
+		var high_energy := base_energy * 1.08
+		var duration := 2.8
+		if chapter_style == 0:
+			low_energy = base_energy * 0.58
+			high_energy = base_energy * 1.08
+			duration = 0.72 + float(i % 3) * 0.16
+		elif chapter_style == 1:
+			low_energy = base_energy * 0.78
+			high_energy = base_energy * 1.04
+			duration = 1.9 + float(i % 2) * 0.35
+		elif chapter_style == 3:
+			low_energy = base_energy * 0.9
+			high_energy = base_energy * 1.12
+			duration = 2.4
+		elif chapter_style == 4:
+			low_energy = base_energy * 0.72
+			high_energy = base_energy * 1.16
+			duration = 3.2
+		var tween := create_tween().set_loops()
+		tween.tween_interval(float(i) * 0.13)
+		tween.tween_property(light, "light_energy", low_energy, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(light, "light_energy", high_energy, duration * 0.72).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _add_box(node_name: String, position: Vector3, dimensions: Vector3, material: Material, collision: bool) -> void:
 	var mesh_instance := MeshInstance3D.new()
