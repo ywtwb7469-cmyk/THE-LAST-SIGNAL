@@ -463,6 +463,8 @@ func _build_chapter_props() -> void:
 		2:
 			_add_environment_prop(2, "CityGenerator_A", Vector3(-7.0, 0.0, -37.0), 90.0)
 			_add_environment_prop(2, "CityGenerator_B", Vector3(7.0, 0.0, -66.0), -90.0)
+			_add_environment_prop(5, "CityWreckedVehicle_A", Vector3(-5.0, 0.0, -22.0), 8.0)
+			_add_environment_prop(5, "CityWreckedVehicle_B", Vector3(5.5, 0.0, -57.0), -14.0)
 		3:
 			_add_environment_prop(3, "ResearchServerRack_A", Vector3(-5.6, 0.0, -20.0), 0.0)
 			_add_environment_prop(3, "ResearchServerRack_B", Vector3(5.6, 0.0, -35.0), 180.0)
