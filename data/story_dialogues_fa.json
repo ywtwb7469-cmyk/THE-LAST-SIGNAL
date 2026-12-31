@@ -918,5 +918,73 @@
         ]
       }
     }
+  },
+  "arman_family_followup": {
+    "id": "arman_family_followup",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "آرمان",
+        "text": "این ضبط‌ها تأیید می‌کنند که یک کاروان انتقال از زیر ساختمان مخابرات عبور کرده است. اما ثابت نمی‌کنند خانواده من هم داخل آن بوده‌اند. باید مسیر بررسی شود تا بتوانم حقیقت را بپذیرم.",
+        "choices": [
+          {
+            "id": "arman_route_search",
+            "text": "مسیر را بررسی می‌کنم و مدرک می‌آورم.",
+            "value": "search",
+            "clue": "arman_route_investigation",
+            "next": "response"
+          },
+          {
+            "id": "arman_truth_first",
+            "text": "نباید فرض کنیم آن‌ها منتقل شده‌اند.",
+            "value": "cautious",
+            "clue": "arman_transfer_uncertain",
+            "next": "response"
+          }
+        ]
+      },
+      "response": {
+        "speaker": "آرمان",
+        "text": "ممنون که جواب ساده و بی‌پشتوانه ندادی. دسترسی مخفی زیر ایستگاه قدیمی است. اگر پرونده انتقال علامت‌گذاری‌شده را پیدا کردی، سالم نگهش دار.",
+        "choices": [
+          {
+            "id": "arman_keep_transfer",
+            "text": "پرونده را حفظ می‌کنم.",
+            "value": "preserve",
+            "clue": "arman_transfer_file_preserved"
+          },
+          {
+            "id": "arman_no_guarantee",
+            "text": "نمی‌توانم قول بدهم چه چیزی پیدا می‌کنیم.",
+            "value": "honest",
+            "clue": "arman_transfer_uncertain"
+          }
+        ]
+      }
+    }
+  },
+  "younes_repair_followup": {
+    "id": "younes_repair_followup",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "یونس",
+        "text": "تعمیر پایدار مانده. فرستنده حالا می‌تواند سیگنال باند باریک بفرستد، اما پاسخی از زیر برج جدا کرده‌ام. الگوی آن با دسترسی ثبت‌شده در پرونده‌های پروژه مطابقت دارد.",
+        "choices": [
+          {
+            "id": "younes_trace_signal",
+            "text": "پاسخ را در زیر برج ردیابی کن.",
+            "value": "trace",
+            "clue": "tower_signal_below"
+          },
+          {
+            "id": "younes_record_signal",
+            "text": "پیش از حرکت سیگنال را ضبط کن.",
+            "value": "record",
+            "clue": "tower_signal_recorded"
+          }
+        ]
+      }
+    }
   }
 }
