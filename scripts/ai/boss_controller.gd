@@ -170,6 +170,69 @@ func _apply_variant() -> void:
             if right_arm != null:
                 right_arm.scale = Vector3(1.15, 1.2, 1.15)
 
+
+    _build_variant_details()
+
+func _build_variant_details() -> void:
+    if _core_material == null:
+        return
+    match boss_variant:
+        "Watcher":
+            _add_boss_spike("WatcherSpineLeft", Vector3(-0.68, 0.62, 0.02), -0.42)
+            _add_boss_spike("WatcherSpineRight", Vector3(0.68, 0.62, 0.02), 0.42)
+            _add_boss_box("WatcherChestMark", Vector3(0.0, 0.32, -0.58), Vector3(0.42, 0.08, 0.045), _core_material)
+        "SilentDoctor":
+            _add_boss_box("DoctorFacePlate", Vector3(0.0, 1.18, -0.38), Vector3(0.48, 0.22, 0.08), _core_material)
+            _add_boss_box("DoctorChestEmblemVertical", Vector3(0.0, 0.35, -0.66), Vector3(0.12, 0.48, 0.035), _core_material)
+            _add_boss_box("DoctorChestEmblemHorizontal", Vector3(0.0, 0.35, -0.665), Vector3(0.38, 0.12, 0.035), _core_material)
+        "LostVersion":
+            _add_boss_box("LostVersionBrokenPlate", Vector3(-0.62, 0.56, -0.18), Vector3(0.42, 0.58, 0.24), _core_material)
+            _add_boss_spike("LostVersionShard", Vector3(0.58, 0.72, 0.02), 0.58)
+            _add_boss_box("LostVersionChestScar", Vector3(0.12, 0.2, -0.63), Vector3(0.05, 0.72, 0.035), _core_material)
+        "MemoryKeeper":
+            for i in range(3):
+                var ring := MeshInstance3D.new()
+                ring.name = "MemoryKeeperOrbit_%02d" % i
+                var torus := TorusMesh.new()
+                torus.inner_radius = 0.78 + float(i) * 0.22
+                torus.outer_radius = torus.inner_radius + 0.045
+                torus.rings = 12
+                torus.ring_segments = 8
+                ring.mesh = torus
+                ring.position = Vector3(0.0, 0.2 + float(i) * 0.32, 0.0)
+                ring.rotation_degrees = Vector3(24.0 + float(i) * 28.0, float(i) * 55.0, 12.0)
+                ring.material_override = _core_material
+                ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+                add_child(ring)
+                var spin := create_tween().set_loops()
+                spin.tween_property(ring, "rotation:y", TAU, 14.0 + float(i) * 4.0).as_relative()
+
+func _add_boss_box(node_name: String, local_position: Vector3, dimensions: Vector3, material: Material) -> void:
+    var mesh := MeshInstance3D.new()
+    mesh.name = node_name
+    mesh.position = local_position
+    var box := BoxMesh.new()
+    box.size = dimensions
+    mesh.mesh = box
+    mesh.material_override = material
+    mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(mesh)
+
+func _add_boss_spike(node_name: String, local_position: Vector3, lean: float) -> void:
+    var mesh := MeshInstance3D.new()
+    mesh.name = node_name
+    mesh.position = local_position
+    mesh.rotation.z = lean
+    var spike := CylinderMesh.new()
+    spike.top_radius = 0.015
+    spike.bottom_radius = 0.16
+    spike.height = 0.62
+    spike.radial_segments = 6
+    mesh.mesh = spike
+    mesh.material_override = _core_material
+    mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(mesh)
+
 func receive_hit(amount: float) -> void:
 	if defeated or not is_finite(amount) or amount <= 0.0:
 		return
