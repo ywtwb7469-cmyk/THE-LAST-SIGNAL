@@ -172,7 +172,7 @@ objective_id = "Reach the empty street"
 position = Vector3(3.0, 0.45, -49.0)
 item_id = "street_call_device"
 clue_id = "someone_used_to_be_you"
-objective_id = "Answer the call: 'Someone who used to be you.'"
+dialogue_id = "street_call"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
