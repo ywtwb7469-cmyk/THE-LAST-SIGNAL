@@ -102,19 +102,6 @@ objective_id = "Restore backup power"
 clue_id = "hospital_backup_power_restored"
 switch_title = "HOSPITAL BACKUP POWER"
 
-[node name="BackupCellPickup" parent="." instance=ExtResource("7_story_item")]
-position = Vector3(-3.0, 0.45, -3.0)
-item_id = "hospital_backup_cell"
-clue_id = "hospital_backup_cell_found"
-
-[node name="HospitalPowerSwitch" parent="." instance=ExtResource("12_power")]
-position = Vector3(-4.0, 0.8, -11.0)
-switch_id = "hospital_backup_power"
-required_item_id = "hospital_backup_cell"
-objective_id = "Restore backup power"
-clue_id = "hospital_backup_power_restored"
-switch_title = "HOSPITAL BACKUP POWER"
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
 
