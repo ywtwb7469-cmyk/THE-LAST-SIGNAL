@@ -37,3 +37,6 @@ func submit_code(puzzle_id: String, entered_code: String) -> bool:
 
 func is_solved(puzzle_id: String) -> bool:
     return puzzle_states.has(puzzle_id) and bool(puzzle_states[puzzle_id].solved)
+
+func reset_runtime_state() -> void:
+	puzzle_states.clear()
