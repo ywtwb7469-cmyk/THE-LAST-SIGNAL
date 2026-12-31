@@ -426,14 +426,16 @@
             "text": "تا زمان روبه‌رو شدن با او، هویتش را محرمانه نگه دار.",
             "value": "sealed",
             "trust": 0,
-            "next": ""
+            "next": "",
+            "clue": "subject_03_identity"
           },
           {
             "id": "share_subject_three",
             "text": "این پرونده را با سارا در میان بگذار.",
             "value": "share",
             "trust": 8,
-            "next": ""
+            "next": "",
+            "clue": "subject_03_identity"
           }
         ]
       }
