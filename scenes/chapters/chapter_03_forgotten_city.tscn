@@ -99,18 +99,43 @@ enemy_variant = "Hunter"
 position = Vector3(-2.2, 0.45, -2)
 item_id = "radio_parts"
 clue_id = "younes_radio_parts"
+objective_id = "Recover parts and generator"
+required_item_ids = Array[String](["radio_parts", "generator_control_relay"])
 
 [node name="StoryItem2" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0, 0.45, -4.5)
 item_id = "family_recording"
 clue_id = "arman_family_recording"
 objective_id = "Recover three recordings and transfer file"
+required_item_ids = Array[String](["family_recording", "family_recording_02", "family_recording_03", "family_transfer_file"])
 
 [node name="StoryItem3" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(2.2, 0.45, -7)
 item_id = "tower_code"
 clue_id = "three_subject_report"
 objective_id = "Repair the radio and obtain tower code"
+required_item_ids = Array[String](["radio_parts", "tower_code"])
+
+[node name="FamilyRecording_02" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(4.0, 0.45, -9.0)
+item_id = "family_recording_02"
+clue_id = "arman_family_recording_02"
+objective_id = "Recover three recordings and transfer file"
+required_item_ids = Array[String](["family_recording", "family_recording_02", "family_recording_03", "family_transfer_file"])
+
+[node name="FamilyRecording_03" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-2.0, 0.45, -10.0)
+item_id = "family_recording_03"
+clue_id = "arman_family_recording_03"
+objective_id = "Recover three recordings and transfer file"
+required_item_ids = Array[String](["family_recording", "family_recording_02", "family_recording_03", "family_transfer_file"])
+
+[node name="FamilyTransferFile" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(3.0, 0.45, -12.0)
+item_id = "family_transfer_file"
+clue_id = "arman_family_transfer_file"
+objective_id = "Recover three recordings and transfer file"
+required_item_ids = Array[String](["family_recording", "family_recording_02", "family_recording_03", "family_transfer_file"])
 
 [node name="FlashlightBattery_C" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(0.0, 0.45, -8.0)
@@ -123,6 +148,7 @@ position = Vector3(-4.0, 0.45, -5.0)
 item_id = "generator_control_relay"
 clue_id = "generator_control_relay"
 objective_id = "Recover parts and generator"
+required_item_ids = Array[String](["radio_parts", "generator_control_relay"])
 
 [node name="MemoryTransferRecords" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-6.0, 0.45, -12.0)
