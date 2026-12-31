@@ -9,6 +9,8 @@ signal choice_selected(index: int)
 
 func _ready() -> void:
     hide()
+    if LocalizationManager.language_code == "fa":
+        layout_direction = Control.LAYOUT_DIRECTION_RTL
     DialogueManager.dialogue_started.connect(_on_dialogue_started)
     DialogueManager.choices_presented.connect(_on_choices_presented)
     DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
