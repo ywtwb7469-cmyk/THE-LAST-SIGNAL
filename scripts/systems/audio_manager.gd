@@ -166,6 +166,7 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     var stream := _make_tone(frequency, duration, volume * clampf(volume_scale, 0.0, 1.0), kind == "shot" or kind == "damage" or kind in ["footstep_wet", "footstep_gravel", "footstep_metal"])
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
+    player.volume_db = linear_to_db(maxf(0.001, clampf(volume_scale, 0.0, 1.0)))
     player.bus = "SFX"
     player.finished.connect(player.queue_free)
     var scene := get_tree().current_scene

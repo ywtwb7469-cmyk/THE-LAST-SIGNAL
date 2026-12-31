@@ -94,3 +94,18 @@ Five original, procedurally composed ambient loops are included for the Android 
 - `audio/music/chapter_05_truth.wav` — sparse, low-register memory-core ambience.
 
 These are original in-project synthesized compositions, not third-party recordings. They are first-pass ambient beds; final mix review and any authored instrument/voice performances remain outstanding.
+
+
+## Original sound effects
+
+Original short-form WAV effects generated for this project (22.05 kHz, 16-bit mono):
+- `audio/sfx/pickup.wav` — collected-item chime.
+- `audio/sfx/terminal.wav` — terminal and interaction confirmation.
+- `audio/sfx/flashlight.wav` — flashlight switch click.
+- `audio/sfx/door.wav` — low mechanical door movement.
+- `audio/sfx/footstep_concrete.wav` — dry floor footstep used for concrete, tile, stone and gravel placeholders.
+- `audio/sfx/footstep_wet.wav` — wet-floor step.
+- `audio/sfx/footstep_metal.wav` — metallic step.
+- `audio/sfx/radio_static.wav` — radio interference texture, available to story interactions.
+
+AudioManager loads these files when present and retains its generated fallback tones for other event types. These are first-pass synthesized effects and still need in-game mix and device review; character voice performances are not included.
