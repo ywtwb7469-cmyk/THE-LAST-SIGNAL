@@ -48,9 +48,8 @@ func _setup_chapter_particles() -> void:
 	particles.preprocess = 2.0
 	particles.emitting = true
 	particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
-	var process := ParticleProcessMaterial.new()
-	process.spread = 18.0
-	process.gravity = Vector3.ZERO
+	particles.spread = 18.0
+	particles.gravity = Vector3.ZERO
 	var particle_color := Color(0.72, 0.75, 0.78, 0.22)
 
 	match profile:
@@ -59,11 +58,11 @@ func _setup_chapter_particles() -> void:
 			particles.lifetime = 9.0
 			particles.position = Vector3(0.0, 2.2, -34.0)
 			particles.emission_box_extents = Vector3(7.5, 2.5, 34.0)
-			process.direction = Vector3(0.12, 0.04, 0.0)
-			process.initial_velocity_min = 0.025
-			process.initial_velocity_max = 0.09
-			process.scale_min = 0.025
-			process.scale_max = 0.055
+			particles.direction = Vector3(0.12, 0.04, 0.0)
+			particles.initial_velocity_min = 0.025
+			particles.initial_velocity_max = 0.09
+			particles.scale_amount_min = 0.025
+			particles.scale_amount_max = 0.055
 			particle_color = Color(0.58, 0.68, 0.78, 0.16)
 		"hospital_dust":
 			# Sparse, slow dust keeps the hospital readable rather than foggy.
@@ -71,11 +70,11 @@ func _setup_chapter_particles() -> void:
 			particles.lifetime = 10.0
 			particles.position = Vector3(0.0, 1.8, -34.0)
 			particles.emission_box_extents = Vector3(7.0, 2.0, 32.0)
-			process.direction = Vector3(0.08, 0.025, 0.0)
-			process.initial_velocity_min = 0.018
-			process.initial_velocity_max = 0.065
-			process.scale_min = 0.016
-			process.scale_max = 0.032
+			particles.direction = Vector3(0.08, 0.025, 0.0)
+			particles.initial_velocity_min = 0.018
+			particles.initial_velocity_max = 0.065
+			particles.scale_amount_min = 0.016
+			particles.scale_amount_max = 0.032
 			particle_color = Color(0.72, 0.70, 0.62, 0.13)
 		"archive_dust":
 			# Cooler, very subtle motes support the quiet memory-core atmosphere.
@@ -83,24 +82,23 @@ func _setup_chapter_particles() -> void:
 			particles.lifetime = 12.0
 			particles.position = Vector3(0.0, 2.4, -42.0)
 			particles.emission_box_extents = Vector3(7.0, 2.8, 36.0)
-			process.direction = Vector3(0.035, 0.055, 0.0)
-			process.initial_velocity_min = 0.012
-			process.initial_velocity_max = 0.052
-			process.scale_min = 0.014
-			process.scale_max = 0.028
+			particles.direction = Vector3(0.035, 0.055, 0.0)
+			particles.initial_velocity_min = 0.012
+			particles.initial_velocity_max = 0.052
+			particles.scale_amount_min = 0.014
+			particles.scale_amount_max = 0.028
 			particle_color = Color(0.46, 0.58, 0.82, 0.12)
 		_:
 			particles.amount = 14
 			particles.lifetime = 9.0
 			particles.position = Vector3(0.0, 2.2, -34.0)
 			particles.emission_box_extents = Vector3(7.5, 2.5, 34.0)
-			process.direction = Vector3(0.2, 0.08, 0.0)
-			process.initial_velocity_min = 0.045
-			process.initial_velocity_max = 0.14
-			process.scale_min = 0.018
-			process.scale_max = 0.035
+			particles.direction = Vector3(0.2, 0.08, 0.0)
+			particles.initial_velocity_min = 0.045
+			particles.initial_velocity_max = 0.14
+			particles.scale_amount_min = 0.018
+			particles.scale_amount_max = 0.035
 
-	particles.process_material = process
 	var particle_mesh := SphereMesh.new()
 	particle_mesh.radius = 0.04
 	particle_mesh.height = 0.08
@@ -122,15 +120,13 @@ func _add_steam_vent(vent_position: Vector3) -> void:
 	particles.emitting = true
 	particles.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	particles.emission_box_extents = Vector3(0.35, 0.12, 0.35)
-	var process := ParticleProcessMaterial.new()
-	process.direction = Vector3(0.0, 1.0, 0.0)
-	process.spread = 12.0
-	process.gravity = Vector3(0.0, 0.025, 0.0)
-	process.initial_velocity_min = 0.12
-	process.initial_velocity_max = 0.24
-	process.scale_min = 0.06
-	process.scale_max = 0.12
-	particles.process_material = process
+	particles.direction = Vector3(0.0, 1.0, 0.0)
+	particles.spread = 12.0
+	particles.gravity = Vector3(0.0, 0.025, 0.0)
+	particles.initial_velocity_min = 0.12
+	particles.initial_velocity_max = 0.24
+	particles.scale_amount_min = 0.06
+	particles.scale_amount_max = 0.12
 	var particle_mesh := SphereMesh.new()
 	particle_mesh.radius = 0.09
 	particle_mesh.height = 0.18
