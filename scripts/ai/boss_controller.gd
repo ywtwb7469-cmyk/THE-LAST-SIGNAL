@@ -20,6 +20,8 @@ var phase := 0
 var attack_timer := 0.0
 var defeated := false
 var _core_material: StandardMaterial3D
+var _base_run_speed := 2.5
+var _base_attack_interval := 2.0
 
 func _ready() -> void:
     _apply_variant()
@@ -33,6 +35,8 @@ func _ready() -> void:
         attack_damage *= 1.25
         run_speed *= 1.08
     health = max_health
+    _base_run_speed = run_speed
+    _base_attack_interval = attack_interval
     boss_defeated.connect(_on_boss_defeated)
 
 func _physics_process(delta: float) -> void:
@@ -170,7 +174,11 @@ func receive_hit(amount: float) -> void:
 	if next_phase != phase:
 		phase = next_phase
 		var phase_name := phase_names[mini(phase, phase_names.size() - 1)] if not phase_names.is_empty() else "Phase " + str(phase + 1)
+		# Each phase increases pressure without changing the boss's authored base stats.
+		run_speed = _base_run_speed * (1.0 + float(phase) * 0.12)
+		attack_interval = maxf(0.9, _base_attack_interval * (1.0 - float(phase) * 0.15))
 		phase_changed.emit(phase, phase_name)
+		AudioManager.play_sfx("terminal", global_position, 0.65)
 		if _core_material != null:
 			_core_material.emission_energy_multiplier = 1.4 + float(phase) * 0.45
 	if health <= 0.0:
