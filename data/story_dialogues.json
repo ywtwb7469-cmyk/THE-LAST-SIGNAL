@@ -515,5 +515,408 @@
         ]
       }
     }
+  },
+  "metro_record": {
+    "id": "metro_record",
+    "objective_id": "Recover recording SUBJECT: P-2041",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "PARHAM'S RECORDER",
+        "text": "The file header reads P-2041. The recording date is missing, but the voice says: “If I wake up again, do not trust the first memory.”",
+        "choices": [
+          {
+            "id": "keep_p2041_context",
+            "text": "Save the recording as evidence.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "subject_p2041",
+            "next": "end"
+          },
+          {
+            "id": "question_p2041_context",
+            "text": "Search the control room for its source.",
+            "value": "search",
+            "trust": 0,
+            "clue": "p2041_source_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "second_voice_detail": {
+    "id": "second_voice_detail",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "RECORDER",
+        "text": "The second recording carries the same voice, but the background contains a hospital announcement and a repeated room number.",
+        "choices": [
+          {
+            "id": "save_second_voice",
+            "text": "Keep the recording.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "second_parham_recording",
+            "next": "end"
+          },
+          {
+            "id": "compare_second_voice",
+            "text": "Compare it with the first recording.",
+            "value": "compare",
+            "trust": 0,
+            "clue": "voice_match_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "hospital_archive_detail": {
+    "id": "hospital_archive_detail",
+    "objective_id": "Connect Parham to the hospital records",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ARCHIVE TERMINAL",
+        "text": "The medical file lists Parham as a patient, yet several fields have been replaced by project identifiers. A transfer authorization bears Kian Rad's signature.",
+        "choices": [
+          {
+            "id": "preserve_hospital_file",
+            "text": "Copy the complete file.",
+            "value": "copy",
+            "trust": 0,
+            "clue": "parham_hospital_file",
+            "next": "end"
+          },
+          {
+            "id": "inspect_timestamps",
+            "text": "Inspect the altered timestamps.",
+            "value": "timestamps",
+            "trust": 0,
+            "clue": "hospital_record_tampering",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "hospital_sara_evidence": {
+    "id": "hospital_sara_evidence",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "SARA",
+        "text": "This photograph was taken before the blackout. I was still working in the archive. You asked me to keep one folder away from the project staff. I did not understand why.",
+        "choices": [
+          {
+            "id": "sara_ask_folder",
+            "text": "Ask what was inside the folder.",
+            "value": "ask",
+            "trust": 5,
+            "clue": "sara_folder_question",
+            "next": "end"
+          },
+          {
+            "id": "sara_respect_pause",
+            "text": "Tell her she can explain when ready.",
+            "value": "wait",
+            "trust": 8,
+            "clue": "sara_trust_respected",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "project_terminal_detail": {
+    "id": "project_terminal_detail",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "PROJECT TERMINAL",
+        "text": "LAST SIGNAL was not a hospital program. The hospital was one collection and observation site. The central records point to a research center beneath the communications network.",
+        "choices": [
+          {
+            "id": "copy_project_terminal",
+            "text": "Copy the project record.",
+            "value": "copy",
+            "trust": 0,
+            "clue": "last_signal_project_record",
+            "next": "end"
+          },
+          {
+            "id": "trace_project_origin",
+            "text": "Trace the authorization source.",
+            "value": "trace",
+            "trust": 0,
+            "clue": "project_origin_trace",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "memory_transfer_detail": {
+    "id": "memory_transfer_detail",
+    "objective_id": "Search memory-transfer records",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "TRANSFER LOG",
+        "text": "The transfer log contains references to memory fragments, not ordinary patient transport. Several entries use matching timestamps but different subject identifiers.",
+        "choices": [
+          {
+            "id": "save_transfer_log",
+            "text": "Save the transfer log.",
+            "value": "save",
+            "trust": 0,
+            "clue": "memory_transfer_log",
+            "next": "end"
+          },
+          {
+            "id": "compare_transfer_ids",
+            "text": "Compare the subject identifiers.",
+            "value": "compare",
+            "trust": 0,
+            "clue": "transfer_subject_comparison",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_photo_detail": {
+    "id": "sara_photo_detail",
+    "objective_id": "Find the photograph of Parham and Sara",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "PARHAM",
+        "text": "The photograph shows Sara beside someone whose face is partly outside the frame. The date is months before the Metro 7 incident.",
+        "choices": [
+          {
+            "id": "keep_sara_photo",
+            "text": "Keep the photograph.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "sara_previous_meeting",
+            "next": "end"
+          },
+          {
+            "id": "ask_sara_photo",
+            "text": "Ask Sara about the date.",
+            "value": "ask",
+            "trust": 0,
+            "clue": "sara_photo_date_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "three_subject_report_detail": {
+    "id": "three_subject_report_detail",
+    "objective_id": "Read the three-subject project report",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "YOUNES / RADIO",
+        "text": "The report confirms three subject records. Subject 01 is marked missing. Subject 02 is active. Subject 03 is active, but the identity field is sealed.",
+        "choices": [
+          {
+            "id": "preserve_three_subject_report",
+            "text": "Preserve the report.",
+            "value": "preserve",
+            "trust": 0,
+            "clue": "three_subject_report",
+            "next": "end"
+          },
+          {
+            "id": "defer_sealed_identity",
+            "text": "Leave the sealed identity unopened.",
+            "value": "defer",
+            "trust": 0,
+            "clue": "sealed_subject_three_record",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "subject01_file_detail": {
+    "id": "subject01_file_detail",
+    "objective_id": "Inspect Subject 01 file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ARCHIVE SYSTEM",
+        "text": "SUBJECT 01 is listed as the original source. Current status: missing. No verified recovery or active location is recorded.",
+        "choices": [
+          {
+            "id": "keep_subject01_file",
+            "text": "Save the original subject file.",
+            "value": "save",
+            "trust": 0,
+            "clue": "subject_01_missing",
+            "next": "end"
+          },
+          {
+            "id": "flag_subject01_search",
+            "text": "Flag the missing status for investigation.",
+            "value": "flag",
+            "trust": 0,
+            "clue": "subject_01_search_flag",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "subject02_file_detail": {
+    "id": "subject02_file_detail",
+    "objective_id": "Inspect Subject 02 file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ARCHIVE SYSTEM",
+        "text": "SUBJECT 02: PARHAM. Reconstruction status: active. Memory continuity is synthetic. The person currently identified as Parham is a reconstructed copy, not the original source.",
+        "choices": [
+          {
+            "id": "accept_subject02_file",
+            "text": "Accept the evidence.",
+            "value": "accept",
+            "trust": 0,
+            "clue": "subject_02_identity_accepted",
+            "next": "end"
+          },
+          {
+            "id": "challenge_subject02_file",
+            "text": "Search for the original's whereabouts.",
+            "value": "challenge",
+            "trust": 0,
+            "clue": "subject_02_origin_question",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "subject03_sealed_detail": {
+    "id": "subject03_sealed_detail",
+    "objective_id": "Inspect Subject 03 file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "ARCHIVE SYSTEM",
+        "text": "SUBJECT 03 is marked active and reconstructed. The identity field is encrypted and cannot be opened at this security level. The archive warns that an early reveal may compromise the final record.",
+        "choices": [
+          {
+            "id": "preserve_subject03_seal",
+            "text": "Preserve the sealed file.",
+            "value": "preserve",
+            "trust": 0,
+            "clue": "subject_03_sealed",
+            "next": "end"
+          },
+          {
+            "id": "request_subject03_access",
+            "text": "Request final archive clearance.",
+            "value": "request",
+            "trust": 0,
+            "clue": "subject_03_clearance_requested",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "kian_final_record": {
+    "id": "kian_final_record",
+    "objective_id": "Learn that Kian is dead",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "DR. KIAN / ARCHIVED VIDEO",
+        "text": "My death is recorded in this file. If this archive is playing, the project has continued without me. Do not mistake the reconstructed memories for proof that the original person survived.",
+        "choices": [
+          {
+            "id": "save_kian_final_record",
+            "text": "Save Kian's final recording.",
+            "value": "save",
+            "trust": 0,
+            "clue": "kian_death_confirmed",
+            "next": "end"
+          },
+          {
+            "id": "inspect_kian_signature",
+            "text": "Inspect the protocol signature.",
+            "value": "inspect",
+            "trust": 0,
+            "clue": "kian_protocol_signature",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_destruction_detail": {
+    "id": "sara_destruction_detail",
+    "objective_id": "Learn why Parham asked Sara to destroy his file",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "SARA",
+        "text": "You asked me to destroy your medical file because it contained the link between your original record and the reconstruction process. You said the project would use it to locate the next active copy.",
+        "choices": [
+          {
+            "id": "sara_believe_destruction",
+            "text": "Believe her and ask what she kept.",
+            "value": "believe",
+            "trust": 10,
+            "clue": "sara_destruction_reason",
+            "next": "end"
+          },
+          {
+            "id": "sara_demand_proof",
+            "text": "Ask for the remaining proof first.",
+            "value": "proof",
+            "trust": -3,
+            "clue": "sara_destruction_reason",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "sara_final_secret": {
+    "id": "sara_final_secret",
+    "objective_id": "Recover evidence of the old meeting",
+    "start": "record",
+    "nodes": {
+      "record": {
+        "speaker": "SARA",
+        "text": "I kept one page. It proves you made the request yourself, before the memories were reconstructed. I did not destroy it because I thought one day you might need to know why.",
+        "choices": [
+          {
+            "id": "keep_sara_page",
+            "text": "Keep the page and thank her.",
+            "value": "keep",
+            "trust": 8,
+            "clue": "sara_last_secret",
+            "next": "end"
+          },
+          {
+            "id": "ask_why_now",
+            "text": "Ask why she waited until now.",
+            "value": "ask",
+            "trust": 0,
+            "clue": "sara_last_secret",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
