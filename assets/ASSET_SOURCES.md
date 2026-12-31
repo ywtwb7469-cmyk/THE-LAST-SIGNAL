@@ -17,6 +17,11 @@ Imported GLB files:
 - `models/interior/armchair.glb` — Modular Apartment Interior armchair.
 - `models/interior/coffee_table.glb` — Modular Apartment Interior coffee table.
 - `models/interior/table_lamp.glb` — Modular Apartment Interior table lamp.
+- `models/props/wood_chair.glb` — PSX Horror Props Kit wooden chair.
+- `models/props/wood_crate.glb` — PSX Horror Props Kit wooden crate.
+- `models/props/candle.glb` — PSX Horror Props Kit candle.
+- `models/props/wood_pallet.glb` — Factory Simulator wooden pallet.
+- `models/props/jerry_can.glb` — Gas Station Simulator jerry can.
 
 ## PBR surface textures — ambientCG
 
