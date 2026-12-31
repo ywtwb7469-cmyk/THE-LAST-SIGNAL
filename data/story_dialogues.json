@@ -273,7 +273,7 @@
   },
   "final_protocol_choice": {
     "id": "final_protocol_choice",
-    "objective_id": "Choose whether to activate or stop the central system",
+    "objective_id": "Resolve the project's fate",
     "start": "decision",
     "nodes": {
       "decision": {
@@ -422,9 +422,9 @@
         "text": "SUBJECT 03: active reconstruction. Identity concealed. The masked man is not an outside observer; he is another reconstructed version tied to the same project.",
         "choices": [
           {
-            "id": "masked_alliance",
-            "text": "Keep the truth hidden until I confront him.",
-            "value": "true",
+            "id": "keep_subject_three_sealed",
+            "text": "Keep the identity sealed until I confront him.",
+            "value": "sealed",
             "trust": 0,
             "next": ""
           },
