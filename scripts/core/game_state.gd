@@ -108,7 +108,7 @@ func choose_ending() -> String:
         return "last_signal"
     if _choice_enabled("masked_alliance") and clues.has("subject_03_identity"):
         return "subject_three"
-    if sara_trust >= 75 and _choice_enabled("sara_cooperation"):
+    if sara_trust >= 75 and (_choice_enabled("sara_cooperation") or _choice_enabled("sara_trust_access_accept")):
         return "two_survivors"
     if _choice_enabled("activate_reset"):
         return "reset"
