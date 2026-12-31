@@ -20,6 +20,9 @@ func _ready() -> void:
 
 
 func _animate_prop() -> void:
+	# The wrecked vehicle has no emissive status material, so it needs no idle tween.
+	if prop_type == 5:
+		return
 	var pulse_target: StandardMaterial3D = _screen
 	var low := 0.35
 	var high := 0.95
