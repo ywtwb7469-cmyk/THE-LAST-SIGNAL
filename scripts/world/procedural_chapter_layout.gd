@@ -486,8 +486,8 @@ func _add_box(node_name: String, position: Vector3, dimensions: Vector3, materia
 	box.size = dimensions
 	mesh_instance.mesh = box
 	mesh_instance.material_override = material
-	# Keep shadows on major structural pieces; small collision props do not need mobile shadow maps.
-	var casts_shadow := collision and dimensions.length_squared() >= 36.0
+	# Keep shadows on tall structural pieces; broad floor slabs and small props do not need mobile shadow maps.
+	var casts_shadow := collision and dimensions.y >= 0.35 and dimensions.length_squared() >= 36.0
 	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if casts_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if collision:
 		var body := StaticBody3D.new()
