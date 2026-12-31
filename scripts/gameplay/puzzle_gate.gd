@@ -22,6 +22,7 @@ func _open_gate() -> void:
 	if is_open:
 		return
 	is_open = true
+	_try_complete_objective()
 	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collision != null:
 		collision.set_deferred("disabled", true)
