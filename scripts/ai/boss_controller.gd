@@ -39,17 +39,31 @@ func _physics_process(delta: float) -> void:
     if defeated:
         return
     var player := get_tree().get_first_node_in_group("player") as Node3D
-    if is_instance_valid(player) and global_position.distance_to(player.global_position) <= detection_range:
+    if is_instance_valid(player) and global_position.distance_to(player.global_position) <= detection_range and _has_line_of_sight(player):
         see_target(player)
     attack_timer += delta
     if is_instance_valid(target) and attack_timer >= attack_interval:
         attack_timer = 0.0
-        if global_position.distance_to(target.global_position) < attack_range:
+        if global_position.distance_to(target.global_position) < attack_range and _has_line_of_sight(target):
             var combat := target.get_node_or_null("CombatComponent")
             if combat and combat.has_method("apply_damage"):
                 combat.apply_damage(attack_damage * (1.0 + phase * 0.25))
                 AudioManager.play_sfx("damage", target.global_position)
     super._physics_process(delta)
+
+func _has_line_of_sight(candidate: Node3D) -> bool:
+    if not is_instance_valid(candidate):
+        return false
+    var origin := global_position + Vector3.UP * 1.3
+    var destination := candidate.global_position + Vector3.UP * 1.0
+    var query := PhysicsRayQueryParameters3D.create(origin, destination)
+    query.exclude = [get_rid()]
+    query.collide_with_areas = false
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    if hit.is_empty():
+        return true
+    var collider = hit.get("collider")
+    return collider == candidate or (collider is Node and candidate.is_ancestor_of(collider))
 
 func _apply_variant() -> void:
     var body_material := StandardMaterial3D.new()
