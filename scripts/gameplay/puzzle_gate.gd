@@ -4,6 +4,7 @@ class_name PuzzleGate
 @export var required_puzzle_id := ""
 @export var lift_distance := 3.2
 @export var open_duration := 1.0
+@export var objective_id := ""
 
 var is_open := false
 
@@ -23,6 +24,8 @@ func _open_gate() -> void:
 	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if collision != null:
 		collision.set_deferred("disabled", true)
+	if not objective_id.is_empty():
+		MissionManager.complete_objective(objective_id)
 	var tween := create_tween()
 	tween.tween_property(self, "position:y", position.y + lift_distance, open_duration)
 	AudioManager.play_sfx("door", global_position)
