@@ -99,3 +99,15 @@ The source pages were checked on 31 December 2026:
 - Gobkit Free Minions: https://gobkit.itch.io/gobkit-free-minions — the source page identifies the pack as CC0 1.0; the included ZIP also contains a LICENSE.txt with CC0 terms.
 
 This verifies the published source-page license statements for these exact asset names. Keep the source URLs and the original included Gobkit license file with the project records. This license check does not change the integration status: the binaries are still not committed or imported into Godot, and their visual/technical suitability remains unapproved.
+
+
+## Repository upload confirmation (31 Dec 2026)
+
+The four files listed in this review are now present in `assets/models/industrial/` on the `main` branch. Their upload was committed in GitHub commit `83928f9a326a5bfefe64c7f4a7885265dfe04b89` ("Add files via upload"). GitHub reports these exact file sizes:
+
+- `abandoned-factory-building (2).glb` — 3,980,196 bytes.
+- `abandoned-warehouse-building.glb` — 2,930,660 bytes.
+- `industrial-metal-warehouse.glb` — 2,486,944 bytes.
+- `gobkit-free-pack.zip` — 1,153,803 bytes.
+
+This supersedes earlier statements in this report and the acquisition plan that these binaries were not yet committed. The ZIP remains an archive, not an imported Godot resource. The three building GLBs remain static environment candidates. No chapter scene references them yet; no collision, scale, material, animation, or Android performance validation is claimed. Before using the building files in a distributed game, retain the individual source-page license evidence alongside the project provenance record. Gobkit's included license is CC0 1.0 as verified in the archive intake.
