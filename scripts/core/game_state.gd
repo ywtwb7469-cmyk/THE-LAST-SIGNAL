@@ -1,0 +1,103 @@
+extends Node
+## Central runtime state for story progression, trust, clues and endings.
+
+signal trust_changed(value: int)
+signal chapter_changed(chapter_id: String)
+signal clue_added(clue_id: String)
+signal mission_completed(mission_id: String)
+
+const MAX_TRUST := 100
+const ENDING_IDS := ["freedom", "reset", "last_copy", "two_survivors", "subject_three", "silence", "last_signal"]
+
+var current_chapter := "awakening"
+var sara_trust := 50
+var inventory: Array[String] = []
+var clues: Array[String] = []
+var completed_missions: Array[String] = []
+var choices: Dictionary = {}
+var ending_id := ""
+var difficulty := "normal"
+var discovered_secret_evidence: Dictionary = {}
+
+func set_chapter(chapter_id: String) -> void:
+    current_chapter = chapter_id
+    chapter_changed.emit(chapter_id)
+
+func change_trust(amount: int) -> void:
+    sara_trust = clampi(sara_trust + amount, 0, MAX_TRUST)
+    trust_changed.emit(sara_trust)
+
+func trust_level() -> String:
+    if sara_trust <= 33:
+        return "low"
+    if sara_trust <= 66:
+        return "medium"
+    return "high"
+
+func add_item(item_id: String) -> void:
+    if not inventory.has(item_id):
+        inventory.append(item_id)
+
+func has_item(item_id: String) -> bool:
+    return inventory.has(item_id)
+
+func add_clue(clue_id: String) -> void:
+    if not clues.has(clue_id):
+        clues.append(clue_id)
+        clue_added.emit(clue_id)
+
+func complete_mission(mission_id: String) -> void:
+    if not completed_missions.has(mission_id):
+        completed_missions.append(mission_id)
+        mission_completed.emit(mission_id)
+
+func record_choice(choice_id: String, selected_value: String) -> void:
+    choices[choice_id] = selected_value
+
+func mark_secret_evidence(evidence_id: String) -> void:
+    discovered_secret_evidence[evidence_id] = true
+
+func has_all_chapter_evidence() -> bool:
+    for chapter in ["awakening", "silent_hospital", "forgotten_city", "last_signal_project", "truth"]:
+        if not discovered_secret_evidence.get(chapter, false):
+            return false
+    return true
+
+func choose_ending() -> String:
+    if has_all_chapter_evidence() and clues.has("hidden_archive"):
+        return "last_signal"
+    if choices.get("masked_alliance", false):
+        return "subject_three"
+    if sara_trust >= 75 and choices.get("sara_cooperation", false):
+        return "two_survivors"
+    if choices.get("activate_reset", false):
+        return "reset"
+    if choices.get("accept_identity", false):
+        return "last_copy"
+    if choices.get("cut_signal", false):
+        return "silence"
+    return "freedom"
+
+func to_dictionary() -> Dictionary:
+    return {
+        "current_chapter": current_chapter,
+        "sara_trust": sara_trust,
+        "inventory": inventory,
+        "clues": clues,
+        "completed_missions": completed_missions,
+        "choices": choices,
+        "ending_id": ending_id,
+        "difficulty": difficulty,
+        "discovered_secret_evidence": discovered_secret_evidence
+    }
+
+func from_dictionary(data: Dictionary) -> void:
+    current_chapter = str(data.get("current_chapter", "awakening"))
+    sara_trust = clampi(int(data.get("sara_trust", 50)), 0, MAX_TRUST)
+    inventory.assign(data.get("inventory", []))
+    clues.assign(data.get("clues", []))
+    completed_missions.assign(data.get("completed_missions", []))
+    choices = data.get("choices", {})
+    ending_id = str(data.get("ending_id", ""))
+    difficulty = str(data.get("difficulty", "normal"))
+    discovered_secret_evidence = data.get("discovered_secret_evidence", {})
