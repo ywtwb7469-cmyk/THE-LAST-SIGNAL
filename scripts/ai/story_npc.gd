@@ -87,14 +87,14 @@ func _apply_appearance() -> void:
 	else:
 		jacket.albedo_color = Color(0.12, 0.15, 0.18)
 	for node_name in ["Torso", "LeftArm", "RightArm"]:
-		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+		var mesh_node := _get_actor_mesh(node_name)
 		if mesh_node != null:
 			mesh_node.material_override = jacket
 	for node_name in ["LeftLeg", "RightLeg"]:
-		var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+		var mesh_node := _get_actor_mesh(node_name)
 		if mesh_node != null:
 			mesh_node.material_override = pants
-	var head := get_node_or_null("Head") as MeshInstance3D
+	var head := _get_actor_mesh("Head")
 	if head != null:
 		if masked_appearance:
 			var mask := StandardMaterial3D.new()
@@ -126,3 +126,12 @@ func _add_identity_box(node_name: String, local_position: Vector3, dimensions: V
 	mesh.material_override = material
 	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mesh)
+
+
+func _get_actor_mesh(node_name: String) -> MeshInstance3D:
+	var node := get_node_or_null(node_name)
+	if node is MeshInstance3D:
+		return node as MeshInstance3D
+	if node is Node3D:
+		return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
+	return null
