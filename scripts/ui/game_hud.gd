@@ -5,6 +5,9 @@ extends Control
 @onready var battery_label: Label = get_node_or_null("TopLeft/BatteryLabel")
 @onready var objective_label: Label = get_node_or_null("TopCenter/ObjectiveLabel")
 @onready var trust_label: Label = get_node_or_null("TopRight/TrustLabel")
+var _boss_panel: VBoxContainer
+var _boss_name_label: Label
+var _boss_health_bar: ProgressBar
 
 func _ready() -> void:
     _refresh_layout_direction(LocalizationManager.language_code)
@@ -29,6 +32,47 @@ func _ready() -> void:
         if flashlight != null:
             flashlight.battery_changed.connect(set_battery)
             set_battery(flashlight.battery, flashlight.max_battery)
+
+func _connect_active_boss() -> void:
+	var bosses := get_tree().get_nodes_in_group("bosses")
+	if bosses.is_empty():
+		return
+	var boss := bosses[0]
+	if not is_instance_valid(boss) or not boss.has_signal("health_changed"):
+		return
+	_boss_panel = VBoxContainer.new()
+	_boss_panel.name = "BossStatus"
+	_boss_panel.anchor_left = 0.25
+	_boss_panel.anchor_right = 0.75
+	_boss_panel.anchor_top = 0.12
+	_boss_panel.anchor_bottom = 0.12
+	_boss_panel.offset_top = 0
+	_boss_panel.offset_bottom = 48
+	_boss_panel.add_theme_constant_override("separation", 3)
+	add_child(_boss_panel)
+	_boss_name_label = Label.new()
+	_boss_name_label.text = "BOSS"
+	_boss_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boss_name_label.add_theme_color_override("font_color", Color(0.9, 0.35, 0.25))
+	_boss_panel.add_child(_boss_name_label)
+	_boss_health_bar = ProgressBar.new()
+	_boss_health_bar.show_percentage = false
+	_boss_health_bar.custom_minimum_size = Vector2(0, 12)
+	_boss_panel.add_child(_boss_health_bar)
+	boss.health_changed.connect(_on_boss_health_changed)
+	boss.boss_defeated.connect(_on_boss_defeated)
+	_on_boss_health_changed(boss.health, boss.max_health)
+
+func _on_boss_health_changed(current: float, maximum: float) -> void:
+	if _boss_health_bar == null:
+		return
+	_boss_health_bar.max_value = maxf(1.0, maximum)
+	_boss_health_bar.value = clampf(current, 0.0, _boss_health_bar.max_value)
+
+func _on_boss_defeated() -> void:
+	if is_instance_valid(_boss_panel):
+		_boss_panel.queue_free()
+	_boss_panel = null
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
     _refresh_current_objective()
