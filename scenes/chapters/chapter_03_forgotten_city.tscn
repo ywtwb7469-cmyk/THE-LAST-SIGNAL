@@ -66,12 +66,14 @@ display_name = "YOUNES"
 dialogue_id = "younes_workshop"
 evidence_on_first_talk = "younes_met"
 objective_id = "Reach Younes's workshop before dark"
+objective_ids = Array[String](["Find Younes"])
 
 [node name="Arman" parent="." instance=ExtResource("12_story_npc")]
 position = Vector3(-7.0, 0.0, -10.0)
 display_name = "ARMAN"
 dialogue_id = "arman_shelter"
 evidence_on_first_talk = "arman_met"
+objective_id = "Help Arman search for his family"
 
 [node name="MobileHUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_mobile_hud")
@@ -92,11 +94,71 @@ clue_id = "younes_radio_parts"
 position = Vector3(0, 0.45, -4.5)
 item_id = "family_recording"
 clue_id = "arman_family_recording"
+objective_id = "Recover three recordings and transfer file"
 
 [node name="StoryItem3" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(2.2, 0.45, -7)
 item_id = "tower_code"
 clue_id = "three_subject_report"
+objective_id = "Repair the radio and obtain tower code"
+
+[node name="GeneratorControlRelay" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-4.0, 0.45, -5.0)
+item_id = "generator_control_relay"
+clue_id = "generator_control_relay"
+objective_id = "Recover parts and generator"
+
+[node name="MemoryTransferRecords" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-6.0, 0.45, -12.0)
+item_id = "memory_transfer_records"
+clue_id = "memory_transfer_records"
+objective_id = "Search memory-transfer records"
+
+[node name="ParhamSaraPhotograph" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(6.0, 0.45, -14.0)
+item_id = "parham_sara_photo"
+clue_id = "parham_sara_photo"
+objective_id = "Find the photograph of Parham and Sara"
+
+[node name="HiddenDocumentBundle" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-6.0, 0.45, -17.0)
+item_id = "three_hidden_documents"
+clue_id = "three_hidden_documents"
+objective_id = "Recover three hidden documents"
+
+[node name="HiddenRouteBelowTelecom" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(6.0, 0.45, -20.0)
+item_id = "telecom_hidden_route"
+clue_id = "telecom_hidden_route"
+objective_id = "Find the hidden route below the telecom building"
+
+[node name="ThreeSubjectReport" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-6.0, 0.45, -26.0)
+item_id = "three_subject_report_file"
+clue_id = "three_subject_report"
+objective_id = "Read the three-subject project report"
+
+[node name="LabSequenceTerminal" parent="." instance=ExtResource("13_terminal")]
+position = Vector3(6.0, 0.8, -31.0)
+puzzle_id = "lost_version_lab_sequence"
+terminal_title = "LAB SEQUENCE"
+correct_code = "5503"
+required_item_id = "radio_parts"
+required_clue_id = "telecom_circuit_solved"
+clue_id = "lost_version_lab_sequence"
+objective_id = "Solve the lab sequence"
+
+[node name="ThreeSubjectArchive" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(-6.0, 0.45, -34.0)
+item_id = "three_subject_archive"
+clue_id = "three_subject_archive"
+objective_id = "Discover the three-subject archive"
+
+[node name="HiddenRouteMarker" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(6.0, 0.45, -38.0)
+item_id = "under_tower_hidden_route"
+clue_id = "under_tower_hidden_route"
+objective_id = "Find the hidden route"
 
 [node name="BossEncounter" parent="." instance=ExtResource("9_boss")]
 position = Vector3(0, 1.4, -34)
