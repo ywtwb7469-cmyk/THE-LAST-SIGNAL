@@ -148,7 +148,7 @@ func play_chapter_music(chapter_id: String) -> void:
             frequencies = Vector3(36.0, 54.0, 72.0)
     _current_music_chapter = chapter_id
     _music_player.stream = _make_ambient_stream(frequencies)
-    _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.MASTER)))
+    _music_player.volume_db = linear_to_db(maxf(0.001, get_channel_volume(AudioChannel.MUSIC) * get_channel_volume(AudioChannel.AMBIENCE) * get_channel_volume(AudioChannel.MASTER)))
     _music_player.play()
 
 func _make_ambient_stream(frequencies: Vector3) -> AudioStreamWAV:
