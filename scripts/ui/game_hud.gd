@@ -46,15 +46,17 @@ func _on_ammo_changed(current: int, _maximum: int) -> void:
 
 func set_health(current: float, maximum: float) -> void:
     if health_label:
-        health_label.text = LocalizationManager.tr_key("health") + "  " + str(roundi(current)) + " / " + str(roundi(maximum))
+        var safe_maximum := maxf(1.0, maximum)
+        var safe_current := clampf(current, 0.0, safe_maximum)
+        health_label.text = LocalizationManager.tr_key("health") + "  " + str(roundi(safe_current)) + " / " + str(roundi(safe_maximum))
 
 func set_ammo(current: int, reserve: int) -> void:
     if ammo_label:
-        ammo_label.text = LocalizationManager.tr_key("ammo") + "  " + str(current) + " / " + str(reserve)
+        ammo_label.text = LocalizationManager.tr_key("ammo") + "  " + str(maxi(0, current)) + " / " + str(maxi(0, reserve))
 
 func set_battery(current: float, maximum: float) -> void:
     if battery_label:
-        var percent := roundi(current / maxf(1.0, maximum) * 100.0)
+        var percent := roundi(clampf(current / maxf(1.0, maximum) * 100.0, 0.0, 100.0))
         battery_label.text = LocalizationManager.tr_key("battery") + "  " + str(percent) + "%"
 
 func set_objective(value: String) -> void:
