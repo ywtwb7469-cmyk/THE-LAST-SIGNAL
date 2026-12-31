@@ -111,3 +111,22 @@ The four files listed in this review are now present in `assets/models/industria
 - `gobkit-free-pack.zip` — 1,153,803 bytes.
 
 This supersedes earlier statements in this report and the acquisition plan that these binaries were not yet committed. The ZIP remains an archive, not an imported Godot resource. The three building GLBs remain static environment candidates. No chapter scene references them yet; no collision, scale, material, animation, or Android performance validation is claimed. Before using the building files in a distributed game, retain the individual source-page license evidence alongside the project provenance record. Gobkit's included license is CC0 1.0 as verified in the archive intake.
+
+
+## Headless import log review — 31 Dec 2026
+
+The workflow run `53005926813` completed both jobs with a green GitHub Actions conclusion, and its artifact `the-last-signal-test-reports` was downloaded and inspected. Important correction: the green job conclusion does **not** establish a clean Godot import/startup. The captured `godot-import.log` and runtime/chapter logs contain GDScript parse/compile errors and runtime errors. The Godot process returned a successful exit status despite these logged errors, so the existing workflow's success signal was too permissive.
+
+Confirmed examples in the artifact:
+- `scripts/core/game_director.gd:77` — inferred type error for `result`.
+- `scripts/core/save_manager.gd:138` — mixed tab/space indentation.
+- `scripts/systems/ending_manager.gd:62` — inferred type error for `title`.
+- `scripts/player.gd:105` and `:207` — inferred type errors for `origin` and `latest_slot`.
+- `scripts/ui/game_hud.gd:37` and `scripts/ai/boss_controller.gd:236` — mixed indentation.
+- `scenes/enemies/boss_basic.tscn:67` — parse error: unknown `ext_resource` tag.
+- `scripts/ai/sara_companion.gd:16` — duplicate inherited member `_footstep_timer`.
+- `scripts/world/procedural_character_animation.gd` — runtime child reparent/add-child errors while scene trees are being set up.
+
+The import log does show that the three new building GLBs and eight extracted Gobkit GLBs were discovered by Godot's filesystem scan. That is not equivalent to successful resource import or valid in-scene use. Their scale, materials, collision, visual suitability, and Android performance remain unverified.
+
+**Decision:** do not attach these candidate models to chapter scenes yet. First fix the existing script/scene parse errors and make CI fail when Godot logs `SCRIPT ERROR:` or `ERROR:` even if its process exit code is zero. Then rerun the necessary headless validation once. No APK was built.
