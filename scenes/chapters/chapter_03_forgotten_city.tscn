@@ -54,6 +54,7 @@ position = Vector3(7.0, 0.0, -6.0)
 display_name = "YOUNES"
 dialogue_id = "younes_workshop"
 evidence_on_first_talk = "younes_met"
+objective_id = "Reach Younes's workshop before dark"
 
 [node name="Arman" parent="." instance=ExtResource("12_story_npc")]
 position = Vector3(-7.0, 0.0, -10.0)
