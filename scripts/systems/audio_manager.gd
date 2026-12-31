@@ -88,9 +88,13 @@ func play_at_player(stream: AudioStream, world_position: Vector3, channel: Audio
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
     player.bus = _bus_name(channel)
-    player.global_position = world_position
     player.finished.connect(player.queue_free)
-    get_tree().current_scene.add_child(player)
+    var scene := get_tree().current_scene
+    if scene == null:
+        player.free()
+        return null
+    scene.add_child(player)
+    player.global_position = world_position
     player.play()
     return player
 
@@ -161,9 +165,13 @@ func play_sfx(kind: String, world_position: Vector3 = Vector3.ZERO, volume_scale
     var player := AudioStreamPlayer3D.new()
     player.stream = stream
     player.bus = "SFX"
-    player.global_position = world_position
     player.finished.connect(player.queue_free)
-    get_tree().current_scene.add_child(player)
+    var scene := get_tree().current_scene
+    if scene == null:
+        player.free()
+        return
+    scene.add_child(player)
+    player.global_position = world_position
     player.play()
     if emit_noise and kind in ["footstep", "footstep_wet", "footstep_tile", "footstep_gravel", "footstep_metal", "footstep_stone", "shot", "reload", "interact", "door"]:
         noise_emitted.emit(world_position, clampf(volume_scale, 0.0, 1.0), kind)
