@@ -170,6 +170,13 @@ func _open_extras() -> void:
     if GameState.clues.is_empty():
         lines.append(LocalizationManager.tr_key("no_evidence"))
     lines.append("")
+    lines.append(LocalizationManager.tr_key("unlocked_achievements"))
+    var achievement_titles := AchievementManager.get_unlocked_titles()
+    for achievement_title in achievement_titles:
+        lines.append("- " + achievement_title)
+    if achievement_titles.is_empty():
+        lines.append(LocalizationManager.tr_key("no_achievements"))
+    lines.append("")
     lines.append(LocalizationManager.tr_key("completed_endings") + ": " + (GameState.ending_id if not GameState.ending_id.is_empty() else LocalizationManager.tr_key("none")))
     dialog.dialog_text = "\n".join(PackedStringArray(lines))
     add_child(dialog)
