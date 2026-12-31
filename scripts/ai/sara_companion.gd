@@ -45,9 +45,9 @@ func interact(_actor: Node3D) -> bool:
 			return true
 		return false
 	if reveal_previous_meeting():
-		warn_player("Sara finally tells you about the meeting before the hospital.")
+		warn_player(LocalizationManager.tr_key("Sara finally tells you about the meeting before the hospital."))
 	else:
-		warn_player("Sara is not ready to reveal the rest yet.")
+		warn_player(LocalizationManager.tr_key("Sara is not ready to reveal the rest yet."))
 	if GameState.current_chapter == "last_signal_project":
 		GameState.record_choice("sara_access_checked", "yes")
 		MissionManager.complete_objective("Check Sara trust-dependent access")
@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 				nearest_enemy = candidate
 	if nearest_enemy != null and _warning_timer <= 0.0:
 		_warning_timer = warning_cooldown
-		warn_player("Hostile movement nearby.")
+		warn_player(LocalizationManager.tr_key("Hostile movement nearby."))
 
 	var offset := player.global_position - global_position
 	offset.y = 0.0
