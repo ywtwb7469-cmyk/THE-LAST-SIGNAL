@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/water_surface.gdshader" id="1_water_shader"]
+
+[sub_resource type="ShaderMaterial" id="WaterMaterial"]
+shader = ExtResource("1_water_shader")
+shader_parameter/deep_water_color = Color(0.018, 0.075, 0.115, 1)
+shader_parameter/edge_water_color = Color(0.1, 0.24, 0.3, 1)
+shader_parameter/wave_height = 0.035
+shader_parameter/wave_speed = 0.65
+shader_parameter/wave_scale = 0.7
+shader_parameter/metallic_amount = 0.32
+shader_parameter/surface_roughness = 0.18
+shader_parameter/reflection_strength = 0.28
+
+[node name="WaterSurface" type="MeshInstance3D"]
+mesh = PlaneMesh.new()
+material_override = SubResource("WaterMaterial")
