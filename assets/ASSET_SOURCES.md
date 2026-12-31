@@ -82,3 +82,15 @@ Still not production-complete:
 - Full production environment kits and final room-by-room level art for all five chapters.
 - Final rigged character skeletons and authored animation clips.
 - Visual review and performance profiling on the target Android phone.
+
+
+## Original chapter music loops
+
+Five original, procedurally composed ambient loops are included for the Android game. Each is a 16-second, 22.05 kHz, 16-bit mono WAV designed as a low-intensity atmospheric bed and looped by AudioManager with the chapter transition fade:
+- `audio/music/chapter_01_awakening.wav` — cold, low metro drone.
+- `audio/music/chapter_02_silent_hospital.wav` — restrained clinical tension.
+- `audio/music/chapter_03_forgotten_city.wav` — slightly warmer sunset atmosphere.
+- `audio/music/chapter_04_last_signal_project.wav` — deeper underground research tone.
+- `audio/music/chapter_05_truth.wav` — sparse, low-register memory-core ambience.
+
+These are original in-project synthesized compositions, not third-party recordings. They are first-pass ambient beds; final mix review and any authored instrument/voice performances remain outstanding.

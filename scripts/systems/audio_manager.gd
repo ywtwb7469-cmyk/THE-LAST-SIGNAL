@@ -214,7 +214,7 @@ func play_chapter_music(chapter_id: String) -> void:
     _current_music_chapter = chapter_id
     _music_generation += 1
     var token := _music_generation
-    var next_stream := _make_ambient_stream(frequencies)
+    var next_stream := _load_chapter_music(chapter_id, frequencies)
     if _music_fade != null and _music_fade.is_running():
         _music_fade.kill()
     _music_fade = create_tween()
@@ -224,6 +224,25 @@ func play_chapter_music(chapter_id: String) -> void:
     else:
         _music_player.volume_db = -36.0
         _replace_music_stream(next_stream, token)
+
+func _load_chapter_music(chapter_id: String, fallback_frequencies: Vector3) -> AudioStreamWAV:
+    var music_paths := {
+        "awakening": "res://assets/audio/music/chapter_01_awakening.wav",
+        "silent_hospital": "res://assets/audio/music/chapter_02_silent_hospital.wav",
+        "forgotten_city": "res://assets/audio/music/chapter_03_forgotten_city.wav",
+        "last_signal_project": "res://assets/audio/music/chapter_04_last_signal_project.wav",
+        "truth": "res://assets/audio/music/chapter_05_truth.wav"
+    }
+    var path := str(music_paths.get(chapter_id, ""))
+    if path.is_empty() or not ResourceLoader.exists(path):
+        return _make_ambient_stream(fallback_frequencies)
+    var stream := load(path) as AudioStreamWAV
+    if stream == null or stream.data.is_empty():
+        return _make_ambient_stream(fallback_frequencies)
+    stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+    stream.loop_begin = 0
+    stream.loop_end = stream.data.size() / 2
+    return stream
 
 func _replace_music_stream(next_stream: AudioStream, token: int) -> void:
     if token != _music_generation or not is_instance_valid(_music_player):
