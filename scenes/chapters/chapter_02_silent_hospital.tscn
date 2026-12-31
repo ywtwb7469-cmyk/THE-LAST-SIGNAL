@@ -87,6 +87,12 @@ item_id = "project_access_card"
 clue_id = "hospital_project_report"
 objective_id = "Access the medical archive"
 
+[node name="FlashlightBattery_B" parent="." instance=ExtResource("7_story_item")]
+position = Vector3(0.0, 0.45, -12.0)
+item_id = "flashlight_battery"
+clue_id = "flashlight_battery_found"
+battery_charge = 35.0
+
 [node name="CoordinateNote" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-4.0, 0.45, -1.0)
 item_id = "hospital_coordinates"
