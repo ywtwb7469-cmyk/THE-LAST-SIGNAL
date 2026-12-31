@@ -104,20 +104,20 @@ jobs:
           PY
 
   godot-validation:
-    name: Godot 4.4.1 import and headless startup (no APK)
+    name: Godot 4.5.1 import and headless startup (no APK)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download Godot 4.4.1
+      - name: Download Godot 4.5.1
         run: |
           mkdir -p "$HOME/godot"
-          curl -L --fail -o "$HOME/godot/godot.zip" "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip"
+          curl -L --fail -o "$HOME/godot/godot.zip" "https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip"
           unzip -q "$HOME/godot/godot.zip" -d "$HOME/godot"
-          chmod +x "$HOME/godot/Godot_v4.4.1-stable_linux.x86_64"
-          echo "GODOT_BIN=$HOME/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+          chmod +x "$HOME/godot/Godot_v4.5.1-stable_linux.x86_64"
+          echo "GODOT_BIN=$HOME/godot/Godot_v4.5.1-stable_linux.x86_64" >> "$GITHUB_ENV"
 
       - name: Validate acquired GLB files and prepare Gobkit import candidates
         run: |
