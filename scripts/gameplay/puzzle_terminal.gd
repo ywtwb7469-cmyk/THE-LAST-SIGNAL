@@ -3,6 +3,7 @@ class_name PuzzleTerminal
 
 @export var puzzle_id := "terminal_01"
 @export var terminal_title := "SECURITY KEYPAD"
+@export var terminal_title_fa := "صفحه‌کلید امنیتی"
 @export var correct_code := "2041"
 @export var required_item_id := ""
 @export var clue_id := ""
@@ -25,7 +26,7 @@ func _ready() -> void:
 
 func interact(_actor: Node3D) -> bool:
 	if PuzzleManager.is_solved(puzzle_id):
-		_show_notice("ACCESS ALREADY GRANTED")
+		_show_notice(_localized("دسترسی قبلاً تأیید شده است", "ACCESS ALREADY GRANTED"))
 		return true
 	_open_keypad()
 	return true
@@ -56,7 +57,7 @@ func _open_keypad() -> void:
 	panel.add_child(column)
 
 	var heading := Label.new()
-	heading.text = terminal_title
+	heading.text = terminal_title_fa if LocalizationManager.language_code == "fa" else terminal_title
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 21)
 	column.add_child(heading)
@@ -68,7 +69,7 @@ func _open_keypad() -> void:
 	column.add_child(_code_label)
 
 	_status_label = Label.new()
-	_status_label.text = "ENTER ACCESS CODE"
+	_status_label.text = _localized("رمز دسترسی را وارد کنید", "ENTER ACCESS CODE")
 	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_status_label)
 
@@ -78,13 +79,13 @@ func _open_keypad() -> void:
 		column.add_child(row)
 		for value in row_values:
 			var button := Button.new()
-			button.text = value
+			button.text = _localized("پاک کردن", "CLEAR") if value == "CLEAR" else (_localized("تأیید", "ENTER") if value == "ENTER" else value)
 			button.custom_minimum_size = Vector2(82, 48)
 			button.pressed.connect(_on_key_pressed.bind(value))
 			row.add_child(button)
 
 	var close_button := Button.new()
-	close_button.text = "CLOSE"
+	close_button.text = _localized("بستن", "CLOSE")
 	close_button.pressed.connect(_close_keypad)
 	column.add_child(close_button)
 
@@ -104,7 +105,7 @@ func _update_code_display() -> void:
 
 func _submit_code() -> void:
 	if not required_item_id.is_empty() and not GameState.has_item(required_item_id):
-		_status_label.text = "REQUIRED ITEM MISSING"
+		_status_label.text = _localized("آیتم موردنیاز را پیدا نکرده‌ای", "REQUIRED ITEM MISSING")
 		_entered_code = ""
 		_update_code_display()
 		return
@@ -113,14 +114,17 @@ func _submit_code() -> void:
 			GameState.add_clue(clue_id)
 		if not objective_id.is_empty():
 			_try_complete_objective()
-		_status_label.text = "ACCESS GRANTED"
+		_status_label.text = _localized("دسترسی تأیید شد", "ACCESS GRANTED")
 		AudioManager.play_sfx("terminal", global_position)
 		var timer := get_tree().create_timer(0.8)
 		timer.timeout.connect(_close_keypad)
 	else:
-		_status_label.text = "ACCESS DENIED"
+		_status_label.text = _localized("رمز اشتباه است", "ACCESS DENIED")
 		_entered_code = ""
 		_update_code_display()
+
+func _localized(persian: String, english: String) -> String:
+	return persian if LocalizationManager.language_code == "fa" else english
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
 	_try_complete_objective()
