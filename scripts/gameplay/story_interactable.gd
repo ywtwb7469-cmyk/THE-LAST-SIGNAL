@@ -4,6 +4,7 @@ class_name StoryInteractable
 @export var item_id := ""
 @export var clue_id := ""
 @export var objective_id := ""
+@export var objective_ids: Array[String] = []
 @export var one_shot := true
 @export_multiline var message := "You found something."
 
@@ -32,10 +33,16 @@ func _on_mission_started(_mission_id: String, _title: String) -> void:
 	_try_complete_objective()
 
 func _try_complete_objective() -> void:
-	if objective_id.is_empty() or MissionManager.active_mission_id.is_empty():
+	if MissionManager.active_mission_id.is_empty():
+		return
+	var targets := objective_ids.duplicate()
+	if not objective_id.is_empty() and not targets.has(objective_id):
+		targets.append(objective_id)
+	if targets.is_empty():
 		return
 	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
-	for objective in mission.get("objectives", []):
-		if str(objective.get("id", "")) == objective_id and not bool(objective.get("completed", false)):
-			MissionManager.complete_objective(objective_id)
-			return
+	for target_id in targets:
+		for objective in mission.get("objectives", []):
+			if str(objective.get("id", "")) == target_id and not bool(objective.get("completed", false)):
+				MissionManager.complete_objective(target_id)
+				return
