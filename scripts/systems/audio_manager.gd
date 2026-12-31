@@ -13,6 +13,8 @@ var channel_volume := {
 }
 var _music_player: AudioStreamPlayer
 var _current_music_chapter := ""
+var _music_generation := 0
+var _music_fade: Tween
 
 func _ready() -> void:
     _ensure_audio_buses()
@@ -210,9 +212,27 @@ func play_chapter_music(chapter_id: String) -> void:
         "truth":
             frequencies = Vector3(36.0, 54.0, 72.0)
     _current_music_chapter = chapter_id
-    _music_player.stream = _make_ambient_stream(frequencies)
+    _music_generation += 1
+    var token := _music_generation
+    var next_stream := _make_ambient_stream(frequencies)
+    if _music_fade != null and _music_fade.is_running():
+        _music_fade.kill()
+    _music_fade = create_tween()
+    if _music_player.playing:
+        _music_fade.tween_property(_music_player, "volume_db", -36.0, 0.65)
+        _music_fade.tween_callback(_replace_music_stream.bind(next_stream, token))
+    else:
+        _music_player.volume_db = -36.0
+        _replace_music_stream(next_stream, token)
+
+func _replace_music_stream(next_stream: AudioStream, token: int) -> void:
+    if token != _music_generation or not is_instance_valid(_music_player):
+        return
+    _music_player.stream = next_stream
     _music_player.bus = "Music"
     _music_player.play()
+    _music_fade = create_tween()
+    _music_fade.tween_property(_music_player, "volume_db", 0.0, 1.1)
 
 func _make_ambient_stream(frequencies: Vector3) -> AudioStreamWAV:
     var sample_rate := 22050
