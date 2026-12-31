@@ -50,6 +50,12 @@ func _ensure_joint_pivot(actor: CharacterBody3D, part_name: String) -> Node3D:
 	visual.name = "Visual"
 	pivot.transform = original_transform
 	visual.transform = Transform3D.IDENTITY
+	if part_name == "LeftArm" or part_name == "RightArm":
+		pivot.position.y += 0.28
+		visual.position.y -= 0.28
+	elif part_name == "LeftLeg" or part_name == "RightLeg":
+		pivot.position.y += 0.30
+		visual.position.y -= 0.30
 	pivot.add_child(visual)
 	pivot.name = part_name
 	return pivot
