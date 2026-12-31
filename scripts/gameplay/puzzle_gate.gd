@@ -10,6 +10,7 @@ var is_open := false
 
 func _ready() -> void:
 	PuzzleManager.puzzle_solved.connect(_on_puzzle_solved)
+	MissionManager.mission_started.connect(_on_mission_started)
 	if not required_puzzle_id.is_empty() and PuzzleManager.is_solved(required_puzzle_id):
 		_open_gate()
 
@@ -29,3 +30,10 @@ func _open_gate() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "position:y", position.y + lift_distance, open_duration)
 	AudioManager.play_sfx("door", global_position)
+
+func _on_mission_started(_mission_id: String, _title: String) -> void:
+	_try_complete_objective()
+
+func _try_complete_objective() -> void:
+	if is_open and not objective_id.is_empty():
+		MissionManager.complete_objective(objective_id)
