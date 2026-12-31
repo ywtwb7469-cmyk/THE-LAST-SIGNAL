@@ -19,17 +19,76 @@ func load_chapters() -> bool:
     if typeof(parsed) != TYPE_DICTIONARY:
         push_error("Chapter data is invalid JSON.")
         return false
+    if not _validate_chapter_data(parsed):
+        return false
     chapter_data = parsed
     for chapter in chapter_data.get("chapters", []):
-        var chapter_id := str(chapter.get("id", ""))
         for mission in chapter.get("missions", []):
             MissionManager.register_mission(mission)
+    return true
+
+func _validate_chapter_data(data: Dictionary) -> bool:
+    var chapters: Variant = data.get("chapters", [])
+    if typeof(chapters) != TYPE_ARRAY or chapters.is_empty():
+        push_error("Chapter data must contain a non-empty chapters array.")
+        return false
+
+    var chapter_ids: Dictionary = {}
+    var mission_ids: Dictionary = {}
+    for chapter in chapters:
+        if typeof(chapter) != TYPE_DICTIONARY:
+            push_error("Chapter entry must be an object.")
+            return false
+        var chapter_id := str(chapter.get("id", "")).strip_edges()
+        if chapter_id.is_empty() or chapter_ids.has(chapter_id):
+            push_error("Chapter ID is empty or duplicated: " + chapter_id)
+            return false
+        chapter_ids[chapter_id] = true
+
+        var scene_path := str(chapter.get("scene", "")).strip_edges()
+        if scene_path.is_empty() or not ResourceLoader.exists(scene_path):
+            push_error("Chapter scene is missing or unavailable: " + chapter_id + " -> " + scene_path)
+            return false
+
+        var missions: Variant = chapter.get("missions", [])
+        if typeof(missions) != TYPE_ARRAY or missions.is_empty():
+            push_error("Chapter has no valid mission list: " + chapter_id)
+            return false
+        for mission in missions:
+            if typeof(mission) != TYPE_DICTIONARY:
+                push_error("Mission entry must be an object in chapter: " + chapter_id)
+                return false
+            var mission_id := str(mission.get("id", "")).strip_edges()
+            if mission_id.is_empty() or mission_ids.has(mission_id):
+                push_error("Mission ID is empty or duplicated: " + mission_id)
+                return false
+            mission_ids[mission_id] = true
+
+            var objectives: Variant = mission.get("objectives", [])
+            if typeof(objectives) != TYPE_ARRAY or objectives.is_empty():
+                push_error("Mission has no objectives: " + mission_id)
+                return false
+            var objective_ids: Dictionary = {}
+            for objective in objectives:
+                var objective_id := ""
+                if typeof(objective) == TYPE_DICTIONARY:
+                    objective_id = str(objective.get("id", "")).strip_edges()
+                else:
+                    objective_id = str(objective).strip_edges()
+                if objective_id.is_empty() or objective_ids.has(objective_id):
+                    push_error("Objective ID is empty or duplicated in mission: " + mission_id)
+                    return false
+                objective_ids[objective_id] = true
     return true
 
 func open_chapter(chapter_id: String) -> bool:
     _transition_pending = false
     for chapter in chapter_data.get("chapters", []):
         if str(chapter.get("id", "")) == chapter_id:
+            var scene_path := str(chapter.get("scene", ""))
+            if not scene_path.is_empty() and not ResourceLoader.exists(scene_path):
+                push_error("Chapter scene not found: " + scene_path)
+                return false
             GameState.set_chapter(chapter_id)
             AudioManager.play_chapter_music(chapter_id)
             chapter_loaded.emit(chapter_id, str(chapter.get("title", chapter_id)))
@@ -37,11 +96,7 @@ func open_chapter(chapter_id: String) -> bool:
             chapter_narrative_ready.emit(chapter_id, narrative)
             var chapter_missions: Array = chapter.get("missions", [])
             mission_data_ready.emit(chapter_missions)
-            var scene_path := str(chapter.get("scene", ""))
             if not scene_path.is_empty():
-                if not ResourceLoader.exists(scene_path):
-                    push_error("Chapter scene not found: " + scene_path)
-                    return false
                 var scene_changed_callback := _on_chapter_scene_changed.bind(chapter_missions, chapter_id)
                 get_tree().scene_changed.connect(scene_changed_callback, CONNECT_ONE_SHOT)
                 var change_error := get_tree().change_scene_to_file(scene_path)
@@ -103,7 +158,6 @@ func _on_chapter_intro_finished(chapter_id: String) -> void:
         DialogueManager.load_dialogue("awakening_radio")
     elif chapter_id == "silent_hospital":
         DialogueManager.load_dialogue("sara_first_meeting")
-
 
 func _on_chapter_scene_changed(_new_scene: Node, chapter_missions: Array, chapter_id: String) -> void:
     _start_first_pending_mission(chapter_missions)
