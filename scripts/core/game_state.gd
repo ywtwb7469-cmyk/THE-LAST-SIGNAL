@@ -110,3 +110,6 @@ func from_dictionary(data: Dictionary) -> void:
     ending_id = str(data.get("ending_id", ""))
     difficulty = str(data.get("difficulty", "normal"))
     discovered_secret_evidence = data.get("discovered_secret_evidence", {})
+    for clue_id in clues:
+        if EVIDENCE_CLUE_MAP.has(str(clue_id)):
+            discovered_secret_evidence[str(EVIDENCE_CLUE_MAP[str(clue_id)])] = true
