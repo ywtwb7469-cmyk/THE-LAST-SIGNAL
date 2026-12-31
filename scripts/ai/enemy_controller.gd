@@ -117,11 +117,11 @@ func _apply_variant() -> void:
             run_speed = 3.6
             attack_damage = 16.0
     for node_name in ["Torso", "Head", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
-        var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+        var mesh_node := _get_actor_mesh(node_name)
         if mesh_node != null:
             mesh_node.material_override = body_material
     for node_name in ["LeftEye", "RightEye"]:
-        var mesh_node := get_node_or_null(node_name) as MeshInstance3D
+        var mesh_node := _get_actor_mesh(node_name)
         if mesh_node != null:
             mesh_node.material_override = eye_material
     var torso := get_node_or_null("Torso") as Node3D
@@ -194,3 +194,12 @@ func _add_enemy_spike(node_name: String, local_position: Vector3, lean: float, m
     mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     add_child(mesh)
 
+
+
+func _get_actor_mesh(node_name: String) -> MeshInstance3D:
+	var node := get_node_or_null(node_name)
+	if node is MeshInstance3D:
+		return node as MeshInstance3D
+	if node is Node3D:
+		return (node as Node3D).get_node_or_null("Visual") as MeshInstance3D
+	return null
