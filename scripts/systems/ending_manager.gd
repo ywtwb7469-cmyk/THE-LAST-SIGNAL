@@ -12,6 +12,15 @@ const TITLES := {
 	"silence": "THE SILENCE",
 	"last_signal": "THE LAST SIGNAL"
 }
+const TITLES_FA := {
+	"freedom": "آزادی",
+	"reset": "بازنشانی",
+	"last_copy": "آخرین نسخه",
+	"two_survivors": "دو بازمانده",
+	"subject_three": "سوژه سوم",
+	"silence": "سکوت",
+	"last_signal": "آخرین سیگنال"
+}
 
 func present_final_choices() -> void:
 	final_choices_requested.emit(is_hidden_ending_unlocked())
@@ -28,7 +37,8 @@ func select_ending(ending_id: String) -> bool:
 		return false
 	GameState.ending_id = ending_id
 	GameState.record_choice("final_ending", ending_id)
-	ending_selected.emit(ending_id, str(TITLES[ending_id]))
+	var title := TITLES_FA[ending_id] if LocalizationManager.language_code == "fa" else TITLES[ending_id]
+	ending_selected.emit(ending_id, str(title))
 	return true
 
 func resolve_final_ending() -> String:
@@ -41,4 +51,5 @@ func resolve_final_ending() -> String:
 	return ending_id
 
 func get_ending_title(ending_id: String) -> String:
-	return str(TITLES.get(ending_id, "UNKNOWN ENDING"))
+	var titles := TITLES_FA if LocalizationManager.language_code == "fa" else TITLES
+	return str(titles.get(ending_id, "UNKNOWN ENDING"))
