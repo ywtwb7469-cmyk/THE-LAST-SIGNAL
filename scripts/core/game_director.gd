@@ -23,6 +23,7 @@ func _reset_new_game_state() -> void:
 
 func start_new_game() -> void:
     _reset_new_game_state()
+    AchievementManager.refresh_from_state()
     ChapterFlow.open_chapter("awakening")
     begin_first_scene()
     game_started.emit()
