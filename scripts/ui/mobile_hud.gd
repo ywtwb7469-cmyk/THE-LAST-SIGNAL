@@ -35,6 +35,7 @@ func _ready() -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.layout_direction = Control.LAYOUT_DIRECTION_RTL if LocalizationManager.language_code == "fa" else Control.LAYOUT_DIRECTION_LTR
 	add_child(_root)
+	LocalizationManager.language_changed.connect(_refresh_touch_labels)
 	_create_joystick()
 	_create_button("USE", Vector2(1.0, 1.0), Vector2(-190, -190), Vector2(82, 62), interaction_requested)
 	_create_button("ATTACK", Vector2(1.0, 1.0), Vector2(-100, -190), Vector2(88, 62), attack_requested)
@@ -81,8 +82,8 @@ func _create_joystick() -> void:
 
 func _create_button(label: String, anchor: Vector2, offset: Vector2, button_size: Vector2, target: Signal) -> void:
 	var button := Button.new()
-	var persian_labels := {"USE": "تعامل", "ATTACK": "حمله", "RELOAD": "بارگذاری", "LIGHT": "چراغ‌قوه", "SNEAK": "مخفی‌کاری", "PAUSE": "توقف", "FILES": "مدارک"}
-	button.text = str(persian_labels.get(label, label)) if LocalizationManager.language_code == "fa" else label
+	button.text = LocalizationManager.tr_key(label.to_lower())
+	_touch_buttons[label.to_lower()] = button
 	button.anchor_left = anchor.x
 	button.anchor_right = anchor.x
 	button.anchor_top = anchor.y
