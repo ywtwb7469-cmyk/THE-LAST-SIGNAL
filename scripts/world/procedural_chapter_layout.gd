@@ -7,6 +7,7 @@ var _trim_material: Material
 var _floor_material: Material
 var _warning_material: StandardMaterial3D
 var _accent_material: StandardMaterial3D
+var _wet_material: StandardMaterial3D
 
 func _ready() -> void:
 	_setup_materials()
@@ -21,6 +22,7 @@ func _ready() -> void:
 	_build_chapter_props()
 	_build_ground_wear()
 	_build_structural_damage()
+	_build_atmospheric_detail()
 	_build_landmarks()
 	_build_environmental_accents()
 	_build_lighting()
@@ -63,6 +65,11 @@ func _setup_materials() -> void:
 	_accent_material.albedo_color = _accent_color()
 	_accent_material.emission = _accent_color()
 	_accent_material.emission_energy_multiplier = 0.8
+	_wet_material = StandardMaterial3D.new()
+	_wet_material.albedo_color = Color(0.035, 0.065, 0.075)
+	_wet_material.metallic = 0.24
+	_wet_material.roughness = 0.2
+	_wet_material.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
 
 func _make_surface_material(base: Color, detail: Color, roughness: float, metallic: float, kind: int) -> ShaderMaterial:
 	var shader_material := ShaderMaterial.new()
@@ -681,3 +688,28 @@ func _build_structural_damage() -> void:
 			_add_box("ResearchContainmentLeak_%02d" % i, Vector3(side * 7.9, 0.12, z), Vector3(0.55, 0.025, 1.8), _warning_material, false)
 		elif chapter_style == 4:
 			_add_rotated_box("ArchiveBrokenPanel_%02d" % i, Vector3(side * 7.4, 0.2, z), Vector3(1.2, 0.12, 0.55), Vector3(0.0, float(i * 19), 4.0), _trim_material)
+
+
+
+func _build_atmospheric_detail() -> void:
+	# Thin, non-colliding material accents add local surface storytelling.
+	# They use one shared material and avoid extra lights or particle systems.
+	for i in range(5):
+		var z := -13.0 - float(i) * 13.0
+		var side := -1.0 if i % 2 == 0 else 1.0
+		match chapter_style:
+			0:
+				_add_rotated_box("MetroTrackMoisture_%02d" % i, Vector3(side * 2.85, 0.075, z), Vector3(0.72, 0.012, 2.8), Vector3(0.0, float(i * 17), 0.0), _wet_material)
+				_add_box("MetroCableShadowMark_%02d" % i, Vector3(side * 7.9, 0.09, z - 2.0), Vector3(0.16, 0.018, 3.2), _trim_material, false)
+			1:
+				_add_rotated_box("HospitalDriedSpill_%02d" % i, Vector3(side * (3.0 + float(i % 2)), 0.078, z), Vector3(1.15, 0.012, 1.7), Vector3(0.0, float(i * 23), 0.0), _wet_material)
+				_add_box("HospitalFloorScuff_%02d" % i, Vector3(-side * 5.2, 0.083, z - 2.1), Vector3(1.8, 0.012, 0.12), _trim_material, false)
+			2:
+				_add_rotated_box("CityRainSheen_%02d" % i, Vector3(side * (3.4 + float(i % 2)), 0.045, z), Vector3(1.4, 0.012, 2.4), Vector3(0.0, float(i * 19), 0.0), _wet_material)
+				_add_box("CityRoadCrack_%02d" % i, Vector3(-side * 2.2, 0.035, z - 2.0), Vector3(0.045, 0.012, 2.1), _trim_material, false)
+			3:
+				_add_rotated_box("ResearchCoolantStain_%02d" % i, Vector3(side * 4.8, 0.082, z), Vector3(0.9, 0.012, 1.9), Vector3(0.0, float(i * 29), 0.0), _wet_material)
+				_add_box("ResearchFloorCautionTick_%02d" % i, Vector3(0.0, 0.095, z - 2.0), Vector3(0.72, 0.018, 0.09), _warning_material, false)
+			4:
+				_add_rotated_box("ArchivePolishedFloorReflection_%02d" % i, Vector3(side * 3.8, 0.09, z), Vector3(1.1, 0.012, 2.2), Vector3(0.0, float(i * 31), 0.0), _wet_material)
+				_add_box("ArchiveMemoryTrace_%02d" % i, Vector3(-side * 4.0, 0.105, z - 2.0), Vector3(0.06, 0.025, 1.35), _accent_material, false)
