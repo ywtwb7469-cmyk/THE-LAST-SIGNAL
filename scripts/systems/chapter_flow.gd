@@ -47,6 +47,14 @@ func open_chapter(chapter_id: String) -> bool:
             return true
     return false
 
+func start_next_mission() -> bool:
+    var current := get_current_chapter()
+    for mission in current.get("missions", []):
+        var mission_id := str(mission.get("id", ""))
+        if not GameState.completed_missions.has(mission_id):
+            return MissionManager.start_mission(mission_id)
+    return false
+
 func get_current_chapter() -> Dictionary:
     for chapter in chapter_data.get("chapters", []):
         if str(chapter.get("id", "")) == GameState.current_chapter:
