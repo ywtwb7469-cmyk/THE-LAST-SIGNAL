@@ -6,8 +6,10 @@ func _ready() -> void:
 		return
 	var profile := source.duplicate() as ShaderMaterial
 	material_override = profile
-	var scene := get_tree().current_scene
-	var scene_name := scene.name.to_lower() if scene != null else ""
+	var scene_root: Node = self
+	while scene_root.get_parent() != null and scene_root.get_parent() != get_tree().root:
+		scene_root = scene_root.get_parent()
+	var scene_name := scene_root.name.to_lower()
 	if scene_name.contains("awakening"):
 		_set_profile(profile, Color(0.014, 0.065, 0.11), Color(0.08, 0.24, 0.34), 0.045, 0.16, 0.52, 0.34)
 	elif scene_name.contains("silent") or scene_name.contains("hospital"):
