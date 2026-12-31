@@ -6,6 +6,7 @@ class_name StoryInteractable
 @export var objective_id := ""
 @export var objective_ids: Array[String] = []
 @export var dialogue_id := ""
+@export var required_item_ids: Array[String] = []
 @export var one_shot := true
 @export_multiline var message := "You found something."
 
@@ -14,6 +15,7 @@ var _dialogue_started := false
 
 func _ready() -> void:
 	MissionManager.mission_started.connect(_on_mission_started)
+	GameState.item_added.connect(_on_item_added)
 	_try_complete_objective()
 
 func interact(_actor: Node3D) -> bool:
@@ -24,13 +26,14 @@ func interact(_actor: Node3D) -> bool:
 		GameState.add_item(item_id)
 	if not clue_id.is_empty():
 		GameState.add_clue(clue_id)
-	if objective_id.is_empty() and objective_ids.is_empty() and dialogue_id.is_empty():
-		MissionManager.complete_next_objective()
 	_try_complete_objective()
 	AudioManager.play_sfx("pickup", global_position)
 	return true
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
+	_try_complete_objective()
+
+func _on_item_added(_item_id: String) -> void:
 	_try_complete_objective()
 
 func _try_complete_objective() -> void:
@@ -39,6 +42,9 @@ func _try_complete_objective() -> void:
 	var targets := objective_ids.duplicate()
 	if not objective_id.is_empty() and not targets.has(objective_id):
 		targets.append(objective_id)
+	for required_id in required_item_ids:
+		if not GameState.has_item(required_id):
+			return
 	var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
 	var objective_is_active := targets.is_empty()
 	for target_id in targets:
