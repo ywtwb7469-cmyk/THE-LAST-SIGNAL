@@ -70,13 +70,15 @@ func _on_final_choices_requested(_hidden_ending_unlocked: bool) -> void:
 func _select_ending(ending_id: String) -> void:
 	EndingManager.select_ending(ending_id)
 
-func _on_ending_selected(_ending_id: String, _ending_title: String) -> void:
+func _on_ending_selected(ending_id: String, _ending_title: String) -> void:
 	show()
 	_clear_choices()
 	if title_label:
 		title_label.text = "ممنون که بازی کردید" if LocalizationManager.language_code == "fa" else "THANK YOU FOR PLAYING"
 	if description_label:
-		description_label.hide()
+		var endings := DESCRIPTIONS_FA if LocalizationManager.language_code == "fa" else DESCRIPTIONS_EN
+		description_label.text = str(endings.get(ending_id, ""))
+		description_label.show()
 
 func _clear_choices() -> void:
 	if _choices_box == null:
