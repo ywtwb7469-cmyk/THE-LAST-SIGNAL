@@ -143,6 +143,15 @@ func _build_city_blocks() -> void:
 		var window_z := -18.0 - float(i) * 8.0
 		var side := -1.0 if i % 2 == 0 else 1.0
 		_add_box("BrokenWindow_%02d" % i, Vector3(side * 15.1, window_y, window_z), Vector3(0.06, 0.62, 1.15), _accent_material, false)
+	for i in range(10):
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var z := -8.0 - float(i) * 7.4
+		var x := side * (4.2 + float(i % 3) * 1.1)
+		_add_rotated_box("TiltedConcreteRubble_%02d" % i, Vector3(x, 0.22, z), Vector3(2.2, 0.34, 0.72), Vector3(0.0, float(i % 3) * 11.0, -9.0 + float(i % 4) * 5.0), _trim_material)
+		if i % 3 == 0:
+			_add_rotated_box("BrokenFacadeBeam_%02d" % i, Vector3(side * 7.0, 0.42, z - 1.2), Vector3(3.2, 0.22, 0.28), Vector3(0.0, 0.0, side * 18.0), _solid_material)
+	_add_box("FallenStreetSignPole", Vector3(-7.2, 0.32, -45.0), Vector3(0.16, 0.16, 4.2), _trim_material, false)
+	_add_rotated_box("FallenStreetSignPanel", Vector3(-8.1, 0.82, -45.8), Vector3(1.25, 0.12, 0.72), Vector3(16.0, 0.0, -28.0), _warning_material)
 
 
 func _build_corridor_wall_segments(side: float, width: float, length: float) -> void:
@@ -408,6 +417,19 @@ func _animate_chapter_lighting() -> void:
 		tween.tween_interval(float(i) * 0.13)
 		tween.tween_property(light, "light_energy", low_energy, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		tween.tween_property(light, "light_energy", high_energy, duration * 0.72).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _add_rotated_box(node_name: String, position: Vector3, dimensions: Vector3, rotation_degrees: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	mesh_instance.position = position
+	mesh_instance.rotation_degrees = rotation_degrees
+	var box := BoxMesh.new()
+	box.size = dimensions
+	mesh_instance.mesh = box
+	mesh_instance.material_override = material
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mesh_instance)
 
 func _add_box(node_name: String, position: Vector3, dimensions: Vector3, material: Material, collision: bool) -> void:
 	var mesh_instance := MeshInstance3D.new()
