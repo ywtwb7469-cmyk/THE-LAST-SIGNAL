@@ -8,6 +8,8 @@ signal item_added(item_id: String)
 signal mission_completed(mission_id: String)
 
 const MAX_TRUST := 100
+const VALID_CHAPTER_IDS := ["awakening", "silent_hospital", "forgotten_city", "last_signal_project", "truth"]
+const VALID_DIFFICULTIES := ["story", "normal", "hard"]
 const ENDING_IDS := ["freedom", "reset", "last_copy", "two_survivors", "subject_three", "silence", "last_signal"]
 const EVIDENCE_CLUE_MAP := {
 	"subject_p2041": "awakening",
@@ -128,23 +130,45 @@ func to_dictionary() -> Dictionary:
     }
 
 func from_dictionary(data: Dictionary) -> void:
-    current_chapter = str(data.get("current_chapter", "awakening"))
+    var saved_chapter := str(data.get("current_chapter", "awakening"))
+    current_chapter = saved_chapter if VALID_CHAPTER_IDS.has(saved_chapter) else "awakening"
     sara_trust = clampi(int(data.get("sara_trust", 50)), 0, MAX_TRUST)
-    inventory.assign(data.get("inventory", []))
-    clues.assign(data.get("clues", []))
-    completed_missions.assign(data.get("completed_missions", []))
-    completed_objectives.assign(data.get("completed_objectives", []))
-    completed_puzzles.assign(data.get("completed_puzzles", []))
-    for achievement_id in data.get("achievements", []):
-        var key := str(achievement_id)
-        if not achievements.has(key):
-            achievements.append(key)
-    choices = data.get("choices", {})
+
+    inventory = _read_string_array(data.get("inventory", []))
+    clues = _read_string_array(data.get("clues", []))
+    completed_missions = _read_string_array(data.get("completed_missions", []))
+    completed_objectives = _read_string_array(data.get("completed_objectives", []))
+    completed_puzzles = _read_string_array(data.get("completed_puzzles", []))
+
+    # A loaded slot replaces the previous run's achievements completely.
+    achievements = _read_string_array(data.get("achievements", []))
+
+    var saved_choices = data.get("choices", {})
+    choices = saved_choices.duplicate(true) if typeof(saved_choices) == TYPE_DICTIONARY else {}
+
     ending_id = str(data.get("ending_id", ""))
-    difficulty = str(data.get("difficulty", "normal"))
+    if not ENDING_IDS.has(ending_id):
+        ending_id = ""
+
+    var saved_difficulty := str(data.get("difficulty", "normal"))
+    difficulty = saved_difficulty if VALID_DIFFICULTIES.has(saved_difficulty) else "normal"
     flashlight_battery = clampf(float(data.get("flashlight_battery", 100.0)), 0.0, 100.0)
     flashlight_enabled = bool(data.get("flashlight_enabled", true))
-    discovered_secret_evidence = data.get("discovered_secret_evidence", {})
+
+    var saved_evidence = data.get("discovered_secret_evidence", {})
+    discovered_secret_evidence = saved_evidence.duplicate(true) if typeof(saved_evidence) == TYPE_DICTIONARY else {}
+
+    # Rebuild chapter evidence from collected clues for older save formats too.
     for clue_id in clues:
         if EVIDENCE_CLUE_MAP.has(str(clue_id)):
             discovered_secret_evidence[str(EVIDENCE_CLUE_MAP[str(clue_id)])] = true
+
+func _read_string_array(value) -> Array[String]:
+    var result: Array[String] = []
+    if typeof(value) != TYPE_ARRAY:
+        return result
+    for item in value:
+        var item_id := str(item)
+        if not item_id.is_empty() and not result.has(item_id):
+            result.append(item_id)
+    return result
