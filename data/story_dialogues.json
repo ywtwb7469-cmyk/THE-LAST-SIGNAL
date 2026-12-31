@@ -327,5 +327,34 @@
         ]
       }
     }
+  },
+  "street_call": {
+    "id": "street_call",
+    "objective_id": "Answer the call: 'Someone who used to be you.'",
+    "start": "caller",
+    "nodes": {
+      "caller": {
+        "speaker": "RADIO VOICE",
+        "text": "Parham... the person behind this signal used to be you. Before the connection breaks, what do you need to know?",
+        "choices": [
+          {
+            "id": "street_call_identity",
+            "text": "Who are you really?",
+            "value": "identity",
+            "trust": 0,
+            "clue": "street_call_identity",
+            "next": "end"
+          },
+          {
+            "id": "street_call_city",
+            "text": "What happened to this city?",
+            "value": "city",
+            "trust": 0,
+            "clue": "street_call_city",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
