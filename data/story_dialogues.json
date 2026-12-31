@@ -7,16 +7,41 @@
         "speaker": "RADIO / PARHAM'S VOICE",
         "text": "Parham... if you can hear me, do not return to the city center. They still know who you are.",
         "choices": [
-          {"id":"radio_question","text":"Who is speaking?","value":"question","trust":0,"next":"answer"},
-          {"id":"radio_ignore","text":"Turn the radio off and move on.","value":"ignore","trust":0,"next":"end"}
+          {
+            "id": "radio_question",
+            "text": "Who is speaking?",
+            "value": "question",
+            "trust": 0,
+            "next": "answer"
+          },
+          {
+            "id": "radio_ignore",
+            "text": "Turn the radio off and move on.",
+            "value": "ignore",
+            "trust": 0,
+            "next": "end"
+          }
         ]
       },
       "answer": {
         "speaker": "RADIO",
         "text": "The voice is unmistakably yours. The signal breaks before the next sentence.",
         "choices": [
-          {"id":"radio_keep","text":"Keep the recording.","value":"keep","trust":0,"clue":"parham_radio_recording","next":"end"},
-          {"id":"radio_leave","text":"Leave the radio here.","value":"leave","trust":0,"next":"end"}
+          {
+            "id": "radio_keep",
+            "text": "Keep the recording.",
+            "value": "keep",
+            "trust": 0,
+            "clue": "parham_radio_recording",
+            "next": "end"
+          },
+          {
+            "id": "radio_leave",
+            "text": "Leave the radio here.",
+            "value": "leave",
+            "trust": 0,
+            "next": "end"
+          }
         ]
       }
     }
@@ -29,16 +54,41 @@
         "speaker": "SARA",
         "text": "Parham? Is it really you? I thought I would never see you again.",
         "choices": [
-          {"id":"sara_ask","text":"How do you know my name?","value":"ask","trust":1,"next":"urgent"},
-          {"id":"sara_follow","text":"We can talk later. We need to leave.","value":"follow","trust":2,"next":"urgent"}
+          {
+            "id": "sara_ask",
+            "text": "How do you know my name?",
+            "value": "ask",
+            "trust": 1,
+            "next": "urgent"
+          },
+          {
+            "id": "sara_follow",
+            "text": "We can talk later. We need to leave.",
+            "value": "follow",
+            "trust": 2,
+            "next": "urgent"
+          }
         ]
       },
       "urgent": {
         "speaker": "SARA",
         "text": "This is not the time. The hospital is not safe, and you need to see the file they kept under your name.",
         "choices": [
-          {"id":"sara_file","text":"Show me the file.","value":"file","trust":1,"clue":"parham_hospital_file","next":"end"},
-          {"id":"sara_explain","text":"Tell me what you are hiding first.","value":"explain","trust":-1,"next":"end"}
+          {
+            "id": "sara_file",
+            "text": "Show me the file.",
+            "value": "file",
+            "trust": 1,
+            "clue": "parham_hospital_file",
+            "next": "end"
+          },
+          {
+            "id": "sara_explain",
+            "text": "Tell me what you are hiding first.",
+            "value": "explain",
+            "trust": -1,
+            "next": "end"
+          }
         ]
       }
     }
@@ -51,8 +101,120 @@
         "speaker": "DR. KIAN / RECORDING",
         "text": "If you hear this, I am no longer alive. The person responsible is still inside this project. Trust no one, not even someone you think you know.",
         "choices": [
-          {"id":"ask_sara_recording","text":"Sara, what do you mean? How do you know this voice?","value":"ask","trust":1,"next":"end"},
-          {"id":"focus_evidence","text":"Say nothing for now. We need to find who killed him.","value":"focus","trust":0,"next":"end"}
+          {
+            "id": "ask_sara_recording",
+            "text": "Sara, what do you mean? How do you know this voice?",
+            "value": "ask",
+            "trust": 1,
+            "next": "end"
+          },
+          {
+            "id": "focus_evidence",
+            "text": "Say nothing for now. We need to find who killed him.",
+            "value": "focus",
+            "trust": 0,
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "younes_workshop": {
+    "id": "younes_workshop",
+    "start": "meet_younes",
+    "nodes": {
+      "meet_younes": {
+        "speaker": "YOUNES",
+        "text": "You made it. The tower is dead, and the backup generator is missing its control relay. I can repair the transmitter if you bring me the relay and the radio parts.",
+        "choices": [
+          {
+            "id": "younes_help",
+            "text": "I will find the parts. Tell me what happened here.",
+            "value": "help",
+            "trust": 0,
+            "clue": "younes_relay_request",
+            "next": "younes_warning"
+          },
+          {
+            "id": "younes_doubt",
+            "text": "Why should I trust you?",
+            "value": "doubt",
+            "trust": 0,
+            "clue": "younes_identity_question",
+            "next": "younes_warning"
+          }
+        ]
+      },
+      "younes_warning": {
+        "speaker": "YOUNES",
+        "text": "The signal carries fragments of a memory transfer. Do not activate the transmitter until you have checked the three-subject report.",
+        "choices": [
+          {
+            "id": "younes_report",
+            "text": "I will look for the report first.",
+            "value": "report",
+            "trust": 0,
+            "clue": "three_subject_report_hint",
+            "next": "end"
+          },
+          {
+            "id": "younes_transmitter",
+            "text": "The transmitter comes first.",
+            "value": "transmitter",
+            "trust": 0,
+            "clue": "telecom_transmitter_plan",
+            "next": "end"
+          }
+        ]
+      }
+    }
+  },
+  "arman_shelter": {
+    "id": "arman_shelter",
+    "start": "meet_arman",
+    "nodes": {
+      "meet_arman": {
+        "speaker": "ARMAN",
+        "text": "I have been searching every block for my family. I found a recording in the apartment archive, but the building is full of infected.",
+        "choices": [
+          {
+            "id": "arman_help",
+            "text": "I will help you search for the recording.",
+            "value": "help",
+            "trust": 0,
+            "clue": "arman_family_search",
+            "next": "arman_recording"
+          },
+          {
+            "id": "arman_refuse",
+            "text": "I cannot risk delaying the mission.",
+            "value": "refuse",
+            "trust": 0,
+            "clue": "arman_family_search_refused",
+            "next": "end"
+          }
+        ]
+      },
+      "arman_recording": {
+        "speaker": "ARMAN",
+        "text": "The last file mentions a transfer route beneath the telecommunications building. If you find it, please check whether my family was moved there.",
+        "choices": [
+          {
+            "id": "arman_promise",
+            "text": "I will check the route and bring back what I find.",
+            "value": "promise",
+            "trust": 0,
+            "clue": "arman_transfer_route",
+            "next": "end"
+          },
+          {
+            "id": "arman_no_promise",
+            "text": "I cannot promise anything.",
+            "value": "honest",
+            "trust": 0,
+            "clue": "arman_transfer_route",
+            "next": "end"
+          }
         ]
       }
     }
