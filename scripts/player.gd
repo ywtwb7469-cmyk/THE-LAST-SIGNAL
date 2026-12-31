@@ -127,6 +127,8 @@ func _raycast_from_camera(distance: float) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
 func _try_interact() -> void:
+	if get_tree().paused:
+		return
 	var hit := _raycast_from_camera(interaction_distance)
 	if hit.is_empty():
 		return
@@ -139,7 +141,7 @@ func _try_interact() -> void:
 		target.get_parent().call("interact", self)
 
 func _try_attack() -> void:
-	if combat == null or not combat.fire():
+	if get_tree().paused or combat == null or not combat.fire():
 		return
 	AudioManager.play_sfx("shot", global_position)
 	var hit := _raycast_from_camera(weapon_range)
@@ -152,7 +154,7 @@ func _try_attack() -> void:
 		target.get_parent().call("receive_hit", combat.ranged_damage)
 
 func _reload_weapon() -> void:
-	if combat == null or reserve_ammo <= 0 or combat.ammo >= combat.max_ammo:
+	if get_tree().paused or combat == null or reserve_ammo <= 0 or combat.ammo >= combat.max_ammo:
 		return
 	var loaded := combat.reload(reserve_ammo)
 	reserve_ammo -= loaded
@@ -166,6 +168,8 @@ func _refresh_ammo_display() -> void:
 		hud.set_ammo(combat.ammo, reserve_ammo)
 
 func _toggle_stealth() -> void:
+	if get_tree().paused:
+		return
 	is_stealthed = not is_stealthed
 	move_speed = _normal_move_speed * (0.52 if is_stealthed else 1.0)
 	camera_pivot.position.y = 0.92 if is_stealthed else 1.25
@@ -173,7 +177,7 @@ func _toggle_stealth() -> void:
 		mobile_hud.show_notice(LocalizationManager.tr_key("sneaking") if is_stealthed else LocalizationManager.tr_key("moving_normally"))
 
 func _toggle_flashlight() -> void:
-	if flashlight == null:
+	if get_tree().paused or flashlight == null:
 		return
 	flashlight.toggle()
 	AudioManager.play_sfx("flashlight", global_position)
