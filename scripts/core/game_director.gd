@@ -26,19 +26,29 @@ func start_new_game() -> void:
     begin_first_scene()
     game_started.emit()
 
+func is_chapter_unlocked(chapter_id: String) -> bool:
+    var chapters: Array = ChapterFlow.chapter_data.get("chapters", [])
+    for index in range(chapters.size()):
+        var chapter: Dictionary = chapters[index]
+        if str(chapter.get("id", "")) != chapter_id:
+            continue
+        if index == 0:
+            return true
+        var previous: Dictionary = chapters[index - 1]
+        var previous_missions: Array = previous.get("missions", [])
+        if previous_missions.is_empty():
+            return false
+        var final_mission_id := str(previous_missions[previous_missions.size() - 1].get("id", ""))
+        return not final_mission_id.is_empty() and GameState.completed_missions.has(final_mission_id)
+    return false
+
 func start_chapter(chapter_id: String) -> bool:
-    var chapter_exists := false
-    for chapter in ChapterFlow.chapter_data.get("chapters", []):
-        if str(chapter.get("id", "")) == chapter_id:
-            chapter_exists = true
-            break
-    if not chapter_exists:
+    if not is_chapter_unlocked(chapter_id):
         return false
-    _reset_new_game_state()
+    # Chapter Select must never erase the player's story, evidence, choices or saves.
+    MissionManager.restore_progress()
     if not ChapterFlow.open_chapter(chapter_id):
         return false
-    if chapter_id == "awakening":
-        begin_first_scene()
     chapter_transitioned.emit(chapter_id)
     game_started.emit()
     return true
