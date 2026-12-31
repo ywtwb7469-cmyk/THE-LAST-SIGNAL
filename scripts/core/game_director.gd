@@ -46,6 +46,7 @@ func continue_game(slot: int = 1) -> bool:
         return false
     MissionManager.restore_progress()
     PuzzleManager.reset_runtime_state()
+    AchievementManager.refresh_from_state()
     ChapterFlow.open_chapter(GameState.current_chapter)
     return true
 
