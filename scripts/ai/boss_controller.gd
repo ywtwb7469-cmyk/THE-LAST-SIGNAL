@@ -26,6 +26,7 @@ var _base_attack_interval := 2.0
 
 func _ready() -> void:
     add_to_group("bosses")
+    add_to_group("enemies")
     can_melee_attack = false
     _apply_variant()
     phase_health_thresholds.sort()
