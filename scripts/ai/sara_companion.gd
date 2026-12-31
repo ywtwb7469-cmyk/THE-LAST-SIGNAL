@@ -48,6 +48,9 @@ func interact(_actor: Node3D) -> bool:
 		warn_player("Sara finally tells you about the meeting before the hospital.")
 	else:
 		warn_player("Sara is not ready to reveal the rest yet.")
+	if GameState.current_chapter == "last_signal_project":
+		GameState.record_choice("sara_access_checked", "yes")
+		MissionManager.complete_objective("Check Sara trust-dependent access")
 	return true
 
 func warn_player(message: String) -> void:
@@ -104,5 +107,7 @@ func _on_dialogue_finished(finished_id: String) -> void:
 		state = BrainState.IDLE
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
-	if GameState.clues.has("sara_previous_meeting"):
+	if GameState.choices.get("sara_access_checked", "") == "yes":
+		MissionManager.complete_objective("Check Sara trust-dependent access")
+	elif GameState.clues.has("sara_previous_meeting"):
 		MissionManager.complete_objective("Check Sara trust-dependent access")
