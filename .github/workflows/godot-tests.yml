@@ -161,24 +161,10 @@ jobs:
           print(f"PASS: ZIP integrity, 8 Gobkit GLBs and license, {checked} GLB containers")
           PY
 
-      - name: Install software graphics drivers for CI
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb mesa-vulkan-drivers vulkan-tools
-          ICD="$(find /usr/share/vulkan/icd.d -maxdepth 1 -name 'lvp_icd*.json' -print -quit)"
-          if [ -z "$ICD" ]; then
-            echo "FAIL: Mesa lavapipe Vulkan ICD was not installed"
-            exit 1
-          fi
-          echo "LIBGL_ALWAYS_SOFTWARE=1" >> "$GITHUB_ENV"
-          echo "VK_ICD_FILENAMES=$ICD" >> "$GITHUB_ENV"
-          echo "Using software Vulkan ICD: $ICD"
-          vulkaninfo --summary
-
       - name: Import project and parse resources
         run: |
           set -o pipefail
-          xvfb-run -a "$GODOT_BIN" --editor --import --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --quit 2>&1 | tee godot-import.log
+          "$GODOT_BIN" --headless --editor --import --path . --quit 2>&1 | tee godot-import.log
           if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-import.log; then
             echo "FAIL: Godot import logged script/resource errors"
             exit 1
@@ -187,7 +173,7 @@ jobs:
       - name: Launch configured main scene for 120 frames
         run: |
           set -o pipefail
-          xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --quit-after 120 2>&1 | tee godot-runtime.log
+          "$GODOT_BIN" --headless --path . --quit-after 120 2>&1 | tee godot-runtime.log
           if grep -E '^(SCRIPT ERROR:|ERROR:)' godot-runtime.log; then
             echo "FAIL: main-scene startup logged script/runtime errors"
             exit 1
@@ -206,7 +192,7 @@ jobs:
           do
             echo "=== Testing $scene ==="
             log="chapter-logs/$(basename "$scene" .tscn).log"
-            xvfb-run -a "$GODOT_BIN" --path . --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy "$scene" --quit-after 90 2>&1 | tee "$log"
+            "$GODOT_BIN" --headless --path . "$scene" --quit-after 90 2>&1 | tee "$log"
             if grep -E '^(SCRIPT ERROR:|ERROR:)' "$log"; then
               echo "FAIL: $scene logged script/runtime errors"
               exit 1
