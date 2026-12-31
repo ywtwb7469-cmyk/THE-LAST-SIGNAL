@@ -7,9 +7,20 @@ extends CharacterBody3D
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var mobile_hud: CanvasLayer = get_node_or_null("../MobileHUD")
+@onready var combat: CombatComponent = get_node_or_null("CombatComponent")
+@onready var flashlight: PlayerFlashlight = get_node_or_null("CameraPivot/Flashlight")
+
+var reserve_ammo := 48
+var _paused_by_button := false
 
 func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    if mobile_hud != null:
+        mobile_hud.interaction_requested.connect(_try_interact)
+        mobile_hud.attack_requested.connect(_try_attack)
+        mobile_hud.reload_requested.connect(_reload_weapon)
+        mobile_hud.flashlight_toggled.connect(_toggle_flashlight)
+        mobile_hud.pause_requested.connect(_toggle_pause)
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
