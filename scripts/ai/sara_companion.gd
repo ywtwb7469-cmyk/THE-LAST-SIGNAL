@@ -13,6 +13,7 @@ var player: Node3D
 var follow_enabled := true
 var has_revealed_previous_meeting := false
 var _warning_timer := 0.0
+var _footstep_timer := 0.0
 var _mobile_hud: Node
 
 func _ready() -> void:
@@ -101,6 +102,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = 0.0
 	move_and_slide()
+	_animate_character(delta)
+	if is_on_floor() and Vector2(velocity.x, velocity.z).length() > 0.5:
+		_footstep_timer += delta
+		if _footstep_timer >= 0.62:
+			_footstep_timer = 0.0
+			AudioManager.play_sfx("footstep", global_position, 0.58, false)
+	else:
+		_footstep_timer = 0.0
 
 func _on_dialogue_finished(finished_id: String) -> void:
 	if finished_id == "sara_city_talk":
