@@ -252,9 +252,9 @@
         "text": "You said the file could expose the reconstruction process. You also told me that the person who came looking for it might not be the original Parham.",
         "choices": [
           {
-            "id": "sara_city_promise",
+            "id": "sara_cooperation",
             "text": "I will listen before judging you.",
-            "value": "listen",
+            "value": "cooperate",
             "trust": 10,
             "clue": "sara_previous_meeting",
             "next": "end"
