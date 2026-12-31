@@ -1,7 +1,6 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
-
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="3_mobile_hud"]
 [ext_resource type="Script" path="res://scripts/world/procedural_chapter_layout.gd" id="10_layout"]
@@ -10,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/story_interactable.tscn" id="7_story_item"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_basic.tscn" id="9_boss"]
 [ext_resource type="PackedScene" path="res://scenes/ui/ending_panel.tscn" id="8_ending"]
+[ext_resource type="PackedScene" path="res://scenes/characters/sara_companion.tscn" id="11_sara"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -53,6 +53,9 @@ script = ExtResource("10_layout")
 chapter_style = 4
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="Sara" parent="." instance=ExtResource("11_sara")]
+position = Vector3(-2.0, 1.0, 2.0)
 
 [node name="MobileHUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_mobile_hud")
