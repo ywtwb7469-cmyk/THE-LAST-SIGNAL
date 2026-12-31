@@ -136,7 +136,10 @@ func _setup_imported_pickup_visual() -> void:
 	var placeholder := get_node_or_null("MeshInstance3D") as MeshInstance3D
 	if placeholder != null:
 		placeholder.visible = false
-	var visual := packed_scene.instantiate()
+	var visual := packed_scene.instantiate() as Node3D
+	if visual == null:
+		push_warning("Imported pickup root is not Node3D: " + model_path)
+		return
 	visual.name = "ImportedPickupVisual"
 	visual.scale = Vector3.ONE * visual_scale
 	add_child(visual)
