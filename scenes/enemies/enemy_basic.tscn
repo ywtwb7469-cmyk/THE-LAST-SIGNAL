@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy_controller.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="2_combat"]
+
+[sub_resource type="CapsuleShape3D" id="EnemyShape"]
+radius = 0.42
+height = 1.9
+
+[sub_resource type="CapsuleMesh" id="EnemyMesh"]
+radius = 0.42
+height = 1.9
+
+[node name="Enemy" type="CharacterBody3D"]
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("EnemyShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("EnemyMesh")
+
+[node name="CombatComponent" type="Node" parent="."]
+script = ExtResource("2_combat")
