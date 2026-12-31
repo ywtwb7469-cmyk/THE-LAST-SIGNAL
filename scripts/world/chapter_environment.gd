@@ -28,13 +28,13 @@ func _apply_environment() -> void:
 func _setup_chapter_particles() -> void:
 	var scene_name := str(GameState.current_chapter).to_lower()
 	var profile := "dust"
-	if scene_name.contains("chapter01"):
+	if scene_name == "awakening":
 		profile = "metro_mist"
-	elif scene_name.contains("chapter02"):
+	elif scene_name == "silent_hospital":
 		profile = "hospital_dust"
-	elif scene_name.contains("chapter04"):
+	elif scene_name == "last_signal_project":
 		profile = "research_steam"
-	elif scene_name.contains("chapter05"):
+	elif scene_name == "truth":
 		profile = "archive_dust"
 
 	if profile == "research_steam":
