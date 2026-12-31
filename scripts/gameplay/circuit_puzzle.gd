@@ -13,6 +13,7 @@ var solved := false
 var entered_sequence := ""
 var _overlay: CanvasLayer
 var _status_label: Label
+var _was_paused := false
 
 func _ready() -> void:
     if GameState.completed_puzzles.has(puzzle_id) or (not clue_id.is_empty() and GameState.clues.has(clue_id)):
@@ -36,7 +37,10 @@ func _open_panel() -> void:
     if is_instance_valid(_overlay):
         return
     entered_sequence = ""
+    _was_paused = get_tree().paused
+    get_tree().paused = true
     _overlay = CanvasLayer.new()
+    _overlay.process_mode = Node.PROCESS_MODE_ALWAYS
     _overlay.layer = 45
     var backdrop := ColorRect.new()
     backdrop.color = Color(0.01, 0.02, 0.035, 0.92)
@@ -130,3 +134,4 @@ func _close_panel() -> void:
     if is_instance_valid(_overlay):
         _overlay.queue_free()
     _overlay = null
+    get_tree().paused = _was_paused
