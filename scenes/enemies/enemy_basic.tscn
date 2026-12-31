@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/enemy_controller.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://scripts/gameplay/combat_component.gd" id="2_combat"]
+[ext_resource type="Script" path="res://scripts/world/procedural_character_animation.gd" id="anim"]
 
 [sub_resource type="CapsuleShape3D" id="EnemyShape"]
 radius = 0.42
@@ -38,6 +39,9 @@ emission = Color(0.8, 0.015, 0.005, 1)
 emission_energy_multiplier = 2.2
 
 [node name="Enemy" type="CharacterBody3D" groups=["enemies"]]
+
+[node name="ProceduralAnimator" type="Node" parent="."]
+script = ExtResource("anim")
 script = ExtResource("1_enemy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
