@@ -12,6 +12,7 @@ class_name StoryNPC
 
 var _has_spoken := false
 var _followup_spoken := false
+var _pending_dialogue_id := ""
 
 func _ready() -> void:
 	is_hostile = false
@@ -36,7 +37,7 @@ func interact(_actor: Node3D) -> bool:
 		_has_spoken = true
 		if not evidence_on_first_talk.is_empty():
 			GameState.add_clue(evidence_on_first_talk)
-		_try_complete_objectives()
+		_pending_dialogue_id = selected_dialogue
 	elif started and is_followup:
 		_followup_spoken = true
 	return started
@@ -53,12 +54,15 @@ func _followup_requirements_met() -> bool:
 func _on_dialogue_finished(finished_id: String) -> void:
 	if finished_id == dialogue_id:
 		state = BrainState.IDLE
+	if not _pending_dialogue_id.is_empty() and finished_id == _pending_dialogue_id:
+		_pending_dialogue_id = ""
+		_try_complete_objectives()
 
 func _on_mission_started(_mission_id: String, _title: String) -> void:
 	_try_complete_objectives()
 
 func _try_complete_objectives() -> void:
-	if not _has_spoken:
+	if not _has_spoken or not _pending_dialogue_id.is_empty():
 		return
 	if not objective_id.is_empty():
 		MissionManager.complete_objective(objective_id)
