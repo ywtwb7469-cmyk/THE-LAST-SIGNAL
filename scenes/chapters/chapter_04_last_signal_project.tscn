@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="12_terminal"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="14_gate"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="water_surface"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -54,6 +56,9 @@ sun_energy = 0.5
 [node name="ProceduralLayout" type="Node3D" parent="."]
 script = ExtResource("10_layout")
 chapter_style = 3
+[node name="ChapterWaterPool" parent="." instance=ExtResource("water_surface")]
+position = Vector3(0.0, 0.075, -25.0)
+scale = Vector3(0.68, 1.0, 0.9)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 
