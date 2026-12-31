@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/puzzle_terminal.tscn" id="11_terminal"]
 [ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="12_water"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
+[ext_resource type="PackedScene" path="res://scenes/props/puzzle_gate.tscn" id="14_gate"]
 [ext_resource type="PackedScene" path="res://scenes/props/power_switch.tscn" id="13_power"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
@@ -130,6 +131,10 @@ correct_code = "2041"
 required_item_id = "metro_access_card"
 clue_id = "metro_emergency_route_unlocked"
 objective_id = "Unlock the emergency route"
+
+[node name="MetroSecurityGate" parent="." instance=ExtResource("14_gate")]
+position = Vector3(0, 2.0, -18.0)
+required_puzzle_id = "metro_emergency_keypad"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
