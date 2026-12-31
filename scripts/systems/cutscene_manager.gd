@@ -1,6 +1,7 @@
 extends Node
 
 signal intro_finished(chapter_id: String)
+signal outro_finished(chapter_id: String)
 
 var _active_layer: CanvasLayer
 var _root: Control
@@ -16,14 +17,22 @@ var _was_paused := false
 var _pages: Array = []
 var _page_index := 0
 var _active_chapter_id := ""
+var _is_outro := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func play_chapter_intro(chapter_id: String) -> void:
+	_start_sequence(chapter_id, false)
+
+func play_chapter_outro(chapter_id: String) -> void:
+	_start_sequence(chapter_id, true)
+
+func _start_sequence(chapter_id: String, is_outro: bool) -> void:
 	_generation += 1
 	var token := _generation
 	_active_chapter_id = chapter_id
+	_is_outro = is_outro
 	_page_index = 0
 	_was_paused = get_tree().paused
 	get_tree().paused = true
@@ -40,7 +49,7 @@ func play_chapter_intro(chapter_id: String) -> void:
 	_active_layer.add_child(_root)
 	_build_intro_ui()
 	get_tree().root.add_child(_active_layer)
-	_load_pages(chapter_id)
+	_load_pages(chapter_id, is_outro)
 	_render_page()
 	var fade_in := create_tween()
 	fade_in.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
@@ -155,7 +164,7 @@ func _build_intro_ui() -> void:
 	skip_button.pressed.connect(_finish.bind(_generation))
 	_root.add_child(skip_button)
 
-func _load_pages(chapter_id: String) -> void:
+func _load_pages(chapter_id: String, is_outro: bool = false) -> void:
 	_pages.clear()
 	var language_file := "res://data/chapter_narratives_fa.json" if LocalizationManager.language_code == "fa" else "res://data/chapter_narratives_en.json"
 	var chapter_narratives: Variant = {}
@@ -172,6 +181,14 @@ func _load_pages(chapter_id: String) -> void:
 			"beats": []
 		}
 	_location_label.text = str(chapter.get("location", ""))
+	if is_outro:
+		var outro: Dictionary = chapter.get("outro", {})
+		_pages.append({
+			"title": str(outro.get("title", "END OF CHAPTER")),
+			"body": str(outro.get("body", "")),
+			"reveal": str(outro.get("reveal", ""))
+		})
+		return
 	_pages.append({
 		"title": str(chapter.get("title", chapter_id)),
 		"body": str(chapter.get("opening", "")),
@@ -197,7 +214,10 @@ func _render_page() -> void:
 	_body_label.text = str(page.get("body", ""))
 	_reveal_label.text = str(page.get("reveal", ""))
 	_progress_label.text = "%d / %d" % [_page_index + 1, _pages.size()]
-	_next_button.text = ("شروع بازی" if _page_index == _pages.size() - 1 else "ادامه") if LocalizationManager.language_code == "fa" else ("BEGIN" if _page_index == _pages.size() - 1 else "CONTINUE")
+	if _is_outro:
+		_next_button.text = "رفتن به فصل بعد" if LocalizationManager.language_code == "fa" else "CONTINUE TO NEXT CHAPTER"
+	else:
+		_next_button.text = ("شروع بازی" if _page_index == _pages.size() - 1 else "ادامه") if LocalizationManager.language_code == "fa" else ("BEGIN" if _page_index == _pages.size() - 1 else "CONTINUE")
 
 func _advance(token: int) -> void:
 	if token != _generation:
@@ -227,4 +247,7 @@ func _cleanup_intro(layer: CanvasLayer, token: int) -> void:
 		layer.queue_free()
 	if token == _generation:
 		get_tree().paused = _was_paused
-		intro_finished.emit(_active_chapter_id)
+		if _is_outro:
+			outro_finished.emit(_active_chapter_id)
+		else:
+			intro_finished.emit(_active_chapter_id)
