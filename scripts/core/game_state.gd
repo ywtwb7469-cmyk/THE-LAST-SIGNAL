@@ -89,7 +89,8 @@ func complete_mission(mission_id: String) -> void:
 
 const EXCLUSIVE_CHOICE_GROUPS := [
     ["masked_alliance", "masked_reject"],
-    ["activate_reset", "cut_signal"]
+    ["activate_reset", "cut_signal"],
+    ["sara_trust_access_accept", "sara_trust_access_alone", "sara_low_trust_demand", "sara_low_trust_proceed"]
 ]
 
 func record_choice(choice_id: String, selected_value: String) -> void:
