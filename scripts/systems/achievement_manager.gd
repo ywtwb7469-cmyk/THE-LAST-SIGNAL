@@ -61,3 +61,17 @@ func get_unlocked_titles() -> Array[String]:
 			continue
 		result.append(str(item.get("title_fa", achievement_id)) if LocalizationManager.language_code == "fa" else str(item.get("title_en", achievement_id)))
 	return result
+
+func refresh_from_state() -> void:
+	if GameState.completed_missions.size() >= 1:
+		unlock("first_step")
+	if GameState.completed_missions.size() >= 29:
+		unlock("all_chapters")
+	if GameState.clues.size() >= 10:
+		unlock("evidence_hunter")
+	if GameState.clues.has("hidden_archive"):
+		unlock("hidden_archive")
+	if GameState.sara_trust >= 75:
+		unlock("sara_trust")
+	if not GameState.ending_id.is_empty():
+		unlock("ending_reached")
