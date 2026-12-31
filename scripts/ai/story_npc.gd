@@ -2,6 +2,7 @@ extends CharacterBrain
 class_name StoryNPC
 
 @export var display_name := "SURVIVOR"
+@export var masked_appearance := false
 @export var dialogue_id := ""
 @export var evidence_on_first_talk := ""
 @export var objective_id := ""
@@ -92,4 +93,11 @@ func _apply_appearance() -> void:
 			mesh_node.material_override = pants
 	var head := get_node_or_null("Head") as MeshInstance3D
 	if head != null:
-		head.material_override = skin
+		if masked_appearance:
+			var mask := StandardMaterial3D.new()
+			mask.albedo_color = Color(0.012, 0.016, 0.024)
+			mask.roughness = 0.38
+			mask.metallic = 0.22
+			head.material_override = mask
+		else:
+			head.material_override = skin
