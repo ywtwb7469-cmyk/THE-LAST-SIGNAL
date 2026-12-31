@@ -1,5 +1,7 @@
 extends Node
 
+signal intro_finished(chapter_id: String)
+
 var _active_layer: CanvasLayer
 var _root: Control
 var _location_label: Label
@@ -225,3 +227,4 @@ func _cleanup_intro(layer: CanvasLayer, token: int) -> void:
 		layer.queue_free()
 	if token == _generation:
 		get_tree().paused = _was_paused
+		intro_finished.emit(_active_chapter_id)
