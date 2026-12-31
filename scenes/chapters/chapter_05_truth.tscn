@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_panel.tscn" id="4_dialogue_panel"]
 [ext_resource type="PackedScene" path="res://scenes/ui/game_hud.tscn" id="6_game_hud"]
 [ext_resource type="PackedScene" path="res://scenes/props/story_interactable.tscn" id="7_story_item"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ending_panel.tscn" id="8_ending"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -53,6 +54,8 @@ script = ExtResource("3_mobile_hud")
 [node name="GameHUD" parent="." instance=ExtResource("6_game_hud")]
 
 [node name="DialoguePanel" parent="." instance=ExtResource("4_dialogue_panel")]
+
+[node name="EndingPanel" parent="." instance=ExtResource("8_ending")]
 
 [node name="StoryItem1" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(-2.2, 0.45, -2)
