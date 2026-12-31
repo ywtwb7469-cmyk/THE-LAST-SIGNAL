@@ -269,5 +269,34 @@
         ]
       }
     }
+  },
+  "final_protocol_choice": {
+    "id": "final_protocol_choice",
+    "objective_id": "Choose whether to activate or stop the central system",
+    "start": "decision",
+    "nodes": {
+      "decision": {
+        "speaker": "CENTRAL SYSTEM",
+        "text": "The final protocol is ready. You can activate the reconstruction cycle or permanently stop the signal.",
+        "choices": [
+          {
+            "id": "activate_reset",
+            "text": "Activate the reconstruction cycle",
+            "value": "true",
+            "trust": 0,
+            "clue": "central_system_activated",
+            "next": "end"
+          },
+          {
+            "id": "cut_signal",
+            "text": "Stop the signal",
+            "value": "true",
+            "trust": 0,
+            "clue": "central_system_stopped",
+            "next": "end"
+          }
+        ]
+      }
+    }
   }
 }
