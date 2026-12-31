@@ -44,13 +44,23 @@ func set_player(target_player: Node3D) -> void:
 func interact(_actor: Node3D) -> bool:
 	if DialogueManager.active_node_id != "":
 		return false
-	if not bool(GameState.choices.get("sara_city_talk_done", false)):
+
+	# Sara's first conversation belongs to the hospital chapter. Her later
+	# confession about the hidden file must not appear before the city chapter.
+	if GameState.current_chapter == "silent_hospital" and not bool(GameState.choices.get("sara_first_meeting_done", false)):
+		if DialogueManager.load_dialogue("sara_first_meeting"):
+			GameState.record_choice("sara_first_meeting_done", "yes")
+			state = BrainState.TALK
+			return true
+		return false
+
+	if GameState.current_chapter == "forgotten_city" and not bool(GameState.choices.get("sara_city_talk_done", false)):
 		if DialogueManager.load_dialogue("sara_city_talk"):
-			MissionManager.complete_objective("Decide whether to question the warning about Sara")
 			GameState.record_choice("sara_city_talk_done", "yes")
 			state = BrainState.TALK
 			return true
 		return false
+
 	if reveal_previous_meeting():
 		warn_player(LocalizationManager.tr_key("Sara finally tells you about the meeting before the hospital."))
 	else:
