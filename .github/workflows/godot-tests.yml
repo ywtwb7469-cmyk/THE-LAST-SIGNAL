@@ -72,7 +72,35 @@ jobs:
                   print(f"MISSING: {source} -> {ref}")
               raise SystemExit(f"FAIL: {len(missing)} missing fixed resource reference(s)")
           print(f"PASS: {checked} fixed resource references exist")
-          print("PASS: project structure audit")
+          # Chapter 3D wiring audit: each chapter must use its own layout preset,
+          # retain the shared animated water scene, and keep the intended chapter root.
+          chapters = [
+              ("chapter_01_awakening.tscn", "Chapter01_Awakening", 0),
+              ("chapter_02_silent_hospital.tscn", "Chapter02_SilentHospital", 1),
+              ("chapter_03_forgotten_city.tscn", "Chapter03_ForgottenCity", 2),
+              ("chapter_04_last_signal_project.tscn", "Chapter04_LastSignalProject", 3),
+              ("chapter_05_truth.tscn", "Chapter05_Truth", 4),
+          ]
+          for filename, root_name, style in chapters:
+              scene_path = root / "scenes" / "chapters" / filename
+              scene_text = scene_path.read_text(encoding="utf-8")
+              if f'[node name="{root_name}" type="Node3D"]' not in scene_text:
+                  raise SystemExit(f"FAIL: unexpected chapter root in {filename}")
+              if f"chapter_style = {style}" not in scene_text:
+                  raise SystemExit(f"FAIL: {filename} must use procedural chapter_style={style}")
+              if "res://scenes/props/water_surface.tscn" not in scene_text:
+                  raise SystemExit(f"FAIL: {filename} is missing the shared water surface")
+              print(f"PASS: {filename} root, layout style {style}, and water reference")
+
+          city_scene = (root / "scenes/chapters/chapter_03_forgotten_city.tscn").read_text(encoding="utf-8")
+          if "res://scripts/world/chapter_03_weather.gd" not in city_scene:
+              raise SystemExit("FAIL: Chapter 03 is missing its dedicated weather profile")
+          water_scene = (root / "scenes/props/water_surface.tscn").read_text(encoding="utf-8")
+          for required in ("res://scripts/world/chapter_water_profile.gd", "res://shaders/water_surface.gdshader", "extra_cull_margin = 0.08"):
+              if required not in water_scene:
+                  raise SystemExit(f"FAIL: shared water scene is missing {required}")
+          print("PASS: dedicated city weather and shared water shader/profile wiring")
+          print("PASS: project structure and chapter environment audit")
           PY
 
   godot-validation:
