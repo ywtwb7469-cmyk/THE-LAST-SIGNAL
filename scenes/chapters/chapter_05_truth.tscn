@@ -112,12 +112,14 @@ item_id = "sara_old_meeting_evidence"
 clue_id = "sara_old_meeting_evidence"
 objective_id = "Recover evidence of the old meeting"
 
+dialogue_id = "sara_final_secret"
 [node name="SaraDestructionRequest" parent="." instance=ExtResource("7_story_item")]
 position = Vector3(5.0, 0.45, -19.0)
 item_id = "sara_file_destruction_request"
 clue_id = "sara_file_destruction_request"
 objective_id = "Learn why Parham asked Sara to destroy his file"
 
+dialogue_id = "sara_destruction_detail"
 [node name="CentralCoreKeypad" parent="." instance=ExtResource("12_terminal")]
 position = Vector3(0.0, 0.8, -24.0)
 puzzle_id = "central_core_access"
