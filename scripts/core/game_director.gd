@@ -15,6 +15,8 @@ func start_new_game() -> void:
     GameState.choices.clear()
     GameState.discovered_secret_evidence.clear()
     GameState.ending_id = ""
+    MissionManager.reset_progress()
+    PuzzleManager.reset_runtime_state()
     ChapterFlow.open_chapter("awakening")
     begin_first_scene()
     game_started.emit()
@@ -22,6 +24,8 @@ func start_new_game() -> void:
 func continue_game(slot: int = 1) -> bool:
     if not SaveManager.load_slot(slot):
         return false
+    MissionManager.restore_progress()
+    PuzzleManager.reset_runtime_state()
     ChapterFlow.open_chapter(GameState.current_chapter)
     return true
 
