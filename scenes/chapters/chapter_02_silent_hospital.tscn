@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/chapter_environment.gd" id="1_env"]
 
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/story_interactable.tscn" id="7_story_item"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/boss_basic.tscn" id="9_boss"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/enemy_basic.tscn" id="5_enemy"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/water_surface.tscn" id="water_surface"]
 
 [sub_resource type="Environment" id="Environment_chapter"]
 background_mode = 1
@@ -53,6 +55,9 @@ sun_energy = 0.42
 [node name="ProceduralLayout" type="Node3D" parent="."]
 script = ExtResource("10_layout")
 chapter_style = 1
+[node name="ChapterWaterPool" parent="." instance=ExtResource("water_surface")]
+position = Vector3(0.0, 0.075, -24.0)
+scale = Vector3(0.72, 1.0, 1.0)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 
