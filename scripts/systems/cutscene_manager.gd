@@ -2,16 +2,20 @@ extends Node
 
 var _active_layer: CanvasLayer
 var _generation := 0
+var _was_paused := false
 
 func play_chapter_intro(chapter_id: String) -> void:
     _generation += 1
     var token := _generation
+    _was_paused = get_tree().paused
+    get_tree().paused = true
     if is_instance_valid(_active_layer):
         _active_layer.queue_free()
     _active_layer = CanvasLayer.new()
     _active_layer.layer = 90
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.process_mode = Node.PROCESS_MODE_ALWAYS
     root.modulate.a = 0.0
     _active_layer.add_child(root)
     var backdrop := ColorRect.new()
@@ -56,7 +60,7 @@ func play_chapter_intro(chapter_id: String) -> void:
     get_tree().root.add_child(_active_layer)
     var fade_in := create_tween()
     fade_in.tween_property(root, "modulate:a", 1.0, 0.35)
-    await get_tree().create_timer(2.8).timeout
+    await get_tree().create_timer(2.8, true).timeout
     _finish(token)
 
 func _finish(token: int) -> void:
@@ -68,3 +72,4 @@ func _finish(token: int) -> void:
     var fade_out := create_tween()
     fade_out.tween_property(root, "modulate:a", 0.0, 0.35)
     fade_out.finished.connect(layer.queue_free)
+    get_tree().paused = _was_paused
