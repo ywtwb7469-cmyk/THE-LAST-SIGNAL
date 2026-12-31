@@ -157,11 +157,31 @@ func _build_city_blocks() -> void:
 		_add_box("TowerCrossbar_%02d" % level, Vector3(0, y, -77), Vector3(5.8, 0.18, 0.18), _trim_material, false)
 		_add_box("TowerBraceL_%02d" % level, Vector3(-1.35, y + 1.0, -77), Vector3(0.14, 2.1, 0.14), _warning_material, false)
 		_add_box("TowerBraceR_%02d" % level, Vector3(1.35, y + 1.0, -77), Vector3(0.14, 2.1, 0.14), _warning_material, false)
-	for i in range(8):
-		var window_y := 2.0 + float(i % 4) * 1.45
-		var window_z := -18.0 - float(i) * 8.0
-		var side := -1.0 if i % 2 == 0 else 1.0
-		_add_box("BrokenWindow_%02d" % i, Vector3(side * 15.1, window_y, window_z), Vector3(0.06, 0.62, 1.15), _accent_material, false)
+	var broken_glass := StandardMaterial3D.new()
+	broken_glass.albedo_color = Color(0.035, 0.065, 0.09)
+	broken_glass.metallic = 0.28
+	broken_glass.roughness = 0.24
+	for i in range(blocks.size()):
+		var p: Vector3 = blocks[i]
+		var sx := 8.0 + float(i % 3) * 2.0
+		var sy := p.y * 2.0
+		var face_x := p.x + (1.0 if p.x < 0.0 else -1.0) * (sx * 0.5 + 0.06)
+		_add_box("CityFacadeEdgeA_%02d" % i, Vector3(face_x, sy * 0.5, p.z - 4.35), Vector3(0.18, sy, 0.24), _trim_material, false)
+		_add_box("CityFacadeEdgeB_%02d" % i, Vector3(face_x, sy * 0.5, p.z + 4.35), Vector3(0.18, sy, 0.24), _trim_material, false)
+		if sy > 5.0:
+			_add_box("CityFacadeFloorBand_%02d" % i, Vector3(face_x, 3.45, p.z), Vector3(0.2, 0.16, 8.9), _trim_material, false)
+		for floor_index in range(2):
+			var window_y := 1.9 + float(floor_index) * 2.25
+			if window_y + 0.55 > sy:
+				continue
+			for bay in range(2):
+				var window_z := p.z + (-2.0 if bay == 0 else 2.0)
+				var suffix := "%02d_%d_%d" % [i, floor_index, bay]
+				_add_box("BrokenWindowGlass_" + suffix, Vector3(face_x, window_y, window_z), Vector3(0.075, 0.82, 1.22), broken_glass, false)
+				for edge in range(2):
+					var edge_z := window_z + (-0.68 if edge == 0 else 0.68)
+					_add_box("BrokenWindowFrame_" + suffix + "_" + str(edge), Vector3(face_x, window_y, edge_z), Vector3(0.12, 0.96, 0.09), _trim_material, false)
+				_add_box("BrokenWindowSill_" + suffix, Vector3(face_x, window_y - 0.48, window_z), Vector3(0.14, 0.09, 1.45), _trim_material, false)
 	for i in range(10):
 		var side := -1.0 if i % 2 == 0 else 1.0
 		var z := -8.0 - float(i) * 7.4
