@@ -57,7 +57,21 @@
             "Answer the call: 'Someone who used to be you.'"
           ]
         }
-      ]
+      ],
+      "scene": "res://scenes/chapters/chapter_01_awakening.tscn",
+      "environment": {
+        "setting": "abandoned_metro_and_tunnels",
+        "walls": "rough_cracked_damp_stone",
+        "ground": "uneven_wet_stone_with_debris",
+        "weather": "cold_damp_underground_air",
+        "fog": "dense_local_atmospheric_fog",
+        "lighting": "very_dark_cold_blue_with_flashlight_and_sparse_emergency_red",
+        "palette": [
+          "charcoal",
+          "cold_blue_gray",
+          "warning_red"
+        ]
+      }
     },
     {
       "id": "silent_hospital",
@@ -116,7 +130,21 @@
             "Decide how to respond to the masked man"
           ]
         }
-      ]
+      ],
+      "scene": "res://scenes/chapters/chapter_02_silent_hospital.tscn",
+      "environment": {
+        "setting": "abandoned_central_hospital",
+        "walls": "worn_concrete_and_damaged_hospital_surfaces",
+        "ground": "cracked_stone_and_broken_hospital_tiles",
+        "weather": "stale_damp_indoor_air",
+        "fog": "light_corridor_haze_only",
+        "lighting": "dim_cold_fluorescent_with_flicker_and_emergency_red",
+        "palette": [
+          "pale_gray",
+          "cold_green_blue",
+          "muted_red"
+        ]
+      }
     },
     {
       "id": "forgotten_city",
@@ -252,7 +280,21 @@
             "Choose whether to activate or stop the central system"
           ]
         }
-      ]
+      ],
+      "scene": "res://scenes/chapters/chapter_04_last_signal_project.tscn",
+      "environment": {
+        "setting": "underground_research_center",
+        "walls": "raw_concrete_with_industrial_metal_sections",
+        "ground": "dark polished concrete and metal grating",
+        "weather": "controlled_indoor_atmosphere_with_ventilation_vapor",
+        "fog": "no_global_fog; localized_steam_effects_only",
+        "lighting": "cold_white_blue_lab_lighting_with_red_emergency_strips",
+        "palette": [
+          "graphite",
+          "steel_blue",
+          "alert_red"
+        ]
+      }
     },
     {
       "id": "truth",
@@ -302,7 +344,22 @@
             "Unlock one of seven endings"
           ]
         }
-      ]
+      ],
+      "scene": "res://scenes/chapters/chapter_05_truth.tscn",
+      "environment": {
+        "setting": "central_memory_core_and_archive",
+        "walls": "massive dark concrete and blackened metal architecture",
+        "ground": "dark stone slabs with subtle reflective seams",
+        "weather": "still_indoor_air",
+        "fog": "no_global_fog; sparse_dust_particles_only",
+        "lighting": "cinematic_low_key_cold_blue_with_controlled_amber_and_red_accents",
+        "palette": [
+          "near_black",
+          "deep_blue_gray",
+          "soft_amber",
+          "signal_red"
+        ]
+      }
     }
   ]
 }
