@@ -75,6 +75,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity_strength * delta
 	else:
 		velocity.y = 0.0
+	# The shared ProceduralAnimator owns all player limb and torso motion.
 	move_and_slide()
 
 	if is_on_floor() and direction.length_squared() > 0.04:
