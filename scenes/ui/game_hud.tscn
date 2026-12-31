@@ -28,6 +28,11 @@ theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_font_sizes/font_size = 18
 text = "AMMO 12 / 48"
 
+[node name="BatteryLabel" type="Label" parent="TopLeft"]
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "BATTERY 100%"
+
 [node name="TopCenter" type="Control" parent="."]
 anchors_preset = 10
 anchor_left = 0.3
