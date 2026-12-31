@@ -46,8 +46,9 @@ func open_chapter(chapter_id: String) -> bool:
                 if change_error != OK:
                     push_error("Could not open chapter scene: " + scene_path)
                     return false
+                CutsceneManager.play_chapter_intro(chapter_id)
             if chapter_id == "silent_hospital":
-                DialogueManager.load_dialogue("sara_first_meeting")
+                get_tree().create_timer(3.2).timeout.connect(_load_dialogue_after_intro.bind("sara_first_meeting"))
             return true
     return false
 
@@ -81,3 +82,6 @@ func get_current_chapter() -> Dictionary:
         if str(chapter.get("id", "")) == GameState.current_chapter:
             return chapter
     return {}
+
+func _load_dialogue_after_intro(dialogue_id: String) -> void:
+    DialogueManager.load_dialogue(dialogue_id)
