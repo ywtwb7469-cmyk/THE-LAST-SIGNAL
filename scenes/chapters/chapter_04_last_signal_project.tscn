@@ -102,6 +102,7 @@ objective_id = "Pass the security section"
 [node name="ResearchSecurityGate" parent="." instance=ExtResource("14_gate")]
 position = Vector3(0, 2.0, -20.0)
 required_puzzle_id = "research_security_keypad"
+objective_id = "Enter memory laboratory"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
