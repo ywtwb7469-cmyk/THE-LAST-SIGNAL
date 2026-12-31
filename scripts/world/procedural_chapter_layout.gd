@@ -182,6 +182,13 @@ func _build_city_blocks() -> void:
 					var edge_z := window_z + (-0.68 if edge == 0 else 0.68)
 					_add_box("BrokenWindowFrame_" + suffix + "_" + str(edge), Vector3(face_x, window_y, edge_z), Vector3(0.12, 0.96, 0.09), _trim_material, false)
 				_add_box("BrokenWindowSill_" + suffix, Vector3(face_x, window_y - 0.48, window_z), Vector3(0.14, 0.09, 1.45), _trim_material, false)
+				_add_box("BrokenWindowLintel_" + suffix, Vector3(face_x, window_y + 0.48, window_z), Vector3(0.14, 0.09, 1.45), _trim_material, false)
+				if (bay + floor_index + i) % 2 == 0:
+					_add_box("BrokenWindowMullion_" + suffix, Vector3(face_x, window_y, window_z), Vector3(0.14, 0.82, 0.075), _trim_material, false)
+				else:
+					_add_rotated_box("BrokenWindowShard_" + suffix, Vector3(face_x - 0.025, window_y + 0.08, window_z + 0.18), Vector3(0.11, 0.52, 0.07), Vector3(0.0, 0.0, 24.0 if bay == 0 else -21.0), broken_glass)
+				if floor_index == 1 and i % 2 == 0:
+					_add_box("FacadeCrackBand_" + suffix, Vector3(face_x - 0.012, window_y + 0.78, window_z - 1.15), Vector3(0.08, 0.035, 0.42), _trim_material, false)
 	for i in range(10):
 		var side := -1.0 if i % 2 == 0 else 1.0
 		var z := -8.0 - float(i) * 7.4
