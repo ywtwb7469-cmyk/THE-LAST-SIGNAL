@@ -15,6 +15,8 @@ func _reset_new_game_state() -> void:
     GameState.choices.clear()
     GameState.discovered_secret_evidence.clear()
     GameState.ending_id = ""
+    GameState.flashlight_battery = 100.0
+    GameState.flashlight_enabled = true
     MissionManager.reset_progress()
     PuzzleManager.reset_runtime_state()
 
