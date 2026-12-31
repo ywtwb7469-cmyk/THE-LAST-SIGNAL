@@ -151,7 +151,7 @@ position = Vector3(0.0, 0.45, -33.0)
 item_id = "central_protocol_terminal"
 clue_id = "central_protocol_terminal"
 dialogue_id = "chapter_four_protocol_preview"
-objective_id = "Choose whether to activate or stop the central system"
+objective_id = "Review the final protocol before entering the core"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_chapter")
