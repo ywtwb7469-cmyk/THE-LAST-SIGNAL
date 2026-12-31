@@ -1,0 +1,20 @@
+{
+  "characters": [
+    {"id":"parham","role":"player","identity":"SUBJECT 02 - RECONSTRUCTED COPY","description":"The playable protagonist. His memories are incomplete and reconstructed."},
+    {"id":"sara","role":"companion","age":24,"description":"Former hospital archive employee. Independent, guarded and trust-aware."},
+    {"id":"younes","role":"npc","description":"Former telecom specialist who provides tower access and repair knowledge."},
+    {"id":"arman","role":"npc","description":"A survivor searching for his missing family."},
+    {"id":"kian_rad","role":"recorded_character","status":"dead","description":"Former project director. Appears only through recordings, files and archived video."},
+    {"id":"masked_man","role":"mystery_character","identity":"SUBJECT 03","reveal_chapter":"truth","description":"A reconstructed subject who retained fragments of the original's memories."}
+  ],
+  "enemies": [
+    {"id":"shade_stalker","chapter":1,"behavior":"Sound-sensitive pursuer"},
+    {"id":"infected","chapter":3,"behavior":"Aggressive wandering hostile"},
+    {"id":"security_sentinel","chapter":3,"behavior":"Patrolling security machine"},
+    {"id":"hunter","chapter":3,"behavior":"Tracks and pressures the player"},
+    {"id":"watcher","chapter":1,"boss":true},
+    {"id":"silent_doctor","chapter":2,"boss":true},
+    {"id":"lost_version","chapter":3,"boss":true},
+    {"id":"memory_keeper","chapter":5,"boss":true}
+  ]
+}
