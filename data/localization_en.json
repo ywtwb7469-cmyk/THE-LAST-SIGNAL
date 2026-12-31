@@ -65,5 +65,7 @@
   "light": "LIGHT",
   "files": "FILES",
   "map": "MAP",
-  "objective_marker": "NEXT OBJECTIVE"
+  "objective_marker": "NEXT OBJECTIVE",
+  "battery": "FLASHLIGHT BATTERY",
+  "flashlight_battery": "Flashlight Battery"
 }
