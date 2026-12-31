@@ -33,9 +33,9 @@ func _physics_process(delta: float) -> void:
     var player := get_tree().get_first_node_in_group("player") as Node3D
     if is_instance_valid(player):
         var effective_detection := detection_range * (0.55 if bool(player.get("is_stealthed")) else 1.0)
-        if global_position.distance_to(player.global_position) <= effective_detection:
+        if global_position.distance_to(player.global_position) <= effective_detection and _has_line_of_sight(player):
             see_target(player)
-        if global_position.distance_to(player.global_position) <= attack_range:
+        if global_position.distance_to(player.global_position) <= attack_range and _has_line_of_sight(player):
             attack_timer += delta
             if attack_timer >= attack_interval:
                 attack_timer = 0.0
@@ -46,6 +46,20 @@ func _physics_process(delta: float) -> void:
         else:
             attack_timer = 0.0
     super._physics_process(delta)
+
+func _has_line_of_sight(candidate: Node3D) -> bool:
+    if not is_instance_valid(candidate):
+        return false
+    var origin := global_position + Vector3.UP * 1.25
+    var destination := candidate.global_position + Vector3.UP * 1.0
+    var query := PhysicsRayQueryParameters3D.create(origin, destination)
+    query.exclude = [get_rid()]
+    query.collide_with_areas = false
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    if hit.is_empty():
+        return true
+    var collider = hit.get("collider")
+    return collider == candidate or (collider is Node and candidate.is_ancestor_of(collider))
 
 func _on_noise_emitted(world_position: Vector3, strength: float, noise_kind: String) -> void:
     if defeated or noise_kind not in ["footstep", "footstep_wet", "footstep_tile", "footstep_gravel", "footstep_metal", "footstep_stone", "shot", "reload", "interact", "door"]:
