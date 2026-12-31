@@ -1,0 +1,110 @@
+extends Node3D
+## Reusable low-poly set dressing props, built from lightweight primitive meshes.
+@export_enum("MetroSignalCabinet", "HospitalMedicalCart", "CityGenerator", "ResearchServerRack", "MemoryPylon") var prop_type: int = 0
+
+var _body: StandardMaterial3D
+var _edge: StandardMaterial3D
+var _screen: StandardMaterial3D
+var _warning: StandardMaterial3D
+
+func _ready() -> void:
+	_setup_materials()
+	match prop_type:
+		0: _build_metro_cabinet()
+		1: _build_medical_cart()
+		2: _build_city_generator()
+		3: _build_server_rack()
+		4: _build_memory_pylon()
+
+func _setup_materials() -> void:
+	_body = StandardMaterial3D.new()
+	_body.albedo_color = Color(0.075, 0.095, 0.12)
+	_body.metallic = 0.48
+	_body.roughness = 0.62
+	_edge = StandardMaterial3D.new()
+	_edge.albedo_color = Color(0.24, 0.28, 0.31)
+	_edge.metallic = 0.62
+	_edge.roughness = 0.42
+	_screen = StandardMaterial3D.new()
+	_screen.albedo_color = Color(0.08, 0.28, 0.38)
+	_screen.emission_enabled = true
+	_screen.emission = Color(0.08, 0.38, 0.56)
+	_screen.emission_energy_multiplier = 0.7
+	_warning = StandardMaterial3D.new()
+	_warning.albedo_color = Color(0.42, 0.055, 0.025)
+	_warning.emission_enabled = true
+	_warning.emission = Color(0.7, 0.035, 0.012)
+	_warning.emission_energy_multiplier = 1.1
+
+func _box(label: String, p: Vector3, size: Vector3, material: Material) -> void:
+	var item := MeshInstance3D.new()
+	item.name = label
+	item.position = p
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	item.mesh = mesh
+	item.material_override = material
+	item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(item)
+
+func _cylinder(label: String, p: Vector3, radius: float, height: float, material: Material, horizontal: bool = false) -> void:
+	var item := MeshInstance3D.new()
+	item.name = label
+	item.position = p
+	if horizontal:
+		item.rotation_degrees.z = 90.0
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	mesh.radial_segments = 8
+	item.mesh = mesh
+	item.material_override = material
+	item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(item)
+
+func _build_metro_cabinet() -> void:
+	_box("CabinetBody", Vector3(0, 0.9, 0), Vector3(1.0, 1.8, 0.62), _body)
+	_box("CabinetDoor", Vector3(0, 0.92, -0.326), Vector3(0.88, 1.62, 0.035), _edge)
+	_box("CabinetScreen", Vector3(-0.2, 1.28, -0.35), Vector3(0.32, 0.24, 0.025), _screen)
+	_box("CabinetWarning", Vector3(0.27, 1.28, -0.35), Vector3(0.12, 0.12, 0.025), _warning)
+	for i in range(4):
+		_box("CabinetVent_%02d" % i, Vector3(0.0, 0.65 - float(i) * 0.09, -0.35), Vector3(0.54, 0.025, 0.025), _body)
+	_box("CabinetBase", Vector3(0, 0.08, 0), Vector3(1.08, 0.16, 0.68), _edge)
+
+func _build_medical_cart() -> void:
+	_box("CartLowerShelf", Vector3(0, 0.42, 0), Vector3(1.05, 0.09, 0.62), _edge)
+	_box("CartUpperTray", Vector3(0, 1.05, 0), Vector3(1.05, 0.08, 0.62), _edge)
+	for x in [-0.46, 0.46]:
+		for z in [-0.25, 0.25]:
+			_cylinder("CartWheel_%s_%s" % [str(x), str(z)], Vector3(x, 0.18, z), 0.09, 0.08, _body, true)
+			_box("CartSupport_%s_%s" % [str(x), str(z)], Vector3(x, 0.68, z), Vector3(0.055, 0.95, 0.055), _body)
+	_box("CartHandle", Vector3(0, 1.22, 0.28), Vector3(0.9, 0.06, 0.06), _body)
+	_box("CartTrayAccent", Vector3(0, 1.1, -0.08), Vector3(0.4, 0.025, 0.22), _screen)
+
+func _build_city_generator() -> void:
+	_box("GeneratorHousing", Vector3(0, 0.78, 0), Vector3(1.8, 1.45, 1.0), _body)
+	_box("GeneratorTop", Vector3(0, 1.53, 0), Vector3(1.9, 0.12, 1.08), _edge)
+	for i in range(6):
+		_box("CoolingVent_%02d" % i, Vector3(-0.55 + float(i) * 0.22, 0.9, -0.515), Vector3(0.08, 0.55, 0.025), _edge)
+	_box("GeneratorControl", Vector3(0.58, 1.13, -0.53), Vector3(0.32, 0.26, 0.035), _screen)
+	_box("GeneratorWarning", Vector3(0.58, 0.77, -0.53), Vector3(0.16, 0.08, 0.035), _warning)
+	_cylinder("Exhaust", Vector3(0.62, 1.83, 0.22), 0.1, 0.48, _edge)
+
+func _build_server_rack() -> void:
+	_box("RackFrame", Vector3(0, 1.35, 0), Vector3(1.15, 2.7, 0.82), _body)
+	for i in range(5):
+		var y := 0.34 + float(i) * 0.48
+		_box("ServerTray_%02d" % i, Vector3(0, y, -0.43), Vector3(1.02, 0.34, 0.08), _edge)
+		for j in range(3):
+			_box("ServerStatus_%02d_%02d" % [i, j], Vector3(-0.36 + float(j) * 0.14, y, -0.49), Vector3(0.055, 0.055, 0.025), _screen if (i + j) % 2 == 0 else _warning)
+		for j in range(4):
+			_box("ServerVent_%02d_%02d" % [i, j], Vector3(0.12 + float(j) * 0.12, y, -0.49), Vector3(0.035, 0.16, 0.02), _body)
+	_box("RackTop", Vector3(0, 2.76, 0), Vector3(1.22, 0.12, 0.9), _edge)
+
+func _build_memory_pylon() -> void:
+	_box("PylonBase", Vector3(0, 0.12, 0), Vector3(1.35, 0.24, 1.35), _edge)
+	_box("PylonCore", Vector3(0, 1.7, 0), Vector3(0.72, 3.0, 0.72), _body)
+	_box("PylonFrontSignal", Vector3(0, 1.7, -0.38), Vector3(0.13, 2.4, 0.035), _screen)
+	_box("PylonSideSignal", Vector3(0.38, 1.7, 0), Vector3(0.035, 2.4, 0.13), _warning)
+	_box("PylonCap", Vector3(0, 3.28, 0), Vector3(1.0, 0.18, 1.0), _edge)
