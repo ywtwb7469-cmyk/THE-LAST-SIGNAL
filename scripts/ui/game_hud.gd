@@ -14,8 +14,7 @@ func _ready() -> void:
     MissionManager.mission_finished.connect(_on_mission_finished)
     _refresh_trust(GameState.sara_trust)
     if not MissionManager.active_mission_id.is_empty():
-        var active: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
-        set_objective(str(active.get("title", "OBJECTIVE")))
+        _refresh_current_objective()
     var player := get_tree().get_first_node_in_group("player")
     if player != null:
         var combat := player.get_node_or_null("CombatComponent")
@@ -29,11 +28,11 @@ func _ready() -> void:
             flashlight.battery_changed.connect(set_battery)
             set_battery(flashlight.battery, flashlight.max_battery)
 
-func _on_mission_started(_mission_id: String, title: String) -> void:
-    set_objective(title)
+func _on_mission_started(_mission_id: String, _title: String) -> void:
+    _refresh_current_objective()
 
-func _on_objective_updated(_mission_id: String, objective_id: String) -> void:
-    set_objective(objective_id)
+func _on_objective_updated(_mission_id: String, _objective_id: String) -> void:
+    _refresh_current_objective()
 
 func _on_mission_finished(_mission_id: String) -> void:
     set_objective("MISSION COMPLETE")
@@ -63,6 +62,17 @@ func _refresh_trust(value: int) -> void:
     if trust_label:
         trust_label.text = LocalizationManager.tr_key("trust") + "  %d" % value
 
+func _refresh_current_objective() -> void:
+    if MissionManager.active_mission_id.is_empty():
+        set_objective("objective")
+        return
+    var mission: Dictionary = MissionManager.missions.get(MissionManager.active_mission_id, {})
+    for objective in mission.get("objectives", []):
+        if not bool(objective.get("completed", false)):
+            set_objective(str(objective.get("id", "objective")))
+            return
+    set_objective(str(mission.get("title", "objective")))
+
 func _refresh_labels(_code: String) -> void:
     if trust_label:
         trust_label.text = LocalizationManager.tr_key("trust") + "  " + str(GameState.sara_trust)
@@ -71,5 +81,4 @@ func _refresh_labels(_code: String) -> void:
         var flashlight := player.get_node_or_null("CameraPivot/Flashlight") if player != null else null
         if flashlight != null:
             set_battery(flashlight.battery, flashlight.max_battery)
-    if objective_label and objective_label.text == "OBJECTIVE":
-        objective_label.text = LocalizationManager.tr_key("objective")
+    _refresh_current_objective()
