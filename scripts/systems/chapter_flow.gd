@@ -31,10 +31,11 @@ func open_chapter(chapter_id: String) -> bool:
             chapter_loaded.emit(chapter_id, str(chapter.get("title", chapter_id)))
             var chapter_missions: Array = chapter.get("missions", [])
             mission_data_ready.emit(chapter_missions)
-            if not chapter_missions.is_empty():
-                var first_mission_id := str(chapter_missions[0].get("id", ""))
-                if not first_mission_id.is_empty():
-                    MissionManager.start_mission(first_mission_id)
+            for mission in chapter_missions:
+                var mission_id := str(mission.get("id", ""))
+                if not GameState.completed_missions.has(mission_id):
+                    MissionManager.start_mission(mission_id)
+                    break
             var scene_path := str(chapter.get("scene", ""))
             if not scene_path.is_empty():
                 if not ResourceLoader.exists(scene_path):
@@ -48,11 +49,25 @@ func open_chapter(chapter_id: String) -> bool:
     return false
 
 func start_next_mission() -> bool:
-    var current := get_current_chapter()
-    for mission in current.get("missions", []):
-        var mission_id := str(mission.get("id", ""))
-        if not GameState.completed_missions.has(mission_id):
-            return MissionManager.start_mission(mission_id)
+    var chapters: Array = chapter_data.get("chapters", [])
+    var current_index := -1
+    for i in range(chapters.size()):
+        if str(chapters[i].get("id", "")) == GameState.current_chapter:
+            current_index = i
+            break
+    if current_index < 0:
+        return false
+    for i in range(current_index, chapters.size()):
+        var chapter: Dictionary = chapters[i]
+        for mission in chapter.get("missions", []):
+            var mission_id := str(mission.get("id", ""))
+            if not GameState.completed_missions.has(mission_id):
+                if i != current_index:
+                    return open_chapter(str(chapter.get("id", "")))
+                return MissionManager.start_mission(mission_id)
+    if GameState.current_chapter == "truth":
+        GameDirector.finish_final_chapter()
+        return true
     return false
 
 func get_current_chapter() -> Dictionary:
