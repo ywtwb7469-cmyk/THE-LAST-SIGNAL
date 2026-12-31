@@ -437,5 +437,83 @@
         ]
       }
     }
+  },
+  "watcher_echo": {
+    "id": "watcher_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "RADIO",
+        "text": "The Watcher was not guarding the tunnel. It was waiting for you. The signal has recognized your voice.",
+        "choices": [
+          {
+            "id": "watcher_signal_listen",
+            "text": "Listen for the next message.",
+            "value": "listen",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "watcher_signal_ignore",
+            "text": "Ignore the signal and move on.",
+            "value": "ignore",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "silent_doctor_echo": {
+    "id": "silent_doctor_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "ARCHIVE RECORDING",
+        "text": "The Silent Doctor monitored memory reconstruction stability. The final authorization on its medical logs carries Kian Rad's signature.",
+        "choices": [
+          {
+            "id": "doctor_log_keep",
+            "text": "Keep the medical record.",
+            "value": "keep",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "doctor_log_question",
+            "text": "Question why Kian authorized it.",
+            "value": "question",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
+  },
+  "lost_version_echo": {
+    "id": "lost_version_echo",
+    "start": "echo",
+    "nodes": {
+      "echo": {
+        "speaker": "LOST VERSION",
+        "text": "I was another attempt to rebuild what was lost. The project did not create you only once. It kept trying.",
+        "choices": [
+          {
+            "id": "lost_version_accept",
+            "text": "I need to know how many versions came before me.",
+            "value": "seek_versions",
+            "trust": 0,
+            "next": ""
+          },
+          {
+            "id": "lost_version_reject",
+            "text": "I will decide who I am.",
+            "value": "reject_versions",
+            "trust": 0,
+            "next": ""
+          }
+        ]
+      }
+    }
   }
 }
