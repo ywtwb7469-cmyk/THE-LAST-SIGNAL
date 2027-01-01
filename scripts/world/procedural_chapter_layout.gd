@@ -207,6 +207,15 @@ func _build_city_blocks() -> void:
 			_add_rotated_box("BrokenFacadeBeam_%02d" % i, Vector3(side * 7.0, 0.42, z - 1.2), Vector3(3.2, 0.22, 0.28), Vector3(0.0, 0.0, side * 18.0), _solid_material)
 	_add_box("FallenStreetSignPole", Vector3(-7.2, 0.32, -45.0), Vector3(0.16, 0.16, 4.2), _trim_material, false)
 	_add_rotated_box("FallenStreetSignPanel", Vector3(-8.1, 0.82, -45.8), Vector3(1.25, 0.12, 0.72), Vector3(16.0, 0.0, -28.0), _warning_material)
+	# Worn lane paint and shallow pooled patches establish a readable wet roadway.
+	for i in range(10):
+		var z := -5.0 - float(i) * 8.0
+		if i % 2 == 0:
+			_add_box("CityLaneDash_%02d" % i, Vector3(0.0, 0.075, z), Vector3(0.12, 0.025, 2.8), _warning_material, false)
+		_add_box("CityLaneEdgeL_%02d" % i, Vector3(-4.75, 0.068, z), Vector3(0.07, 0.018, 6.6), _trim_material, false)
+		_add_box("CityLaneEdgeR_%02d" % i, Vector3(4.75, 0.068, z), Vector3(0.07, 0.018, 6.6), _trim_material, false)
+		if i % 3 == 1:
+			_add_box("CityRoadPuddle_%02d" % i, Vector3(-2.2 if i % 2 == 0 else 2.0, 0.055, z - 1.8), Vector3(1.2, 0.012, 0.48), _wet_material, false)
 
 
 func _build_corridor_wall_segments(side: float, width: float, length: float) -> void:
