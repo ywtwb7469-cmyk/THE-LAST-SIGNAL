@@ -816,6 +816,11 @@ func _build_chapter_storytelling_details() -> void:
 					var button_z := z - 0.13 + float(button % 3) * 0.11
 					_add_box("MetroEmergencyPhoneButton_%02d_%02d" % [i, button], Vector3(8.075, button_y, button_z), Vector3(0.025, 0.035, 0.035), _accent_material, false)
 				_add_cylinder("MetroEmergencyPhoneCord_%02d" % i, Vector3(8.08, 1.43, z + 0.10), 0.018, 0.28, _trim_material)
+			for i in range(4):
+				var z := -20.0 - float(i) * 15.0
+				_add_box("MetroCableJunctionDoor_%02d" % i, Vector3(8.13, 3.25, z), Vector3(0.10, 0.82, 0.72), _trim_material, false)
+				_add_box("MetroCableJunctionLabel_%02d" % i, Vector3(8.065, 3.38, z), Vector3(0.025, 0.20, 0.38), _accent_material, false)
+				_add_box("MetroCableJunctionLatch_%02d" % i, Vector3(8.055, 3.08, z + 0.24), Vector3(0.025, 0.10, 0.07), _warning_material, false)
 		1:
 			# Hospital: bedhead service rails, equipment labels and privacy-track details.
 			for i in range(5):
@@ -841,6 +846,12 @@ func _build_chapter_storytelling_details() -> void:
 				_add_box("HospitalOxygenOutletPanel_%02d" % i, Vector3(side * 8.18, 1.72, z), Vector3(0.06, 0.42, 0.72), _trim_material, false)
 				_add_box("HospitalOxygenOutletGreen_%02d" % i, Vector3(side * 8.14, 1.82, z - 0.18), Vector3(0.025, 0.09, 0.10), _accent_material, false)
 				_add_box("HospitalOxygenOutletRed_%02d" % i, Vector3(side * 8.14, 1.82, z + 0.18), Vector3(0.025, 0.09, 0.10), _warning_material, false)
+			for i in range(5):
+				var z := -13.0 - float(i) * 13.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_cylinder("HospitalWallSuctionCanister_%02d" % i, Vector3(side * 8.0, 1.95, z), 0.13, 0.42, _accent_material)
+				_add_box("HospitalWallSuctionBracket_%02d" % i, Vector3(side * 8.12, 1.95, z), Vector3(0.08, 0.52, 0.38), _trim_material, false)
+				_add_box("HospitalWallSuctionGauge_%02d" % i, Vector3(side * 7.91, 2.20, z), Vector3(0.035, 0.12, 0.16), _warning_material, false)
 		2:
 			# Forgotten City: streetlight poles, shopfront remnants and overhead utility.
 			for i in range(6):
@@ -869,6 +880,12 @@ func _build_chapter_storytelling_details() -> void:
 				_add_box("CityStormDrainFrame_%02d" % i, Vector3(side * 3.8, 0.075, z), Vector3(1.1, 0.035, 0.52), _trim_material, false)
 				for grate in range(5):
 					_add_box("CityStormDrainBar_%02d_%02d" % [i, grate], Vector3(side * 3.8, 0.098, z - 0.20 + float(grate) * 0.10), Vector3(0.88, 0.018, 0.025), _warning_material if grate == 0 else _trim_material, false)
+			for i in range(6):
+				var z := -10.0 - float(i) * 11.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_cylinder("CityRoadsideBollard_%02d" % i, Vector3(side * 5.2, 0.48, z), 0.10, 0.92, _trim_material)
+				_add_box("CityRoadsideBollardBand_%02d" % i, Vector3(side * 5.2, 0.62, z - 0.01), Vector3(0.22, 0.12, 0.22), _warning_material, false)
+				_add_box("CityRoadsideBollardCap_%02d" % i, Vector3(side * 5.2, 0.96, z), Vector3(0.22, 0.08, 0.22), _trim_material, false)
 		3:
 			# Research facility: observation windows, numbered rack markers and containment beacons.
 			for i in range(6):
@@ -894,6 +911,13 @@ func _build_chapter_storytelling_details() -> void:
 				_add_cylinder("ResearchSpecimenSilhouette_%02d" % i, Vector3(side * 7.45, 1.24, z), 0.17, 0.92, _trim_material)
 				_add_box("ResearchSpecimenPodStatus_%02d" % i, Vector3(side * 7.45, 2.18, z - 0.38), Vector3(0.34, 0.08, 0.035), _warning_material, false)
 				_add_box("ResearchSpecimenPodReadout_%02d" % i, Vector3(side * 7.45, 0.48, z - 0.55), Vector3(0.52, 0.12, 0.025), _accent_material, false)
+			for i in range(4):
+				var z := -28.0 - float(i) * 14.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				_add_box("ResearchLabBenchTop_%02d" % i, Vector3(side * 6.15, 1.08, z), Vector3(1.45, 0.12, 2.2), _trim_material, false)
+				_add_box("ResearchLabBenchFront_%02d" % i, Vector3(side * 6.15, 0.72, z - 0.82), Vector3(1.42, 0.58, 0.08), _solid_material, false)
+				_add_box("ResearchLabInstrumentScreen_%02d" % i, Vector3(side * 6.15, 1.48, z - 0.62), Vector3(0.72, 0.42, 0.07), _accent_material, false)
+				_add_box("ResearchLabInstrumentStatus_%02d" % i, Vector3(side * 6.15, 1.20, z - 0.65), Vector3(0.34, 0.045, 0.035), _warning_material, false)
 		4:
 			# Core archive: concentric floor traces and framed identity-record monoliths.
 			for ring in range(3):
@@ -929,3 +953,10 @@ func _build_chapter_storytelling_details() -> void:
 				_add_rotated_box("ArchiveSuspendedDataShard_%02d" % i, Vector3(x, 5.35, z), Vector3(0.16, 1.1, 0.48), Vector3(0.0, -rad_to_deg(angle) + 90.0, shard_tilt), _accent_material)
 				_add_rotated_box("ArchiveShardSignal_%02d" % i, Vector3(x, 4.82, z - 0.25), Vector3(0.09, 0.06, 0.025), Vector3(0.0, -rad_to_deg(angle) + 90.0, 0.0), _warning_material)
 				_add_rotated_box("ArchiveShardEdge_%02d" % i, Vector3(x + cos(angle) * 0.12, 5.35, z + sin(angle) * 0.12), Vector3(0.035, 0.78, 0.035), Vector3(0.0, -rad_to_deg(angle) + 90.0, -shard_tilt), _trim_material)
+			for i in range(8):
+				var angle := TAU * float(i) / 8.0
+				var x := cos(angle) * 8.0
+				var z := -42.0 + sin(angle) * 8.0
+				_add_rotated_box("ArchiveRingSupport_%02d" % i, Vector3(x, 3.45, z), Vector3(0.12, 1.45, 0.12), Vector3(0.0, -rad_to_deg(angle), 0.0), _trim_material)
+				_add_rotated_box("ArchiveRingSignal_%02d" % i, Vector3(x, 4.12, z), Vector3(0.28, 0.09, 0.08), Vector3(0.0, -rad_to_deg(angle), 0.0), _warning_material)
+				_add_rotated_box("ArchiveRingFoot_%02d" % i, Vector3(x, 2.72, z), Vector3(0.42, 0.12, 0.42), Vector3(0.0, -rad_to_deg(angle), 0.0), _trim_material)
