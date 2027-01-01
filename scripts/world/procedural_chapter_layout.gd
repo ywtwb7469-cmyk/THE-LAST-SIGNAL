@@ -1116,7 +1116,7 @@ func _build_final_chapter_environment_pass() -> void:
 			# Memory vault: monumental radial buttresses, suspended frames and data plinths.
 			for i in range(8):
 				var angle := TAU * float(i) / 8.0
-				var radius := 12.2
+				var radius := 8.2
 				var x := cos(angle) * radius
 				var z := -42.0 + sin(angle) * radius
 				_add_rotated_box("ArchiveVaultButtress_%02d" % i, Vector3(x, 3.0, z), Vector3(0.72, 6.0, 1.25), Vector3(0.0, -rad_to_deg(angle), 0.0), _trim_material)
