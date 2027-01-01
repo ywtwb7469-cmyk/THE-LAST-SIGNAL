@@ -757,6 +757,11 @@ func _build_chapter_storytelling_details() -> void:
 	hospital_curtain_material.albedo_color = Color(0.18, 0.30, 0.32, 0.34)
 	hospital_curtain_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	hospital_curtain_material.roughness = 0.92
+	var specimen_pod_glass_material := StandardMaterial3D.new()
+	specimen_pod_glass_material.albedo_color = Color(0.08, 0.22, 0.30, 0.28)
+	specimen_pod_glass_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	specimen_pod_glass_material.metallic = 0.12
+	specimen_pod_glass_material.roughness = 0.16
 	match chapter_style:
 		0:
 			# Metro: platform edge, route signage, cable junctions and service lighting.
@@ -841,8 +846,12 @@ func _build_chapter_storytelling_details() -> void:
 				var z := -20.0 - float(i) * 14.0
 				var side := -1.0 if i % 2 == 0 else 1.0
 				_add_box("ResearchSpecimenPodBase_%02d" % i, Vector3(side * 6.2, 0.32, z), Vector3(1.25, 0.18, 1.05), _trim_material, false)
-				_add_box("ResearchSpecimenPodShell_%02d" % i, Vector3(side * 6.2, 1.25, z), Vector3(0.82, 1.72, 0.72), _accent_material, false)
+				_add_box("ResearchSpecimenPodShell_%02d" % i, Vector3(side * 6.2, 1.25, z), Vector3(0.82, 1.72, 0.72), specimen_pod_glass_material, false)
+				_add_cylinder("ResearchSpecimenPodSupportL_%02d" % i, Vector3(side * 6.62, 1.25, z), 0.035, 1.65, _trim_material)
+				_add_cylinder("ResearchSpecimenPodSupportR_%02d" % i, Vector3(side * 5.78, 1.25, z), 0.035, 1.65, _trim_material)
+				_add_cylinder("ResearchSpecimenSilhouette_%02d" % i, Vector3(side * 6.2, 1.24, z), 0.17, 0.92, _trim_material)
 				_add_box("ResearchSpecimenPodStatus_%02d" % i, Vector3(side * 6.2, 2.18, z - 0.38), Vector3(0.34, 0.08, 0.035), _warning_material, false)
+				_add_box("ResearchSpecimenPodReadout_%02d" % i, Vector3(side * 6.2, 0.48, z - 0.55), Vector3(0.52, 0.12, 0.025), _accent_material, false)
 		4:
 			# Core archive: concentric floor traces and framed identity-record monoliths.
 			for ring in range(3):
