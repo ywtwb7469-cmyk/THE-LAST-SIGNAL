@@ -14,6 +14,11 @@ var _initialized: bool = false
 var _has_stealth_property: bool = false
 var _stealth_blend: float = 0.0
 var _base_rotations: Dictionary = {}
+var _face_eye_nodes: Array[MeshInstance3D] = []
+var _blink_timer: float = 1.8
+var _blink_phase: float = 0.0
+var _blink_amount: float = 0.0
+var _skin_material: StandardMaterial3D
 
 func _ready() -> void:
 	var actor := get_parent() as CharacterBody3D
@@ -39,6 +44,7 @@ func _initialize_actor(actor: CharacterBody3D) -> void:
 		_initialized = true
 	_attach_head_details(actor)
 	_attach_equipment_details(actor)
+	_build_human_surface_features(actor)
 
 func _attach_equipment_details(actor: CharacterBody3D) -> void:
 	# Keep clothing and carried equipment attached to the animated body part.
@@ -145,3 +151,147 @@ func _process(delta: float) -> void:
 		var base: Vector3 = _base_rotations.get("Head", Vector3.ZERO)
 		head.rotation.z = lerpf(head.rotation.z, base.z - sin(_clock * 0.5) * 0.012, delta * 3.0)
 		head.rotation.x = lerpf(head.rotation.x, base.x + sin(_clock * 0.5 + 0.7) * 0.018 * movement, delta * 4.0)
+	_animate_face(delta)
+
+
+# Organic, vertex-authored character surfaces. No primitive mesh resources are used.
+func _build_human_surface_features(actor: CharacterBody3D) -> void:
+	var head := actor.get_node_or_null("Head") as Node3D
+	if head == null or head.has_meta("human_surface_built"):
+		return
+	head.set_meta("human_surface_built", true)
+	var actor_name := actor.name.to_lower()
+	var skin_tone := Color(0.57, 0.39, 0.30, 1.0)
+	if "sara" in actor_name:
+		skin_tone = Color(0.66, 0.47, 0.37, 1.0)
+	elif "enemy" in actor_name or "infect" in actor_name:
+		skin_tone = Color(0.43, 0.48, 0.39, 1.0)
+	elif "boss" in actor_name:
+		skin_tone = Color(0.48, 0.34, 0.29, 1.0)
+	_skin_material = StandardMaterial3D.new()
+	_skin_material.albedo_color = skin_tone
+	_skin_material.roughness = 0.82
+	_skin_material.metallic = 0.0
+	_skin_material.subsurf_scattering_enabled = true
+	_skin_material.subsurf_scattering_strength = 0.18
+
+	var head_mesh := head as MeshInstance3D
+	if head_mesh != null:
+		head_mesh.mesh = _make_organic_surface(Vector3(0.205, 0.245, 0.19), 32, 20)
+		head_mesh.material_override = _skin_material
+	var hair := head.get_node_or_null("Hair") as MeshInstance3D
+	if hair != null:
+		hair.mesh = _make_organic_surface(Vector3(0.216, 0.125, 0.202), 28, 16)
+		hair.position = Vector3(0.0, 0.145, 0.005)
+
+	var eye_white := StandardMaterial3D.new()
+	eye_white.albedo_color = Color(0.88, 0.84, 0.76, 1.0)
+	eye_white.roughness = 0.28
+	var iris_material := StandardMaterial3D.new()
+	iris_material.albedo_color = Color(0.16, 0.095, 0.055, 1.0)
+	iris_material.roughness = 0.32
+	var pupil_material := StandardMaterial3D.new()
+	pupil_material.albedo_color = Color(0.012, 0.009, 0.008, 1.0)
+	pupil_material.roughness = 0.18
+	var brow_material := StandardMaterial3D.new()
+	brow_material.albedo_color = Color(0.055, 0.035, 0.027, 1.0)
+	brow_material.roughness = 0.94
+	var mouth_material := StandardMaterial3D.new()
+	mouth_material.albedo_color = Color(0.12, 0.035, 0.032, 1.0)
+	mouth_material.roughness = 0.78
+
+	for side in [-1.0, 1.0]:
+		var eye_name := "LeftEye" if side < 0.0 else "RightEye"
+		var eye := head.get_node_or_null(eye_name) as MeshInstance3D
+		if eye != null:
+			eye.position = Vector3(side * 0.073, 0.035, -0.171)
+			eye.scale = Vector3.ONE
+			eye.mesh = _make_organic_surface(Vector3(0.039, 0.026, 0.018), 20, 12)
+			eye.material_override = eye_white
+			_face_eye_nodes.append(eye)
+			_add_face_surface(eye, "Iris", Vector3(0.019, 0.019, 0.009), Vector3(0.0, 0.0, -0.016), iris_material)
+			_add_face_surface(eye, "Pupil", Vector3(0.008, 0.012, 0.005), Vector3(0.0, 0.0, -0.023), pupil_material)
+			_add_face_surface(eye, "Catchlight", Vector3(0.0035, 0.0045, 0.0025), Vector3(-0.005, 0.006, -0.027), eye_white)
+		_add_face_surface(head, "Eyebrow_%s" % eye_name, Vector3(0.052, 0.012, 0.014), Vector3(side * 0.074, 0.091, -0.164), brow_material, Vector3(0.0, 0.0, side * -0.12))
+		_add_face_surface(head, "Ear_%s" % eye_name, Vector3(0.027, 0.062, 0.035), Vector3(side * 0.198, -0.006, 0.0), _skin_material)
+		_add_face_surface(head, "CrowFoot_%s" % eye_name, Vector3(0.014, 0.0035, 0.004), Vector3(side * 0.112, 0.018, -0.181), brow_material, Vector3(0.0, 0.0, side * 0.22))
+
+	_add_face_surface(head, "NoseBridge", Vector3(0.026, 0.061, 0.028), Vector3(0.0, -0.002, -0.183), _skin_material)
+	_add_face_surface(head, "NoseTip", Vector3(0.032, 0.022, 0.027), Vector3(0.0, -0.045, -0.204), _skin_material)
+	_add_face_surface(head, "Mouth", Vector3(0.044, 0.009, 0.009), Vector3(0.0, -0.105, -0.181), mouth_material)
+	_add_face_surface(head, "LowerLip", Vector3(0.034, 0.006, 0.008), Vector3(0.0, -0.119, -0.18), _skin_material)
+	_add_face_surface(head, "ForeheadCreaseA", Vector3(0.055, 0.0025, 0.002), Vector3(0.0, 0.151, -0.164), brow_material)
+	_add_face_surface(head, "ForeheadCreaseB", Vector3(0.039, 0.002, 0.0018), Vector3(0.0, 0.163, -0.16), brow_material)
+
+	var torso := actor.get_node_or_null("Torso") as Node3D
+	if torso != null:
+		_add_face_surface(torso, "VisibleNeck", Vector3(0.095, 0.15, 0.09), Vector3(0.0, 0.43, 0.0), _skin_material)
+	for side in [-1.0, 1.0]:
+		var arm_name := "LeftArm" if side < 0.0 else "RightArm"
+		var arm := actor.get_node_or_null(arm_name) as Node3D
+		if arm != null:
+			_add_face_surface(arm, "BareHand", Vector3(0.078, 0.105, 0.066), Vector3(0.0, -0.66, -0.005), _skin_material)
+			for finger in range(4):
+				var finger_x := (float(finger) - 1.5) * 0.027
+				_add_face_surface(arm, "Finger_%d" % finger, Vector3(0.012, 0.048, 0.014), Vector3(finger_x, -0.735, -0.012), _skin_material, Vector3(0.0, 0.0, (float(finger) - 1.5) * 0.035))
+			_add_face_surface(arm, "Thumb", Vector3(0.018, 0.042, 0.018), Vector3(-side * 0.065, -0.68, -0.012), _skin_material, Vector3(0.0, 0.0, side * 0.55))
+
+func _add_face_surface(parent: Node3D, node_name: String, radii: Vector3, local_position: Vector3, material: Material, local_rotation: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var feature := MeshInstance3D.new()
+	feature.name = node_name
+	feature.position = local_position
+	feature.rotation = local_rotation
+	feature.mesh = _make_organic_surface(radii, 16, 10)
+	feature.material_override = material
+	feature.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(feature)
+	return feature
+
+func _make_organic_surface(radii: Vector3, segments: int, rings: int) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for ring in range(rings + 1):
+		var latitude := PI * float(ring) / float(rings)
+		var unit_y := cos(latitude)
+		var ring_radius := sin(latitude)
+		for segment in range(segments + 1):
+			var longitude := TAU * float(segment) / float(segments)
+			var unit_x := ring_radius * cos(longitude)
+			var unit_z := ring_radius * sin(longitude)
+			vertices.append(Vector3(unit_x * radii.x, unit_y * radii.y, unit_z * radii.z))
+			normals.append(Vector3(unit_x / maxf(radii.x, 0.001), unit_y / maxf(radii.y, 0.001), unit_z / maxf(radii.z, 0.001)).normalized())
+			uvs.append(Vector2(float(segment) / float(segments), float(ring) / float(rings)))
+	for ring in range(rings):
+		for segment in range(segments):
+			var a := ring * (segments + 1) + segment
+			var b := a + segments + 1
+			var c := b + 1
+			var d := a + 1
+			indices.append_array(PackedInt32Array([a, b, d, d, b, c]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var organic_mesh := ArrayMesh.new()
+	organic_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return organic_mesh
+
+func _animate_face(delta: float) -> void:
+	if _face_eye_nodes.is_empty():
+		return
+	_blink_timer -= delta
+	if _blink_timer <= 0.0 and _blink_phase <= 0.0:
+		_blink_phase = 0.12
+		_blink_timer = 2.4 + fmod(_clock * 1.37, 2.8)
+	if _blink_phase > 0.0:
+		_blink_phase -= delta
+		_blink_amount = 1.0 if _blink_phase > 0.055 else clampf(_blink_phase / 0.055, 0.0, 1.0)
+	else:
+		_blink_amount = move_toward(_blink_amount, 0.0, delta * 18.0)
+	for eye in _face_eye_nodes:
+		if is_instance_valid(eye):
+			eye.scale.y = lerpf(1.0, 0.06, _blink_amount)
