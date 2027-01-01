@@ -361,6 +361,18 @@ func _build_style_details() -> void:
 				_add_cylinder("MemoryPillar_%02d" % i, point, 0.48, 6.0, _trim_material)
 			_add_box("MemoryCorePlatform", Vector3(0.0, 0.25, -38.0), Vector3(10.0, 0.5, 10.0), _floor_material, false)
 			_add_box("MemoryArchiveConsole", Vector3(0.0, 1.2, -30.0), Vector3(3.0, 2.4, 1.2), _trim_material, true)
+			# Archive record cabinets create a clear storage-vault language along the approach.
+			for cabinet_index in range(6):
+				var cabinet_side := -1.0 if cabinet_index % 2 == 0 else 1.0
+				var cabinet_z := -12.0 - float(cabinet_index) * 10.0
+				var cabinet_x := cabinet_side * 7.55
+				_add_box("ArchiveRecordCabinet_%02d" % cabinet_index, Vector3(cabinet_x, 1.45, cabinet_z), Vector3(0.72, 2.9, 2.25), _trim_material, true)
+				_add_box("ArchiveRecordCabinetInset_%02d" % cabinet_index, Vector3(cabinet_x - cabinet_side * 0.38, 1.48, cabinet_z), Vector3(0.045, 2.55, 1.92), _solid_material, false)
+				for shelf_index in range(5):
+					var shelf_y := 0.48 + float(shelf_index) * 0.48
+					_add_box("ArchiveRecordShelf_%02d_%02d" % [cabinet_index, shelf_index], Vector3(cabinet_x - cabinet_side * 0.43, shelf_y, cabinet_z), Vector3(0.08, 0.055, 1.82), _edge_material_for_archive(), false)
+					_add_box("ArchiveRecordSlot_%02d_%02d" % [cabinet_index, shelf_index], Vector3(cabinet_x - cabinet_side * 0.47, shelf_y + 0.12, cabinet_z), Vector3(0.035, 0.18, 1.52), _accent_material, false)
+				_add_box("ArchiveRecordCabinetHeader_%02d" % cabinet_index, Vector3(cabinet_x - cabinet_side * 0.43, 2.88, cabinet_z), Vector3(0.06, 0.12, 1.82), _warning_material, false)
 
 
 
