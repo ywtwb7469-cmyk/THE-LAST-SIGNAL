@@ -100,6 +100,12 @@ func _build_metro_cabinet() -> void:
 	for i in range(4):
 		_box("CabinetVent_%02d" % i, Vector3(0.0, 0.65 - float(i) * 0.09, -0.35), Vector3(0.54, 0.025, 0.025), _body)
 	_box("CabinetBase", Vector3(0, 0.08, 0), Vector3(1.08, 0.16, 0.68), _edge)
+	# Hinges, service latch and a small call-key cluster finish the public-facing panel.
+	for hinge_y in [0.34, 1.48]:
+		_box("CabinetHinge_%s" % str(hinge_y), Vector3(-0.455, hinge_y, -0.35), Vector3(0.055, 0.16, 0.045), _body)
+	_box("CabinetDoorLatch", Vector3(0.34, 0.94, -0.36), Vector3(0.055, 0.22, 0.045), _body)
+	for key_index in range(3):
+		_box("CabinetCallKey_%02d" % key_index, Vector3(-0.20 + float(key_index) * 0.13, 0.48, -0.36), Vector3(0.075, 0.055, 0.025), _warning if key_index == 0 else _edge)
 
 func _build_medical_cart() -> void:
 	_box("CartLowerShelf", Vector3(0, 0.42, 0), Vector3(1.05, 0.09, 0.62), _edge)
@@ -133,6 +139,13 @@ func _build_medical_cart() -> void:
 		var drawer_y := 0.72 + float(drawer_index) * 0.13
 		_box("CartDrawer_%02d" % drawer_index, Vector3(0.0, drawer_y, -0.326), Vector3(0.72, 0.09, 0.025), _body)
 		_box("CartDrawerPull_%02d" % drawer_index, Vector3(0.0, drawer_y, -0.347), Vector3(0.20, 0.018, 0.018), _edge)
+	# Tray retaining lips, bottle collars and a compact waste container add clinical utility.
+	for tray_side in [-1.0, 1.0]:
+		_box("CartTrayRetainingLip_%s" % str(tray_side), Vector3(tray_side * 0.49, 1.13, 0.0), Vector3(0.035, 0.10, 0.58), _body)
+	for bottle_x in [-0.34, -0.12]:
+		_cylinder("CartBottleCollar_%s" % str(bottle_x), Vector3(bottle_x, 1.35, -0.12), 0.045, 0.045, _edge)
+	_box("CartWasteBin", Vector3(-0.39, 0.58, 0.18), Vector3(0.28, 0.34, 0.30), _body)
+	_box("CartWasteBinLid", Vector3(-0.39, 0.77, 0.18), Vector3(0.31, 0.045, 0.33), _warning)
 
 func _build_city_generator() -> void:
 	_box("GeneratorHousing", Vector3(0, 0.78, 0), Vector3(1.8, 1.45, 1.0), _body)
@@ -155,6 +168,15 @@ func _build_city_generator() -> void:
 	_box("GeneratorBatteryTerminalA", Vector3(0.64, 0.83, -0.02), Vector3(0.08, 0.06, 0.08), _warning)
 	_box("GeneratorBatteryTerminalB", Vector3(0.80, 0.83, -0.02), Vector3(0.08, 0.06, 0.08), _screen)
 	_box("GeneratorExhaustGuard", Vector3(0.62, 1.80, 0.22), Vector3(0.32, 0.06, 0.32), _body)
+	# Service-side fasteners, isolation switch and vibration mounts improve scale cues.
+	for fastener_index in range(4):
+		var fastener_x := -0.72 + float(fastener_index % 2) * 0.34
+		var fastener_y := 0.98 + float(fastener_index / 2) * 0.34
+		_cylinder("GeneratorPanelFastener_%02d" % fastener_index, Vector3(fastener_x, fastener_y, -0.558), 0.025, 0.025, _edge)
+	_box("GeneratorIsolationSwitch", Vector3(0.58, 0.48, -0.55), Vector3(0.16, 0.20, 0.045), _warning)
+	for mount_x in [-0.72, 0.72]:
+		for mount_z in [-0.36, 0.36]:
+			_box("GeneratorVibrationMount_%s_%s" % [str(mount_x), str(mount_z)], Vector3(mount_x, 0.16, mount_z), Vector3(0.22, 0.12, 0.22), _body)
 
 func _build_server_rack() -> void:
 	_box("RackFrame", Vector3(0, 1.35, 0), Vector3(1.15, 2.7, 0.82), _body)
@@ -192,6 +214,11 @@ func _build_server_rack() -> void:
 		for foot_depth in [-0.30, 0.30]:
 			_cylinder("RackLevelingFoot_%s_%s" % [str(foot_side), str(foot_depth)], Vector3(foot_side * 0.48, 0.08, foot_depth), 0.055, 0.16, _edge)
 	_box("RackCableEntryPlate", Vector3(0.0, 0.22, 0.47), Vector3(0.72, 0.18, 0.06), _edge)
+	# Numbered service tags and paired status strips make individual rack units readable.
+	for tag_index in range(5):
+		var tag_y := 0.48 + float(tag_index) * 0.48
+		_box("RackUnitServiceTag_%02d" % tag_index, Vector3(0.43, tag_y, -0.505), Vector3(0.10, 0.075, 0.022), _warning if tag_index == 4 else _edge)
+		_box("RackUnitActivityStrip_%02d" % tag_index, Vector3(-0.43, tag_y, -0.505), Vector3(0.045, 0.20, 0.022), _screen)
 	for port_index in range(4):
 		_box("RackCablePort_%02d" % port_index, Vector3(-0.27 + float(port_index) * 0.18, 0.22, 0.505), Vector3(0.09, 0.07, 0.018), _screen)
 
@@ -240,6 +267,12 @@ func _build_wrecked_vehicle() -> void:
 		_cylinder("VehicleHub_%s" % str(side), Vector3(side * 1.095, 0.42, -1.18), 0.15, 0.035, _edge, true)
 		_cylinder("VehicleHubRear_%s" % str(side), Vector3(side * 1.095, 0.42, 1.18), 0.15, 0.035, _edge, true)
 	_box("VehicleBumper", Vector3(0, 0.4, 1.92), Vector3(2.0, 0.18, 0.16), _edge)
+	# Torn upholstery seams and cabin floor ribs remain subtle through the broken windows.
+	for seat_side in [-1.0, 1.0]:
+		_box("VehicleSeatSeam_%s" % str(seat_side), Vector3(seat_side * 0.48, 1.20, 0.685), Vector3(0.035, 0.56, 0.025), _edge)
+		_box("VehicleFloorRib_%s" % str(seat_side), Vector3(seat_side * 0.62, 0.72, 0.05), Vector3(0.045, 0.035, 1.12), _body)
+	_box("VehicleBrokenDashboardPanel", Vector3(0.40, 1.17, -0.58), Vector3(0.24, 0.055, 0.035), _warning)
+	_box("VehicleLooseInteriorTrim", Vector3(-0.76, 0.92, 0.22), Vector3(0.035, 0.48, 0.58), _body)
 
 func _build_memory_pylon() -> void:
 	_box("PylonBase", Vector3(0, 0.12, 0), Vector3(1.35, 0.24, 1.35), _edge)
@@ -264,3 +297,10 @@ func _build_memory_pylon() -> void:
 	_box("PylonBaseSignalRear", Vector3(0.0, 0.31, 0.53), Vector3(1.05, 0.035, 0.035), _screen)
 	_box("PylonBaseSignalLeft", Vector3(-0.53, 0.31, 0.0), Vector3(0.035, 0.035, 1.05), _screen)
 	_box("PylonBaseSignalRight", Vector3(0.53, 0.31, 0.0), Vector3(0.035, 0.035, 1.05), _screen)
+	# Exposed corner conduits and anchor plates reinforce the engineered archive structure.
+	for corner in range(4):
+		var angle := TAU * float(corner) / 4.0
+		var conduit_position := Vector3(cos(angle) * 0.57, 1.72, sin(angle) * 0.57)
+		_cylinder("PylonCornerConduit_%02d" % corner, conduit_position, 0.025, 2.55, _edge)
+		var anchor_position := Vector3(cos(angle) * 0.58, 0.20, sin(angle) * 0.58)
+		_box("PylonAnchorPlate_%02d" % corner, anchor_position, Vector3(0.20, 0.08, 0.20), _trim_material if _trim_material != null else _edge)
