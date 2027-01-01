@@ -100,7 +100,10 @@ func _process(delta: float) -> void:
 	var breath := sin(_clock * 0.48) * idle_breath_amount
 	if torso != null:
 		torso.position.y = _torso_base_y + breath + absf(stride) * bob_amount - 0.16 * _stealth_blend
+		# Counter-sway and a restrained forward lean give the gait more weight.
 		torso.rotation.z = lerpf(torso.rotation.z, _torso_base_rotation.z + sin(_clock) * 0.025 * movement, delta * 8.0)
+		torso.rotation.x = lerpf(torso.rotation.x, _torso_base_rotation.x + 0.045 * movement + 0.075 * _stealth_blend, delta * 6.0)
+		torso.rotation.y = lerpf(torso.rotation.y, _torso_base_rotation.y + sin(_clock * 0.5) * 0.018 * movement, delta * 5.0)
 	if left_arm != null:
 		var base: Vector3 = _base_rotations.get("LeftArm", Vector3.ZERO)
 		left_arm.rotation.x = lerpf(left_arm.rotation.x, base.x + stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
@@ -116,3 +119,4 @@ func _process(delta: float) -> void:
 	if head != null:
 		var base: Vector3 = _base_rotations.get("Head", Vector3.ZERO)
 		head.rotation.z = lerpf(head.rotation.z, base.z - sin(_clock * 0.5) * 0.012, delta * 3.0)
+		head.rotation.x = lerpf(head.rotation.x, base.x + sin(_clock * 0.5 + 0.7) * 0.018 * movement, delta * 4.0)
