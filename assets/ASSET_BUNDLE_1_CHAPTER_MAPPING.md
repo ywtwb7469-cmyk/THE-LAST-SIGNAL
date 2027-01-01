@@ -1,7 +1,7 @@
 # Asset Bundle 1 — Five-Chapter Candidate Mapping
 
 Date: 1 January 2027  
-Related review: [ASSET_BUNDLE_1_REVIEW.md](ASSET_BUNDLE_1_REVIEW.md)
+Related reviews: [ASSET_BUNDLE_1_REVIEW.md](ASSET_BUNDLE_1_REVIEW.md), [ASSET_BUNDLE_1_STATIC_GLB_TECHNICAL_REVIEW.md](ASSET_BUNDLE_1_STATIC_GLB_TECHNICAL_REVIEW.md), and [ALL_FIVE_CHAPTERS_ENVIRONMENT_ASSET_REVIEW.md](ALL_FIVE_CHAPTERS_ENVIRONMENT_ASSET_REVIEW.md). Isolated preview board: [five_chapter_asset_candidate_board.tscn](../scenes/asset_previews/five_chapter_asset_candidate_board.tscn).
 
 This mapping compares the newly inspected CC0 asset families against the current five chapter scene profiles. Candidate GLBs have been staged in an isolated folder; none is yet referenced by a live chapter scene.
 
@@ -53,8 +53,8 @@ The male/female GLBs are skinned but have no embedded animation tracks. They may
 ## Next implementation order
 
 1. **Completed:** stage the license-cleared industrial ModKit GLBs and Kenney GLB modules in an isolated candidate folder with their license files and source record. No live scene was changed.
-2. Compare the candidate files with the existing industrial GLBs and props; avoid duplicate assets.
-3. Build a scene-to-asset manifest that names exact selected files and target chapters.
+2. **Completed at archive-structure level:** inspect the selected GLB metadata and source-space dimensions; SHA-256 comparison identified 36 byte-identical duplicate pairs between the two ModKit archive folders. Keep only the canonical staged copy. The staged GLBs have not yet been compared byte-for-byte against every existing project GLB.
+3. **Completed:** add a five-chapter isolated candidate board and document the per-chapter shortlist/gaps. The board is not a visual approval.
 4. Do not run bug-finding tests until the user declares the game content complete and asks to begin that phase. Automatic Godot test runs have been paused; the validation workflow is retained only as a manual gate.
 5. Replace or supplement procedural chapter geometry incrementally, preserving player routes, collision, gameplay roots, story pickups and existing chapter transitions.
 
