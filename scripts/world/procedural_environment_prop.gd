@@ -179,6 +179,18 @@ func _build_wrecked_vehicle() -> void:
 	for x in [-0.98, 0.98]:
 		for z in [-1.18, 1.18]:
 			_cylinder("VehicleWheel_%s_%s" % [str(x), str(z)], Vector3(x, 0.42, z), 0.39, 0.2, _body, true)
+	# Front fascia, damaged side glazing and small collision details make the wreck read clearly from multiple angles.
+	_box("VehicleFrontGrille", Vector3(0, 0.68, -1.84), Vector3(0.78, 0.20, 0.045), _body)
+	for headlight_x in [-0.72, 0.72]:
+		_box("VehicleHeadlight_%s" % str(headlight_x), Vector3(headlight_x, 0.78, -1.86), Vector3(0.32, 0.18, 0.055), _warning)
+		_box("VehicleMirrorStem_%s" % str(headlight_x), Vector3(headlight_x * 1.04, 1.10, -0.36), Vector3(0.055, 0.055, 0.30), _edge)
+		_box("VehicleMirror_%s" % str(headlight_x), Vector3(headlight_x * 1.10, 1.13, -0.50), Vector3(0.18, 0.12, 0.10), _body)
+	# Side windows and a missing pane on the damaged door.
+	for side in [-1.0, 1.0]:
+		_box("VehicleSideGlass_%s" % str(side), Vector3(side * 0.82, 1.28, 0.38), Vector3(0.045, 0.42, 0.78), glass)
+		_box("VehicleDoorHandle_%s" % str(side), Vector3(side * 1.045, 0.96, 0.72), Vector3(0.035, 0.045, 0.22), _edge)
+		_cylinder("VehicleHub_%s" % str(side), Vector3(side * 1.095, 0.42, -1.18), 0.15, 0.035, _edge, true)
+		_cylinder("VehicleHubRear_%s" % str(side), Vector3(side * 1.095, 0.42, 1.18), 0.15, 0.035, _edge, true)
 	_box("VehicleBumper", Vector3(0, 0.4, 1.92), Vector3(2.0, 0.18, 0.16), _edge)
 
 func _build_memory_pylon() -> void:
