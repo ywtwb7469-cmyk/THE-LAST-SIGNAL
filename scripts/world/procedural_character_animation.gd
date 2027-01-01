@@ -107,9 +107,13 @@ func _process(delta: float) -> void:
 	if left_arm != null:
 		var base: Vector3 = _base_rotations.get("LeftArm", Vector3.ZERO)
 		left_arm.rotation.x = lerpf(left_arm.rotation.x, base.x + stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
+	var idle_arm_sway := sin(_clock * 0.65) * 0.025 * (1.0 - movement)
+	if left_arm != null:
+		var base: Vector3 = _base_rotations.get("LeftArm", Vector3.ZERO)
+		left_arm.rotation.z = lerpf(left_arm.rotation.z, base.z + idle_arm_sway, delta * 4.0)
 	if right_arm != null:
 		var base: Vector3 = _base_rotations.get("RightArm", Vector3.ZERO)
-		right_arm.rotation.x = lerpf(right_arm.rotation.x, base.x - stride * walk_swing_amount - 0.12 * _stealth_blend, delta * 10.0)
+		right_arm.rotation.z = lerpf(right_arm.rotation.z, base.z - idle_arm_sway, delta * 4.0)
 	if left_leg != null:
 		var base: Vector3 = _base_rotations.get("LeftLeg", Vector3.ZERO)
 		left_leg.rotation.x = lerpf(left_leg.rotation.x, base.x - stride * walk_swing_amount * 0.72, delta * 10.0)
