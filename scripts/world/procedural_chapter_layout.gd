@@ -354,6 +354,19 @@ func _build_style_details() -> void:
 					_add_box("ResearchRackUnitStatus_%02d_%02d" % [i, unit], Vector3(side * 5.6 + 0.34, unit_y, z - 0.64), Vector3(0.045, 0.07, 0.025), _accent_material, false)
 				_add_box("ResearchStatusLight_%02d" % i, Vector3(side * 5.6, 3.25, z - 0.57), Vector3(0.65, 0.08, 0.04), _warning_material, false)
 			_add_box("ResearchLabTable", Vector3(0.0, 0.75, -28.0), Vector3(4.5, 1.5, 2.0), _trim_material, true)
+			_add_box("ResearchLabTableWorktop", Vector3(0.0, 1.53, -28.0), Vector3(4.62, 0.08, 2.12), _floor_material, false)
+			for drawer_side in [-1.0, 1.0]:
+				for drawer_index in range(3):
+					var drawer_z := -28.72 + float(drawer_index) * 0.68
+					_add_box("ResearchLabDrawer_%s_%02d" % [str(drawer_side), drawer_index], Vector3(drawer_side * 2.29, 1.08, drawer_z), Vector3(0.055, 0.28, 0.54), _solid_material, false)
+					_add_box("ResearchLabDrawerPull_%s_%02d" % [str(drawer_side), drawer_index], Vector3(drawer_side * 2.33, 1.08, drawer_z), Vector3(0.035, 0.045, 0.22), _accent_material, false)
+			# Paired instrument stations and a recessed sample tray make the island read as an active lab.
+			for station_index in range(2):
+				var station_x := -1.35 if station_index == 0 else 1.35
+				_add_box("ResearchInstrumentBase_%02d" % station_index, Vector3(station_x, 1.68, -28.0), Vector3(0.92, 0.22, 0.72), _solid_material, false)
+				_add_box("ResearchInstrumentDisplay_%02d" % station_index, Vector3(station_x, 1.94, -27.82), Vector3(0.72, 0.42, 0.09), _accent_material, false)
+				_add_box("ResearchInstrumentStatus_%02d" % station_index, Vector3(station_x, 1.72, -27.60), Vector3(0.42, 0.045, 0.025), _warning_material, false)
+			_add_box("ResearchSampleTray", Vector3(0.0, 1.60, -28.0), Vector3(0.72, 0.035, 0.92), _trim_material, false)
 		4:
 			for i in range(8):
 				var angle := TAU * float(i) / 8.0
