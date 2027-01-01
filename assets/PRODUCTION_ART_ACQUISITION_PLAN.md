@@ -102,3 +102,9 @@ The three Mint building GLBs and the Gobkit Free Minions ZIP have now been commi
 ## Chapter-specific CC0 acquisition shortlist (1 Jan 2027)
 
 A source-page review identified additional free candidates for the metro, hospital, research facility and archive chapters. The full model-by-model shortlist, published file sizes/triangle counts, source URLs, license claims and integration cautions are recorded in [ASSET_BUNDLE_2_CHAPTER_SPECIFIC_SHORTLIST.md](ASSET_BUNDLE_2_CHAPTER_SPECIFIC_SHORTLIST.md). These are source-page candidates only: no files have been downloaded or staged, and their included license files must be checked before use. The priority is a low-poly metro track module, a room-scale hospital interior, a low-poly research server rack, and an evidence/archive shelf. Chapter 3 acquisition is deferred until the existing Kenney and Mint building candidates are visually compared.
+
+## Bundle 2 candidate acquisition completed — 1 Jan 2027
+
+The free CC0 chapter-specific acquisition step has been completed for Chapters 1, 2, 4 and 5. Eleven GLBs are staged under `assets/models/candidates/asset_bundle_2/`: four LOD1 metro modules, five LOD1 abandoned hospital props, one LOD2 server-room diorama and one evidence/archive shelf. The ten tevy assets passed exact publisher SHA-256 and byte-count checks; the Grab3D shelf passed publisher-manifest size/license and GLB-header checks. See [ASSET_BUNDLE_2_INTAKE_REVIEW.md](ASSET_BUNDLE_2_INTAKE_REVIEW.md).
+
+An isolated preview scene is authored at `scenes/asset_previews/asset_bundle_2_candidate_board.tscn`. It is not visually verified or imported in Godot. None of these models has been integrated into live chapter scenes. Remaining art gaps include hospital beds/clinical monitors, bespoke research equipment and the custom memory-vault/core architecture. The next safe step is visual review of the isolated board before selecting any models for scene integration. No game tests or APK builds were run.
