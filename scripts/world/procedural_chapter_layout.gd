@@ -676,7 +676,10 @@ func _build_ground_wear() -> void:
 			var side := -1.0 if i % 2 == 0 else 1.0
 			_add_box("AsphaltRepairPatch_%02d" % i, Vector3(side * (2.8 + float(i % 3)), 0.026, z), Vector3(1.8, 0.018, 0.72), _solid_material, false)
 			if i % 3 == 0:
-				_add_box("RoadPuddleRim_%02d" % i, Vector3(-side * 4.8, 0.028, z - 1.4), Vector3(1.25, 0.012, 0.48), _trim_material, false)
+				var puddle_position := Vector3(-side * 4.8, 0.029, z - 1.4)
+			_add_rotated_box("RoadPuddleSurface_%02d" % i, puddle_position, Vector3(1.35, 0.014, 0.72), Vector3(0.0, float(i * 19), 0.0), _wet_material)
+			_add_rotated_box("RoadPuddleRim_%02d" % i, puddle_position + Vector3(0.0, 0.009, 0.0), Vector3(1.48, 0.012, 0.82), Vector3(0.0, float(i * 19), 0.0), _trim_material)
+			_add_rotated_box("RoadPuddleHighlight_%02d" % i, puddle_position + Vector3(side * 0.22, 0.012, -0.08), Vector3(0.42, 0.008, 0.035), Vector3(0.0, float(i * 19), -4.0), _accent_material)
 		return
 	for i in range(7):
 		var z := -8.0 - float(i) * 9.0
@@ -860,5 +863,7 @@ func _build_chapter_storytelling_details() -> void:
 				var angle := TAU * float(i) / 10.0
 				var x := cos(angle) * 7.2
 				var z := -42.0 + sin(angle) * 7.2
-				_add_box("ArchiveSuspendedDataShard_%02d" % i, Vector3(x, 5.35, z), Vector3(0.16, 1.1, 0.48), _accent_material, false)
-				_add_box("ArchiveShardSignal_%02d" % i, Vector3(x, 4.82, z - 0.25), Vector3(0.09, 0.06, 0.025), _warning_material, false)
+				var shard_tilt := -12.0 if i % 2 == 0 else 12.0
+				_add_rotated_box("ArchiveSuspendedDataShard_%02d" % i, Vector3(x, 5.35, z), Vector3(0.16, 1.1, 0.48), Vector3(0.0, -rad_to_deg(angle) + 90.0, shard_tilt), _accent_material)
+				_add_rotated_box("ArchiveShardSignal_%02d" % i, Vector3(x, 4.82, z - 0.25), Vector3(0.09, 0.06, 0.025), Vector3(0.0, -rad_to_deg(angle) + 90.0, 0.0), _warning_material)
+				_add_rotated_box("ArchiveShardEdge_%02d" % i, Vector3(x + cos(angle) * 0.12, 5.35, z + sin(angle) * 0.12), Vector3(0.035, 0.78, 0.035), Vector3(0.0, -rad_to_deg(angle) + 90.0, -shard_tilt), _trim_material)
