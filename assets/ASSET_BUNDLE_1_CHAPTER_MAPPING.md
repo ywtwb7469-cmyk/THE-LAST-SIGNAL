@@ -3,7 +3,7 @@
 Date: 1 January 2027  
 Related review: [ASSET_BUNDLE_1_REVIEW.md](ASSET_BUNDLE_1_REVIEW.md)
 
-This mapping compares the newly inspected CC0 asset families against the current five chapter scene profiles. It is a selection plan only: no new model has been copied into a live chapter scene or marked integrated.
+This mapping compares the newly inspected CC0 asset families against the current five chapter scene profiles. Candidate GLBs have been staged in an isolated folder; none is yet referenced by a live chapter scene.
 
 ## Chapter-by-chapter mapping
 
@@ -17,18 +17,18 @@ This mapping compares the newly inspected CC0 asset families against the current
 
 ## Shared asset-family decisions
 
-### ModKit industrial set — accept for staged candidate use
+### ModKit industrial set — staged candidate library
 
-Keep the 38 GLB pieces as one coherent candidate family. Prefer the `Exports/GLTF/` set. Do not copy the second duplicate pack. The two differing duplicate variants (`SM_Barrel_Dented.glb` and `SM_Pallet.glb`) remain a deliberate review item if a later visual comparison is needed.
+The 38 GLB pieces are staged under `assets/models/candidates/asset_bundle_1/modkit_industrial/`, with their source README and CC0 1.0 license. Prefer this single GLB set; do not copy the second duplicate pack. The two differing duplicate variants (`SM_Barrel_Dented.glb` and `SM_Pallet.glb`) remain a deliberate review item if a later visual comparison is needed.
 
 Recommended first-pass subset:
 - Structural: `SM_Wall_Straight_4m`, `SM_Wall_Corner_4m`, `SM_Wall_Damaged_4m`, `SM_Wall_Reinforced_4m`, `SM_Wall_Doorway_4m`, `SM_Wall_Window_4m`, `SM_Floor_4m`, `SM_Ceiling_4m`, `SM_Pillar_3m`, `SM_Support_Column_3m`, `SM_Beam_4m`.
 - Access and circulation: `SM_Doorframe`, `SM_Door_Panel`, `SM_Floor_Hatch`, `SM_Stairs_4m`, `SM_Railing_4m`.
 - Dressing: `SM_Pipe_2m`, `SM_Vent_Wall`, `SM_Sign_Wall`, `SM_Rubble_Pile`, `SM_Debris_Scatter`, `SM_Crate_Broken`, `SM_Crate_Large`, `SM_Crate_Small`, `SM_Barrel`, `SM_Barrel_Dented`, `SM_Barrel_Open`, `SM_Pallet`.
 
-### Kenney modular buildings — accept as exterior candidate library
+### Kenney modular buildings — staged exterior candidate library
 
-Keep the GLB format only for the initial candidate library. The 108 GLBs are modular building parts and sample structures. They are most useful for Chapter 3; only selected door/window/wall pieces should be considered for Chapters 1, 2 and 4. Do not import the 108 OBJ/MTL and 111 FBX alternatives into the Godot runtime project as well.
+The 108 GLB files are staged under `assets/models/candidates/asset_bundle_1/kenney_modular_buildings/`, with their CC0 license and relative `Textures/colormap.png` dependency. They are most useful for Chapter 3; only selected door/window/wall pieces should be considered for Chapters 1, 2 and 4. Do not import the 108 OBJ/MTL and 111 FBX alternatives into the Godot runtime project as well.
 
 ### Base character GLBs — keep separate from final character work
 
@@ -52,10 +52,10 @@ The male/female GLBs are skinned but have no embedded animation tracks. They may
 
 ## Next implementation order
 
-1. Stage the license-cleared industrial ModKit GLBs and Kenney GLB modules in an isolated candidate folder with their license files and source record. This must not change any live scene.
+1. **Completed:** stage the license-cleared industrial ModKit GLBs and Kenney GLB modules in an isolated candidate folder with their license files and source record. No live scene was changed.
 2. Compare the candidate files with the existing industrial GLBs and props; avoid duplicate assets.
 3. Build a scene-to-asset manifest that names exact selected files and target chapters.
-4. Only after the user declares the game content complete and requests bug testing, run the relevant Godot import/scene validation. No new bug-finding tests are to be run before that instruction.
+4. Do not run bug-finding tests until the user declares the game content complete and asks to begin that phase. Automatic Godot test runs have been paused; the validation workflow is retained only as a manual gate.
 5. Replace or supplement procedural chapter geometry incrementally, preserving player routes, collision, gameplay roots, story pickups and existing chapter transitions.
 
 No APK build or APK-producing workflow is authorized by this mapping.
