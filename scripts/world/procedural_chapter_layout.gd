@@ -903,6 +903,18 @@ func _build_chapter_storytelling_details() -> void:
 				_add_cylinder("HospitalWallSuctionCanister_%02d" % i, Vector3(side * 8.0, 1.95, z), 0.13, 0.42, _accent_material)
 				_add_box("HospitalWallSuctionBracket_%02d" % i, Vector3(side * 8.12, 1.95, z), Vector3(0.08, 0.52, 0.38), _trim_material, false)
 				_add_box("HospitalWallSuctionGauge_%02d" % i, Vector3(side * 7.91, 2.20, z), Vector3(0.035, 0.12, 0.16), _warning_material, false)
+			# Bedside vital monitors are mounted to the outer wall, keeping the patient lane clear.
+			for monitor_index in range(4):
+				var monitor_z := -19.0 - float(monitor_index) * 16.0
+				var monitor_side := -1.0 if monitor_index % 2 == 0 else 1.0
+				var monitor_x := monitor_side * 8.12
+				_add_box("HospitalVitalMonitorHousing_%02d" % monitor_index, Vector3(monitor_x, 2.48, monitor_z), Vector3(0.18, 0.92, 1.22), _trim_material, false)
+				_add_box("HospitalVitalMonitorScreen_%02d" % monitor_index, Vector3(monitor_x - monitor_side * 0.105, 2.52, monitor_z), Vector3(0.035, 0.68, 0.94), _solid_material, false)
+				_add_box("HospitalVitalMonitorTraceA_%02d" % monitor_index, Vector3(monitor_x - monitor_side * 0.13, 2.58, monitor_z - 0.18), Vector3(0.025, 0.035, 0.30), _accent_material, false)
+				_add_box("HospitalVitalMonitorTraceB_%02d" % monitor_index, Vector3(monitor_x - monitor_side * 0.13, 2.58, monitor_z + 0.18), Vector3(0.025, 0.035, 0.38), _accent_material, false)
+				_add_box("HospitalVitalMonitorStatus_%02d" % monitor_index, Vector3(monitor_x - monitor_side * 0.13, 2.22, monitor_z + 0.34), Vector3(0.025, 0.07, 0.12), _warning_material, false)
+				for knob_index in range(3):
+					_add_cylinder("HospitalVitalMonitorKnob_%02d_%02d" % [monitor_index, knob_index], Vector3(monitor_x - monitor_side * 0.13, 2.18, monitor_z - 0.30 + float(knob_index) * 0.18), 0.035, 0.035, _trim_material)
 		2:
 			# Forgotten City: streetlight poles, shopfront remnants and overhead utility.
 			for i in range(6):
