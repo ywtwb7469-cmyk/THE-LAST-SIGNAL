@@ -1,15 +1,15 @@
 # All Five Chapters — Next CC0 Asset Acquisition Shortlist
 
-This shortlist extends the existing Bundles 1–3 and the pending Bundle 4 workflow. It is intentionally cross-chapter: no chapter is treated as finished in isolation. All listed items are candidates only; none is approved for live-scene integration until its downloaded file, license, dimensions, visual fit, scale, materials and Android cost are reviewed.
+This shortlist extends the existing Bundles 1–3 and the committed Bundle 4 workflow. It is intentionally cross-chapter: no chapter is treated as finished in isolation. All listed items are candidates only; none is approved for live-scene integration until its downloaded file, license, dimensions, visual fit, scale, materials and Android cost are reviewed.
 
 ## Chapter 1 — Metro
-- **Metro car interior section cutaway** — Bundle 4 workflow candidate, 406 KB publisher listing, 6.0 × 2.9 × 3.6 m, publisher page states CC0/public domain. The workflow file exists, but its run and asset commit are not yet confirmed.
+- **Metro car interior section cutaway** — Bundle 4 acquired candidate, 223,840 bytes; SHA-256 `0cb9112939356770553f885a1240847a911f1ddcf13e317410f683455b1e2e95`. Publisher page states CC0/public domain; downloaded file passed GLB magic-header and broad sanity-size checks. Visual/import review is still pending.
   - Source: https://www.innerscene.com/tools/library/3d-parts/metro-car-interior-section-cutaway-5250129b
   - Main concern: cutaway/open-side geometry and fit with existing playable train route.
 - Existing Bundle 3 Metro Train Car and Bundle 2 rail assets remain candidates; avoid duplicating a second train shell unless it provides genuinely missing interior detail.
 
 ## Chapter 2 — The Silent Hospital
-- **ICU bed bay with monitor arm and pumps** — Bundle 4 workflow candidate, 554 KB publisher listing, 4.3 × 3.7 × 3.0 m, publisher page states CC0/public domain. The workflow file exists, but its run and asset commit are not yet confirmed.
+- **ICU bed bay with monitor arm and pumps** — Bundle 4 acquired candidate, 232,480 bytes; SHA-256 `7f5c447e8e9ed8eda8903e2a734a00227a396aac10d20904c12b15ae1aefb07b`. Publisher page states CC0/public domain; downloaded file passed GLB magic-header and broad sanity-size checks. Visual/import review is still pending.
   - Source: https://www.innerscene.com/tools/library/3d-parts/icu-bed-bay-with-monitor-arm-and-pumps-2decfc20
   - Main concern: room clearance, pivot, clinical look and route width.
 - Existing Bundle 2 hospital props and Bundle 3 ward module remain candidates; the ICU bay should add a recognizable bed/equipment cluster rather than replace all existing hospital dressing.
@@ -48,7 +48,7 @@ This shortlist extends the existing Bundles 1–3 and the pending Bundle 4 workf
 7. No game tests, Godot tests or APK builds are part of this asset-intake work.
 
 ## Current truth
-- Bundle 3 is committed and its 13 GLBs passed the previously documented static source checks.
-- Bundle 4 workflow definition is committed and active, but no workflow run or asset commit has been confirmed.
-- The items in this shortlist are research leads, not acquired project files.
+- Bundles 1–4 are committed. Bundle 4 run 53141960555 completed successfully on attempt 2; commit `4a7d5a7964cf184c8e4b6d7cb63c79c5f3daaab5` contains both metro and ICU candidates.
+- The Bundle 4 candidates are acquired, but not fully structurally validated, imported, visually approved or integrated into live scenes.
+- City Roads, City Back Alley, rack-server and Chapter 5 comparison assets remain research leads only; they are not acquired project files.
 - All five chapters remain in progress; chapter completion is judged together across the whole game.
