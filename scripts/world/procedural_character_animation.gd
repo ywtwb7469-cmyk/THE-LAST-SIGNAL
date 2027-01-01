@@ -190,6 +190,7 @@ func _build_human_surface_features(actor: CharacterBody3D) -> void:
 	var old_mouth := head.get_node_or_null("Mouth") as MeshInstance3D
 	if old_mouth != null:
 		old_mouth.visible = false
+		old_mouth.name = "LegacyMouthHidden"
 	var hair := head.get_node_or_null("Hair") as MeshInstance3D
 	if hair != null:
 		hair.mesh = _make_organic_surface(Vector3(0.216, 0.125, 0.202) * body_scale, 28, 16)
@@ -377,7 +378,7 @@ func _make_profile_surface(profile: Array[Vector3], segments: int, subdivisions:
 			var b := a + segments + 1
 			var c := b + 1
 			var d := a + 1
-			indices.append_array(PackedInt32Array([a, d, b, d, c, b]))
+			indices.append_array(PackedInt32Array([a, b, d, d, b, c]))
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
