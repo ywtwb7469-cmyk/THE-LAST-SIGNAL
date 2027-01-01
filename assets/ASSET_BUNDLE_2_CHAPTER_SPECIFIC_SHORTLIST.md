@@ -1,7 +1,7 @@
 # Asset Bundle 2 — Chapter-Specific Free Asset Shortlist
 
 Date: 1 January 2027  
-Status: source-page review only. These are acquisition candidates, not downloaded, staged, imported, or approved production assets.
+Status: 11 CC0 GLB candidates have now been downloaded, integrity-checked and staged. They remain isolated candidates, not visually approved or integrated into live chapter scenes. See [ASSET_BUNDLE_2_INTAKE_REVIEW.md](ASSET_BUNDLE_2_INTAKE_REVIEW.md).
 
 ## Selection rules
 
@@ -48,12 +48,12 @@ Bundle 1 already provides the strongest current fit for this chapter. Do not add
 
 ## Recommended acquisition order
 
-1. Chapter 1: compare the low-poly tevy metro trough against the Grab3D metro track module.
-2. Chapter 2: acquire and inspect the Mint Hospital Room Interior first; then select only missing individual medical props.
-3. Chapter 4: inspect the low-poly Sci-Fi Server Rack variant before considering the full-detail rack or larger kit.
-4. Chapter 5: inspect the Evidence Locker Shelf and one filing-cabinet option; keep the bespoke central memory-core design as custom work.
+1. Chapter 1: compare the four staged tevy metro modules together; check module joins, scale and station identity.
+2. Chapter 2: compare the five staged tevy medical props with the existing procedural carts and room dressing; avoid redundant duplicates.
+3. Chapter 4: inspect the staged Server Room LOD2 diorama as a reference only; retain the current chapter layout until fit and occlusion are understood.
+4. Chapter 5: inspect the staged Evidence Locker Shelf as a records-room prop; retain the bespoke central memory-core design.
 5. Chapter 3: defer new buildings until existing candidate silhouettes are reviewed.
 
 ## Current gate
 
-This shortlist records source-page claims only. No binary has been downloaded or committed in this step. No license file has yet been archived locally for these candidates. A source page's CC0 statement is not a substitute for checking the downloaded file's included license/manifest. No live chapter scenes, gameplay code, test workflows or APK settings were changed.
+The staged candidates and integrity checks are recorded in [ASSET_BUNDLE_2_INTAKE_REVIEW.md](ASSET_BUNDLE_2_INTAKE_REVIEW.md). All tevy GLBs were verified against published SHA-256 and byte counts; the Grab3D shelf was checked against its publisher manifest and GLB header. No live chapter scenes or gameplay code were changed. The isolated candidate preview source is not visually verified. No bug-finding tests or APK builds were run.
