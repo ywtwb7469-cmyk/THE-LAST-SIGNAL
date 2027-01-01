@@ -124,3 +124,17 @@ The following files are now stored under `models/industrial/` (GitHub upload com
 - `gobkit-free-pack.zip` — Gobkit Free Minions archive; included license is CC0 1.0.
 
 These are acquired candidates only. The three building files are static meshes; the Gobkit archive contains rigged/animated minion candidates but its motion data needs clip-range review before use. None is referenced by a gameplay scene yet. Do not treat this list as proof of Godot import success, final art approval, collision setup, or Android performance validation. Keep the Gobkit license file with any extracted models. Building source/license pages are recorded in `PRODUCTION_ART_ACQUISITION_PLAN.md`; preserve those records if the models are redistributed.
+
+
+## Asset Bundle 1 — staged CC0 environment candidates (1 Jan 2027)
+
+The Release archive was downloaded and verified through the GitHub Actions intake workflow. Selected license-documented GLB files are staged separately from live game assets:
+
+- `models/candidates/asset_bundle_1/modkit_industrial/` — 38 modular industrial building/prop GLBs, accompanied by the source README and CC0 1.0 license.
+- `models/candidates/asset_bundle_1/kenney_modular_buildings/` — 108 Kenney Modular Buildings 2.1 GLBs, accompanied by the included CC0 1.0 license and the referenced `Textures/colormap.png`.
+
+These folders are candidate libraries only. No live chapter scene references them and they are not yet considered integrated production assets. The ModKit set is primarily relevant to Chapters 1 and 4; the Kenney building modules are primarily relevant to Chapter 3. See `ASSET_BUNDLE_1_REVIEW.md` and `ASSET_BUNDLE_1_CHAPTER_MAPPING.md` for the structural review, chapter mapping and remaining integration gates.
+
+The separate 52-file Blender character archive and the three additional PBR texture families were intentionally excluded from staging because their exact source/license scope is not yet established. The two skinned base-character GLBs were also left outside the candidate runtime folder because they have no embedded animation tracks and are not approved final character designs.
+
+The staging workflow does not modify chapter scenes, gameplay code, or APK settings. Godot import, collision, visual suitability and Android performance remain unverified.
