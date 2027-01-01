@@ -23,3 +23,15 @@ This separate isolated board extends the preview coverage across all five chapte
 - Chapter 5: explicitly marked as a bespoke archive/core-art gap; the existing procedural memory-core scene is not replaced by generic industrial props.
 
 The board is an isolated candidate arrangement only. It has no gameplay collision and does not change any live chapter scene. The scene text has not been opened or rendered in Godot, so scale, orientation, materials and scene compatibility remain unverified. Use the static technical review at `assets/ASSET_BUNDLE_1_STATIC_GLB_TECHNICAL_REVIEW.md` for source-space dimensions and duplicate findings.
+
+## Asset Bundle 2 — chapter-specific candidates
+
+Scene: `res://scenes/asset_previews/asset_bundle_2_candidate_board.tscn`
+
+This isolated board references only the newly staged Bundle 2 GLBs:
+- Chapter 1: metro track trough, platform vault, platform section and lamp run (all LOD1).
+- Chapter 2: abandoned gurney, wheelchair, IV stand, instrument trolley and torn privacy screen (all LOD1).
+- Chapter 4: a compact Server Room LOD2 diorama, shown only as a visual direction candidate.
+- Chapter 5: evidence locker shelf.
+
+The models are staged under `assets/models/candidates/asset_bundle_2/` and are not referenced by any live chapter scene. The board does not add gameplay collision or alter routes, story objects, enemy logic or transitions. It has not been opened or rendered in Godot; therefore scale, orientation, visual cohesion and actual scene compatibility are not verified. The LOD choices are source-published variants, not a measured Android performance guarantee.
