@@ -925,6 +925,11 @@ func _build_chapter_storytelling_details() -> void:
 			_add_box("CityCrossingSignalRed", Vector3(6.48, 5.58, -45.15), Vector3(0.22, 0.20, 0.035), _warning_material, false)
 			_add_box("CityCrossingSignalAmber", Vector3(6.48, 5.25, -45.15), Vector3(0.22, 0.20, 0.035), city_amber_material, false)
 			_add_box("CityCrossingSignalGreen", Vector3(6.48, 4.92, -45.15), Vector3(0.22, 0.20, 0.035), city_green_material, false)
+			# High-contrast pedestrian crossing paint links the signal to the roadway route.
+			for crossing_index in range(7):
+				var crossing_z := -47.7 + float(crossing_index) * 0.78
+				_add_box("CityPedestrianCrossingStripe_%02d" % crossing_index, Vector3(0.0, 0.052, crossing_z), Vector3(5.8, 0.018, 0.42), _floor_material, false)
+			_add_box("CityCrossingStopLine", Vector3(0.0, 0.054, -48.55), Vector3(6.6, 0.018, 0.09), _warning_material, false)
 			for i in range(7):
 				var z := -8.0 - float(i) * 10.5
 				var side := -1.0 if i % 2 == 0 else 1.0
