@@ -1,0 +1,63 @@
+name: Asset Bundle 1 - Stage CC0 GLB Candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: asset-bundle-1-stage
+  cancel-in-progress: false
+jobs:
+  stage-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Download and verify release archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 "https://github.com/ywtwb7469-cmyk/THE-LAST-SIGNAL/releases/download/asset-bundle-1/THE_LAST_SIGNAL_ASSETS.zip" --output "$RUNNER_TEMP/assets.zip"
+          echo "0c87d8fe9f3e0bb9800220d9e6845f7559b8ea10115b5b357607fcb4a1e4bd36  $RUNNER_TEMP/assets.zip" | sha256sum --check
+          unzip -tq "$RUNNER_TEMP/assets.zip"
+      - name: Stage selected CC0 GLB families
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bundle"
+          unzip -q "$RUNNER_TEMP/assets.zip" -d "$RUNNER_TEMP/bundle"
+          ROOT="$RUNNER_TEMP/bundle/THE_LAST_SIGNAL_ASSETS."
+          MODKIT="assets/models/candidates/asset_bundle_1/modkit_industrial"
+          KENNEY="assets/models/candidates/asset_bundle_1/kenney_modular_buildings"
+          mkdir -p "$MODKIT" "$KENNEY"
+          cp "$ROOT"/Exports/GLTF/*.glb "$MODKIT"/
+          cp "$ROOT"/LICENSE "$MODKIT/LICENSE_CC0_1.0.txt"
+          cp "$ROOT"/README.md "$MODKIT/SOURCE_README.md"
+          cp "$ROOT"/Models/GLB\ format/*.glb "$KENNEY"/
+          cp "$ROOT"/License.txt "$KENNEY/LICENSE_CC0_1.0.txt"
+          cat > assets/models/candidates/asset_bundle_1/README.md <<'EOF'
+          # Asset Bundle 1 - staged CC0 GLB candidates
+          These files are isolated candidates, not live chapter-scene integrations.
+          - modkit_industrial: 38 modular industrial GLBs; source README and CC0 license retained.
+          - kenney_modular_buildings: 108 modular building GLBs; Kenney CC0 license retained.
+          Only GLB variants are staged. Duplicate FBX/OBJ formats, unclear-license Blender
+          character files and PBR texture families are excluded. No scenes or gameplay code
+          are changed, and this workflow does not build an APK.
+          EOF
+          echo "ModKit GLBs: $(find "$MODKIT" -maxdepth 1 -name '*.glb' | wc -l)"
+          echo "Kenney GLBs: $(find "$KENNEY" -maxdepth 1 -name '*.glb' | wc -l)"
+      - name: Commit candidate assets to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/candidates/asset_bundle_1
+          if git diff --cached --quiet; then
+            echo "No candidate changes."
+            exit 0
+          fi
+          git commit -m "Stage CC0 GLB candidates from Asset Bundle 1"
+          git push origin HEAD:main
