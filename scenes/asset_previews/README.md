@@ -9,3 +9,17 @@ This is a non-gameplay preview scene for comparing a small, curated subset of th
 The preview is intentionally isolated. It does not modify any of the five live chapter scenes, player routes, collisions, navigation, story pickups, enemy encounters, puzzles or transitions. It adds no gameplay collision and does not claim that any candidate is visually approved.
 
 Open this scene in the Godot editor to inspect relative scale, orientation, materials and appearance. After visual review, only selected pieces should be integrated into live scenes with deliberately authored collision and placement. Do not run bug-finding tests until the user declares the game complete and requests that phase. No APK is built by this preview work.
+
+
+## Five-chapter candidate board
+
+Scene: `res://scenes/asset_previews/five_chapter_asset_candidate_board.tscn`
+
+This separate isolated board extends the preview coverage across all five chapters:
+- Chapter 1: ModKit metro/service structural candidates (wall, damaged wall, doorframe, pipe, vent, floor and ceiling).
+- Chapter 2: explicitly marked as a dedicated hospital-art gap; no industrial props are presented as approved medical assets.
+- Chapter 3: Kenney house/tower and ModKit rubble/debris candidates.
+- Chapter 4: ModKit reinforced wall, broken crate and pipe candidates.
+- Chapter 5: explicitly marked as a bespoke archive/core-art gap; the existing procedural memory-core scene is not replaced by generic industrial props.
+
+The board is an isolated candidate arrangement only. It has no gameplay collision and does not change any live chapter scene. The scene text has not been opened or rendered in Godot, so scale, orientation, materials and scene compatibility remain unverified. Use the static technical review at `assets/ASSET_BUNDLE_1_STATIC_GLB_TECHNICAL_REVIEW.md` for source-space dimensions and duplicate findings.
