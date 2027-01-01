@@ -1,0 +1,63 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/kenney_modular_buildings/building-sample-house-a.glb" id="1_house"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/kenney_modular_buildings/building-sample-tower-a.glb" id="2_tower"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Wall_Damaged_4m.glb" id="3_damaged_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Wall_Reinforced_4m.glb" id="4_reinforced_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Rubble_Pile.glb" id="5_rubble"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Debris_Scatter.glb" id="6_debris"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Crate_Broken.glb" id="7_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Pipe_2m.glb" id="8_pipe"]
+
+[node name="AssetBundle1ChapterPreview" type="Node3D"]
+
+[node name="Chapter3_ExteriorCandidates" type="Node3D" parent="."]
+position = Vector3(-8, 0, 0)
+
+[node name="KenneyHouseA" parent="Chapter3_ExteriorCandidates" instance=ExtResource("1_house")]
+position = Vector3(-5, 0, -4)
+
+[node name="KenneyTowerA" parent="Chapter3_ExteriorCandidates" instance=ExtResource("2_tower")]
+position = Vector3(5, 0, -4)
+
+[node name="ModKitDamagedWall" parent="Chapter3_ExteriorCandidates" instance=ExtResource("3_damaged_wall")]
+position = Vector3(-5, 0, 5)
+
+[node name="ModKitRubblePile" parent="Chapter3_ExteriorCandidates" instance=ExtResource("5_rubble")]
+position = Vector3(5, 0, 5)
+
+[node name="ModKitDebrisScatter" parent="Chapter3_ExteriorCandidates" instance=ExtResource("6_debris")]
+position = Vector3(0, 0, 11)
+
+[node name="Chapter4_IndustrialCandidates" type="Node3D" parent="."]
+position = Vector3(8, 0, 0)
+
+[node name="ModKitReinforcedWall" parent="Chapter4_IndustrialCandidates" instance=ExtResource("4_reinforced_wall")]
+position = Vector3(-5, 0, -4)
+
+[node name="ModKitBrokenCrate" parent="Chapter4_IndustrialCandidates" instance=ExtResource("7_crate")]
+position = Vector3(5, 0, -4)
+
+[node name="ModKitPipe" parent="Chapter4_IndustrialCandidates" instance=ExtResource("8_pipe")]
+position = Vector3(0, 0, 5)
+
+[node name="PreviewLabel" type="Label3D" parent="."]
+position = Vector3(0, 3.2, 15)
+text = "ASSET BUNDLE 1 - CANDIDATE PREVIEW"
+font_size = 48
+outline_size = 8
+billboard = 1
+
+[node name="Chapter3Label" type="Label3D" parent="."]
+position = Vector3(-8, 2.4, -10)
+text = "CHAPTER 3 - EXTERIOR"
+font_size = 32
+outline_size = 6
+billboard = 1
+
+[node name="Chapter4Label" type="Label3D" parent="."]
+position = Vector3(8, 2.4, -10)
+text = "CHAPTER 4 - INDUSTRIAL"
+font_size = 32
+outline_size = 6
+billboard = 1
