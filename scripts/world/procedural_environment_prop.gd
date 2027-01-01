@@ -227,3 +227,11 @@ func _build_memory_pylon() -> void:
 		_box("PylonBandSide_%02d" % band_index, Vector3(0.39, band_y, 0), Vector3(0.035, 0.045, 0.86), _warning)
 	_box("PylonFootSignal", Vector3(0, 0.27, -0.70), Vector3(0.58, 0.08, 0.025), _screen)
 	_box("PylonTopSignal", Vector3(0, 3.05, -0.70), Vector3(0.58, 0.08, 0.025), _warning)
+	# Four inset corner lights and narrow fins give the archive pylons a stronger silhouette.
+	for corner in range(4):
+		var angle := TAU * float(corner) / 4.0
+		var corner_position := Vector3(cos(angle) * 0.48, 0.34, sin(angle) * 0.48)
+		_box("PylonCornerLight_%02d" % corner, corner_position, Vector3(0.12, 0.10, 0.12), _screen if corner % 2 == 0 else _warning)
+		var fin_position := Vector3(cos(angle) * 0.50, 1.75, sin(angle) * 0.50)
+		_box("PylonVerticalFin_%02d" % corner, fin_position, Vector3(0.07, 2.45, 0.07), _edge)
+	_box("PylonBaseSignalRing", Vector3(0.0, 0.31, 0.0), Vector3(1.05, 0.035, 1.05), _screen)
