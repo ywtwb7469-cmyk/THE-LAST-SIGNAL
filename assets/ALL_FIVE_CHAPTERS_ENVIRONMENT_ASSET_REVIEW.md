@@ -89,3 +89,15 @@ Bundle 1's generic skinned character samples are not approved final identities f
 ## Current conclusion
 
 Bundle 1 can materially support Chapters 1, 3 and 4, with Chapter 3 the strongest fit. It offers only limited architectural support for Chapter 2 and does not provide the bespoke visual language required by Chapter 5. All five chapters therefore need chapter-specific asset work; the current bundle alone does not complete the environment/art section.
+
+
+## Follow-up source inspection — existing props and chapter 5 scene
+
+A deeper read of `scripts/world/procedural_chapter_layout.gd`, `assets/ASSET_SOURCES.md`, and `scenes/chapters/chapter_05_truth.tscn` refines several gaps above:
+
+- **Chapter 2 already has more hospital dressing than the first pass suggested:** three procedural medical carts, hospital monitors, curtain rails, handrails, waiting-room armchair/table/lamp, archive chair and an imported archive shelf. These are currently a mix of imported generic props and procedural placeholders. The remaining gap is not “no medical props”; it is the lack of recognizable hospital beds, stretchers, wheelchairs, IV stands, detailed medical monitors/equipment, privacy curtains and room-specific clinical clutter.
+- **Chapter 4 already has procedural research dressing:** six server-rack-shaped placeholders, a research lab table, hazard stripes, overhead cable details, an imported archive shelf, VHS evidence tape and desk clutter. The remaining gap is higher-quality authored server/equipment models, lab benches, specimen storage and scientific instruments—not an absence of all research props.
+- **Chapter 5 scene path is confirmed:** `scenes/chapters/chapter_05_truth.tscn`. Its live scene includes the player, Sara, ending panel, identity-file pickups, masked-man NPC, central-core keypad/gate, Memory Keeper boss and final protocol interaction. Its layout script already creates a memory-core platform, eight surrounding pillars, four animated memory pylons, three archive rings, archive monoliths/data strips, a central console and emissive markers. Existing `archive_shelf.glb` is used in Chapters 2 and 4, but is not currently instantiated in Chapter 5.
+- **Chapter 5's real remaining art gap is refinement and bespoke identity:** the archive already has a coherent procedural core composition. It still needs more authored archive/record-storage language, distinctive memory-vault architecture, higher-quality core/monolith assets and visual depth beyond primitive geometry. Do not describe the chapter as having no archive structures.
+
+These refinements are based on static source inspection only. They do not establish that the models have been visually reviewed, imported successfully, or validated in a running scene.
