@@ -864,13 +864,16 @@ func _build_chapter_storytelling_details() -> void:
 			for i in range(8):
 				var angle := TAU * float(i) / 8.0
 				var p := Vector3(cos(angle) * 10.5, 2.0, -42.0 + sin(angle) * 10.5)
-				_add_box("ArchiveIdentityRecordFrame_%02d" % i, p, Vector3(0.72, 3.8, 1.35), _trim_material, false)
-				_add_box("ArchiveIdentityRecordFace_%02d" % i, p + Vector3(0.0, 0.0, -0.69), Vector3(0.48, 2.9, 0.035), _accent_material, false)
-				_add_box("ArchiveIdentityRecordHeader_%02d" % i, p + Vector3(0.0, 1.35, -0.72), Vector3(0.54, 0.12, 0.04), _warning_material, false)
-				_add_box("ArchiveIdentityRecordPlinth_%02d" % i, p + Vector3(0.0, -2.02, 0.0), Vector3(1.05, 0.24, 1.55), _trim_material, false)
-				_add_box("ArchiveIdentityRecordStatus_%02d" % i, p + Vector3(0.0, -1.78, -0.74), Vector3(0.42, 0.045, 0.035), _accent_material, false)
+				var record_yaw := -rad_to_deg(angle) - 90.0
+				var record_outward := Vector3(cos(angle), 0.0, sin(angle))
+				_add_rotated_box("ArchiveIdentityRecordFrame_%02d" % i, p, Vector3(0.72, 3.8, 1.35), Vector3(0.0, record_yaw, 0.0), _trim_material)
+				_add_rotated_box("ArchiveIdentityRecordFace_%02d" % i, p + record_outward * 0.69, Vector3(0.48, 2.9, 0.035), Vector3(0.0, record_yaw, 0.0), _accent_material)
+				_add_rotated_box("ArchiveIdentityRecordHeader_%02d" % i, p + record_outward * 0.72 + Vector3(0.0, 1.35, 0.0), Vector3(0.54, 0.12, 0.04), Vector3(0.0, record_yaw, 0.0), _warning_material)
+				_add_rotated_box("ArchiveIdentityRecordPlinth_%02d" % i, p + Vector3(0.0, -2.02, 0.0), Vector3(1.05, 0.24, 1.55), Vector3(0.0, record_yaw, 0.0), _trim_material)
+				_add_rotated_box("ArchiveIdentityRecordStatus_%02d" % i, p + record_outward * 0.74 + Vector3(0.0, -1.78, 0.0), Vector3(0.42, 0.045, 0.035), Vector3(0.0, record_yaw, 0.0), _accent_material)
 				for data_line in range(3):
-					_add_box("ArchiveIdentityDataLine_%02d_%d" % [i, data_line], p + Vector3(0.0, -0.55 - float(data_line) * 0.32, -0.72), Vector3(0.30 + float(data_line % 2) * 0.10, 0.035, 0.025), _trim_material, false)
+					var line_width := 0.30 + float(data_line % 2) * 0.10
+					_add_rotated_box("ArchiveIdentityDataLine_%02d_%d" % [i, data_line], p + record_outward * 0.72 + Vector3(0.0, -0.55 - float(data_line) * 0.32, 0.0), Vector3(line_width, 0.035, 0.025), Vector3(0.0, record_yaw, 0.0), _trim_material)
 			for i in range(4):
 				var z := -18.0 - float(i) * 15.0
 				_add_box("ArchiveCeilingLightHousing_%02d" % i, Vector3(0.0, 6.7, z), Vector3(2.2, 0.12, 0.42), _trim_material, false)
