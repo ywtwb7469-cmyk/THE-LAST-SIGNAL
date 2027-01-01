@@ -169,6 +169,14 @@ func _build_server_rack() -> void:
 		var cable_x := -0.30 + float(cable_index) * 0.20
 		_cylinder("RackRearCable_%02d" % cable_index, Vector3(cable_x, 1.35, 0.46), 0.035, 2.35, _body)
 	_box("RackRearPowerRail", Vector3(0.0, 1.36, 0.51), Vector3(0.92, 2.48, 0.08), _body)
+	# Front service identity, latch handles and a dedicated power readout.
+	_box("RackFrontReadoutFrame", Vector3(0.0, 2.46, -0.49), Vector3(0.48, 0.22, 0.035), _edge)
+	_box("RackFrontReadoutGlass", Vector3(0.0, 2.46, -0.513), Vector3(0.36, 0.13, 0.018), _screen)
+	_box("RackFrontPowerStatus", Vector3(0.0, 2.22, -0.49), Vector3(0.26, 0.045, 0.025), _warning)
+	for side in [-1.0, 1.0]:
+		_box("RackDoorLatch_%s" % str(side), Vector3(side * 0.49, 1.45, -0.49), Vector3(0.035, 0.62, 0.045), _edge)
+	for vent_index in range(5):
+		_box("RackLowerVent_%02d" % vent_index, Vector3(-0.30 + float(vent_index) * 0.15, 0.18, -0.49), Vector3(0.07, 0.025, 0.025), _edge)
 
 
 func _build_wrecked_vehicle() -> void:
