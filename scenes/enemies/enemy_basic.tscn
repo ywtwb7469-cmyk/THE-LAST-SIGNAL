@@ -95,6 +95,26 @@ scale = Vector3(1.08, 0.72, 1.06)
 mesh = SubResource("EnemyTorso")
 material_override = SubResource("TornChestMaterial")
 
+[node name="TornShoulderLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.30, 0.37, -0.02)
+rotation_degrees = Vector3(0, 0, -18)
+scale = Vector3(0.78, 0.34, 0.82)
+mesh = SubResource("EnemyTorso")
+material_override = SubResource("TornChestMaterial")
+
+[node name="TornShoulderRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.30, 0.34, -0.02)
+rotation_degrees = Vector3(0, 0, 16)
+scale = Vector3(0.72, 0.30, 0.78)
+mesh = SubResource("EnemyTorso")
+material_override = SubResource("TornChestMaterial")
+
+[node name="NeckCollar" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.53, -0.015)
+scale = Vector3(0.78, 0.22, 0.86)
+mesh = SubResource("EnemyTorso")
+material_override = SubResource("TornChestMaterial")
+
 [node name="ShoulderGrowthLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-0.34, 0.38, 0.0)
 scale = Vector3(1.35, 0.78, 1.2)
