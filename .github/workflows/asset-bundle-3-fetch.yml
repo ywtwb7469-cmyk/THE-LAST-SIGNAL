@@ -1,0 +1,129 @@
+name: Fetch Free CC0 Candidates Across All Five Chapters
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/asset-bundle-3-fetch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and verify pinned CC0 GLB candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="assets/models/candidates/asset_bundle_3"
+          mkdir -p "$ROOT"/chapter_{01_metro,02_hospital,03_city,04_research,05_archive}
+
+          fetch_tevy() {
+            local path="$1" out="$2" bytes="$3" sha="$4"
+            curl --fail --location --retry 3 --retry-delay 2 "https://tevy.dev${path}" --output "$out"
+            test "$(wc -c < "$out" | tr -d ' ')" = "$bytes"
+            echo "${sha}  ${out}" | sha256sum --check --status
+            test "$(head -c 4 "$out")" = "glTF"
+          }
+
+          # Chapter 1 — train body and blank station sign; both pinned CC0 LOD2.
+          fetch_tevy "/models/metro-train-car/v1/lod2.glb" "$ROOT/chapter_01_metro/metro-train-car-lod2.glb" \
+            "245156" "a3e805c15c7cbefd764e0511d43ac4f69acf7cf7457f51bbb1a43db77ccb79a4"
+          fetch_tevy "/models/metro-wall-sign-frame/v1/lod2.glb" "$ROOT/chapter_01_metro/metro-wall-sign-frame-lod2.glb" \
+            "27924" "ca133088d7477c9229e6fd6e7ad351aab3c817591091ce09fa5a03bda300c8ea"
+
+          # Chapter 2 — four-bed ward diorama, pinned CC0 LOD2. Candidate for room dressing comparison only.
+          fetch_tevy "/models/hospital-ward/v2/lod2.glb" "$ROOT/chapter_02_hospital/hospital-ward-lod2.glb" \
+            "306400" "712a4e08d6ddebebb3bd7cdc077fe64f1f83838d152188319ee9bd1b8194d458"
+
+          # Chapter 3 — one landmark and street infrastructure, all pinned CC0 LOD2.
+          fetch_tevy "/models/abandoned-fuel-station/v2/lod2.glb" "$ROOT/chapter_03_city/abandoned-fuel-station-lod2.glb" \
+            "179200" "ea20fcdc7287e26f6b37dee3394b7593855de1f37c54d7ff1f124afc31a82879"
+          fetch_tevy "/models/city-bus/v1/lod2.glb" "$ROOT/chapter_03_city/city-bus-lod2.glb" \
+            "95636" "39a41f717064f7f98f7d06572ccde86bd83e349373057e88b8c80968690a827a"
+          fetch_tevy "/models/city-street-lamp/v1/lod2.glb" "$ROOT/chapter_03_city/city-street-lamp-lod2.glb" \
+            "103060" "941daffb83f18e60bd6b76d67e3620c04e517657d3817a1136c467200dd6117c"
+          fetch_tevy "/models/city-sidewalk-guard-fence-12-m/v1/lod2.glb" "$ROOT/chapter_03_city/city-sidewalk-guard-fence-lod2.glb" \
+            "24884" "549eee3413e7f8b765c7f2f545e96e40da0e1dad17276bc5fbad25883a9cfe2d"
+
+          # Chapter 4 — modular research benches, cold storage and specimen tank; pinned CC0 LOD2.
+          fetch_tevy "/models/lab-island-bench/v1/lod2.glb" "$ROOT/chapter_04_research/lab-island-bench-lod2.glb" \
+            "63688" "b381209c7c3250ec0580f79101406b8f9b14f841be6771fc8d2aff1cb0308c2c"
+          fetch_tevy "/models/lab-drawer-bench/v1/lod2.glb" "$ROOT/chapter_04_research/lab-drawer-bench-lod2.glb" \
+            "41180" "c843e7da09814a507f07f645072fa2fa8b1224469e226768e7eb923afdb33e15"
+          fetch_tevy "/models/lab-sink-bench/v1/lod2.glb" "$ROOT/chapter_04_research/lab-sink-bench-lod2.glb" \
+            "75740" "5e1135b935894ffc701843aeca21601c655ed299340c194652533f7ed027af80"
+          fetch_tevy "/models/lab-chest-freezer/v1/lod2.glb" "$ROOT/chapter_04_research/lab-chest-freezer-lod2.glb" \
+            "49980" "6e69981ceb35e438131bee74ffbb5a4fe4bab6ca8640cd215e03813381c27486"
+          fetch_tevy "/models/specimen-stasis-tank/v1/lod2.glb" "$ROOT/chapter_04_research/specimen-stasis-tank-lod2.glb" \
+            "82328" "9b9111e199b5bcd1f7bee78cb959912045a225f28a8cc7bb8d416c0fb2a3b858"
+
+          # Chapter 5 — ultra-light distressed archive shelf. Mint publishes exact bytes and CC0, but no SHA-256.
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://mint.gg/free-3d-models/download/distressed-wooden-shelf.glb" \
+            --output "$ROOT/chapter_05_archive/distressed-wooden-shelf.glb"
+          test "$(wc -c < "$ROOT/chapter_05_archive/distressed-wooden-shelf.glb" | tr -d ' ')" = "332968"
+          test "$(head -c 4 "$ROOT/chapter_05_archive/distressed-wooden-shelf.glb")" = "glTF"
+
+      - name: Write candidate provenance
+        shell: bash
+        run: |
+          cat > assets/models/candidates/asset_bundle_3/README.md <<'EOF'
+          # Asset Bundle 3 — all-five-chapter CC0 candidate intake
+
+          These are isolated candidate GLBs, not live-scene integrations. All tevy files are pinned version/LOD and checked against the publisher's exact byte count and SHA-256 in https://tevy.dev/models.json. The Mint shelf is checked against its published exact byte count, CC0 page and GLB header; Mint does not publish a SHA-256.
+
+          ## Chapter 1 — Metro
+          - Metro Train Car LOD2 — 5,420 triangles; 245,156 bytes; 2.84 × 3.88 × 19.64 m full source bounds. CC0 1.0.
+          - Metro Wall Sign Frame LOD2 — 56 triangles; 27,924 bytes; CC0 1.0.
+          - Source: https://tevy.dev/models/metro-train-car and https://tevy.dev/models/metro-wall-sign-frame.
+
+          ## Chapter 2 — Hospital
+          - Hospital Ward LOD2 — 5,388 triangles; 306,400 bytes; 8.2 × 3.6 × 6.162 m. CC0 1.0.
+          - Source: https://tevy.dev/models/hospital-ward. This is a complete ward module, so it is for isolated layout comparison, not direct replacement of the playable corridor.
+
+          ## Chapter 3 — Forgotten City
+          - Abandoned Fuel Station LOD2 — 3,210 triangles; 179,200 bytes. CC0 1.0.
+          - City Bus LOD2 — 4,036 triangles; 95,636 bytes. CC0 1.0.
+          - City Street Lamp LOD2 — 360 triangles; 103,060 bytes. CC0 1.0.
+          - City Sidewalk With Guard Fence LOD2 — 116 triangles; 24,884 bytes. CC0 1.0.
+          - Sources: https://tevy.dev/models/abandoned-fuel-station, /models/city-bus, /models/city-street-lamp, and /models/city-sidewalk-guard-fence-12-m.
+
+          ## Chapter 4 — Last Signal Project
+          - Lab Island Bench LOD2 — 1,604 triangles; 63,688 bytes. CC0 1.0.
+          - Lab Drawer Bench LOD2 — 594 triangles; 41,180 bytes. CC0 1.0.
+          - Lab Sink Bench LOD2 — 929 triangles; 75,740 bytes. CC0 1.0.
+          - Lab Chest Freezer LOD2 — 366 triangles; 49,980 bytes. CC0 1.0.
+          - Specimen Stasis Tank LOD2 — 2,602 triangles; 82,328 bytes. CC0 1.0.
+          - Sources: https://tevy.dev/models/lab-island-bench, /models/lab-drawer-bench, /models/lab-sink-bench, /models/lab-chest-freezer, and /models/specimen-stasis-tank.
+
+          ## Chapter 5 — The Truth / Core Archive
+          - Distressed Wooden Shelf — 182 triangles; 332,968 bytes; 1 × 2.08 × 0.257 m. CC0 1.0.
+          - Source: https://mint.gg/free-3d-models/distressed-wooden-shelf. This is a very light general storage shelf; the existing Bundle 2 Evidence Locker Shelf remains the stronger evidence-record prop. The bespoke memory-core architecture remains the chapter's defining set piece.
+
+          ## Intake limits
+          - The 12 tevy GLBs are verified against exact published byte counts and SHA-256 values.
+          - The Mint shelf is verified against the source page's exact byte count (332,968), stated CC0 1.0 license and GLB magic header; no publisher SHA-256 is available.
+          - No Godot import, rendering, scale/orientation review, collision work, live-scene edits, gameplay changes, tests or APK builds are performed here.
+          - Candidate assets must pass visual/style review, pivot/scale review, import review and Android cost review before live-scene use.
+          EOF
+
+      - name: Commit isolated candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/models/candidates/asset_bundle_3
+          if git diff --cached --quiet; then
+            echo "No candidate asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Add CC0 art candidates for all five chapters"
+          git push
