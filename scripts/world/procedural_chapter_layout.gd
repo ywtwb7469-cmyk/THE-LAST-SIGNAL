@@ -1067,6 +1067,7 @@ func _build_final_chapter_environment_pass() -> void:
 				_add_box("MetroEmergencyHelpSpeaker_%02d" % i, Vector3(x - side * 0.13, 1.84, z - 0.10), Vector3(0.025, 0.20, 0.30), _accent_material, false)
 				_add_box("MetroEmergencyHelpButton_%02d" % i, Vector3(x - side * 0.14, 1.42, z + 0.10), Vector3(0.045, 0.14, 0.14), _warning_material, false)
 				_add_box("MetroEmergencyHelpStatus_%02d" % i, Vector3(x - side * 0.14, 1.98, z + 0.22), Vector3(0.035, 0.055, 0.09), _accent_material, false)
+				_add_box("MetroEmergencyHelpCableCover_%02d" % i, Vector3(x + side * 0.015, 1.10, z + 0.31), Vector3(0.07, 0.72, 0.08), _trim_material, false)
 		1:
 			# Hospital: identifiable ward beds, bedside storage and a staffed station shell.
 			for i in range(4):
@@ -1082,6 +1083,9 @@ func _build_final_chapter_environment_pass() -> void:
 				_add_box("HospitalWardBedsideCabinet_%02d" % i, Vector3(x + side * 1.75, 0.62, z - 0.85), Vector3(0.62, 1.18, 0.62), _trim_material, false)
 				_add_box("HospitalWardCabinetDrawer_%02d" % i, Vector3(x + side * 1.75, 0.78, z - 0.535), Vector3(0.48, 0.25, 0.035), _solid_material, false)
 				_add_box("HospitalWardCabinetHandle_%02d" % i, Vector3(x + side * 1.75, 0.78, z - 0.505), Vector3(0.18, 0.035, 0.035), _accent_material, false)
+				_add_box("HospitalWardBedWheel_%02d_%s" % [i, str(side)], Vector3(x + side * 0.92, 0.20, z + 1.42), Vector3(0.18, 0.18, 0.18), _trim_material, false)
+				_add_box("HospitalWardOxygenOutlet_%02d" % i, Vector3(x + side * 1.75, 1.62, z - 1.55), Vector3(0.32, 0.26, 0.08), _solid_material, false)
+				_add_box("HospitalWardOxygenStatus_%02d" % i, Vector3(x + side * 1.75, 1.68, z - 1.60), Vector3(0.10, 0.055, 0.025), _warning_material, false)
 			_add_box("HospitalNurseStationCounter", Vector3(0.0, 1.02, -59.0), Vector3(5.8, 1.9, 1.15), _trim_material, true)
 			_add_box("HospitalNurseStationWorktop", Vector3(0.0, 2.02, -59.0), Vector3(6.05, 0.16, 1.32), _solid_material, false)
 			for screen in range(3):
@@ -1101,6 +1105,9 @@ func _build_final_chapter_environment_pass() -> void:
 				for mullion in range(4):
 					_add_box("CityStorefrontMullion_%02d_%02d" % [i, mullion], Vector3(x - side * 0.13, 1.72, z - 1.5 + float(mullion) * 1.0), Vector3(0.06, 2.2, 0.07), _trim_material, false)
 				_add_box("CityCurbSegment_%02d" % i, Vector3(side * 4.95, 0.18, z), Vector3(0.32, 0.28, 7.6), _solid_material, false)
+				_add_box("CityStormDrainFrame_%02d" % i, Vector3(side * 4.70, 0.31, z + 2.4), Vector3(0.46, 0.06, 0.88), _trim_material, false)
+				for drain_bar in range(5):
+					_add_box("CityStormDrainBar_%02d_%02d" % [i, drain_bar], Vector3(side * 4.70, 0.35, z + 2.05 + float(drain_bar) * 0.17), Vector3(0.38, 0.025, 0.035), _solid_material, false)
 			for i in range(8):
 				var z := -10.0 - float(i) * 8.7
 				var side := -1.0 if i % 2 == 0 else 1.0
@@ -1122,6 +1129,8 @@ func _build_final_chapter_environment_pass() -> void:
 				var z := -11.0 - float(i) * 12.0
 				_add_box("ResearchOverheadUtilityRail_%02d" % i, Vector3(0.0, 6.0, z), Vector3(8.8, 0.16, 0.22), _trim_material, false)
 				_add_box("ResearchOverheadRailLight_%02d" % i, Vector3(0.0, 5.88, z), Vector3(3.2, 0.035, 0.12), _accent_material, false)
+				_add_box("ResearchOverheadRailHanger_%02d_A" % i, Vector3(-3.7, 5.70, z), Vector3(0.12, 0.42, 0.16), _trim_material, false)
+				_add_box("ResearchOverheadRailHanger_%02d_B" % i, Vector3(3.7, 5.70, z), Vector3(0.12, 0.42, 0.16), _trim_material, false)
 		4:
 			# Memory vault: monumental radial buttresses, suspended frames and data plinths.
 			for i in range(8):
@@ -1137,5 +1146,7 @@ func _build_final_chapter_environment_pass() -> void:
 				var side := -1.0 if i % 2 == 0 else 1.0
 				_add_box("ArchiveOuterRecordCabinet_%02d" % i, Vector3(side * 7.15, 1.65, z), Vector3(1.1, 3.3, 1.65), _trim_material, false)
 				_add_box("ArchiveOuterCabinetHeader_%02d" % i, Vector3(side * 7.15, 3.38, z), Vector3(1.15, 0.12, 1.72), _warning_material, false)
+				_add_box("ArchiveOuterCabinetIndex_%02d" % i, Vector3(side * 7.15, 2.82, z - side * 0.84), Vector3(0.62, 0.22, 0.035), _accent_material, false)
+				_add_box("ArchiveOuterCabinetLock_%02d" % i, Vector3(side * 7.15, 0.72, z - side * 0.84), Vector3(0.16, 0.20, 0.045), _warning_material, false)
 				for shelf in range(4):
 					_add_box("ArchiveOuterCabinetSlot_%02d_%02d" % [i, shelf], Vector3(side * 7.15, 1.05 + float(shelf) * 0.42, z - side * 0.58), Vector3(0.72, 0.055, 0.035), _accent_material, false)
