@@ -258,7 +258,17 @@ func _build_side_rooms() -> void:
 			1:
 				_add_box("HospitalSideBed_%02d" % i, room_center + Vector3(side * -1.0, 0.58, 0.0), Vector3(3.0, 0.28, 1.25), _trim_material, false)
 				_add_box("HospitalSideMattress_%02d" % i, room_center + Vector3(side * -1.0, 0.78, 0.0), Vector3(2.85, 0.2, 1.12), _floor_material, false)
+				_add_box("HospitalSidePillow_%02d" % i, room_center + Vector3(side * -1.0, 0.91, -0.40), Vector3(0.75, 0.10, 0.38), _accent_material, false)
+				for rail_side in [-1.0, 1.0]:
+					_add_box("HospitalSideBedRail_%02d_%s" % [i, str(rail_side)], room_center + Vector3(side * -1.0 + rail_side * 1.35, 1.02, 0.0), Vector3(0.09, 0.34, 0.82), _accent_material, false)
 				_add_box("HospitalSideMonitor_%02d" % i, room_center + Vector3(side * -4.5, 1.65, -1.2), Vector3(0.12, 0.85, 0.65), _accent_material, false)
+				_add_box("HospitalSideMonitorScreen_%02d" % i, room_center + Vector3(side * -4.38, 1.78, -1.2), Vector3(0.035, 0.42, 0.48), _trim_material, false)
+				_add_box("HospitalSideMonitorTrace_%02d" % i, room_center + Vector3(side * -4.35, 1.82, -1.2), Vector3(0.02, 0.035, 0.32), _warning_material, false)
+				_add_cylinder("HospitalSideOxygenBottle_%02d" % i, room_center + Vector3(side * -3.2, 0.72, 1.25), 0.16, 1.25, _trim_material)
+				_add_box("HospitalSideOxygenGauge_%02d" % i, room_center + Vector3(side * -3.2, 1.38, 1.25), Vector3(0.24, 0.16, 0.18), _warning_material, false)
+				_add_cylinder("HospitalSideIVPole_%02d" % i, room_center + Vector3(side * -0.2, 1.35, -1.0), 0.035, 2.4, _trim_material)
+				_add_box("HospitalSideIVCrossbar_%02d" % i, room_center + Vector3(side * -0.2, 2.48, -1.0), Vector3(0.62, 0.045, 0.045), _trim_material, false)
+				_add_box("HospitalSideIVBag_%02d" % i, room_center + Vector3(side * -0.2, 2.18, -1.0), Vector3(0.22, 0.36, 0.12), _accent_material, false)
 			3:
 				_add_box("ResearchSideConsole_%02d" % i, room_center + Vector3(side * -1.0, 1.0, 0.0), Vector3(3.0, 2.0, 1.2), _trim_material, true)
 				for rack in range(2):
