@@ -272,6 +272,12 @@ func _build_style_details() -> void:
 		0:
 			_add_box("MetroRailLeft", Vector3(-2.2, 0.12, -38.0), Vector3(0.18, 0.24, 70.0), _trim_material, false)
 			_add_box("MetroRailRight", Vector3(2.2, 0.12, -38.0), Vector3(0.18, 0.24, 70.0), _trim_material, false)
+			for sleeper in range(28):
+				var sleeper_z := -4.0 - float(sleeper) * 2.45
+				_add_box("MetroTrackSleeper_%02d" % sleeper, Vector3(0.0, 0.075, sleeper_z), Vector3(5.1, 0.12, 0.34), _trim_material, false)
+				if sleeper % 4 == 0:
+					_add_box("MetroRailFastenerL_%02d" % sleeper, Vector3(-2.2, 0.205, sleeper_z), Vector3(0.28, 0.045, 0.24), _warning_material, false)
+					_add_box("MetroRailFastenerR_%02d" % sleeper, Vector3(2.2, 0.205, sleeper_z), Vector3(0.28, 0.045, 0.24), _warning_material, false)
 			for i in range(7):
 				var z := -6.0 - float(i) * 9.0
 				_add_box("MetroWallPipe_%02d" % i, Vector3(-8.35, 5.2, z), Vector3(0.22, 0.22, 7.0), _trim_material, false)
@@ -308,6 +314,13 @@ func _build_style_details() -> void:
 				var z := -7.0 - float(i) * 10.0
 				var side := -1.0 if i % 2 == 0 else 1.0
 				_add_box("ResearchServerRack_%02d" % i, Vector3(side * 5.6, 1.6, z), Vector3(1.3, 3.2, 1.1), _trim_material, true)
+				_add_box("ResearchRackFrontPanel_%02d" % i, Vector3(side * 5.6, 1.6, z - 0.565), Vector3(1.12, 2.9, 0.045), _solid_material, false)
+				for rail_side in [-1.0, 1.0]:
+					_add_box("ResearchRackVerticalRail_%02d_%s" % [i, str(rail_side)], Vector3(side * 5.6 + rail_side * 0.48, 1.6, z - 0.61), Vector3(0.07, 3.0, 0.055), _trim_material, false)
+				for unit in range(8):
+					var unit_y := 0.42 + float(unit) * 0.34
+					_add_box("ResearchRackUnit_%02d_%02d" % [i, unit], Vector3(side * 5.6, unit_y, z - 0.615), Vector3(0.72, 0.22, 0.035), _trim_material, false)
+					_add_box("ResearchRackUnitStatus_%02d_%02d" % [i, unit], Vector3(side * 5.6 + 0.34, unit_y, z - 0.64), Vector3(0.045, 0.07, 0.025), _accent_material, false)
 				_add_box("ResearchStatusLight_%02d" % i, Vector3(side * 5.6, 3.25, z - 0.57), Vector3(0.65, 0.08, 0.04), _warning_material, false)
 			_add_box("ResearchLabTable", Vector3(0.0, 0.75, -28.0), Vector3(4.5, 1.5, 2.0), _trim_material, true)
 		4:
