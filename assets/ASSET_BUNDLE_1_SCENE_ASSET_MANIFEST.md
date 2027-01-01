@@ -114,3 +114,12 @@ Before any candidate becomes a live scene resource:
 8. Do not build an APK without separate explicit permission.
 
 This manifest is not a claim that the listed assets are already placed in scenes or approved as final art.
+
+
+## Isolated visual preview prepared
+
+A non-gameplay comparison scene is now available at `res://scenes/asset_previews/asset_bundle_1_chapter_preview.tscn`.
+
+It places a small curated sample of Kenney exterior modules and ModKit industrial props into two clearly labelled groups for Chapters 3 and 4. The preview is isolated from all live chapter scenes and has no gameplay collision. It is intended for visual inspection of scale, orientation, materials and overall suitability before any live scene integration.
+
+The preview scene is not evidence that these assets have passed Godot import or visual review. No live chapter scene has been changed, and no bug-finding tests or APK builds were run.
