@@ -135,6 +135,12 @@ func _build_city_generator() -> void:
 	_box("GeneratorControl", Vector3(0.58, 1.13, -0.53), Vector3(0.32, 0.26, 0.035), _screen)
 	_box("GeneratorWarning", Vector3(0.58, 0.77, -0.53), Vector3(0.16, 0.08, 0.035), _warning)
 	_cylinder("Exhaust", Vector3(0.62, 1.83, 0.22), 0.1, 0.48, _edge)
+	_box("GeneratorServicePanel", Vector3(-0.54, 1.16, -0.53), Vector3(0.42, 0.34, 0.035), _edge)
+	for indicator_index in range(3):
+		_box("GeneratorIndicator_%02d" % indicator_index, Vector3(-0.66 + float(indicator_index) * 0.12, 1.19, -0.555), Vector3(0.055, 0.055, 0.02), _screen if indicator_index != 1 else _warning)
+	for pipe_index in range(2):
+		_cylinder("GeneratorSidePipe_%02d" % pipe_index, Vector3(-0.82, 0.58 + float(pipe_index) * 0.30, 0.12), 0.055, 0.72, _edge, true)
+	_box("GeneratorFooting", Vector3(0, 0.08, 0), Vector3(1.95, 0.16, 1.12), _edge)
 
 func _build_server_rack() -> void:
 	_box("RackFrame", Vector3(0, 1.35, 0), Vector3(1.15, 2.7, 0.82), _body)
@@ -181,3 +187,9 @@ func _build_memory_pylon() -> void:
 	_box("PylonFrontSignal", Vector3(0, 1.7, -0.38), Vector3(0.13, 2.4, 0.035), _screen)
 	_box("PylonSideSignal", Vector3(0.38, 1.7, 0), Vector3(0.035, 2.4, 0.13), _warning)
 	_box("PylonCap", Vector3(0, 3.28, 0), Vector3(1.0, 0.18, 1.0), _edge)
+	for band_index in range(3):
+		var band_y := 0.72 + float(band_index) * 0.78
+		_box("PylonBandFront_%02d" % band_index, Vector3(0, band_y, -0.39), Vector3(0.86, 0.045, 0.035), _screen)
+		_box("PylonBandSide_%02d" % band_index, Vector3(0.39, band_y, 0), Vector3(0.035, 0.045, 0.86), _warning)
+	_box("PylonFootSignal", Vector3(0, 0.27, -0.70), Vector3(0.58, 0.08, 0.025), _screen)
+	_box("PylonTopSignal", Vector3(0, 3.05, -0.70), Vector3(0.58, 0.08, 0.025), _warning)
