@@ -677,9 +677,17 @@ func _build_ground_wear() -> void:
 			_add_box("AsphaltRepairPatch_%02d" % i, Vector3(side * (2.8 + float(i % 3)), 0.026, z), Vector3(1.8, 0.018, 0.72), _solid_material, false)
 			if i % 3 == 0:
 				var puddle_position := Vector3(-side * 4.8, 0.029, z - 1.4)
-			_add_rotated_box("RoadPuddleSurface_%02d" % i, puddle_position, Vector3(1.35, 0.014, 0.72), Vector3(0.0, float(i * 19), 0.0), _wet_material)
-			_add_rotated_box("RoadPuddleRim_%02d" % i, puddle_position + Vector3(0.0, 0.009, 0.0), Vector3(1.48, 0.012, 0.82), Vector3(0.0, float(i * 19), 0.0), _trim_material)
-			_add_rotated_box("RoadPuddleHighlight_%02d" % i, puddle_position + Vector3(side * 0.22, 0.012, -0.08), Vector3(0.42, 0.008, 0.035), Vector3(0.0, float(i * 19), -4.0), _accent_material)
+			var puddle_rotation := Vector3(0.0, float(i * 19), 0.0)
+			var puddle_angle := deg_to_rad(float(i * 19))
+			var puddle_depth_offset := Vector3(0.0, 0.009, 0.41).rotated(Vector3.UP, puddle_angle)
+			var puddle_width_offset := Vector3(0.74, 0.009, 0.0).rotated(Vector3.UP, puddle_angle)
+			_add_rotated_box("RoadPuddleSurface_%02d" % i, puddle_position, Vector3(1.35, 0.014, 0.72), puddle_rotation, _wet_material)
+			_add_rotated_box("RoadPuddleRimFront_%02d" % i, puddle_position + puddle_depth_offset, Vector3(1.48, 0.012, 0.045), puddle_rotation, _trim_material)
+			_add_rotated_box("RoadPuddleRimBack_%02d" % i, puddle_position - puddle_depth_offset + Vector3(0.0, 0.0, 0.0), Vector3(1.48, 0.012, 0.045), puddle_rotation, _trim_material)
+			_add_rotated_box("RoadPuddleRimLeft_%02d" % i, puddle_position + puddle_width_offset, Vector3(0.045, 0.012, 0.82), puddle_rotation, _trim_material)
+			_add_rotated_box("RoadPuddleRimRight_%02d" % i, puddle_position - puddle_width_offset + Vector3(0.0, 0.0, 0.0), Vector3(0.045, 0.012, 0.82), puddle_rotation, _trim_material)
+			var highlight_offset := Vector3(side * 0.22, 0.012, -0.08).rotated(Vector3.UP, puddle_angle)
+			_add_rotated_box("RoadPuddleHighlight_%02d" % i, puddle_position + highlight_offset, Vector3(0.42, 0.008, 0.035), puddle_rotation, _accent_material)
 		return
 	for i in range(7):
 		var z := -8.0 - float(i) * 9.0
