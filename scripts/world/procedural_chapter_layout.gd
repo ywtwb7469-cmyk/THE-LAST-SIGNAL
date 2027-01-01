@@ -207,6 +207,18 @@ func _build_city_blocks() -> void:
 			_add_rotated_box("BrokenFacadeBeam_%02d" % i, Vector3(side * 7.0, 0.42, z - 1.2), Vector3(3.2, 0.22, 0.28), Vector3(0.0, 0.0, side * 18.0), _solid_material)
 	_add_box("FallenStreetSignPole", Vector3(-7.2, 0.32, -45.0), Vector3(0.16, 0.16, 4.2), _trim_material, false)
 	_add_rotated_box("FallenStreetSignPanel", Vector3(-8.1, 0.82, -45.8), Vector3(1.25, 0.12, 0.72), Vector3(16.0, 0.0, -28.0), _warning_material)
+	# Exterior fire escapes add a readable human-scale layer to selected ruined blocks.
+	for escape_index in range(3):
+		var escape_side := -1.0 if escape_index % 2 == 0 else 1.0
+		var escape_z := -24.0 - float(escape_index) * 25.0
+		var escape_x := escape_side * (10.2 + float(escape_index % 2) * 1.8)
+		_add_box("CityFireEscapeLanding_%02d" % escape_index, Vector3(escape_x, 3.25, escape_z), Vector3(1.55, 0.12, 2.2), _trim_material, false)
+		_add_box("CityFireEscapeOuterRail_%02d" % escape_index, Vector3(escape_x + escape_side * 0.68, 3.78, escape_z), Vector3(0.08, 0.95, 2.2), _trim_material, false)
+		_add_box("CityFireEscapeFrontRail_%02d" % escape_index, Vector3(escape_x, 3.78, escape_z - 1.02), Vector3(1.45, 0.95, 0.08), _trim_material, false)
+		_add_rotated_box("CityFireEscapeLadderLeft_%02d" % escape_index, Vector3(escape_x - 0.42, 1.72, escape_z + 0.92), Vector3(0.07, 3.1, 0.07), Vector3(-12.0, 0.0, 0.0), _trim_material)
+		_add_rotated_box("CityFireEscapeLadderRight_%02d" % escape_index, Vector3(escape_x + 0.42, 1.72, escape_z + 0.92), Vector3(0.07, 3.1, 0.07), Vector3(-12.0, 0.0, 0.0), _trim_material)
+		for rung in range(7):
+			_add_box("CityFireEscapeLadderRung_%02d_%02d" % [escape_index, rung], Vector3(escape_x, 0.48 + float(rung) * 0.39, escape_z + 0.92), Vector3(0.9, 0.055, 0.07), _warning_material if rung == 0 else _trim_material, false)
 	# Worn lane paint and shallow pooled patches establish a readable wet roadway.
 	for i in range(10):
 		var z := -5.0 - float(i) * 8.0
