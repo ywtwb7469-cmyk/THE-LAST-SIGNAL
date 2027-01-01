@@ -706,8 +706,7 @@ func _build_ground_wear() -> void:
 			var z := -9.0 - float(i) * 8.2
 			var side := -1.0 if i % 2 == 0 else 1.0
 			_add_box("AsphaltRepairPatch_%02d" % i, Vector3(side * (2.8 + float(i % 3)), 0.026, z), Vector3(1.8, 0.018, 0.72), _solid_material, false)
-			if i % 3 == 0:
-				var puddle_position := Vector3(-side * 4.8, 0.029, z - 1.4)
+			var puddle_position := Vector3(-side * (4.2 + float(i % 2) * 0.45), 0.029, z - 1.4)
 			var puddle_rotation := Vector3(0.0, float(i * 19), 0.0)
 			var puddle_angle := deg_to_rad(float(i * 19))
 			var puddle_depth_offset := Vector3(0.0, 0.0, 0.41).rotated(Vector3.UP, puddle_angle)
