@@ -31,17 +31,19 @@ jobs:
           ROOT="$RUNNER_TEMP/bundle/THE_LAST_SIGNAL_ASSETS."
           MODKIT="assets/models/candidates/asset_bundle_1/modkit_industrial"
           KENNEY="assets/models/candidates/asset_bundle_1/kenney_modular_buildings"
-          mkdir -p "$MODKIT" "$KENNEY"
+          mkdir -p "$MODKIT" "$KENNEY/Textures"
           cp "$ROOT"/Exports/GLTF/*.glb "$MODKIT"/
           cp "$ROOT"/LICENSE "$MODKIT/LICENSE_CC0_1.0.txt"
           cp "$ROOT"/README.md "$MODKIT/SOURCE_README.md"
           cp "$ROOT"/Models/GLB\ format/*.glb "$KENNEY"/
+          cp "$ROOT"/Models/GLB\ format/Textures/colormap.png "$KENNEY/Textures/colormap.png"
           cp "$ROOT"/License.txt "$KENNEY/LICENSE_CC0_1.0.txt"
           cat > assets/models/candidates/asset_bundle_1/README.md <<'EOF'
           # Asset Bundle 1 - staged CC0 GLB candidates
           These files are isolated candidates, not live chapter-scene integrations.
           - modkit_industrial: 38 modular industrial GLBs; source README and CC0 license retained.
-          - kenney_modular_buildings: 108 modular building GLBs; Kenney CC0 license retained.
+          - kenney_modular_buildings: 108 modular building GLBs; Kenney CC0 license and
+            the relative Textures/colormap.png dependency are retained.
           Only GLB variants are staged. Duplicate FBX/OBJ formats, unclear-license Blender
           character files and PBR texture families are excluded. No scenes or gameplay code
           are changed, and this workflow does not build an APK.
