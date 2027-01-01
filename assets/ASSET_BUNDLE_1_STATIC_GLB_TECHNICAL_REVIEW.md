@@ -119,3 +119,16 @@ The current data supports technical filtering and chapter mapping only. Before l
 - mobile draw-call, material and memory review.
 
 No Godot import, scene test, bug-finding test, APK build or live chapter scene edit was performed for this report. The five-chapter preview scene remains a candidate showcase, not a visual approval.
+
+## Repository-wide GLB duplicate check — current main snapshot
+
+Repository snapshot inspected: commit `ec36e322bfb9656de39c6f87f69fce631835e28c` (1 January 2027). The recursive Git tree contains 177 GLB paths: 146 staged Bundle 1 candidates and 31 GLB paths elsewhere in the project.
+
+- Compared Git blob object IDs for every staged candidate against every non-candidate GLB in the repository. **No candidate has an identical blob** to an existing project GLB. This rules out byte-identical copies, not visually similar models or meshes with different file encodings.
+- The 31 non-candidate GLB paths represent 28 unique file contents. Three exact duplicate pairs exist between root-level copies and their canonical `assets/models/industrial/` copies:
+  - `abandoned-factory-building (2).glb` ↔ `assets/models/industrial/abandoned-factory-building (2).glb`
+  - `abandoned-warehouse-building.glb` ↔ `assets/models/industrial/abandoned-warehouse-building.glb`
+  - `industrial-metal-warehouse.glb` ↔ `assets/models/industrial/industrial-metal-warehouse.glb`
+- These existing duplicates were **not deleted**. The `assets/models/industrial/` paths are the documented canonical locations; removing root-level copies should be a separate cleanup decision after checking all scene/resource references.
+
+The repository-wide comparison uses Git blob IDs as an exact-content test. It is not a visual similarity search, Godot import test, scene-reference audit, or Android runtime validation. No game tests or APK workflow were run.
