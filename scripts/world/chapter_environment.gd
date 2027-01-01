@@ -33,6 +33,8 @@ func _setup_chapter_particles() -> void:
 		profile = "metro_mist"
 	elif scene_name.contains("silenthospital") or scene_name.contains("silent_hospital"):
 		profile = "hospital_dust"
+	elif scene_name.contains("forgotten") or scene_name.contains("city"):
+		profile = "city_rain"
 	elif scene_name.contains("lastsignalproject") or scene_name.contains("last_signal_project"):
 		profile = "research_steam"
 	elif scene_name.contains("truth"):
@@ -76,6 +78,20 @@ func _setup_chapter_particles() -> void:
 			particles.scale_amount_min = 0.016
 			particles.scale_amount_max = 0.032
 			particle_color = Color(0.72, 0.70, 0.62, 0.13)
+		"city_rain":
+			# Sparse rain streaks add weather depth without filling the road view.
+			particles.amount = 28
+			particles.lifetime = 2.8
+			particles.position = Vector3(0.0, 5.2, -42.0)
+			particles.emission_box_extents = Vector3(9.0, 2.8, 44.0)
+			particles.direction = Vector3(-0.08, -1.0, 0.02)
+			particles.spread = 5.0
+			particles.gravity = Vector3(0.0, -0.08, 0.0)
+			particles.initial_velocity_min = 0.75
+			particles.initial_velocity_max = 1.25
+			particles.scale_amount_min = 0.012
+			particles.scale_amount_max = 0.022
+			particle_color = Color(0.52, 0.64, 0.76, 0.18)
 		"archive_dust":
 			# Cooler, very subtle motes support the quiet memory-core atmosphere.
 			particles.amount = 9
