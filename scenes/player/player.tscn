@@ -128,6 +128,32 @@ scale = Vector3(0.62, 0.5, 0.42)
 mesh = SubResource("BackpackMesh")
 material_override = SubResource("PantsMaterial")
 
+[node name="BackpackTopFlap" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.31, 0.30)
+scale = Vector3(0.86, 0.20, 0.18)
+mesh = SubResource("BackpackMesh")
+material_override = SubResource("JacketMaterial")
+
+[node name="BackpackStrapLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.19, 0.08, -0.10)
+rotation_degrees = Vector3(0, 0, -8)
+scale = Vector3(0.24, 1.15, 0.34)
+mesh = SubResource("ArmMesh")
+material_override = SubResource("PantsMaterial")
+
+[node name="BackpackStrapRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.19, 0.08, -0.10)
+rotation_degrees = Vector3(0, 0, 8)
+scale = Vector3(0.24, 1.15, 0.34)
+mesh = SubResource("ArmMesh")
+material_override = SubResource("PantsMaterial")
+
+[node name="ChestStrapBuckle" type="MeshInstance3D" parent="."]
+position = Vector3(0.0, 0.06, -0.30)
+scale = Vector3(0.18, 0.12, 0.12)
+mesh = SubResource("EyeMesh")
+material_override = SubResource("SkinMaterial")
+
 [node name="LeftBoot" type="MeshInstance3D" parent="."]
 position = Vector3(-0.14, -0.94, -0.015)
 scale = Vector3(1.15, 0.38, 1.3)
