@@ -178,15 +178,21 @@ func _build_human_surface_features(actor: CharacterBody3D) -> void:
 	var head_mesh := head.get_node_or_null("Visual") as MeshInstance3D
 	if head_mesh == null:
 		head_mesh = head as MeshInstance3D
+	var body_scale := 1.0 if not "boss" in actor_name else 1.72
 	if head_mesh != null:
-		head_mesh.mesh = _make_organic_surface(Vector3(0.205, 0.245, 0.19), 32, 20)
+		head_mesh.mesh = _make_organic_surface(Vector3(0.205, 0.245, 0.19) * body_scale, 32, 20)
 		head_mesh.material_override = _skin_material
+	_replace_part_with_profile(actor, "Torso", _torso_profile(body_scale))
+	_replace_part_with_profile(actor, "LeftArm", _arm_profile(body_scale))
+	_replace_part_with_profile(actor, "RightArm", _arm_profile(body_scale))
+	_replace_part_with_profile(actor, "LeftLeg", _leg_profile(body_scale))
+	_replace_part_with_profile(actor, "RightLeg", _leg_profile(body_scale)
 	var old_mouth := head.get_node_or_null("Mouth") as MeshInstance3D
 	if old_mouth != null:
 		old_mouth.visible = false
 	var hair := head.get_node_or_null("Hair") as MeshInstance3D
 	if hair != null:
-		hair.mesh = _make_organic_surface(Vector3(0.216, 0.125, 0.202), 28, 16)
+		hair.mesh = _make_organic_surface(Vector3(0.216, 0.125, 0.202) * body_scale, 28, 16)
 		hair.position = Vector3(0.0, 0.145, 0.005)
 
 	var eye_white := StandardMaterial3D.new()
@@ -300,3 +306,84 @@ func _animate_face(delta: float) -> void:
 	for eye in _face_eye_nodes:
 		if is_instance_valid(eye):
 			eye.scale.y = lerpf(1.0, 0.06, _blink_amount)
+
+
+func _replace_part_with_profile(actor: CharacterBody3D, part_name: String, profile: Array[Vector3]) -> void:
+	var part := actor.get_node_or_null(part_name) as Node3D
+	if part == null:
+		return
+	var visual := part.get_node_or_null("Visual") as MeshInstance3D
+	if visual == null:
+		visual = part as MeshInstance3D
+	if visual == null:
+		return
+	visual.mesh = _make_profile_surface(profile, 24, 4)
+
+func _torso_profile(scale_factor: float) -> Array[Vector3]:
+	return [
+		Vector3(0.17, -0.48, 0.115) * scale_factor,
+		Vector3(0.22, -0.30, 0.135) * scale_factor,
+		Vector3(0.285, -0.08, 0.15) * scale_factor,
+		Vector3(0.295, 0.18, 0.145) * scale_factor,
+		Vector3(0.245, 0.38, 0.125) * scale_factor,
+		Vector3(0.13, 0.49, 0.105) * scale_factor
+	]
+
+func _arm_profile(scale_factor: float) -> Array[Vector3]:
+	return [
+		Vector3(0.065, -0.66, 0.064) * scale_factor,
+		Vector3(0.078, -0.48, 0.075) * scale_factor,
+		Vector3(0.092, -0.22, 0.085) * scale_factor,
+		Vector3(0.115, 0.04, 0.105) * scale_factor,
+		Vector3(0.108, 0.25, 0.10) * scale_factor,
+		Vector3(0.082, 0.38, 0.08) * scale_factor
+	]
+
+func _leg_profile(scale_factor: float) -> Array[Vector3]:
+	return [
+		Vector3(0.085, -0.44, 0.09) * scale_factor,
+		Vector3(0.105, -0.22, 0.105) * scale_factor,
+		Vector3(0.13, 0.02, 0.12) * scale_factor,
+		Vector3(0.145, 0.25, 0.13) * scale_factor,
+		Vector3(0.12, 0.43, 0.11) * scale_factor
+	]
+
+func _make_profile_surface(profile: Array[Vector3], segments: int, subdivisions: int) -> ArrayMesh:
+	var vertices := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	var rings: Array[Vector3] = []
+	for section in range(profile.size() - 1):
+		for step in range(subdivisions):
+			rings.append(profile[section].lerp(profile[section + 1], float(step) / float(subdivisions)))
+	rings.append(profile[profile.size() - 1])
+	for ring_index in range(rings.size()):
+		var section := rings[ring_index]
+		var previous := rings[maxi(0, ring_index - 1)]
+		var following := rings[mini(rings.size() - 1, ring_index + 1)]
+		var slope_x := (following.x - previous.x) / maxf(following.y - previous.y, 0.001)
+		var slope_z := (following.z - previous.z) / maxf(following.y - previous.y, 0.001)
+		for segment in range(segments + 1):
+			var angle := TAU * float(segment) / float(segments)
+			var radial_x := cos(angle)
+			var radial_z := sin(angle)
+			vertices.append(Vector3(radial_x * section.x, section.y, radial_z * section.z))
+			normals.append(Vector3(radial_x / maxf(section.x, 0.001), -slope_x * absf(radial_x) - slope_z * absf(radial_z), radial_z / maxf(section.z, 0.001)).normalized())
+			uvs.append(Vector2(float(segment) / float(segments), float(ring_index) / float(rings.size() - 1)))
+	for ring_index in range(rings.size() - 1):
+		for segment in range(segments):
+			var a := ring_index * (segments + 1) + segment
+			var b := a + segments + 1
+			var c := b + 1
+			var d := a + 1
+			indices.append_array(PackedInt32Array([a, d, b, d, c, b]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var profile_mesh := ArrayMesh.new()
+	profile_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return profile_mesh
