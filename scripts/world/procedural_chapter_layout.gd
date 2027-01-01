@@ -21,6 +21,7 @@ func _ready() -> void:
 	_build_architecture_accents()
 	_build_chapter_storytelling_details()
 	_build_final_chapter_environment_pass()
+	_build_micro_detail_pass()
 	_build_chapter_props()
 	_build_ground_wear()
 	_build_structural_damage()
@@ -1033,6 +1034,45 @@ func _build_chapter_storytelling_details() -> void:
 				_add_rotated_box("ArchiveRingSignal_%02d" % i, Vector3(x, 4.12, z), Vector3(0.28, 0.09, 0.08), Vector3(0.0, -rad_to_deg(angle), 0.0), _warning_material)
 				_add_rotated_box("ArchiveRingFoot_%02d" % i, Vector3(x, 2.72, z), Vector3(0.42, 0.12, 0.42), Vector3(0.0, -rad_to_deg(angle), 0.0), _trim_material)
 
+
+func _build_micro_detail_pass() -> void:
+	# 100 lightweight, non-colliding set-dressing pieces: five stations per chapter,
+	# with four distinct details at each station. Kept deterministic for mobile use.
+	for i in range(5):
+		var z := -10.0 - float(i) * 13.0
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var x := side * (5.8 + float(i % 3) * 0.35)
+		match chapter_style:
+			0:
+				# Metro: cable junctions, platform edge studs and wall service labels.
+				_add_box("MetroMicroJunction_%02d" % i, Vector3(x, 2.45, z), Vector3(0.28, 0.34, 0.18), _trim_material, false)
+				_add_box("MetroMicroJunctionStatus_%02d" % i, Vector3(x - side * 0.10, 2.48, z - 0.10), Vector3(0.045, 0.06, 0.025), _accent_material, false)
+				_add_box("MetroMicroPlatformStud_%02d" % i, Vector3(-side * 5.85, 0.075, z - 1.1), Vector3(0.12, 0.035, 0.12), _warning_material, false)
+				_add_box("MetroMicroWallLabel_%02d" % i, Vector3(x, 3.25, z + 0.28), Vector3(0.42, 0.18, 0.035), _solid_material, false)
+			1:
+				# Hospital: bed identification plates, wall sockets and bedside fittings.
+				_add_box("HospitalMicroBedLabel_%02d" % i, Vector3(x, 1.18, z), Vector3(0.34, 0.14, 0.035), _accent_material, false)
+				_add_box("HospitalMicroWallSocket_%02d" % i, Vector3(x, 1.65, z - 0.42), Vector3(0.30, 0.22, 0.055), _trim_material, false)
+				_add_box("HospitalMicroSocketPortA_%02d" % i, Vector3(x - 0.07, 1.65, z - 0.455), Vector3(0.045, 0.08, 0.02), _warning_material, false)
+				_add_box("HospitalMicroBedRailPad_%02d" % i, Vector3(x, 0.98, z + 0.52), Vector3(0.42, 0.06, 0.08), _solid_material, false)
+			2:
+				# City: drain-side debris markers, utility plates and damaged curb reflectors.
+				_add_box("CityMicroUtilityPlate_%02d" % i, Vector3(x, 0.82, z), Vector3(0.42, 0.52, 0.08), _trim_material, false)
+				_add_box("CityMicroUtilityWarning_%02d" % i, Vector3(x, 0.96, z - 0.05), Vector3(0.22, 0.055, 0.025), _warning_material, false)
+				_add_rotated_box("CityMicroDebrisSlab_%02d" % i, Vector3(-side * 3.8, 0.12, z - 1.0), Vector3(0.62, 0.10, 0.28), Vector3(0.0, float(i * 17), side * 4.0), _solid_material)
+				_add_box("CityMicroCurbReflector_%02d" % i, Vector3(side * 4.72, 0.34, z + 0.7), Vector3(0.06, 0.12, 0.24), _accent_material, false)
+			3:
+				# Research: containment service plates, cable clips and sample-bay markers.
+				_add_box("ResearchMicroServicePlate_%02d" % i, Vector3(x, 1.45, z), Vector3(0.54, 0.38, 0.06), _trim_material, false)
+				_add_box("ResearchMicroServiceReadout_%02d" % i, Vector3(x, 1.52, z - 0.045), Vector3(0.24, 0.10, 0.025), _accent_material, false)
+				_add_box("ResearchMicroCableClip_%02d" % i, Vector3(x, 5.72, z + 0.5), Vector3(0.18, 0.12, 0.22), _solid_material, false)
+				_add_box("ResearchMicroSampleMarker_%02d" % i, Vector3(-x, 0.16, z - 0.8), Vector3(0.32, 0.035, 0.12), _warning_material, false)
+		4:
+			# Archive: record index tabs, floor trace nodes and monolith service markers.
+			_add_box("ArchiveMicroIndexTab_%02d" % i, Vector3(x, 2.65, z), Vector3(0.38, 0.16, 0.045), _accent_material, false)
+			_add_box("ArchiveMicroRecordLock_%02d" % i, Vector3(x, 1.10, z - 0.18), Vector3(0.12, 0.18, 0.055), _warning_material, false)
+			_add_box("ArchiveMicroFloorTrace_%02d" % i, Vector3(-side * 4.6, 0.14, z - 0.9), Vector3(0.72, 0.035, 0.08), _trim_material, false)
+			_add_box("ArchiveMicroMonolithMarker_%02d" % i, Vector3(x, 3.35, z + 0.32), Vector3(0.24, 0.07, 0.035), _warning_material, false)
 
 func _build_final_chapter_environment_pass() -> void:
 	# Cohesive final dressing pass: recognizable silhouettes, layered construction,
