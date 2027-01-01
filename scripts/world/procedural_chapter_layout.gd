@@ -288,6 +288,14 @@ func _build_style_details() -> void:
 				var side := -1.0 if i % 2 == 0 else 1.0
 				_add_box("HospitalBedFrame_%02d" % i, Vector3(side * 5.0, 0.55, z), Vector3(2.6, 0.35, 1.2), _trim_material, false)
 				_add_box("HospitalMattress_%02d" % i, Vector3(side * 5.0, 0.82, z), Vector3(2.45, 0.22, 1.1), _floor_material, false)
+				_add_box("HospitalBedPillow_%02d" % i, Vector3(side * 5.0, 0.96, z - 0.40), Vector3(0.82, 0.12, 0.42), _accent_material, false)
+				_add_box("HospitalBedHeadboard_%02d" % i, Vector3(side * 5.0, 1.12, z - 0.68), Vector3(2.55, 0.72, 0.12), _trim_material, false)
+				_add_box("HospitalBedFootboard_%02d" % i, Vector3(side * 5.0, 0.98, z + 0.68), Vector3(2.55, 0.44, 0.12), _trim_material, false)
+				for rail_side in [-1.0, 1.0]:
+					_add_box("HospitalBedSafetyRail_%02d_%s" % [i, str(rail_side)], Vector3(side * 5.0 + rail_side * 1.18, 1.12, z), Vector3(0.10, 0.42, 0.92), _accent_material, false)
+				for leg_side in [-1.0, 1.0]:
+					for leg_end in [-1.0, 1.0]:
+						_add_box("HospitalBedLeg_%02d_%s_%s" % [i, str(leg_side), str(leg_end)], Vector3(side * 5.0 + leg_side * 1.08, 0.28, z + leg_end * 0.48), Vector3(0.12, 0.48, 0.12), _trim_material, false)
 				_add_box("HospitalCabinet_%02d" % i, Vector3(-side * 6.7, 1.0, z - 2.0), Vector3(1.0, 2.0, 0.8), _trim_material, true)
 			_add_box("HospitalNurseDesk", Vector3(0.0, 0.7, -18.0), Vector3(3.8, 1.4, 1.1), _trim_material, true)
 		3:
