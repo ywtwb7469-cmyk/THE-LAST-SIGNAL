@@ -1,0 +1,130 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Wall_Straight_4m.glb" id="1_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Wall_Damaged_4m.glb" id="2_damaged"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Doorframe.glb" id="3_doorframe"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Pipe_2m.glb" id="4_pipe"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Vent_Wall.glb" id="5_vent"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Floor_4m.glb" id="6_floor"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Ceiling_4m.glb" id="7_ceiling"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/kenney_modular_buildings/building-sample-house-a.glb" id="8_house"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/kenney_modular_buildings/building-sample-tower-a.glb" id="9_tower"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Rubble_Pile.glb" id="10_rubble"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Debris_Scatter.glb" id="11_debris"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Wall_Reinforced_4m.glb" id="12_reinforced"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/modkit_industrial/SM_Crate_Broken.glb" id="13_crate"]
+
+[node name="FiveChapterAssetCandidateBoard" type="Node3D"]
+
+[node name="Chapter1_MetroCandidates" type="Node3D" parent="."]
+position = Vector3(-24, 0, 0)
+
+[node name="WallStraight" parent="Chapter1_MetroCandidates" instance=ExtResource("1_wall")]
+position = Vector3(-4, 0, 0)
+
+[node name="DamagedWall" parent="Chapter1_MetroCandidates" instance=ExtResource("2_damaged")]
+position = Vector3(1, 0, 0)
+
+[node name="Doorframe" parent="Chapter1_MetroCandidates" instance=ExtResource("3_doorframe")]
+position = Vector3(6, 0, 0)
+
+[node name="Pipe" parent="Chapter1_MetroCandidates" instance=ExtResource("4_pipe")]
+position = Vector3(-3, 0, 4)
+
+[node name="Vent" parent="Chapter1_MetroCandidates" instance=ExtResource("5_vent")]
+position = Vector3(2, 0, 4)
+
+[node name="Floor" parent="Chapter1_MetroCandidates" instance=ExtResource("6_floor")]
+position = Vector3(-3, 0, 9)
+
+[node name="Ceiling" parent="Chapter1_MetroCandidates" instance=ExtResource("7_ceiling")]
+position = Vector3(2, 0, 9)
+
+[node name="Chapter1Label" type="Label3D" parent="."]
+position = Vector3(-24, 4, -5)
+text = "CHAPTER 1 - METRO / STRUCTURAL CANDIDATES"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter2_HospitalGap" type="Node3D" parent="."]
+position = Vector3(-8, 0, 0)
+
+[node name="Chapter2Label" type="Label3D" parent="."]
+position = Vector3(-8, 3, 0)
+text = "CHAPTER 2 - HOSPITAL"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter2Note" type="Label3D" parent="."]
+position = Vector3(-8, 1.8, 1)
+text = "Dedicated beds / IV / clinical equipment still needed"
+font_size = 14
+outline_size = 4
+billboard = 1
+
+[node name="Chapter3_CityCandidates" type="Node3D" parent="."]
+position = Vector3(8, 0, 0)
+
+[node name="HouseA" parent="Chapter3_CityCandidates" instance=ExtResource("8_house")]
+position = Vector3(-4, 0, 0)
+
+[node name="TowerA" parent="Chapter3_CityCandidates" instance=ExtResource("9_tower")]
+position = Vector3(3, 0, 0)
+
+[node name="RubblePile" parent="Chapter3_CityCandidates" instance=ExtResource("10_rubble")]
+position = Vector3(-3, 0, 4)
+
+[node name="DebrisScatter" parent="Chapter3_CityCandidates" instance=ExtResource("11_debris")]
+position = Vector3(3, 0, 4)
+
+[node name="Chapter3Label" type="Label3D" parent="."]
+position = Vector3(8, 4, -5)
+text = "CHAPTER 3 - CITY CANDIDATES"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter4_ResearchCandidates" type="Node3D" parent="."]
+position = Vector3(24, 0, 0)
+
+[node name="ReinforcedWall" parent="Chapter4_ResearchCandidates" instance=ExtResource("12_reinforced")]
+position = Vector3(-3, 0, 0)
+
+[node name="BrokenCrate" parent="Chapter4_ResearchCandidates" instance=ExtResource("13_crate")]
+position = Vector3(3, 0, 0)
+
+[node name="ResearchPipe" parent="Chapter4_ResearchCandidates" instance=ExtResource("4_pipe")]
+position = Vector3(0, 0, 4)
+
+[node name="Chapter4Label" type="Label3D" parent="."]
+position = Vector3(24, 4, -5)
+text = "CHAPTER 4 - RESEARCH FACILITY"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter5_ArchiveGap" type="Node3D" parent="."]
+position = Vector3(40, 0, 0)
+
+[node name="Chapter5Label" type="Label3D" parent="."]
+position = Vector3(40, 3, 0)
+text = "CHAPTER 5 - MEMORY ARCHIVE"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter5Note" type="Label3D" parent="."]
+position = Vector3(40, 1.8, 1)
+text = "Bespoke archive / core detail assets still needed"
+font_size = 14
+outline_size = 4
+billboard = 1
+
+[node name="BoardTitle" type="Label3D" parent="."]
+position = Vector3(8, 6, 12)
+text = "THE LAST SIGNAL - FIVE CHAPTER ASSET CANDIDATES"
+font_size = 32
+outline_size = 6
+billboard = 1
