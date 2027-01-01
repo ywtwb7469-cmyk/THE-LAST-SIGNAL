@@ -101,3 +101,11 @@ A deeper read of `scripts/world/procedural_chapter_layout.gd`, `assets/ASSET_SOU
 - **Chapter 5's real remaining art gap is refinement and bespoke identity:** the archive already has a coherent procedural core composition. It still needs more authored archive/record-storage language, distinctive memory-vault architecture, higher-quality core/monolith assets and visual depth beyond primitive geometry. Do not describe the chapter as having no archive structures.
 
 These refinements are based on static source inspection only. They do not establish that the models have been visually reviewed, imported successfully, or validated in a running scene.
+
+## Bundle 3 — all-five-chapter candidate intake (1 Jan 2027)
+
+A further 13 CC0 GLBs have been staged under `assets/models/candidates/asset_bundle_3/`, with candidates assigned to all five chapters. Chapter 1 gains a low-poly metro train car and blank sign frame; Chapter 2 gains a hospital ward module for comparison; Chapter 3 gains a roadside fuel-station landmark, bus and street infrastructure; Chapter 4 gains modular research benches, cold storage and a specimen tank; Chapter 5 gains a very light distressed storage shelf alongside the existing Evidence Locker Shelf and procedural memory-core composition.
+
+The 12 tevy files passed exact published byte-count and SHA-256 verification. The Mint shelf passed exact published byte-count, CC0 page and GLB-header verification; no publisher SHA-256 is available. See [ASSET_BUNDLE_3_ALL_FIVE_CHAPTERS_INTAKE_REVIEW.md](ASSET_BUNDLE_3_ALL_FIVE_CHAPTERS_INTAKE_REVIEW.md).
+
+An isolated board is authored at `scenes/asset_previews/asset_bundle_3_all_five_chapters.tscn`, but has not been opened or rendered in Godot. These remain candidates only; no live scene, gameplay, navigation, collision or chapter transition was modified. The new bundle expands coverage across all chapters but does not complete the environment/art section or replace the need for bespoke character art, animation, chapter-specific composition, visual review and Android optimization.
