@@ -19,6 +19,7 @@ func _ready() -> void:
 	_build_style_details()
 	_build_surface_details()
 	_build_architecture_accents()
+	_build_chapter_storytelling_details()
 	_build_chapter_props()
 	_build_ground_wear()
 	_build_structural_damage()
@@ -713,3 +714,86 @@ func _build_atmospheric_detail() -> void:
 			4:
 				_add_rotated_box("ArchivePolishedFloorReflection_%02d" % i, Vector3(side * 3.8, 0.09, z), Vector3(1.1, 0.012, 2.2), Vector3(0.0, float(i * 31), 0.0), _wet_material)
 				_add_box("ArchiveMemoryTrace_%02d" % i, Vector3(-side * 4.0, 0.105, z - 2.0), Vector3(0.06, 0.025, 1.35), _accent_material, false)
+
+
+func _build_chapter_storytelling_details() -> void:
+	# Chapter-specific non-colliding set dressing. Keep the central traversal lane
+	# clear and reuse shared materials so the additions remain mobile-friendly.
+	match chapter_style:
+		0:
+			# Metro: platform edge, route signage, cable junctions and service lighting.
+			for i in range(6):
+				var z := -8.0 - float(i) * 11.0
+				_add_box("MetroPlatformWarningStripe_%02d" % i, Vector3(-5.9, 0.091, z), Vector3(0.16, 0.018, 6.4), _warning_material, false)
+				_add_box("MetroPlatformWarningStripe_R_%02d" % i, Vector3(5.9, 0.091, z), Vector3(0.16, 0.018, 6.4), _warning_material, false)
+				_add_box("MetroRouteMapFrame_%02d" % i, Vector3(-8.34, 3.2, z), Vector3(0.12, 1.15, 1.65), _trim_material, false)
+				_add_box("MetroRouteMapScreen_%02d" % i, Vector3(-8.265, 3.2, z), Vector3(0.025, 0.92, 1.38), _accent_material, false)
+				_add_box("MetroCeilingLightHousing_%02d" % i, Vector3(0.0, 6.78, z), Vector3(2.6, 0.12, 0.42), _trim_material, false)
+				_add_box("MetroCeilingLightLens_%02d" % i, Vector3(0.0, 6.70, z), Vector3(2.25, 0.025, 0.24), _accent_material, false)
+			for i in range(4):
+				var z := -14.0 - float(i) * 16.0
+				_add_cylinder("MetroOverheadPowerConduit_%02d" % i, Vector3(7.7, 5.85, z), 0.055, 9.0, _trim_material)
+				_add_box("MetroPowerJunction_%02d" % i, Vector3(7.7, 5.85, z), Vector3(0.28, 0.3, 0.42), _warning_material, false)
+		1:
+			# Hospital: bedhead service rails, equipment labels and privacy-track details.
+			for i in range(5):
+				var z := -10.0 - float(i) * 13.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var x := side * 6.65
+				_add_box("HospitalBedheadServiceRail_%02d" % i, Vector3(x, 1.65, z), Vector3(0.12, 0.22, 3.8), _trim_material, false)
+				_add_box("HospitalBedheadStatusPanel_%02d" % i, Vector3(x - side * 0.09, 1.95, z - 0.9), Vector3(0.045, 0.32, 0.62), _accent_material, false)
+				_add_box("HospitalBedsideSocketPanel_%02d" % i, Vector3(x - side * 0.09, 1.3, z + 1.1), Vector3(0.045, 0.28, 0.48), _warning_material, false)
+				_add_cylinder("HospitalCurtainTrack_%02d" % i, Vector3(side * 5.15, 2.85, z), 0.035, 4.8, _trim_material)
+				_add_box("HospitalCurtainHeader_%02d" % i, Vector3(side * 5.15, 2.78, z), Vector3(0.08, 0.12, 4.7), _accent_material, false)
+			for i in range(4):
+				var z := -16.0 - float(i) * 17.0
+				_add_box("HospitalCeilingPanelLight_%02d" % i, Vector3(0.0, 6.72, z), Vector3(2.4, 0.1, 0.82), _trim_material, false)
+				_add_box("HospitalCeilingPanelLens_%02d" % i, Vector3(0.0, 6.65, z), Vector3(2.1, 0.025, 0.58), _accent_material, false)
+		2:
+			# Forgotten City: streetlight poles, shopfront remnants and overhead utility.
+			for i in range(6):
+				var z := -12.0 - float(i) * 12.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var x := side * 8.8
+				_add_cylinder("CityUtilityPole_%02d" % i, Vector3(x, 3.4, z), 0.11, 6.8, _trim_material)
+				_add_rotated_box("CityLampArm_%02d" % i, Vector3(x - side * 0.55, 6.55, z), Vector3(1.25, 0.09, 0.12), Vector3(0.0, 0.0, side * 7.0), _trim_material)
+				_add_box("CityLampHousing_%02d" % i, Vector3(x - side * 1.12, 6.42, z), Vector3(0.62, 0.16, 0.42), _warning_material, false)
+				_add_box("CityLampLens_%02d" % i, Vector3(x - side * 1.12, 6.32, z), Vector3(0.44, 0.025, 0.28), _accent_material, false)
+				_add_box("CityShopfrontSign_%02d" % i, Vector3(x - side * 0.25, 3.1, z - 3.1), Vector3(0.12, 0.75, 2.8), _trim_material, false)
+				_add_box("CityShopfrontSignGlow_%02d" % i, Vector3(x - side * 0.17, 3.1, z - 3.1), Vector3(0.025, 0.5, 2.45), _warning_material, false)
+			for i in range(5):
+				var z := -9.0 - float(i) * 15.0
+				_add_cylinder("CityOverheadCable_%02d" % i, Vector3(0.0, 7.6, z), 0.035, 17.0, _trim_material)
+		3:
+			# Research facility: observation windows, numbered rack markers and containment beacons.
+			for i in range(6):
+				var z := -9.0 - float(i) * 10.5
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var x := side * 7.9
+				_add_box("ResearchObservationFrame_%02d" % i, Vector3(x, 2.9, z), Vector3(0.16, 2.25, 3.2), _trim_material, false)
+				_add_box("ResearchObservationGlass_%02d" % i, Vector3(x - side * 0.09, 2.9, z), Vector3(0.035, 1.9, 2.8), _accent_material, false)
+				_add_box("ResearchRackNumberPlate_%02d" % i, Vector3(-side * 5.55, 2.95, z), Vector3(0.08, 0.36, 0.72), _warning_material, false)
+				_add_box("ResearchContainmentBeacon_%02d" % i, Vector3(side * 6.7, 5.8, z), Vector3(0.3, 0.22, 0.3), _warning_material, false)
+			for i in range(4):
+				var z := -14.0 - float(i) * 16.0
+				_add_box("ResearchCeilingLightHousing_%02d" % i, Vector3(0.0, 6.75, z), Vector3(3.2, 0.12, 0.5), _trim_material, false)
+				_add_box("ResearchCeilingLightLens_%02d" % i, Vector3(0.0, 6.67, z), Vector3(2.8, 0.025, 0.28), _accent_material, false)
+		4:
+			# Core archive: concentric floor traces and framed identity-record monoliths.
+			for ring in range(3):
+				var radius := 5.2 + float(ring) * 2.15
+				for segment in range(12):
+					var angle := TAU * float(segment) / 12.0
+					var p := Vector3(cos(angle) * radius, 0.12, -42.0 + sin(angle) * radius)
+					var trace := _accent_material if ring == 1 else _trim_material
+					_add_rotated_box("ArchiveFloorRing_%d_Segment_%02d" % [ring, segment], p, Vector3(1.05, 0.035, 0.09), Vector3(0.0, -rad_to_deg(angle), 0.0), trace)
+			for i in range(8):
+				var angle := TAU * float(i) / 8.0
+				var p := Vector3(cos(angle) * 10.5, 2.0, -42.0 + sin(angle) * 10.5)
+				_add_box("ArchiveIdentityRecordFrame_%02d" % i, p, Vector3(0.72, 3.8, 1.35), _trim_material, false)
+				_add_box("ArchiveIdentityRecordFace_%02d" % i, p + Vector3(0.0, 0.0, -0.69), Vector3(0.48, 2.9, 0.035), _accent_material, false)
+				_add_box("ArchiveIdentityRecordHeader_%02d" % i, p + Vector3(0.0, 1.35, -0.72), Vector3(0.54, 0.12, 0.04), _warning_material, false)
+			for i in range(4):
+				var z := -18.0 - float(i) * 15.0
+				_add_box("ArchiveCeilingLightHousing_%02d" % i, Vector3(0.0, 6.7, z), Vector3(2.2, 0.12, 0.42), _trim_material, false)
+				_add_box("ArchiveCeilingLightLens_%02d" % i, Vector3(0.0, 6.62, z), Vector3(1.9, 0.025, 0.22), _accent_material, false)
