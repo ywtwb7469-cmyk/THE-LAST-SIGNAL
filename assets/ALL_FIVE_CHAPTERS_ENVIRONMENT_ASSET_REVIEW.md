@@ -1,0 +1,91 @@
+# Five-Chapter Environment and Asset Integration Review
+
+Date: 1 January 2027
+Status: static source review and candidate planning; no live scene changes in this document.
+
+This review extends the Bundle 1 mapping across all five playable chapters. It is based on the chapter scene files, the chapter data, the shared procedural layout/prop scripts, and the staged asset manifest. It is not a Godot import, render, collision, or device-performance approval.
+
+## Global integration rules
+
+- Preserve chapter roots, player starts, companion/NPC/enemy nodes, story pickups, puzzle terminals, power switches, gates, water nodes, mission IDs, and scene transitions.
+- Treat new architecture as visual set dressing first. Only add collision after a route/collision review.
+- Keep shared modules/materials reusable and avoid importing duplicate OBJ/FBX alternatives beside the selected GLBs.
+- Keep candidate assets separate from live scene resources until scale, orientation, materials, and import behavior are visually confirmed.
+- Do not use the 52-file Blender pack or the three texture families with unresolved provenance/licensing.
+- No bug-finding tests are authorized until the user declares the game content complete and requests that phase. No APK build is authorized.
+
+## Chapter 1 — Awakening / Metro 7
+
+**Observed scene profile:** `chapter_01_awakening.tscn` uses the shared procedural layout with `chapter_style = 0`, a metro water pool, player, enemy/boss encounters, emergency power switch, access keypad, security gate, and multiple story pickups. The shared interior generator builds a long corridor with floor/ceiling panels, supports, cable trays, and emergency panels.
+
+**Best Bundle 1 candidates**
+- Structural shell: ModKit `SM_Wall_Straight_4m`, `SM_Wall_Corner_4m`, `SM_Wall_Damaged_4m`, `SM_Wall_Doorway_4m`, `SM_Floor_4m`, `SM_Ceiling_4m`, `SM_Beam_4m`, `SM_Support_Column_3m`.
+- Service infrastructure: `SM_Pipe_2m`, `SM_Vent_Wall`, `SM_Floor_Hatch`, `SM_Railing_4m`, `SM_Debris_Scatter`.
+
+**Integration direction:** prioritize selected wall, doorway, beam and pipe details in service sections, not a wholesale replacement of the corridor. Preserve the existing narrow navigation route and emergency access/puzzle sightlines.
+
+**Still missing:** a recognizably metro-specific train car, rail track, platform edge, ticket barriers, station signs, electrical cabinets and emergency signage. Generic industrial modules alone will not make the space read as Metro 7.
+
+## Chapter 2 — The Silent Hospital
+
+**Observed scene profile:** `chapter_02_silent_hospital.tscn` uses `chapter_style = 1`, hospital story pickups, Sara, enemy/boss encounters, a backup-power switch and a water pool. The shared layout creates a corridor with side-room openings and hospital partitions.
+
+**Best Bundle 1 candidates**
+- Only restrained architectural use of Kenney `building-block.glb`, `building-door.glb`, `building-door-window.glb`, `building-window.glb`, and `building-window-wide.glb`.
+- Selected ModKit doorway, floor, ceiling, pipe and vent pieces may support back-of-house/service areas, not patient wards.
+
+**Integration direction:** retain the existing hospital route and clinical tone. Generic building modules should be used only where they improve door/window silhouettes. Avoid dressing wards with warehouse crates, barrels or unrelated industrial clutter.
+
+**Still missing:** hospital beds, stretchers, wheelchairs, IV stands, monitors, treatment carts, privacy curtains, medical cabinets, operating lights and distinctive ward equipment. The existing procedural medical cart is only a lightweight placeholder.
+
+## Chapter 3 — Forgotten City
+
+**Observed scene profile:** `chapter_03_forgotten_city.tscn` uses `chapter_style = 2`, weather handling, roadside water, Sara, Younes and Arman NPCs, multiple enemy types, story evidence, a lab-sequence terminal and other puzzle/route objects. The shared city layout currently builds six primitive city blocks, repeated facade/window details, road debris, a signal tower and rubble.
+
+**Best Bundle 1 candidates**
+- Exterior building silhouettes: Kenney `building-sample-house-a/b/c.glb` and `building-sample-tower-a/b/c/d.glb`.
+- Damaged street dressing: ModKit `SM_Wall_Damaged_4m`, `SM_Rubble_Pile`, `SM_Debris_Scatter`, `SM_Sign_Wall`, `SM_Crate_Broken`, `SM_Barrel_Dented`, and `SM_Pallet`.
+- Compare building roles against the existing Mint abandoned-factory/warehouse GLBs before choosing assets; avoid duplicate silhouettes.
+
+**Integration direction:** this is the strongest fit for the acquired architecture pack. Use complete buildings mainly as distant/mid-distance silhouettes until dimensions and orientation are visually confirmed. Keep the central street, NPC meeting locations, combat areas, water and hidden-route entrances clear.
+
+**Still missing:** distinctive city landmarks, street furniture, vehicles with appropriate damage, utility poles/cables, storefront signage, rubble variety and authored skyline composition. Existing procedural wrecked vehicle and generator props are placeholders, not a full city kit.
+
+## Chapter 4 — Last Signal Project
+
+**Observed scene profile:** `chapter_04_last_signal_project.tscn` uses `chapter_style = 3`, Sara, water, story evidence, research access card, emergency power switch, security keypad, gate and protocol-related interactables. The shared corridor layout adds reinforced bulkheads and service structure.
+
+**Best Bundle 1 candidates**
+- Facility shell: ModKit `SM_Wall_Reinforced_4m`, `SM_Wall_Damaged_4m`, `SM_Wall_Doorway_4m`, `SM_Floor_4m`, `SM_Ceiling_4m`, `SM_Beam_4m`, `SM_Support_Column_3m`, `SM_Doorframe`, `SM_Door_Panel`.
+- Maintenance details: `SM_Pipe_2m`, `SM_Vent_Wall`, `SM_Floor_Hatch`, `SM_Stairs_4m`, `SM_Railing_4m`.
+
+**Integration direction:** use a consistent reinforced concrete/metal language and reserve damaged pieces for breached or abandoned areas. Keep access-control objects and story interactables visible and reachable.
+
+**Still missing:** convincing research consoles, server racks, lab benches, specimen storage, scientific instruments, observation windows and specialized medical-research equipment. Existing procedural server-rack and terminal visuals are placeholders.
+
+## Chapter 5 — The Truth / Core Archive
+
+**Observed scene identity:** `data/chapters_full.json` defines the final scene as `res://scenes/chapters/chapter_05_truth.tscn`. Its environment is a central memory core and archive: massive dark concrete/blackened-metal architecture, dark stone slabs with subtle reflective seams, low-key cold blue lighting with controlled amber/red accents, no global fog and sparse dust. The scene path is confirmed by chapter data; its scene file was not part of this static review yet.
+
+**Bundle 1 suitability:** weak. Kenney generic walls/doors and a small number of industrial structural pieces may be hidden structural support only. They are not a suitable visual identity for the final archive.
+
+**Integration direction:** keep the central core as a bespoke focal set piece. Build the environment around a clear sequence of archive discovery, identity reveal, Sara's evidence, central-core access and the final Memory Keeper encounter. Do not scatter generic warehouse props into the finale.
+
+**Still missing:** archive shelving and filing systems, identity-record cabinets, memory-vault architecture, a bespoke central-core assembly, controlled lighting fixtures, projection/display surfaces and final-chapter-specific decorative language.
+
+## Shared character and animation work
+
+Bundle 1's generic skinned character samples are not approved final identities for Parham, Sara, Younes, Arman or the Masked Man. The existing character placeholder GLBs remain placeholders. Final enemy/boss art and authored rigs/animation clips are still a separate requirement. Do not substitute generic samples without character-by-character visual and skeleton review.
+
+## Next safe work sequence
+
+1. Finish static metadata and duplicate checks for the staged GLBs and existing industrial models.
+2. Prepare isolated preview coverage for all five chapter art directions, using only assets with a defensible chapter fit. For Chapters 2 and 5, clearly mark missing dedicated art rather than pretending generic pieces solve the gap.
+3. Visually inspect candidate models in a compatible 3D viewer before live-scene integration. Until that is possible, do not claim visual approval.
+4. Integrate only reviewed, selected assets into the relevant live chapter scenes in small, reversible changes.
+5. Keep all gameplay systems and route-critical nodes unchanged.
+6. Defer bug-finding tests and Android APK creation under the existing project restrictions.
+
+## Current conclusion
+
+Bundle 1 can materially support Chapters 1, 3 and 4, with Chapter 3 the strongest fit. It offers only limited architectural support for Chapter 2 and does not provide the bespoke visual language required by Chapter 5. All five chapters therefore need chapter-specific asset work; the current bundle alone does not complete the environment/art section.
