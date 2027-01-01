@@ -148,6 +148,13 @@ func _build_city_generator() -> void:
 	for pipe_index in range(2):
 		_cylinder("GeneratorSidePipe_%02d" % pipe_index, Vector3(-0.82, 0.58 + float(pipe_index) * 0.30, 0.12), 0.055, 0.72, _edge, true)
 	_box("GeneratorFooting", Vector3(0, 0.08, 0), Vector3(1.95, 0.16, 1.12), _edge)
+	# Fuel service hardware and a protected side battery make the unit less box-like.
+	_box("GeneratorFuelTank", Vector3(-0.55, 1.62, 0.30), Vector3(0.52, 0.28, 0.42), _body)
+	_cylinder("GeneratorFuelCap", Vector3(-0.55, 1.78, 0.30), 0.085, 0.045, _edge)
+	_box("GeneratorBatteryCase", Vector3(0.72, 0.54, 0.20), Vector3(0.30, 0.52, 0.48), _body)
+	_box("GeneratorBatteryTerminalA", Vector3(0.64, 0.83, -0.02), Vector3(0.08, 0.06, 0.08), _warning)
+	_box("GeneratorBatteryTerminalB", Vector3(0.80, 0.83, -0.02), Vector3(0.08, 0.06, 0.08), _screen)
+	_box("GeneratorExhaustGuard", Vector3(0.62, 1.80, 0.22), Vector3(0.32, 0.06, 0.32), _body)
 
 func _build_server_rack() -> void:
 	_box("RackFrame", Vector3(0, 1.35, 0), Vector3(1.15, 2.7, 0.82), _body)
