@@ -53,7 +53,7 @@ The male/female GLBs are skinned but have no embedded animation tracks. They may
 ## Next implementation order
 
 1. **Completed:** stage the license-cleared industrial ModKit GLBs and Kenney GLB modules in an isolated candidate folder with their license files and source record. No live scene was changed.
-2. **Completed at archive-structure level:** inspect the selected GLB metadata and source-space dimensions; SHA-256 comparison identified 36 byte-identical duplicate pairs between the two ModKit archive folders. Keep only the canonical staged copy. The staged GLBs have not yet been compared byte-for-byte against every existing project GLB.
+2. **Completed:** inspect selected GLB metadata and source-space dimensions; the original archive contained 36 byte-identical duplicate pairs between its two ModKit folders, and the repository-wide comparison found no exact-content match between the 146 staged candidates and the 31 non-candidate GLB paths. Three older duplicate pairs already exist between root-level building files and their canonical `assets/models/industrial/` copies; they were documented but not deleted. See the repository-wide comparison in `ASSET_BUNDLE_1_STATIC_GLB_TECHNICAL_REVIEW.md`.
 3. **Completed:** add a five-chapter isolated candidate board and document the per-chapter shortlist/gaps. The board is not a visual approval.
 4. Do not run bug-finding tests until the user declares the game content complete and asks to begin that phase. Automatic Godot test runs have been paused; the validation workflow is retained only as a manual gate.
 5. Replace or supplement procedural chapter geometry incrementally, preserving player routes, collision, gameplay roots, story pickups and existing chapter transitions.
