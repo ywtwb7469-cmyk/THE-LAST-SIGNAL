@@ -753,6 +753,10 @@ func _build_atmospheric_detail() -> void:
 func _build_chapter_storytelling_details() -> void:
 	# Chapter-specific non-colliding set dressing. Keep the central traversal lane
 	# clear and reuse shared materials so the additions remain mobile-friendly.
+	var hospital_curtain_material := StandardMaterial3D.new()
+	hospital_curtain_material.albedo_color = Color(0.18, 0.30, 0.32, 0.34)
+	hospital_curtain_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	hospital_curtain_material.roughness = 0.92
 	match chapter_style:
 		0:
 			# Metro: platform edge, route signage, cable junctions and service lighting.
@@ -784,6 +788,10 @@ func _build_chapter_storytelling_details() -> void:
 				_add_box("HospitalBedsideSocketPanel_%02d" % i, Vector3(x - side * 0.09, 1.3, z + 1.1), Vector3(0.045, 0.28, 0.48), _warning_material, false)
 				_add_rotated_box("HospitalCurtainTrack_%02d" % i, Vector3(side * 5.15, 2.85, z), Vector3(0.07, 0.07, 4.8), Vector3.ZERO, _trim_material)
 				_add_box("HospitalCurtainHeader_%02d" % i, Vector3(side * 5.15, 2.78, z), Vector3(0.08, 0.12, 4.7), _accent_material, false)
+				_add_box("HospitalPrivacyCurtain_%02d" % i, Vector3(side * 5.15, 1.62, z), Vector3(0.045, 2.25, 2.25), hospital_curtain_material, false)
+				for fold in range(5):
+					var fold_z := z - 0.86 + float(fold) * 0.43
+					_add_box("HospitalCurtainFold_%02d_%02d" % [i, fold], Vector3(side * 5.12, 1.62, fold_z), Vector3(0.025, 2.08, 0.025), _trim_material, false)
 			for i in range(4):
 				var z := -16.0 - float(i) * 17.0
 				_add_box("HospitalCeilingPanelLight_%02d" % i, Vector3(0.0, 6.72, z), Vector3(2.4, 0.1, 0.82), _trim_material, false)
