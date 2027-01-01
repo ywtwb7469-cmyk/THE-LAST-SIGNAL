@@ -88,3 +88,5 @@ jobs:
           git commit -m "Add CC0 metro and hospital art candidates"
           git pull --rebase origin main
           git push
+
+# Asset intake only: this workflow does not run game tests or build an APK.
