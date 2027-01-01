@@ -126,4 +126,6 @@ jobs:
             exit 0
           fi
           git commit -m "Add CC0 art candidates for all five chapters"
+          # The workflow is triggered by a push; rebase in case the event commit is not the latest main head.
+          git pull --rebase origin main
           git push
