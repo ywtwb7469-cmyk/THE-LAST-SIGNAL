@@ -109,3 +109,22 @@ A further 13 CC0 GLBs have been staged under `assets/models/candidates/asset_bun
 The 12 tevy files passed exact published byte-count and SHA-256 verification. The Mint shelf passed exact published byte-count, CC0 page and GLB-header verification; no publisher SHA-256 is available. See [ASSET_BUNDLE_3_ALL_FIVE_CHAPTERS_INTAKE_REVIEW.md](ASSET_BUNDLE_3_ALL_FIVE_CHAPTERS_INTAKE_REVIEW.md).
 
 An isolated board is authored at `scenes/asset_previews/asset_bundle_3_all_five_chapters.tscn`, but has not been opened or rendered in Godot. These remain candidates only; no live scene, gameplay, navigation, collision or chapter transition was modified. The new bundle expands coverage across all chapters but does not complete the environment/art section or replace the need for bespoke character art, animation, chapter-specific composition, visual review and Android optimization.
+
+
+## Bundle 4 and next acquisition status — 1 Jan 2027
+
+Bundle 4's first acquisition attempt (run 53135201312) downloaded the metro cutaway candidate but stopped because its actual 225.3 KB response did not match the workflow's overly narrow 380–430 KB expected range. The workflow's GLB-header check was therefore not reached for that file, and the hospital download was not attempted. No Bundle 4 model was committed.
+
+The workflow was corrected in commit `ab2edb9648b3eabe92715cb79cfb1b1f4b642023`: it now treats publisher KB labels as approximate and checks a broad 64 KB–2 MB sanity range, GLB magic header and SHA-256. A follow-up commit `5070c26169e5b09b39e33dbcac9779d7622ec229` touched the workflow to prompt the corrected intake. At the time of this review, GitHub's run lookup had not returned a run for either corrected commit. Therefore the corrected acquisition is pending, not successful.
+
+The next cross-chapter research shortlist is recorded in `assets/ALL_FIVE_CHAPTERS_NEXT_CC0_ASSET_SHORTLIST.md`. It includes metro and ICU equipment candidates for Chapters 1–2, road/urban candidates for Chapter 3, rack-server candidates for Chapter 4 and restrained core/archive candidates for Chapter 5. These are source leads only; no binary files from that shortlist are claimed as acquired.
+
+### Revised five-chapter art gaps
+
+- **Chapter 1:** Bundle 2/3 metro candidates plus the pending Bundle 4 interior candidate cover more of the rail identity, but the platform/train fit, station-specific signage, electrical details and route clearance still need review.
+- **Chapter 2:** Bundle 2/3 ward and equipment candidates plus the pending ICU bed bay address the most visible bed/equipment gap. The ICU candidate is not yet committed; stretchers, wheelchairs, IV stands and room-specific dressing remain to be assessed.
+- **Chapter 3:** Bundle 3 already contributes fuel station, bus and street props. Further city assets must be selected against existing Kenney/Mint candidates to avoid duplicate building silhouettes and unnecessary mobile geometry.
+- **Chapter 4:** Bundle 3 lab benches, freezer and specimen tank extend the existing procedural research room. Higher-quality server/equipment faces and scientific instruments remain priorities; compare the compact 1U/42U rack options before adding a full data-hall model.
+- **Chapter 5:** Existing core platform, pillars, pylons, rings, monoliths/data strips and console remain the defining set piece. The next work should refine archive/record storage and core detail without replacing the established composition with generic sci-fi props.
+
+No new candidate in this section is visually approved or integrated into a live chapter scene. No game tests, Godot tests or APK builds were run as part of this asset review.
