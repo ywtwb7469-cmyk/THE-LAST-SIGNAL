@@ -1,0 +1,102 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_01_metro/metro-track-trough-lod1.glb" id="1_track"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_01_metro/metro-platform-vault-lod1.glb" id="2_vault"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_01_metro/metro-platform-section-lod1.glb" id="3_platform"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_01_metro/metro-platform-lamp-run-lod1.glb" id="4_lamps"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_02_hospital/abandoned-hospital-gurney-lod1.glb" id="5_gurney"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_02_hospital/abandoned-folding-wheelchair-lod1.glb" id="6_wheelchair"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_02_hospital/abandoned-iv-stand-lod1.glb" id="7_iv"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_02_hospital/abandoned-instrument-trolley-lod1.glb" id="8_trolley"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_02_hospital/torn-hospital-privacy-screen-lod1.glb" id="9_screen"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_04_research/server-room-lod2.glb" id="10_server_room"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_2/chapter_05_archive/evidence-locker-shelf.glb" id="11_evidence"]
+
+[node name="AssetBundle2CandidateBoard" type="Node3D"]
+
+[node name="Chapter1_Metro" type="Node3D" parent="."]
+position = Vector3(-30, 0, 0)
+
+[node name="TrackTrough_LOD1" parent="Chapter1_Metro" instance=ExtResource("1_track")]
+position = Vector3(-12, 0, 0)
+
+[node name="PlatformVault_LOD1" parent="Chapter1_Metro" instance=ExtResource("2_vault")]
+position = Vector3(-2, 0, 0)
+
+[node name="PlatformSection_LOD1" parent="Chapter1_Metro" instance=ExtResource("3_platform")]
+position = Vector3(8, 0, 0)
+
+[node name="PlatformLampRun_LOD1" parent="Chapter1_Metro" instance=ExtResource("4_lamps")]
+position = Vector3(16, 0, 0)
+
+[node name="Chapter1Label" type="Label3D" parent="."]
+position = Vector3(-30, 9, -5)
+text = "CHAPTER 1 - METRO / CC0 LOD1"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter2_Hospital" type="Node3D" parent="."]
+position = Vector3(-8, 0, 0)
+
+[node name="Gurney_LOD1" parent="Chapter2_Hospital" instance=ExtResource("5_gurney")]
+position = Vector3(-6, 0, 0)
+
+[node name="Wheelchair_LOD1" parent="Chapter2_Hospital" instance=ExtResource("6_wheelchair")]
+position = Vector3(-2, 0, 0)
+
+[node name="IVStand_LOD1" parent="Chapter2_Hospital" instance=ExtResource("7_iv")]
+position = Vector3(2, 0, 0)
+
+[node name="InstrumentTrolley_LOD1" parent="Chapter2_Hospital" instance=ExtResource("8_trolley")]
+position = Vector3(6, 0, 0)
+
+[node name="PrivacyScreen_LOD1" parent="Chapter2_Hospital" instance=ExtResource("9_screen")]
+position = Vector3(10, 0, 0)
+
+[node name="Chapter2Label" type="Label3D" parent="."]
+position = Vector3(-8, 4, -5)
+text = "CHAPTER 2 - HOSPITAL / CC0 LOD1"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter4_Research" type="Node3D" parent="."]
+position = Vector3(18, 0, 0)
+
+[node name="ServerRoom_LOD2" parent="Chapter4_Research" instance=ExtResource("10_server_room")]
+position = Vector3(0, 0, 0)
+
+[node name="Chapter4Label" type="Label3D" parent="."]
+position = Vector3(18, 6, -5)
+text = "CHAPTER 4 - RESEARCH / SERVER ROOM LOD2"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="Chapter4Note" type="Label3D" parent="."]
+position = Vector3(18, 4, -5)
+text = "Standalone room comparison only - not a live-scene replacement"
+font_size = 13
+outline_size = 4
+billboard = 1
+
+[node name="Chapter5_Archive" type="Node3D" parent="."]
+position = Vector3(42, 0, 0)
+
+[node name="EvidenceLockerShelf" parent="Chapter5_Archive" instance=ExtResource("11_evidence")]
+position = Vector3(0, 0, 0)
+
+[node name="Chapter5Label" type="Label3D" parent="."]
+position = Vector3(42, 4, -5)
+text = "CHAPTER 5 - ARCHIVE / EVIDENCE STORAGE"
+font_size = 24
+outline_size = 5
+billboard = 1
+
+[node name="BoardTitle" type="Label3D" parent="."]
+position = Vector3(8, 12, 12)
+text = "THE LAST SIGNAL - ASSET BUNDLE 2 CANDIDATES"
+font_size = 32
+outline_size = 6
+billboard = 1
