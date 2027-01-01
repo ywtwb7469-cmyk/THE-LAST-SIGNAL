@@ -1,0 +1,52 @@
+name: Asset Bundle 1 - Extract and Inventory
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asset-bundle-1-intake
+  cancel-in-progress: false
+
+jobs:
+  extract-and-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download the published asset bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            "https://github.com/ywtwb7469-cmyk/THE-LAST-SIGNAL/releases/download/asset-bundle-1/THE_LAST_SIGNAL_ASSETS.zip" \
+            --output "$RUNNER_TEMP/THE_LAST_SIGNAL_ASSETS.zip"
+          echo "Downloaded bytes:"
+          stat -c '%s' "$RUNNER_TEMP/THE_LAST_SIGNAL_ASSETS.zip"
+
+      - name: Verify published SHA-256 and inspect archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          echo "0c87d8fe9f3e0bb9800220d9e6845f7559b8ea10115b5b357607fcb4a1e4bd36  THE_LAST_SIGNAL_ASSETS.zip" | sha256sum --check
+          unzip -tq THE_LAST_SIGNAL_ASSETS.zip
+          mkdir -p asset-bundle-extracted
+          unzip -q THE_LAST_SIGNAL_ASSETS.zip -d asset-bundle-extracted
+          find asset-bundle-extracted -type f -printf '%P\t%s bytes\n' | sort > asset-bundle-manifest.txt
+          echo "File count:"
+          find asset-bundle-extracted -type f | wc -l
+          echo "Manifest preview:"
+          sed -n '1,120p' asset-bundle-manifest.txt
+
+      - name: Upload archive and inventory for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: asset-bundle-1-inspection
+          path: |
+            ${{ runner.temp }}/THE_LAST_SIGNAL_ASSETS.zip
+            ${{ runner.temp }}/asset-bundle-manifest.txt
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
