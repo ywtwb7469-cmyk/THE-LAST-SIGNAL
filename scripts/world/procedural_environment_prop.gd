@@ -107,9 +107,16 @@ func _build_medical_cart() -> void:
 	for x in [-0.46, 0.46]:
 		for z in [-0.25, 0.25]:
 			_cylinder("CartWheel_%s_%s" % [str(x), str(z)], Vector3(x, 0.18, z), 0.09, 0.08, _body, true)
+			_box("CartCasterFork_%s_%s" % [str(x), str(z)], Vector3(x, 0.25, z), Vector3(0.045, 0.18, 0.12), _edge)
 			_box("CartSupport_%s_%s" % [str(x), str(z)], Vector3(x, 0.68, z), Vector3(0.055, 0.95, 0.055), _body)
+			if z > 0.0:
+				_box("CartWheelBrake_%s" % str(x), Vector3(x, 0.29, z + 0.07), Vector3(0.13, 0.035, 0.07), _warning)
 	_box("CartHandle", Vector3(0, 1.22, 0.28), Vector3(0.9, 0.06, 0.06), _body)
 	_box("CartTrayAccent", Vector3(0, 1.1, -0.08), Vector3(0.4, 0.025, 0.22), _screen)
+	# Small sealed supply containers and a shallow instrument dish dress the top tray.
+	_cylinder("CartSupplyBottle_A", Vector3(-0.34, 1.23, -0.12), 0.075, 0.22, _screen)
+	_cylinder("CartSupplyBottle_B", Vector3(-0.12, 1.20, -0.12), 0.055, 0.16, _edge)
+	_box("CartInstrumentDish", Vector3(0.27, 1.16, -0.10), Vector3(0.28, 0.035, 0.20), _edge)
 	# Compact bedside monitor: frame, glass, status trace and control keys.
 	_box("CartMonitorMount", Vector3(0.0, 1.42, -0.22), Vector3(0.62, 0.48, 0.09), _body)
 	_box("CartMonitorGlass", Vector3(0.0, 1.44, -0.274), Vector3(0.52, 0.34, 0.025), _screen)
