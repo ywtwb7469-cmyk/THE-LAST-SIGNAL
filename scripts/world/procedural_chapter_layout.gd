@@ -587,8 +587,10 @@ func _build_architecture_accents() -> void:
 			for i in range(6):
 				var angle := TAU * float(i) / 6.0
 				var p := Vector3(cos(angle) * 9.0, 2.4, -42.0 + sin(angle) * 9.0)
-				_add_box("ArchiveMemoryMonolith_%02d" % i, p, Vector3(0.42, 4.8, 1.15), _trim_material, false)
-				_add_box("ArchiveMonolithSignal_%02d" % i, p + Vector3(0.0, 0.0, -0.59), Vector3(0.16, 3.4, 0.035), _accent_material, false)
+				var monolith_yaw := -rad_to_deg(angle) - 90.0
+				var monolith_outward := Vector3(cos(angle), 0.0, sin(angle))
+				_add_rotated_box("ArchiveMemoryMonolith_%02d" % i, p, Vector3(0.42, 4.8, 1.15), Vector3(0.0, monolith_yaw, 0.0), _trim_material)
+				_add_rotated_box("ArchiveMonolithSignal_%02d" % i, p + monolith_outward * 0.59, Vector3(0.16, 3.4, 0.035), Vector3(0.0, monolith_yaw, 0.0), _accent_material)
 			_add_cylinder("ArchiveCoreColumn", Vector3(0.0, 4.0, -42.0), 0.42, 8.0, _accent_material)
 
 
