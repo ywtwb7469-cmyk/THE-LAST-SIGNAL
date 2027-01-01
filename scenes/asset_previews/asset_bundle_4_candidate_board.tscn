@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_4/chapter_01_metro/metro-car-interior-section-cutaway.glb" id="1_metro"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_4/chapter_02_hospital/icu-bed-bay-with-monitor-arm-and-pumps.glb" id="2_icu"]
+
+[node name="AssetBundle4CandidateBoard" type="Node3D"]
+
+[node name="Chapter1_Metro" type="Node3D" parent="."]
+position = Vector3(-12, 0, 0)
+
+[node name="MetroCarInteriorCutaway" parent="Chapter1_Metro" instance=ExtResource("1_metro")]
+position = Vector3(0, 0, 0)
+
+[node name="Chapter1Label" type="Label3D" parent="."]
+position = Vector3(-12, 5, -5)
+text = "CHAPTER 1 — METRO / BUNDLE 4 CC0"
+font_size = 22
+outline_size = 5
+billboard = 1
+
+[node name="Chapter1Note" type="Label3D" parent="."]
+position = Vector3(-12, 3.5, -5)
+text = "Cutaway candidate — route and scale review required"
+font_size = 12
+outline_size = 4
+billboard = 1
+
+[node name="Chapter2_Hospital" type="Node3D" parent="."]
+position = Vector3(12, 0, 0)
+
+[node name="ICUBedBay" parent="Chapter2_Hospital" instance=ExtResource("2_icu")]
+position = Vector3(0, 0, 0)
+
+[node name="Chapter2Label" type="Label3D" parent="."]
+position = Vector3(12, 5, -5)
+text = "CHAPTER 2 — HOSPITAL / BUNDLE 4 CC0"
+font_size = 22
+outline_size = 5
+billboard = 1
+
+[node name="Chapter2Note" type="Label3D" parent="."]
+position = Vector3(12, 3.5, -5)
+text = "ICU bed/equipment candidate — clearance review required"
+font_size = 12
+outline_size = 4
+billboard = 1
+
+[node name="BoardTitle" type="Label3D" parent="."]
+position = Vector3(0, 9, 8)
+text = "THE LAST SIGNAL — ASSET BUNDLE 4"
+font_size = 28
+outline_size = 6
+billboard = 1
+
+[node name="BoardNote" type="Label3D" parent="."]
+position = Vector3(0, 7, 8)
+text = "ISOLATED CANDIDATES ONLY — NOT LIVE SCENE INTEGRATION"
+font_size = 14
+outline_size = 5
+billboard = 1
