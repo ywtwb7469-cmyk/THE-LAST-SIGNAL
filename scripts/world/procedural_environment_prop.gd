@@ -184,6 +184,16 @@ func _build_server_rack() -> void:
 		_box("RackDoorLatch_%s" % str(side), Vector3(side * 0.49, 1.45, -0.49), Vector3(0.035, 0.62, 0.045), _edge)
 	for vent_index in range(5):
 		_box("RackLowerVent_%02d" % vent_index, Vector3(-0.30 + float(vent_index) * 0.15, 0.18, -0.49), Vector3(0.07, 0.025, 0.025), _edge)
+	# Fine perforation rows, service feet and a cable-entry plate finish the rack casing.
+	for row_index in range(4):
+		for hole_index in range(8):
+			_box("RackDoorPerforation_%02d_%02d" % [row_index, hole_index], Vector3(-0.28 + float(hole_index) * 0.08, 0.62 + float(row_index) * 0.075, -0.505), Vector3(0.025, 0.025, 0.012), _body)
+	for foot_side in [-1.0, 1.0]:
+		for foot_depth in [-0.30, 0.30]:
+			_cylinder("RackLevelingFoot_%s_%s" % [str(foot_side), str(foot_depth)], Vector3(foot_side * 0.48, 0.08, foot_depth), 0.055, 0.16, _edge)
+	_box("RackCableEntryPlate", Vector3(0.0, 0.22, 0.47), Vector3(0.72, 0.18, 0.06), _edge)
+	for port_index in range(4):
+		_box("RackCablePort_%02d" % port_index, Vector3(-0.27 + float(port_index) * 0.18, 0.22, 0.505), Vector3(0.09, 0.07, 0.018), _screen)
 
 
 func _build_wrecked_vehicle() -> void:
