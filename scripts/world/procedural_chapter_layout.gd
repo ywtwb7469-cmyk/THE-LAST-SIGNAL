@@ -780,6 +780,16 @@ func _build_chapter_storytelling_details() -> void:
 	specimen_pod_glass_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	specimen_pod_glass_material.metallic = 0.12
 	specimen_pod_glass_material.roughness = 0.16
+	var city_amber_material := StandardMaterial3D.new()
+	city_amber_material.albedo_color = Color(0.95, 0.38, 0.035)
+	city_amber_material.emission_enabled = true
+	city_amber_material.emission = Color(0.95, 0.20, 0.015)
+	city_amber_material.emission_energy_multiplier = 0.7
+	var city_green_material := StandardMaterial3D.new()
+	city_green_material.albedo_color = Color(0.06, 0.42, 0.20)
+	city_green_material.emission_enabled = true
+	city_green_material.emission = Color(0.025, 0.65, 0.18)
+	city_green_material.emission_energy_multiplier = 0.55
 	match chapter_style:
 		0:
 			# Metro: platform edge, route signage, cable junctions and service lighting.
@@ -851,8 +861,8 @@ func _build_chapter_storytelling_details() -> void:
 			_add_rotated_box("CityCrossingSignalArm", Vector3(7.1, 5.85, -45.0), Vector3(1.25, 0.08, 0.08), Vector3(0.0, 0.0, -8.0), _trim_material)
 			_add_box("CityCrossingSignalHousing", Vector3(6.48, 5.25, -45.0), Vector3(0.42, 1.05, 0.28), _trim_material, false)
 			_add_box("CityCrossingSignalRed", Vector3(6.48, 5.58, -45.15), Vector3(0.22, 0.20, 0.035), _warning_material, false)
-			_add_box("CityCrossingSignalAmber", Vector3(6.48, 5.25, -45.15), Vector3(0.22, 0.20, 0.035), _trim_material, false)
-			_add_box("CityCrossingSignalGreen", Vector3(6.48, 4.92, -45.15), Vector3(0.22, 0.20, 0.035), _accent_material, false)
+			_add_box("CityCrossingSignalAmber", Vector3(6.48, 5.25, -45.15), Vector3(0.22, 0.20, 0.035), city_amber_material, false)
+			_add_box("CityCrossingSignalGreen", Vector3(6.48, 4.92, -45.15), Vector3(0.22, 0.20, 0.035), city_green_material, false)
 			for i in range(7):
 				var z := -8.0 - float(i) * 10.5
 				var side := -1.0 if i % 2 == 0 else 1.0
