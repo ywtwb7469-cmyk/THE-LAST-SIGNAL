@@ -1,6 +1,11 @@
 name: Asset Bundle 1 - Stage CC0 GLB Candidates
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/asset-bundle-stage.yml
 permissions:
   contents: write
 concurrency:
