@@ -175,7 +175,9 @@ func _build_human_surface_features(actor: CharacterBody3D) -> void:
 	_skin_material.subsurf_scattering_enabled = true
 	_skin_material.subsurf_scattering_strength = 0.18
 
-	var head_mesh := head as MeshInstance3D
+	var head_mesh := head.get_node_or_null("Visual") as MeshInstance3D
+	if head_mesh == null:
+		head_mesh = head as MeshInstance3D
 	if head_mesh != null:
 		head_mesh.mesh = _make_organic_surface(Vector3(0.205, 0.245, 0.19), 32, 20)
 		head_mesh.material_override = _skin_material
