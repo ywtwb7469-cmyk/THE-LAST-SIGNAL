@@ -44,7 +44,7 @@ func _attach_equipment_details(actor: CharacterBody3D) -> void:
 	# Keep clothing and carried equipment attached to the animated body part.
 	# Reparenting with keep_global_transform preserves the authored scene placement.
 	var attachment_groups := {
-		"Torso": ["Backpack", "ChestStrap", "UtilityPouch", "BackpackTopFlap", "BackpackStrapLeft", "BackpackStrapRight", "ChestStrapBuckle", "JacketCollar", "ChestRadio", "RadioAntenna", "UtilityBelt", "JacketHem", "ShoulderBag", "ShoulderBagFlap", "ShoulderBagStrap", "ShoulderBagBuckle", "JacketZipper", "WaistUtilityPouch"],
+		"Torso": ["Backpack", "ChestStrap", "UtilityPouch", "BackpackTopFlap", "BackpackStrapLeft", "BackpackStrapRight", "ChestStrapBuckle", "JacketCollar", "ChestRadio", "RadioAntenna", "UtilityBelt", "JacketHem", "ShoulderBag", "ShoulderBagFlap", "ShoulderBagStrap", "ShoulderBagBuckle", "JacketZipper", "WaistUtilityPouch", "TornChestLayer", "TornShoulderLeft", "TornShoulderRight", "NeckCollar", "ShoulderGrowthLeft", "ShoulderGrowthRight", "RibbedClothPanel"],
 		"LeftArm": ["TornSleeveLeft"],
 		"RightArm": ["TornSleeveRight"],
 		"LeftLeg": ["LeftBoot", "LeftKneePad", "LeftShinTear"],
