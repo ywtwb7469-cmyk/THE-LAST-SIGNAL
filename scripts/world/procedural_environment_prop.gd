@@ -146,6 +146,16 @@ func _build_server_rack() -> void:
 		for j in range(4):
 			_box("ServerVent_%02d_%02d" % [i, j], Vector3(0.12 + float(j) * 0.12, y, -0.49), Vector3(0.035, 0.16, 0.02), _body)
 	_box("RackTop", Vector3(0, 2.76, 0), Vector3(1.22, 0.12, 0.9), _edge)
+	# Side rails, numbered unit markers and rear cable looms break up the flat rack silhouette.
+	for side in [-1.0, 1.0]:
+		_box("RackSideRail_%s" % str(side), Vector3(side * 0.59, 1.38, -0.02), Vector3(0.055, 2.55, 0.88), _edge)
+		for unit_index in range(8):
+			var marker_y := 0.38 + float(unit_index) * 0.29
+			_box("RackUnitMarker_%s_%02d" % [str(side), unit_index], Vector3(side * 0.625, marker_y, -0.47), Vector3(0.025, 0.10, 0.025), _warning if unit_index % 3 == 0 else _screen)
+	for cable_index in range(4):
+		var cable_x := -0.30 + float(cable_index) * 0.20
+		_cylinder("RackRearCable_%02d" % cable_index, Vector3(cable_x, 1.35, 0.46), 0.035, 2.35, _body)
+	_box("RackRearPowerRail", Vector3(0.0, 1.36, 0.51), Vector3(0.92, 2.48, 0.08), _body)
 
 
 func _build_wrecked_vehicle() -> void:
