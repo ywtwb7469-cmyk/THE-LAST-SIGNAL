@@ -11,6 +11,9 @@ uniform float surface_roughness = 0.18;
 uniform float reflection_strength = 0.42;
 uniform float highlight_sharpness = 72.0;
 uniform float ripple_detail = 0.035;
+uniform vec4 foam_color : source_color = vec4(0.38, 0.58, 0.64, 1.0);
+uniform float foam_strength = 0.16;
+uniform float micro_wave_strength = 0.012;
 
 varying vec3 world_position;
 
@@ -34,16 +37,20 @@ void fragment() {
 	float fine_ripple = sin((world_position.x + world_position.z) * 3.1 + TIME * wave_speed * 1.4) * 0.35;
 	// Small animated normal variation gives the existing specular response moving detail
 	// without a costly reflection capture or extra texture fetches on mobile.
-	float normal_wave_x = cos(world_position.x * 2.2 + TIME * wave_speed) * 0.018;
-	float normal_wave_z = sin(world_position.z * 1.9 - TIME * wave_speed * 0.82) * 0.016;
+	float normal_wave_x = cos(world_position.x * 2.2 + TIME * wave_speed) * (0.018 + micro_wave_strength);
+	float normal_wave_z = sin(world_position.z * 1.9 - TIME * wave_speed * 0.82) * (0.016 + micro_wave_strength * 0.8);
 	NORMAL = normalize(NORMAL + vec3(normal_wave_x, 0.0, normal_wave_z));
 	float fresnel_edge = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.2);
 	float ripple = (ripple_a + ripple_b + fine_ripple) * ripple_detail;
+	float crest_mask = smoothstep(0.035, 0.075, ripple + fresnel_edge * 0.025);
+	float foam_amount = crest_mask * foam_strength;
 	ALBEDO = mix(deep_water_color.rgb, edge_water_color.rgb, clamp(fresnel_edge + ripple + 0.08, 0.0, 0.7));
-	METALLIC = metallic_amount;
-	ROUGHNESS = surface_roughness;
+	ALBEDO = mix(ALBEDO, foam_color.rgb, foam_amount);
+	METALLIC = metallic_amount * (1.0 - foam_amount * 0.55);
+	ROUGHNESS = mix(surface_roughness, 0.48, foam_amount);
 	SPECULAR = 0.95;
-	EMISSION = edge_water_color.rgb * fresnel_edge * reflection_strength * 0.22;
+	EMISSION = edge_water_color.rgb * fresnel_edge * reflection_strength * 0.22
+		+ foam_color.rgb * foam_amount * 0.08;
 }
 
 void light() {
