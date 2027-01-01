@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/kenney_modular_buildings/building-sample-house-a.glb" id="1_house"]
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_1/kenney_modular_buildings/building-sample-tower-a.glb" id="2_tower"]
