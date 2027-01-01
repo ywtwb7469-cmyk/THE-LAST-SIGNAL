@@ -422,10 +422,16 @@ func _build_landmarks() -> void:
 				var z := -12.0 - float(i) * 16.0
 				_add_box("MetroSignalSign_%02d" % i, Vector3(0.0, 5.7, z), Vector3(2.2, 0.42, 0.12), _warning_material, false)
 		1:
+			var curtain_material := StandardMaterial3D.new()
+			curtain_material.albedo_color = Color(0.34, 0.43, 0.44, 0.58)
+			curtain_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			curtain_material.roughness = 0.92
 			for i in range(3):
 				var z := -18.0 - float(i) * 22.0
 				_add_box("HospitalCurtainRail_%02d" % i, Vector3(0.0, 3.15, z), Vector3(5.8, 0.12, 0.12), _trim_material, false)
-				_add_box("HospitalMonitor_%02d" % i, Vector3(0.0, 1.75, z - 1.0), Vector3(0.72, 0.92, 0.18), _accent_material, false)
+				_add_box("HospitalCurtainPanelLeft_%02d" % i, Vector3(-1.72, 1.92, z), Vector3(2.15, 2.35, 0.035), curtain_material, false)
+				_add_box("HospitalCurtainPanelRight_%02d" % i, Vector3(1.72, 1.92, z), Vector3(2.15, 2.35, 0.035), curtain_material, false)
+				_add_box("HospitalCurtainMonitor_%02d" % i, Vector3(0.0, 1.75, z - 1.0), Vector3(0.72, 0.92, 0.18), _accent_material, false)
 		2:
 			for i in range(5):
 				var z := -14.0 - float(i) * 14.0
