@@ -781,7 +781,13 @@ func _build_chapter_storytelling_details() -> void:
 				var z := -11.0 - float(i) * 13.0
 				_add_box("MetroEmergencyPhoneHousing_%02d" % i, Vector3(8.18, 1.65, z), Vector3(0.12, 0.62, 0.42), _trim_material, false)
 				_add_box("MetroEmergencyPhoneScreen_%02d" % i, Vector3(8.105, 1.78, z), Vector3(0.025, 0.18, 0.25), _warning_material, false)
-				_add_cylinder("MetroEmergencyPhoneCord_%02d" % i, Vector3(8.08, 1.43, z), 0.018, 0.28, _trim_material)
+				_add_box("MetroEmergencyPhoneHandset_%02d" % i, Vector3(8.06, 1.52, z + 0.27), Vector3(0.07, 0.28, 0.09), _trim_material, false)
+				_add_box("MetroEmergencyPhoneCradle_%02d" % i, Vector3(8.08, 1.40, z + 0.20), Vector3(0.07, 0.06, 0.22), _warning_material, false)
+				for button in range(6):
+					var button_y := 1.55 - float(button / 3) * 0.10
+					var button_z := z - 0.13 + float(button % 3) * 0.11
+					_add_box("MetroEmergencyPhoneButton_%02d_%02d" % [i, button], Vector3(8.075, button_y, button_z), Vector3(0.025, 0.035, 0.035), _accent_material, false)
+				_add_cylinder("MetroEmergencyPhoneCord_%02d" % i, Vector3(8.08, 1.43, z + 0.10), 0.018, 0.28, _trim_material)
 		1:
 			# Hospital: bedhead service rails, equipment labels and privacy-track details.
 			for i in range(5):
