@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_3/chapter_01_metro/metro-train-car-lod2.glb" id="1_train"]
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_3/chapter_01_metro/metro-wall-sign-frame-lod2.glb" id="2_sign"]
@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_3/chapter_04_research/lab-chest-freezer-lod2.glb" id="11_freezer"]
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_3/chapter_04_research/specimen-stasis-tank-lod2.glb" id="12_tank"]
 [ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_3/chapter_05_archive/distressed-wooden-shelf.glb" id="13_archive_shelf"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_4/chapter_01_metro/metro-car-interior-section-cutaway.glb" id="14_metro_cutaway"]
+[ext_resource type="PackedScene" path="res://assets/models/candidates/asset_bundle_4/chapter_02_hospital/icu-bed-bay-with-monitor-arm-and-pumps.glb" id="15_icu_bay"]
 
 [node name="AssetBundle3CandidateBoard" type="Node3D"]
 
@@ -24,6 +26,9 @@ position = Vector3(-10, 0, 0)
 
 [node name="MetroWallSignFrame_LOD2" parent="Chapter1_Metro" instance=ExtResource("2_sign")]
 position = Vector3(8, 2.5, 0)
+
+[node name="MetroCarInteriorCutaway_Bundle4" parent="Chapter1_Metro" instance=ExtResource("14_metro_cutaway")]
+position = Vector3(12, 0, 0)
 
 [node name="Chapter1Label" type="Label3D" parent="."]
 position = Vector3(-35, 9, -6)
@@ -37,6 +42,9 @@ position = Vector3(-8, 0, 0)
 
 [node name="HospitalWard_LOD2" parent="Chapter2_Hospital" instance=ExtResource("3_ward")]
 position = Vector3(0, 0, 0)
+
+[node name="ICUBedBay_Bundle4" parent="Chapter2_Hospital" instance=ExtResource("15_icu_bay")]
+position = Vector3(10, 0, 0)
 
 [node name="Chapter2Label" type="Label3D" parent="."]
 position = Vector3(-8, 5, -7)
@@ -114,7 +122,7 @@ billboard = 1
 
 [node name="BoardTitle" type="Label3D" parent="."]
 position = Vector3(30, 14, 14)
-text = "THE LAST SIGNAL — ALL FIVE CHAPTERS / ASSET BUNDLE 3"
+text = "THE LAST SIGNAL — ALL FIVE CHAPTERS / BUNDLES 3 + 4"
 font_size = 32
 outline_size = 6
 billboard = 1
