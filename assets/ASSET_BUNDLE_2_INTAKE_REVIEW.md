@@ -8,7 +8,7 @@ Status: downloaded, integrity-checked and staged as isolated candidates. No live
 
 The GitHub Actions run [Fetch Free CC0 Chapter Asset Candidates](https://github.com/ywtwb7469-cmyk/THE-LAST-SIGNAL/actions/runs/53130032419) completed successfully. The download step verified all 10 tevy files against the publisher's exact byte counts and SHA-256 values from `https://tevy.dev/models.json`. The Grab3D evidence shelf was checked against the publisher's manifest for exact byte count (991,220), CC0 license field and GLB magic header; its manifest is preserved beside the binary.
 
-Total: **11 GLB files**, approximately **1.68 MB** combined, plus the publisher manifest and README.
+Total: **11 GLB files**, **2,675,136 bytes (about 2.55 MiB)** combined, plus the publisher manifest and README.
 
 ## Chapter 1 — Awakening / Metro
 
