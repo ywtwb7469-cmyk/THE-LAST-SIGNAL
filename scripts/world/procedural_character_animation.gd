@@ -215,44 +215,44 @@ func _build_human_surface_features(actor: CharacterBody3D) -> void:
 		var eye_name := "LeftEye" if side < 0.0 else "RightEye"
 		var eye := head.get_node_or_null(eye_name) as MeshInstance3D
 		if eye != null:
-			eye.position = Vector3(side * 0.073, 0.035, -0.171)
+			eye.position = Vector3(side * 0.073, 0.035, -0.171) * body_scale
 			eye.scale = Vector3.ONE
-			eye.mesh = _make_organic_surface(Vector3(0.039, 0.026, 0.018), 20, 12)
+			eye.mesh = _make_organic_surface(Vector3(0.039, 0.026, 0.018) * body_scale, 20, 12)
 			eye.material_override = eye_white
 			_face_eye_nodes.append(eye)
-			_add_face_surface(eye, "Iris", Vector3(0.019, 0.019, 0.009), Vector3(0.0, 0.0, -0.016), iris_material)
-			_add_face_surface(eye, "Pupil", Vector3(0.008, 0.012, 0.005), Vector3(0.0, 0.0, -0.023), pupil_material)
-			_add_face_surface(eye, "Catchlight", Vector3(0.0035, 0.0045, 0.0025), Vector3(-0.005, 0.006, -0.027), eye_white)
-		_add_face_surface(head, "Eyebrow_%s" % eye_name, Vector3(0.052, 0.012, 0.014), Vector3(side * 0.074, 0.091, -0.164), brow_material, Vector3(0.0, 0.0, side * -0.12))
-		_add_face_surface(head, "Ear_%s" % eye_name, Vector3(0.027, 0.062, 0.035), Vector3(side * 0.198, -0.006, 0.0), _skin_material)
-		_add_face_surface(head, "CrowFoot_%s" % eye_name, Vector3(0.014, 0.0035, 0.004), Vector3(side * 0.112, 0.018, -0.181), brow_material, Vector3(0.0, 0.0, side * 0.22))
+			_add_face_surface(eye, "Iris", Vector3(0.019, 0.019, 0.009), Vector3(0.0, 0.0, -0.016), iris_material, Vector3.ZERO, body_scale)
+			_add_face_surface(eye, "Pupil", Vector3(0.008, 0.012, 0.005), Vector3(0.0, 0.0, -0.023), pupil_material, Vector3.ZERO, body_scale)
+			_add_face_surface(eye, "Catchlight", Vector3(0.0035, 0.0045, 0.0025), Vector3(-0.005, 0.006, -0.027), eye_white, Vector3.ZERO, body_scale)
+		_add_face_surface(head, "Eyebrow_%s" % eye_name, Vector3(0.052, 0.012, 0.014), Vector3(side * 0.074, 0.091, -0.164), brow_material, Vector3(0.0, 0.0, side * -0.12), body_scale)
+		_add_face_surface(head, "Ear_%s" % eye_name, Vector3(0.027, 0.062, 0.035), Vector3(side * 0.198, -0.006, 0.0), _skin_material, Vector3.ZERO, body_scale)
+		_add_face_surface(head, "CrowFoot_%s" % eye_name, Vector3(0.014, 0.0035, 0.004), Vector3(side * 0.112, 0.018, -0.181), brow_material, Vector3(0.0, 0.0, side * 0.22), body_scale)
 
-	_add_face_surface(head, "NoseBridge", Vector3(0.026, 0.061, 0.028), Vector3(0.0, -0.002, -0.183), _skin_material)
-	_add_face_surface(head, "NoseTip", Vector3(0.032, 0.022, 0.027), Vector3(0.0, -0.045, -0.204), _skin_material)
-	_add_face_surface(head, "Mouth", Vector3(0.044, 0.009, 0.009), Vector3(0.0, -0.105, -0.181), mouth_material)
-	_add_face_surface(head, "LowerLip", Vector3(0.034, 0.006, 0.008), Vector3(0.0, -0.119, -0.18), _skin_material)
-	_add_face_surface(head, "ForeheadCreaseA", Vector3(0.055, 0.0025, 0.002), Vector3(0.0, 0.151, -0.164), brow_material)
-	_add_face_surface(head, "ForeheadCreaseB", Vector3(0.039, 0.002, 0.0018), Vector3(0.0, 0.163, -0.16), brow_material)
+	_add_face_surface(head, "NoseBridge", Vector3(0.026, 0.061, 0.028), Vector3(0.0, -0.002, -0.183), _skin_material, Vector3.ZERO, body_scale)
+	_add_face_surface(head, "NoseTip", Vector3(0.032, 0.022, 0.027), Vector3(0.0, -0.045, -0.204), _skin_material, Vector3.ZERO, body_scale)
+	_add_face_surface(head, "Mouth", Vector3(0.044, 0.009, 0.009), Vector3(0.0, -0.105, -0.181), mouth_material, Vector3.ZERO, body_scale)
+	_add_face_surface(head, "LowerLip", Vector3(0.034, 0.006, 0.008), Vector3(0.0, -0.119, -0.18), _skin_material, Vector3.ZERO, body_scale)
+	_add_face_surface(head, "ForeheadCreaseA", Vector3(0.055, 0.0025, 0.002), Vector3(0.0, 0.151, -0.164), brow_material, Vector3.ZERO, body_scale)
+	_add_face_surface(head, "ForeheadCreaseB", Vector3(0.039, 0.002, 0.0018), Vector3(0.0, 0.163, -0.16), brow_material, Vector3.ZERO, body_scale)
 
 	var torso := actor.get_node_or_null("Torso") as Node3D
 	if torso != null:
-		_add_face_surface(torso, "VisibleNeck", Vector3(0.095, 0.15, 0.09), Vector3(0.0, 0.43, 0.0), _skin_material)
+		_add_face_surface(torso, "VisibleNeck", Vector3(0.095, 0.15, 0.09), Vector3(0.0, 0.43, 0.0) * body_scale, _skin_material, Vector3.ZERO, body_scale)
 	for side in [-1.0, 1.0]:
 		var arm_name := "LeftArm" if side < 0.0 else "RightArm"
 		var arm := actor.get_node_or_null(arm_name) as Node3D
 		if arm != null:
-			_add_face_surface(arm, "BareHand", Vector3(0.078, 0.105, 0.066), Vector3(0.0, -0.66, -0.005), _skin_material)
+			_add_face_surface(arm, "BareHand", Vector3(0.078, 0.105, 0.066), Vector3(0.0, -0.66, -0.005) * body_scale, _skin_material, Vector3.ZERO, body_scale)
 			for finger in range(4):
 				var finger_x := (float(finger) - 1.5) * 0.027
-				_add_face_surface(arm, "Finger_%d" % finger, Vector3(0.012, 0.048, 0.014), Vector3(finger_x, -0.735, -0.012), _skin_material, Vector3(0.0, 0.0, (float(finger) - 1.5) * 0.035))
-			_add_face_surface(arm, "Thumb", Vector3(0.018, 0.042, 0.018), Vector3(-side * 0.065, -0.68, -0.012), _skin_material, Vector3(0.0, 0.0, side * 0.55))
+				_add_face_surface(arm, "Finger_%d" % finger, Vector3(0.012, 0.048, 0.014), Vector3(finger_x, -0.735, -0.012) * body_scale, _skin_material, Vector3(0.0, 0.0, (float(finger) - 1.5) * 0.035), body_scale)
+			_add_face_surface(arm, "Thumb", Vector3(0.018, 0.042, 0.018), Vector3(-side * 0.065, -0.68, -0.012) * body_scale, _skin_material, Vector3(0.0, 0.0, side * 0.55), body_scale)
 
-func _add_face_surface(parent: Node3D, node_name: String, radii: Vector3, local_position: Vector3, material: Material, local_rotation: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+func _add_face_surface(parent: Node3D, node_name: String, radii: Vector3, local_position: Vector3, material: Material, local_rotation: Vector3 = Vector3.ZERO, scale_factor: float = 1.0) -> MeshInstance3D:
 	var feature := MeshInstance3D.new()
 	feature.name = node_name
-	feature.position = local_position
+	feature.position = local_position * scale_factor
 	feature.rotation = local_rotation
-	feature.mesh = _make_organic_surface(radii, 16, 10)
+	feature.mesh = _make_organic_surface(radii * scale_factor, 16, 10)
 	feature.material_override = material
 	feature.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parent.add_child(feature)
