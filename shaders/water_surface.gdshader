@@ -32,6 +32,11 @@ void fragment() {
 	float ripple_a = sin(world_position.x * 1.8 + TIME * wave_speed);
 	float ripple_b = cos(world_position.z * 1.45 - TIME * wave_speed * 0.8);
 	float fine_ripple = sin((world_position.x + world_position.z) * 3.1 + TIME * wave_speed * 1.4) * 0.35;
+	// Small animated normal variation gives the existing specular response moving detail
+	// without a costly reflection capture or extra texture fetches on mobile.
+	float normal_wave_x = cos(world_position.x * 2.2 + TIME * wave_speed) * 0.018;
+	float normal_wave_z = sin(world_position.z * 1.9 - TIME * wave_speed * 0.82) * 0.016;
+	NORMAL = normalize(NORMAL + vec3(normal_wave_x, 0.0, normal_wave_z));
 	float fresnel_edge = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.2);
 	float ripple = (ripple_a + ripple_b + fine_ripple) * ripple_detail;
 	ALBEDO = mix(deep_water_color.rgb, edge_water_color.rgb, clamp(fresnel_edge + ripple + 0.08, 0.0, 0.7));
