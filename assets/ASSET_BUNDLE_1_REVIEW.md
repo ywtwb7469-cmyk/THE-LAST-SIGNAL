@@ -46,21 +46,21 @@ The archive contains a ModKit pack with a README and CC0 1.0 license. It documen
 - A second copy of the pack is present under `asset-pack-ue-threejs-blender-unity-1.2/`.
 - The two copies have 38 matching GLB filenames: 36 are byte-identical; `SM_Barrel_Dented.glb` and `SM_Pallet.glb` differ and must not be collapsed without comparing their geometry.
 - The pack README reports approximately 40.6k triangles across its 38 meshes and states the meshes are authored in metres.
-- The included README says GLB is suitable for Godot. This is a useful candidate for industrial interiors, corridors, storage rooms, damaged structures and environmental dressing.
+- The pack README says GLB is suitable for Godot.
 
-**Assessment:** strong candidate for Section 3, subject to Godot-side import settings, scale/orientation, collision setup, scene composition and mobile performance review. No scene integration has been performed yet.
+**Assessment:** strong candidate for industrial interiors, corridors, storage rooms, damaged structures and environmental dressing. The selected 38 GLBs and source README/license are now staged in `assets/models/candidates/asset_bundle_1/modkit_industrial/`. They are still candidates, not live scene integrations.
 
 ### B. Modular buildings pack — Kenney CC0
 
 The archive includes `License.txt` identifying “Modular Buildings (2.1)” by Kenney and CC0 1.0. The associated model folders contain:
 
-- 108 GLB files in `Models/GLB format/` (plus a colormap image).
+- 108 GLB files in `Models/GLB format/`.
 - 108 OBJ files and 108 matching MTL files.
 - 111 FBX files.
 
-The set includes modular building blocks, façades, windows, doors, roof parts and sample buildings/towers.
+The set includes modular building blocks, façades, windows, doors, roof parts and sample buildings/towers. The GLBs reference a relative `Textures/colormap.png` image, so that dependency is preserved beside the staged files.
 
-**Assessment:** useful mainly for exterior settlement, town, street and building silhouettes. GLB is the preferred first candidate for Godot; OBJ/MTL and FBX are alternate source formats and should not all be imported redundantly.
+**Assessment:** useful mainly for exterior settlement, town, street and building silhouettes. The 108 GLBs, CC0 license and referenced colormap are now staged in `assets/models/candidates/asset_bundle_1/kenney_modular_buildings/`. OBJ/MTL and FBX alternatives are intentionally not staged.
 
 ### C. Universal Base Characters — Quaternius CC0, limited documented variant
 
@@ -71,13 +71,13 @@ The set includes modular building blocks, façades, windows, doors, roof parts a
 
 Both GLBs contain a skin/skeleton and five meshes, but neither contains animation tracks.
 
-**Assessment:** possible starting point for human character blocking and rig evaluation, not a finished character solution. Final suitability for Parham, NPCs or enemies requires visual direction, proportions, materials, rig inspection and animation authoring. Do not mark as final character assets.
+**Assessment:** possible starting point for human character blocking and rig evaluation, not a finished character solution. Final suitability for Parham, NPCs or enemies requires visual direction, proportions, materials, rig inspection and animation authoring. These models are not staged in the runtime project.
 
 ### D. Additional character Blender archive — provenance gate
 
 The nested `0.zip` contains 52 Blender files, including character variants such as soldiers, workers, doctors, zombies, civilians and fantasy characters. The available top-level `License_Standard.txt` does not clearly establish that every one of these 52 files belongs to the documented standard male/female kit.
 
-**Assessment:** hold this archive out of production integration until its exact source page and license scope are confirmed. Do not infer that the Quaternius standard-kit license automatically covers all 52 files.
+**Assessment:** hold this archive out of production integration until its exact source page and license scope are confirmed.
 
 ### E. PBR texture families — provenance gate
 
@@ -87,9 +87,9 @@ The root of the archive contains three apparent 2K material families:
 - `Concrete049`
 - `Ground107`
 
-Each family includes color, normal, roughness and related maps, plus some Blender/material interchange files. These could complement the existing project surfaces, but the archive's top-level documentation does not clearly map a source and license to each texture family.
+Each family includes color, normal, roughness and related maps, plus some Blender/material interchange files. The archive's top-level documentation does not clearly map a source and license to each texture family.
 
-**Assessment:** keep as candidates; verify original source and license before copying into the project. Compare against the existing concrete/asphalt/painted-metal textures to avoid duplication. For Android, prefer only the necessary maps and suitable resolution after the visual direction is settled.
+**Assessment:** keep as candidates; verify original source and license before copying into the project. Compare against the existing concrete/asphalt/painted-metal textures to avoid duplication.
 
 ## 4. GLB structure scan
 
@@ -101,29 +101,40 @@ A read-only parse of the GLB headers and JSON chunks found:
 
 This is a structural file inspection only. It does not prove that every model imports correctly in Godot, that materials render as intended, or that meshes have suitable collision and mobile performance.
 
-## 5. Recommended selection order for Section 3
+## 5. Five-chapter selection
 
-1. **Industrial environment kit:** shortlist damaged/straight/corner/window/doorway walls, floors, ceilings, stairs, roof pieces, beams, columns, hatch and structural supports.
-2. **Industrial dressing:** shortlist crates, barrels, pallet, pipes, vents, signs, rubble and debris.
-3. **Exterior building kit:** shortlist only the GLB modules and sample building parts that match the relevant chapter environments.
-4. **Character base models:** evaluate the two documented rigged GLBs only as a base for later final character work; the current bundle does not supply their animation clips.
-5. **Textures:** verify provenance and compare to the existing project PBR library before selecting a small mobile-appropriate subset.
-6. **Unclear-license Blender archive:** do not integrate until its exact license is confirmed.
+The chapter-specific mapping is recorded in [ASSET_BUNDLE_1_CHAPTER_MAPPING.md](ASSET_BUNDLE_1_CHAPTER_MAPPING.md).
 
-## 6. Integration and preservation gates
+- Chapter 1 (Metro): industrial structural pieces and pipes/vents can supplement service areas; no metro-specific train/platform kit was found.
+- Chapter 2 (Hospital): only generic architecture is available; hospital beds and medical equipment are missing.
+- Chapter 3 (Ruined City): strongest fit, using Kenney exterior modules plus ModKit damaged walls and rubble.
+- Chapter 4 (Research Facility): strong structural fit, but dedicated lab/server equipment is missing.
+- Chapter 5 (Memory Archive): weak fit; archive shelving and bespoke memory-core architecture remain missing.
+
+## 6. Candidate staging completed
+
+A dedicated GitHub Actions workflow staged only the license-documented GLB families. The workflow completed successfully:
+
+- Run: https://github.com/ywtwb7469-cmyk/THE-LAST-SIGNAL/actions/runs/53126408976
+- 38 ModKit industrial GLBs, with the CC0 license and source README.
+- 108 Kenney modular-building GLBs, with the CC0 license and the relative `Textures/colormap.png` dependency.
+- Candidate root: `assets/models/candidates/asset_bundle_1/`
+
+No chapter scene or gameplay script was modified by the staging workflow. The new models are not yet imported into or referenced by live chapter scenes.
+
+## 7. Integration and preservation gates
 
 - Keep the original Release and its source archive unchanged.
 - Do not copy every format of the same pack into the Godot project.
 - Do not import both byte-identical ModKit copies.
 - Preserve the two non-identical ModKit GLB variants until their differences are intentionally resolved.
 - Do not import Blender source files, previews, documentation, scripts or engine-specific interchange files into the runtime project unless there is a specific development need.
-- Stage selected files in isolated project asset folders; do not overwrite existing scenes or assets.
 - Record source, license, selected file path, target chapter, import settings and integration status for every accepted asset.
 - Do not run bug-finding tests until the user declares the game complete and asks to begin that phase.
 - Do not build an APK or start an APK-producing workflow without separate explicit permission.
 
-## 7. Current conclusion
+## 8. Current conclusion
 
-The archive contains useful environment assets, especially a 38-piece industrial kit and a sizeable modular building set. It also contains two rigged but unanimated base human models. The bundle does **not** by itself complete the final character, enemy, boss or animation requirements. Some character and texture families still have unresolved provenance/license scope.
+The archive contains useful environment assets, especially a 38-piece industrial kit and a sizeable modular building set. The license-documented GLB families have been staged in an isolated candidate folder with their required licenses and texture dependency. The bundle does **not** by itself complete final character, enemy, boss or animation requirements. Some character and texture families still have unresolved provenance/license scope.
 
-The next safe production step is to map the shortlisted assets to the five chapter environment needs, then stage only the selected, license-cleared GLB files for controlled Godot integration. No runtime tests are required to complete this documentation and selection work.
+The next production step is to compare staged candidates with existing assets and prepare an exact scene-to-asset manifest, then integrate only selected pieces into chapter environments without replacing gameplay roots or changing the approved story flow. No bug-finding tests or APK builds are part of this phase.
