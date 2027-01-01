@@ -303,4 +303,4 @@ func _build_memory_pylon() -> void:
 		var conduit_position := Vector3(cos(angle) * 0.57, 1.72, sin(angle) * 0.57)
 		_cylinder("PylonCornerConduit_%02d" % corner, conduit_position, 0.025, 2.55, _edge)
 		var anchor_position := Vector3(cos(angle) * 0.58, 0.20, sin(angle) * 0.58)
-		_box("PylonAnchorPlate_%02d" % corner, anchor_position, Vector3(0.20, 0.08, 0.20), _trim_material if _trim_material != null else _edge)
+		_box("PylonAnchorPlate_%02d" % corner, anchor_position, Vector3(0.20, 0.08, 0.20), _edge)
