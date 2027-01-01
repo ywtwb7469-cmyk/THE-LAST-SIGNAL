@@ -110,6 +110,22 @@ func _build_medical_cart() -> void:
 			_box("CartSupport_%s_%s" % [str(x), str(z)], Vector3(x, 0.68, z), Vector3(0.055, 0.95, 0.055), _body)
 	_box("CartHandle", Vector3(0, 1.22, 0.28), Vector3(0.9, 0.06, 0.06), _body)
 	_box("CartTrayAccent", Vector3(0, 1.1, -0.08), Vector3(0.4, 0.025, 0.22), _screen)
+	# Compact bedside monitor: frame, glass, status trace and control keys.
+	_box("CartMonitorMount", Vector3(0.0, 1.42, -0.22), Vector3(0.62, 0.48, 0.09), _body)
+	_box("CartMonitorGlass", Vector3(0.0, 1.44, -0.274), Vector3(0.52, 0.34, 0.025), _screen)
+	_box("CartMonitorTrace", Vector3(0.0, 1.43, -0.292), Vector3(0.38, 0.018, 0.012), _edge)
+	for key_index in range(3):
+		_box("CartMonitorKey_%02d" % key_index, Vector3(-0.18 + float(key_index) * 0.18, 1.19, -0.29), Vector3(0.09, 0.035, 0.025), _warning if key_index == 2 else _edge)
+	# IV pole and suspended fluid bag make the cart read as hospital equipment.
+	_cylinder("CartIVPole", Vector3(0.43, 1.72, 0.18), 0.025, 1.45, _edge)
+	_box("CartIVCrossbar", Vector3(0.43, 2.45, 0.18), Vector3(0.42, 0.035, 0.035), _edge)
+	_box("CartFluidBag", Vector3(0.43, 2.23, 0.18), Vector3(0.22, 0.30, 0.10), _screen)
+	_cylinder("CartFluidTube", Vector3(0.43, 1.88, 0.18), 0.012, 0.42, _warning)
+	# Small drawer fronts and pulls add a clearer medical storage silhouette.
+	for drawer_index in range(2):
+		var drawer_y := 0.72 + float(drawer_index) * 0.13
+		_box("CartDrawer_%02d" % drawer_index, Vector3(0.0, drawer_y, -0.326), Vector3(0.72, 0.09, 0.025), _body)
+		_box("CartDrawerPull_%02d" % drawer_index, Vector3(0.0, drawer_y, -0.347), Vector3(0.20, 0.018, 0.018), _edge)
 
 func _build_city_generator() -> void:
 	_box("GeneratorHousing", Vector3(0, 0.78, 0), Vector3(1.8, 1.45, 1.0), _body)
