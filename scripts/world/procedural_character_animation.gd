@@ -186,7 +186,7 @@ func _build_human_surface_features(actor: CharacterBody3D) -> void:
 	_replace_part_with_profile(actor, "LeftArm", _arm_profile(body_scale))
 	_replace_part_with_profile(actor, "RightArm", _arm_profile(body_scale))
 	_replace_part_with_profile(actor, "LeftLeg", _leg_profile(body_scale))
-	_replace_part_with_profile(actor, "RightLeg", _leg_profile(body_scale)
+	_replace_part_with_profile(actor, "RightLeg", _leg_profile(body_scale))
 	var old_mouth := head.get_node_or_null("Mouth") as MeshInstance3D
 	if old_mouth != null:
 		old_mouth.visible = false
@@ -236,16 +236,16 @@ func _build_human_surface_features(actor: CharacterBody3D) -> void:
 
 	var torso := actor.get_node_or_null("Torso") as Node3D
 	if torso != null:
-		_add_face_surface(torso, "VisibleNeck", Vector3(0.095, 0.15, 0.09), Vector3(0.0, 0.43, 0.0) * body_scale, _skin_material, Vector3.ZERO, body_scale)
+		_add_face_surface(torso, "VisibleNeck", Vector3(0.095, 0.15, 0.09), Vector3(0.0, 0.43, 0.0), _skin_material, Vector3.ZERO, body_scale)
 	for side in [-1.0, 1.0]:
 		var arm_name := "LeftArm" if side < 0.0 else "RightArm"
 		var arm := actor.get_node_or_null(arm_name) as Node3D
 		if arm != null:
-			_add_face_surface(arm, "BareHand", Vector3(0.078, 0.105, 0.066), Vector3(0.0, -0.66, -0.005) * body_scale, _skin_material, Vector3.ZERO, body_scale)
+			_add_face_surface(arm, "BareHand", Vector3(0.078, 0.105, 0.066), Vector3(0.0, -0.66, -0.005), _skin_material, Vector3.ZERO, body_scale)
 			for finger in range(4):
 				var finger_x := (float(finger) - 1.5) * 0.027
-				_add_face_surface(arm, "Finger_%d" % finger, Vector3(0.012, 0.048, 0.014), Vector3(finger_x, -0.735, -0.012) * body_scale, _skin_material, Vector3(0.0, 0.0, (float(finger) - 1.5) * 0.035), body_scale)
-			_add_face_surface(arm, "Thumb", Vector3(0.018, 0.042, 0.018), Vector3(-side * 0.065, -0.68, -0.012) * body_scale, _skin_material, Vector3(0.0, 0.0, side * 0.55), body_scale)
+				_add_face_surface(arm, "Finger_%d" % finger, Vector3(0.012, 0.048, 0.014), Vector3(finger_x, -0.735, -0.012), _skin_material, Vector3(0.0, 0.0, (float(finger) - 1.5) * 0.035), body_scale)
+			_add_face_surface(arm, "Thumb", Vector3(0.018, 0.042, 0.018), Vector3(-side * 0.065, -0.68, -0.012), _skin_material, Vector3(0.0, 0.0, side * 0.55), body_scale)
 
 func _add_face_surface(parent: Node3D, node_name: String, radii: Vector3, local_position: Vector3, material: Material, local_rotation: Vector3 = Vector3.ZERO, scale_factor: float = 1.0) -> MeshInstance3D:
 	var feature := MeshInstance3D.new()
