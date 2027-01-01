@@ -35,3 +35,11 @@ This isolated board references only the newly staged Bundle 2 GLBs:
 - Chapter 5: evidence locker shelf.
 
 The models are staged under `assets/models/candidates/asset_bundle_2/` and are not referenced by any live chapter scene. The board does not add gameplay collision or alter routes, story objects, enemy logic or transitions. It has not been opened or rendered in Godot; therefore scale, orientation, visual cohesion and actual scene compatibility are not verified. The LOD choices are source-published variants, not a measured Android performance guarantee.
+
+## Asset Bundle 3 — all five chapters
+
+Scene: `res://scenes/asset_previews/asset_bundle_3_all_five_chapters.tscn`
+
+This isolated board references 13 new candidates across every chapter: Metro Train Car and sign frame (Chapter 1), Hospital Ward module (Chapter 2), abandoned fuel station, city bus, street lamp and sidewalk fence (Chapter 3), five research props (Chapter 4), and a very light distressed storage shelf (Chapter 5). The Bundle 2 Evidence Locker Shelf remains the stronger records prop for Chapter 5.
+
+The files are staged under `assets/models/candidates/asset_bundle_3/`. The 12 tevy files passed exact published byte-count and SHA-256 checks; the Mint shelf passed exact publisher byte-count, CC0 license and GLB-header checks (no source SHA-256 is published). The board is not visually verified or imported in Godot, and none of these assets is referenced by a live chapter scene. No gameplay collision, route, story object, enemy logic or transition was changed.
