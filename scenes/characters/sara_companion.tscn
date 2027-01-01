@@ -114,6 +114,25 @@ scale = Vector3(0.52, 0.72, 0.65)
 mesh = SubResource("SaraTorso")
 material_override = SubResource("SaraPants")
 
+[node name="ShoulderBagFlap" type="MeshInstance3D" parent="."]
+position = Vector3(0.29, 0.30, 0.17)
+scale = Vector3(0.42, 0.16, 0.12)
+mesh = SubResource("SaraTorso")
+material_override = SubResource("SaraJacket")
+
+[node name="ShoulderBagStrap" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.30, 0.12)
+rotation_degrees = Vector3(0, 0, -22)
+scale = Vector3(0.20, 1.1, 0.28)
+mesh = SubResource("SaraArm")
+material_override = SubResource("SaraPants")
+
+[node name="ShoulderBagBuckle" type="MeshInstance3D" parent="."]
+position = Vector3(0.30, 0.20, 0.075)
+scale = Vector3(0.18, 0.12, 0.12)
+mesh = SubResource("SaraEyeMesh")
+material_override = SubResource("SaraSkin")
+
 [node name="LeftLeg" type="MeshInstance3D" parent="."]
 position = Vector3(-0.13, -0.55, 0)
 mesh = SubResource("SaraLeg")
