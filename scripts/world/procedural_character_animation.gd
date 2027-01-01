@@ -38,6 +38,27 @@ func _initialize_actor(actor: CharacterBody3D) -> void:
 		_torso_base_rotation = torso.rotation
 		_initialized = true
 	_attach_head_details(actor)
+	_attach_equipment_details(actor)
+
+func _attach_equipment_details(actor: CharacterBody3D) -> void:
+	# Keep clothing and carried equipment attached to the animated body part.
+	# Reparenting with keep_global_transform preserves the authored scene placement.
+	var attachment_groups := {
+		"Torso": ["Backpack", "ChestStrap", "UtilityPouch", "BackpackTopFlap", "BackpackStrapLeft", "BackpackStrapRight", "ChestStrapBuckle", "JacketCollar", "ChestRadio", "RadioAntenna", "UtilityBelt", "JacketHem", "ShoulderBag", "ShoulderBagFlap", "ShoulderBagStrap", "ShoulderBagBuckle", "JacketZipper", "WaistUtilityPouch"],
+		"LeftArm": ["TornSleeveLeft"],
+		"RightArm": ["TornSleeveRight"],
+		"LeftLeg": ["LeftBoot", "LeftKneePad", "LeftShinTear"],
+		"RightLeg": ["RightBoot", "RightKneePad", "RightShinTear"]
+	}
+	for parent_name in attachment_groups:
+		var attachment_parent := actor.get_node_or_null(parent_name) as Node3D
+		if attachment_parent == null:
+			continue
+		for detail_name in attachment_groups[parent_name]:
+			var detail := actor.get_node_or_null(detail_name) as Node3D
+			if detail == null or detail == attachment_parent or detail.get_parent() != actor:
+				continue
+			detail.reparent(attachment_parent, true)
 
 func _attach_head_details(actor: CharacterBody3D) -> void:
 	var head_pivot := actor.get_node_or_null("Head") as Node3D
