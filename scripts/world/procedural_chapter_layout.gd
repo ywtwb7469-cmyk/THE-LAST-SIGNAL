@@ -569,6 +569,14 @@ func _build_architecture_accents() -> void:
 				_add_box("CityFacadeLintel_%02d" % i, Vector3(side * 15.0, 5.8, z), Vector3(0.18, 0.22, 3.2), _trim_material, false)
 				_add_box("CityCableSpan_%02d" % i, Vector3(0.0, 7.0 + float(i % 2) * 0.45, z), Vector3(30.0, 0.045, 0.045), _trim_material, false)
 			_add_box("CityBusStopCanopy", Vector3(-9.0, 2.8, -31.0), Vector3(3.8, 0.16, 1.8), _trim_material, false)
+			for support in [-1.0, 1.0]:
+				_add_box("CityBusStopPost_%s" % str(support), Vector3(-9.0 + support * 1.72, 1.45, -31.0), Vector3(0.10, 2.7, 0.10), _trim_material, false)
+			_add_box("CityBusStopBenchSeat", Vector3(-9.0, 0.58, -30.0), Vector3(2.5, 0.12, 0.48), _trim_material, false)
+			_add_box("CityBusStopBenchBack", Vector3(-9.0, 0.98, -29.78), Vector3(2.5, 0.68, 0.10), _trim_material, false)
+			for bench_leg in [-1.0, 1.0]:
+				_add_box("CityBusStopBenchLeg_%s" % str(bench_leg), Vector3(-9.0 + bench_leg * 0.92, 0.30, -30.0), Vector3(0.10, 0.52, 0.34), _warning_material, false)
+			_add_box("CityBusStopTimetableFrame", Vector3(-10.65, 1.95, -31.5), Vector3(0.10, 1.1, 0.82), _trim_material, false)
+			_add_box("CityBusStopTimetableScreen", Vector3(-10.58, 1.95, -31.5), Vector3(0.025, 0.84, 0.62), _accent_material, false)
 		3:
 			for i in range(5):
 				var z := -11.0 - float(i) * 12.0
