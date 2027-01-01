@@ -1057,6 +1057,16 @@ func _build_final_chapter_environment_pass() -> void:
 				var z := -7.0 - float(i) * 11.0
 				_add_box("MetroCeilingCableTraySide_%02d" % i, Vector3(6.7, 6.12, z), Vector3(0.42, 0.16, 7.6), _trim_material, false)
 				_add_box("MetroCableTrayCover_%02d" % i, Vector3(6.7, 6.23, z), Vector3(0.48, 0.055, 7.55), _solid_material, false)
+			# Wall-mounted emergency help points add a clear, repeated metro landmark.
+			for i in range(4):
+				var z := -20.0 - float(i) * 18.0
+				var side := -1.0 if i % 2 == 0 else 1.0
+				var x := side * 7.92
+				_add_box("MetroEmergencyHelpHousing_%02d" % i, Vector3(x, 1.58, z), Vector3(0.18, 1.12, 0.72), _trim_material, false)
+				_add_box("MetroEmergencyHelpInset_%02d" % i, Vector3(x - side * 0.105, 1.62, z), Vector3(0.035, 0.86, 0.52), _solid_material, false)
+				_add_box("MetroEmergencyHelpSpeaker_%02d" % i, Vector3(x - side * 0.13, 1.84, z - 0.10), Vector3(0.025, 0.20, 0.30), _accent_material, false)
+				_add_box("MetroEmergencyHelpButton_%02d" % i, Vector3(x - side * 0.14, 1.42, z + 0.10), Vector3(0.045, 0.14, 0.14), _warning_material, false)
+				_add_box("MetroEmergencyHelpStatus_%02d" % i, Vector3(x - side * 0.14, 1.98, z + 0.22), Vector3(0.035, 0.055, 0.09), _accent_material, false)
 		1:
 			# Hospital: identifiable ward beds, bedside storage and a staffed station shell.
 			for i in range(4):
