@@ -846,6 +846,13 @@ func _build_chapter_storytelling_details() -> void:
 			for i in range(5):
 				var z := -9.0 - float(i) * 15.0
 				_add_rotated_box("CityOverheadCable_%02d" % i, Vector3(0.0, 7.6, z), Vector3(0.05, 0.05, 17.0), Vector3.ZERO, _trim_material)
+			# A damaged pedestrian crossing signal anchors the street-level route.
+			_add_cylinder("CityCrossingSignalPole", Vector3(7.7, 3.1, -45.0), 0.075, 6.2, _trim_material)
+			_add_rotated_box("CityCrossingSignalArm", Vector3(7.1, 5.85, -45.0), Vector3(1.25, 0.08, 0.08), Vector3(0.0, 0.0, -8.0), _trim_material)
+			_add_box("CityCrossingSignalHousing", Vector3(6.48, 5.25, -45.0), Vector3(0.42, 1.05, 0.28), _trim_material, false)
+			_add_box("CityCrossingSignalRed", Vector3(6.48, 5.58, -45.15), Vector3(0.22, 0.20, 0.035), _warning_material, false)
+			_add_box("CityCrossingSignalAmber", Vector3(6.48, 5.25, -45.15), Vector3(0.22, 0.20, 0.035), _trim_material, false)
+			_add_box("CityCrossingSignalGreen", Vector3(6.48, 4.92, -45.15), Vector3(0.22, 0.20, 0.035), _accent_material, false)
 			for i in range(7):
 				var z := -8.0 - float(i) * 10.5
 				var side := -1.0 if i % 2 == 0 else 1.0
