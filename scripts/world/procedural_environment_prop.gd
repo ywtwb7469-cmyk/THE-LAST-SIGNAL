@@ -234,4 +234,7 @@ func _build_memory_pylon() -> void:
 		_box("PylonCornerLight_%02d" % corner, corner_position, Vector3(0.12, 0.10, 0.12), _screen if corner % 2 == 0 else _warning)
 		var fin_position := Vector3(cos(angle) * 0.50, 1.75, sin(angle) * 0.50)
 		_box("PylonVerticalFin_%02d" % corner, fin_position, Vector3(0.07, 2.45, 0.07), _edge)
-	_box("PylonBaseSignalRing", Vector3(0.0, 0.31, 0.0), Vector3(1.05, 0.035, 1.05), _screen)
+	_box("PylonBaseSignalFront", Vector3(0.0, 0.31, -0.53), Vector3(1.05, 0.035, 0.035), _screen)
+	_box("PylonBaseSignalRear", Vector3(0.0, 0.31, 0.53), Vector3(1.05, 0.035, 0.035), _screen)
+	_box("PylonBaseSignalLeft", Vector3(-0.53, 0.31, 0.0), Vector3(0.035, 0.035, 1.05), _screen)
+	_box("PylonBaseSignalRight", Vector3(0.53, 0.31, 0.0), Vector3(0.035, 0.035, 1.05), _screen)
