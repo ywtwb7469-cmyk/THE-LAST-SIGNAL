@@ -82,3 +82,15 @@ Workflow run [53141960555](https://github.com/ywtwb7469-cmyk/THE-LAST-SIGNAL/act
 
 ## Current conclusion
 Bundles 1–4 now provide candidate coverage across all five chapters, including metro interior and ICU bed equipment. They do not mean the five chapters are visually or production complete: candidates are not yet approved or integrated; final characters/animations, environment composition, water reflections, lighting, audio/UI and mobile optimization remain open. No live chapter scenes or gameplay scripts were changed by Bundle 4 intake.
+
+
+## Procedural environment pass — 1 January 2027
+
+Two source-level environment improvements were committed after the Bundle 4 intake:
+
+- `scripts/world/procedural_chapter_layout.gd`: added a shared, chapter-style-specific storytelling-detail pass across all five styles. Metro receives platform edge markings, route-map panels, overhead service conduits and ceiling fixtures; Hospital receives bedhead service rails, status/socket panels, curtain tracks and clinical ceiling fixtures; Forgotten City receives utility poles, lamp housings, shopfront remnants and overhead cable spans; Research receives observation-window frames, rack markers, containment beacons and ceiling fixtures; Core Archive receives segmented floor traces, framed identity-record monoliths and ceiling fixtures. These additions are decorative/non-colliding and reuse shared materials.
+- `scripts/world/chapter_environment.gd`: added a restrained rain-particle profile for the Forgotten City instead of applying the generic dust profile.
+
+The source was reviewed for referenced model paths; the 22 explicit resource references in the procedural layout resolve in the repository. Texture paths are assembled dynamically from the known texture folders and therefore are not literal file paths in that scan.
+
+These are source changes only. They have not been opened/rendered in Godot or visually approved; no bug-finding tests, APK build, or final Android performance measurement was run. The five-chapter environment section therefore remains in progress pending visual integration, character/animation completion, reflection review and mobile optimization.
