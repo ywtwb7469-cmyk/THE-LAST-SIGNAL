@@ -732,7 +732,7 @@ func _build_chapter_storytelling_details() -> void:
 				_add_box("MetroCeilingLightLens_%02d" % i, Vector3(0.0, 6.70, z), Vector3(2.25, 0.025, 0.24), _accent_material, false)
 			for i in range(4):
 				var z := -14.0 - float(i) * 16.0
-				_add_cylinder("MetroOverheadPowerConduit_%02d" % i, Vector3(7.7, 5.85, z), 0.055, 9.0, _trim_material)
+				_add_rotated_box("MetroOverheadPowerConduit_%02d" % i, Vector3(7.7, 5.85, z), Vector3(0.11, 0.11, 9.0), Vector3.ZERO, _trim_material)
 				_add_box("MetroPowerJunction_%02d" % i, Vector3(7.7, 5.85, z), Vector3(0.28, 0.3, 0.42), _warning_material, false)
 		1:
 			# Hospital: bedhead service rails, equipment labels and privacy-track details.
@@ -743,7 +743,7 @@ func _build_chapter_storytelling_details() -> void:
 				_add_box("HospitalBedheadServiceRail_%02d" % i, Vector3(x, 1.65, z), Vector3(0.12, 0.22, 3.8), _trim_material, false)
 				_add_box("HospitalBedheadStatusPanel_%02d" % i, Vector3(x - side * 0.09, 1.95, z - 0.9), Vector3(0.045, 0.32, 0.62), _accent_material, false)
 				_add_box("HospitalBedsideSocketPanel_%02d" % i, Vector3(x - side * 0.09, 1.3, z + 1.1), Vector3(0.045, 0.28, 0.48), _warning_material, false)
-				_add_cylinder("HospitalCurtainTrack_%02d" % i, Vector3(side * 5.15, 2.85, z), 0.035, 4.8, _trim_material)
+				_add_rotated_box("HospitalCurtainTrack_%02d" % i, Vector3(side * 5.15, 2.85, z), Vector3(0.07, 0.07, 4.8), Vector3.ZERO, _trim_material)
 				_add_box("HospitalCurtainHeader_%02d" % i, Vector3(side * 5.15, 2.78, z), Vector3(0.08, 0.12, 4.7), _accent_material, false)
 			for i in range(4):
 				var z := -16.0 - float(i) * 17.0
@@ -763,7 +763,7 @@ func _build_chapter_storytelling_details() -> void:
 				_add_box("CityShopfrontSignGlow_%02d" % i, Vector3(x - side * 0.17, 3.1, z - 3.1), Vector3(0.025, 0.5, 2.45), _warning_material, false)
 			for i in range(5):
 				var z := -9.0 - float(i) * 15.0
-				_add_cylinder("CityOverheadCable_%02d" % i, Vector3(0.0, 7.6, z), 0.035, 17.0, _trim_material)
+				_add_rotated_box("CityOverheadCable_%02d" % i, Vector3(0.0, 7.6, z), Vector3(0.05, 0.05, 17.0), Vector3.ZERO, _trim_material)
 		3:
 			# Research facility: observation windows, numbered rack markers and containment beacons.
 			for i in range(6):
