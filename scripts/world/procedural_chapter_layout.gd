@@ -1067,12 +1067,12 @@ func _build_micro_detail_pass() -> void:
 				_add_box("ResearchMicroServiceReadout_%02d" % i, Vector3(x, 1.52, z - 0.045), Vector3(0.24, 0.10, 0.025), _accent_material, false)
 				_add_box("ResearchMicroCableClip_%02d" % i, Vector3(x, 5.72, z + 0.5), Vector3(0.18, 0.12, 0.22), _solid_material, false)
 				_add_box("ResearchMicroSampleMarker_%02d" % i, Vector3(-x, 0.16, z - 0.8), Vector3(0.32, 0.035, 0.12), _warning_material, false)
-		4:
-			# Archive: record index tabs, floor trace nodes and monolith service markers.
-			_add_box("ArchiveMicroIndexTab_%02d" % i, Vector3(x, 2.65, z), Vector3(0.38, 0.16, 0.045), _accent_material, false)
-			_add_box("ArchiveMicroRecordLock_%02d" % i, Vector3(x, 1.10, z - 0.18), Vector3(0.12, 0.18, 0.055), _warning_material, false)
-			_add_box("ArchiveMicroFloorTrace_%02d" % i, Vector3(-side * 4.6, 0.14, z - 0.9), Vector3(0.72, 0.035, 0.08), _trim_material, false)
-			_add_box("ArchiveMicroMonolithMarker_%02d" % i, Vector3(x, 3.35, z + 0.32), Vector3(0.24, 0.07, 0.035), _warning_material, false)
+			4:
+				# Archive: record index tabs, floor trace nodes and monolith service markers.
+				_add_box("ArchiveMicroIndexTab_%02d" % i, Vector3(x, 2.65, z), Vector3(0.38, 0.16, 0.045), _accent_material, false)
+				_add_box("ArchiveMicroRecordLock_%02d" % i, Vector3(x, 1.10, z - 0.18), Vector3(0.12, 0.18, 0.055), _warning_material, false)
+				_add_box("ArchiveMicroFloorTrace_%02d" % i, Vector3(-side * 4.6, 0.14, z - 0.9), Vector3(0.72, 0.035, 0.08), _trim_material, false)
+				_add_box("ArchiveMicroMonolithMarker_%02d" % i, Vector3(x, 3.35, z + 0.32), Vector3(0.24, 0.07, 0.035), _warning_material, false)
 
 func _build_final_chapter_environment_pass() -> void:
 	# Cohesive final dressing pass: recognizable silhouettes, layered construction,
