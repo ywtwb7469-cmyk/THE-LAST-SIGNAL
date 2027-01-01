@@ -1,0 +1,47 @@
+{
+ "slug": "evidence-locker-shelf",
+ "triangles": 8328,
+ "texture_px": 2048,
+ "triangles_light": null,
+ "texture_px_light": null,
+ "files": {
+  "glb": {
+   "name": "evidence-locker-shelf.glb",
+   "bytes": 991220
+  },
+  "blend": {
+   "name": "evidence-locker-shelf.blend",
+   "bytes": 765920
+  },
+  "fbx": {
+   "name": "evidence-locker-shelf.fbx",
+   "bytes": 1568988
+  },
+  "obj": {
+   "name": "evidence-locker-shelf-obj.zip",
+   "bytes": 865552
+  },
+  "usdz": {
+   "name": "evidence-locker-shelf.usdz",
+   "bytes": 1460935
+  }
+ },
+ "extras": {
+  "license": "CC0-1.0",
+  "source": "grab3d.com",
+  "dimensions_m": "1.224 x 0.585 x 2.050",
+  "triangles": 8328,
+  "textures": "PBR 2048px: base color, roughness, metallic, normal (baked)",
+  "generator": "Created by grab3d",
+  "created": "2026-09-26",
+  "real_size": "evidence locker shelf, 1.2 m wide, 0.5 m deep, 2.05 m high",
+  "notes": "front faces -Y; soft police blue steel body with white shelves and a blue and white check band on the top fascia; open upper bays with neutral evidence items only (archive boxes with blank labels, sealed paper bags, binders); lower cabinet with two doors 'evidence-locker-shelf_locker_door_l/_r' (origin on the hinge, rotate around Z) with blank label fields and brass locks, more boxes and bags inside; no weapons, no handcuffs, no text, no numbers",
+  "set": "Cozy Police & Emergency Services Kit"
+ },
+ "origin": {
+  "method": "procedural",
+  "detail": "Built procedurally with Blender scripts. The scripts were written with the help of an AI coding assistant. No generative AI model produced the geometry or textures directly.",
+  "ai_content": false,
+  "ai_assisted_code": true
+ }
+}
