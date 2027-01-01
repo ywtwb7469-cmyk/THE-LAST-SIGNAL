@@ -431,7 +431,7 @@ func _build_landmarks() -> void:
 				_add_box("HospitalCurtainRail_%02d" % i, Vector3(0.0, 3.15, z), Vector3(5.8, 0.12, 0.12), _trim_material, false)
 				_add_box("HospitalCurtainPanelLeft_%02d" % i, Vector3(-1.72, 1.92, z), Vector3(2.15, 2.35, 0.035), curtain_material, false)
 				_add_box("HospitalCurtainPanelRight_%02d" % i, Vector3(1.72, 1.92, z), Vector3(2.15, 2.35, 0.035), curtain_material, false)
-				_add_box("HospitalCurtainMonitor_%02d" % i, Vector3(0.0, 1.75, z - 1.0), Vector3(0.72, 0.92, 0.18), _accent_material, false)
+				_add_box("HospitalMonitor_%02d" % i, Vector3(0.0, 1.75, z - 1.0), Vector3(0.72, 0.92, 0.18), _accent_material, false)
 		2:
 			for i in range(5):
 				var z := -14.0 - float(i) * 14.0
